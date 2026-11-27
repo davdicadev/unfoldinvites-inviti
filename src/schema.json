@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unfoldinvites.com/schemas/templates/madreperla/v1.json",
+  "title": "Invito Madreperla (direzione A)",
+  "description": "Bozza dello schema dei contenuti. Descrive campi, vincoli e livelli di ogni sezione: il wizard, la validazione e l'anteprima si generano da qui. Le chiavi x-* sono indicazioni per il wizard (etichetta, livello, widget, segnaposto).",
+  "type": "object",
+  "required": ["schemaVersion", "template", "meta", "couple", "event", "sections"],
+  "x-template": {
+    "id": "madreperla",
+    "product": "invitation",
+    "tiers": ["essential", "complete"],
+    "fixed": "Colori, font e layout sono fissi: il cliente modifica solo contenuti e sezioni.",
+    "sectionOrder": "libero; cover è sempre la prima, closing sempre l'ultima"
+  },
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "template": { "const": "madreperla" },
+    "tier": { "enum": ["essential", "complete"], "default": "complete" },
+
+    "meta": {
+      "type": "object",
+      "required": ["lang", "title"],
+      "properties": {
+        "lang": { "enum": ["it", "en", "es", "fr", "de", "pt", "nl", "ar"], "default": "it", "x-label": "Lingua" },
+        "dir": { "enum": ["ltr", "rtl"], "default": "ltr", "x-derived": "da lang: ar → rtl" },
+        "timeZone": { "type": "string", "default": "Europe/Rome", "x-widget": "timezone" },
+        "title": { "type": "string", "maxLength": 70, "x-label": "Titolo dell'anteprima (WhatsApp)", "x-derived": "{partner1} & {partner2} — {data}" },
+        "description": { "type": "string", "maxLength": 160, "x-label": "Descrizione dell'anteprima" }
+      }
+    },
+
+    "couple": {
+      "type": "object",
+      "x-label": "Gli sposi",
+      "required": ["partner1", "partner2"],
+      "properties": {
+        "partner1": { "$ref": "#/$defs/name", "x-label": "Primo nome" },
+        "partner2": { "$ref": "#/$defs/name", "x-label": "Secondo nome" },
+        "monogram": { "type": "string", "maxLength": 5, "x-label": "Monogramma del sigillo", "x-derived": "iniziali dei due nomi", "x-placeholder": "G M" }
+      }
+    },
+
+    "event": {
+      "type": "object",
+      "x-label": "Il matrimonio",
+      "required": ["start", "place"],
+      "properties": {
+        "start": { "type": "string", "format": "date-time", "x-label": "Data e ora della cerimonia", "x-widget": "datetime" },
+        "place": { "type": "string", "maxLength": 40, "x-label": "Luogo (riga sotto la data)", "x-placeholder": "Bellagio · Lago di Como" },
+        "city": { "type": "string", "maxLength": 24, "x-label": "Città (firma finale)" },
+        "calendarTitle": { "type": "string", "maxLength": 80, "x-derived": "Matrimonio di {partner1} e {partner2}" }
+      }
+    },
+
+    "envelope": {
+      "type": "object",
+      "x-label": "Busta",
+      "x-tier": "essential",
+      "properties": {
+        "eyebrow": { "type": "string", "maxLength": 24, "default": "Siete invitati" },
+        "hint": { "type": "string", "maxLength": 32, "default": "Tocca il sigillo per aprire" }
+      }
+    },
+
+    "music": {
+      "type": ["object", "null"],
+      "x-label": "Musica",
+      "x-note": "Solo brani della libreria Unfold: gli utenti non caricano audio. Essential: 1 brano base; Complete: tutta la libreria.",
+      "properties": {
+        "trackId": { "type": "string", "x-widget": "music-library" },
+        "src": { "type": "string", "x-derived": "dalla libreria" },
+        "title": { "type": "string" }
+      }
+    },
+
+    "rsvp": {
+      "type": "object",
+      "x-tier": "complete",
+      "properties": {
+        "deadline": { "type": "string", "format": "date", "x-label": "Rispondere entro" },
+        "maxCompanions": { "type": "integer", "minimum": 0, "maximum": 10, "default": 4, "x-label": "Accompagnatori massimi per invitato" },
+        "endpoint": { "type": ["string", "null"], "x-derived": "URL del Worker RSVP, impostato alla pubblicazione" }
+      }
+    },
+
+    "sections": {
+      "type": "array",
+      "x-label": "Sezioni",
+      "x-widget": "section-list",
+      "minItems": 2,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/cover" },
+          { "$ref": "#/$defs/countdown" },
+          { "$ref": "#/$defs/ceremony" },
+          { "$ref": "#/$defs/schedule" },
+          { "$ref": "#/$defs/dresscode" },
+          { "$ref": "#/$defs/story" },
+          { "$ref": "#/$defs/free" },
+          { "$ref": "#/$defs/rsvp" },
+          { "$ref": "#/$defs/gallery" },
+          { "$ref": "#/$defs/gifts" },
+          { "$ref": "#/$defs/travel" },
+          { "$ref": "#/$defs/welcome" },
+          { "$ref": "#/$defs/faq" },
+          { "$ref": "#/$defs/scratch" },
+          { "$ref": "#/$defs/closing" }
+        ]
+      }
+    }
+  },
+
+  "$defs": {
+    "name": { "type": "string", "minLength": 1, "maxLength": 18, "x-note": "Calligrafia: oltre 12 caratteri il nome va a capo" },
+    "label": { "type": "string", "maxLength": 32, "x-note": "Etichetta in maiuscoletto" },
+    "scriptTitle": { "type": "string", "maxLength": 22, "x-note": "Titolo in calligrafia: solo testi brevi" },
+    "phrase": { "type": "string", "maxLength": 60 },
+    "time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+    "photo": {
+      "type": "object",
+      "required": ["src", "alt"],
+      "properties": {
+        "src": { "type": "string", "x-widget": "photo-upload", "x-note": "Ricodificata in WebP/AVIF, max 200 KB, senza EXIF/GPS" },
+        "alt": { "type": "string", "minLength": 3, "maxLength": 120, "x-label": "Descrizione della foto (per chi non vede)" }
+      }
+    },
+    "base": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string" },
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,30}$" },
+        "enabled": { "type": "boolean", "default": true }
+      }
+    },
+
+    "cover": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Copertina e countdown", "x-tier": "essential", "x-required-section": true,
+      "properties": {
+        "type": { "const": "cover" },
+        "intro": { "$ref": "#/$defs/phrase", "default": "Insieme alle loro famiglie" },
+        "outro": { "$ref": "#/$defs/phrase", "default": "annunciano il loro matrimonio" },
+        "showCountdown": { "type": "boolean", "default": true }
+      }
+    },
+    "countdown": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Countdown", "x-tier": "essential",
+      "properties": {
+        "type": { "const": "countdown" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Il conto alla rovescia" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "Mancano" },
+        "after": { "$ref": "#/$defs/phrase", "default": "al nostro sì" },
+        "doneMessage": { "$ref": "#/$defs/scriptTitle", "default": "Ci siamo sposati!" }
+      }
+    },
+    "ceremony": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Cerimonia e ricevimento", "x-tier": "essential",
+      "required": ["events"],
+      "properties": {
+        "type": { "const": "ceremony" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Il grande giorno" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "Dove e quando" },
+        "events": {
+          "type": "array", "minItems": 1, "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["label", "start", "venue"],
+            "properties": {
+              "label": { "$ref": "#/$defs/label", "x-placeholder": "Cerimonia" },
+              "start": { "type": "string", "format": "date-time" },
+              "durationMinutes": { "type": "integer", "minimum": 15, "maximum": 720, "default": 120 },
+              "venue": { "type": "string", "maxLength": 48 },
+              "address": { "type": "string", "maxLength": 80 },
+              "mapsQuery": { "type": "string", "maxLength": 120, "x-widget": "place-search" }
+            }
+          }
+        }
+      }
+    },
+    "schedule": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Programma della giornata", "x-tier": "essential",
+      "required": ["items"],
+      "properties": {
+        "type": { "const": "schedule" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "La giornata" },
+        "subtitle": { "$ref": "#/$defs/phrase", "default": "dal primo sì all'ultimo ballo" },
+        "items": {
+          "type": "array", "minItems": 2, "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": ["time", "title"],
+            "properties": {
+              "time": { "$ref": "#/$defs/time" },
+              "title": { "type": "string", "maxLength": 32 },
+              "place": { "type": "string", "maxLength": 40 }
+            }
+          }
+        }
+      }
+    },
+    "dresscode": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Dress code", "x-tier": "essential",
+      "properties": {
+        "type": { "const": "dresscode" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Cosa indossare" },
+        "title": { "type": "string", "maxLength": 18, "default": "Dress code" },
+        "style": { "$ref": "#/$defs/scriptTitle", "x-placeholder": "Elegante estivo" },
+        "text": { "type": "string", "maxLength": 240 },
+        "palette": {
+          "type": "array", "maxItems": 4,
+          "items": {
+            "type": "object", "required": ["name", "color"],
+            "properties": {
+              "name": { "type": "string", "maxLength": 12 },
+              "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "x-widget": "color" }
+            }
+          }
+        },
+        "avoid": { "type": "string", "maxLength": 40 }
+      }
+    },
+    "story": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "La nostra storia", "x-tier": "essential",
+      "properties": {
+        "type": { "const": "story" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Come è cominciata" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "La nostra storia" },
+        "text": { "type": "string", "maxLength": 280 },
+        "photos": { "type": "array", "minItems": 0, "maxItems": 3, "items": { "$ref": "#/$defs/photo" }, "x-note": "1 ovale + 2 ad arco" }
+      }
+    },
+    "free": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Sezione libera", "x-tier": "essential", "x-repeatable": true,
+      "required": ["title", "text"],
+      "properties": {
+        "type": { "const": "free" },
+        "eyebrow": { "$ref": "#/$defs/label" },
+        "title": { "type": "string", "maxLength": 40 },
+        "text": { "type": "string", "maxLength": 480, "x-note": "Da 1 a 8 righe; gli a capo vengono mantenuti", "x-widget": "textarea" },
+        "photo": { "oneOf": [{ "$ref": "#/$defs/photo" }, { "type": "null" }] }
+      }
+    },
+    "rsvp": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Conferma la presenza (RSVP)", "x-tier": "complete",
+      "properties": {
+        "type": { "const": "rsvp" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Conferma la presenza" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "Ci sarai?" }
+      }
+    },
+    "gallery": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Galleria foto", "x-tier": "complete",
+      "required": ["photos"],
+      "properties": {
+        "type": { "const": "gallery" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Galleria" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "I nostri momenti" },
+        "photos": { "type": "array", "minItems": 3, "maxItems": 12, "items": { "$ref": "#/$defs/photo" } }
+      }
+    },
+    "gifts": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Regali", "x-tier": "complete",
+      "properties": {
+        "type": { "const": "gifts" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Regali" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "Lista nozze" },
+        "lead": { "type": "string", "maxLength": 80, "default": "La vostra presenza è il regalo più bello." },
+        "text": { "type": "string", "maxLength": 120 },
+        "ibanHolder": { "type": "string", "maxLength": 48 },
+        "iban": { "type": "string", "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9 ]{11,40}$", "x-widget": "iban" },
+        "listUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "listLabel": { "type": "string", "maxLength": 28, "default": "Vai alla lista nozze" }
+      },
+      "anyOf": [{ "required": ["iban"] }, { "required": ["listUrl"] }]
+    },
+    "travel": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Viaggio e alloggi", "x-tier": "complete",
+      "properties": {
+        "type": { "const": "travel" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Per chi viene da lontano" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "Viaggio e alloggi" },
+        "items": {
+          "type": "array", "minItems": 1, "maxItems": 4,
+          "items": {
+            "type": "object", "required": ["icon", "title", "text"],
+            "properties": {
+              "icon": { "enum": ["bed", "car", "star", "pin", "calendar"] },
+              "title": { "type": "string", "maxLength": 28 },
+              "text": { "type": "string", "maxLength": 220 },
+              "mapsQuery": { "type": "string", "maxLength": 120 }
+            }
+          }
+        }
+      }
+    },
+    "welcome": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Welcome party", "x-tier": "complete",
+      "required": ["start", "venue"],
+      "properties": {
+        "type": { "const": "welcome" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Prima del grande giorno" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "Welcome party" },
+        "lead": { "$ref": "#/$defs/phrase" },
+        "start": { "type": "string", "format": "date-time" },
+        "durationMinutes": { "type": "integer", "default": 180 },
+        "venue": { "type": "string", "maxLength": 48 },
+        "address": { "type": "string", "maxLength": 80 },
+        "mapsQuery": { "type": "string", "maxLength": 120 }
+      }
+    },
+    "faq": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Domande frequenti", "x-tier": "complete",
+      "required": ["items"],
+      "properties": {
+        "type": { "const": "faq" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Tutto quello che c'è da sapere" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "Domande frequenti" },
+        "items": {
+          "type": "array", "minItems": 1, "maxItems": 10,
+          "items": {
+            "type": "object", "required": ["q", "a"],
+            "properties": {
+              "q": { "type": "string", "maxLength": 80 },
+              "a": { "type": "string", "maxLength": 400 }
+            }
+          }
+        }
+      }
+    },
+    "scratch": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Gratta e scopri", "x-tier": "complete",
+      "required": ["message"],
+      "properties": {
+        "type": { "const": "scratch" },
+        "eyebrow": { "$ref": "#/$defs/label", "default": "Una sorpresa per voi" },
+        "title": { "$ref": "#/$defs/scriptTitle", "default": "Gratta e scopri" },
+        "hint": { "$ref": "#/$defs/phrase", "default": "Passa il dito sulla perla per scoprire il messaggio" },
+        "hintHalf": { "$ref": "#/$defs/phrase", "default": "Ancora un po'…" },
+        "hintDone": { "$ref": "#/$defs/phrase", "default": "Che bella notizia!" },
+        "message": { "type": "string", "maxLength": 16, "x-note": "Calligrafia 56 px dentro l'arco: massimo 16 caratteri", "default": "Ci sposiamo!" },
+        "cta": { "type": "string", "maxLength": 28, "default": "Conferma la presenza" }
+      }
+    },
+    "closing": {
+      "allOf": [{ "$ref": "#/$defs/base" }],
+      "x-label": "Chiusura e firma", "x-tier": "essential", "x-required-section": true,
+      "properties": {
+        "type": { "const": "closing" },
+        "message": { "type": "string", "maxLength": 90, "default": "Non vediamo l'ora di festeggiare con voi." },
+        "signoff": { "type": "string", "maxLength": 24, "default": "Con affetto," }
+      }
+    }
+  }
+}

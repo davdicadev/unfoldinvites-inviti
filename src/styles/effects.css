@@ -1,0 +1,111 @@
+/* Busta e momenti wow. Fase 3: solo la disposizione statica. */
+
+.env {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: min(100%, var(--page-max));
+  margin-inline: auto;
+  overflow: hidden;
+  perspective: 1200px;
+  background-color: var(--color-envelope);
+  background-image:
+    radial-gradient(120% 60% at 20% 10%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(70% 40% at 85% 75%, rgba(226, 230, 240, 0.7), rgba(226, 230, 240, 0) 70%),
+    radial-gradient(60% 35% at 15% 85%, rgba(240, 226, 232, 0.65), rgba(240, 226, 232, 0) 70%);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.env__back { position: absolute; inset: 0; background: #E4D9C9; opacity: 0; }
+.env__card { position: absolute; inset: 0; visibility: hidden; }
+.env__body, .env__body > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.env__flap {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  height: calc(510 / 844 * 100%);
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.env__flap-front, .env__flap-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.env__flap-back { transform: rotateX(180deg); }
+.env__flap svg { width: 100%; height: 100%; }
+
+.env__names {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(112 / 844 * 100%);
+  padding-inline: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  pointer-events: none;
+}
+.env__eyebrow { margin-block-end: 6px; }
+.env__name { font-family: var(--font-script); font-size: 54px; line-height: 1.05; color: var(--color-slate); overflow-wrap: anywhere; }
+.env__and { font-family: var(--font-display); font-style: italic; font-size: 24px; line-height: 1; color: var(--color-slate); }
+
+.env__seal-wrap {
+  position: absolute;
+  left: 50%;
+  top: calc(488 / 844 * 100%);
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  display: grid;
+  place-items: center;
+}
+.env__seal-wrap > * { grid-area: 1 / 1; }
+.env__ring {
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-80 -80 160 160'%3E%3Ccircle r='78' fill='none' stroke='%233E4E6B' stroke-opacity='0.28' stroke-width='1' stroke-dasharray='2 6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.env__seal { pointer-events: none; }
+.env__open {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.env__open:focus-visible { outline: 2px solid var(--color-slate); outline-offset: 6px; border-radius: 50%; }
+
+.env__date {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(620 / 844 * 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  pointer-events: none;
+}
+.env__date-num { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: 0.06em; color: var(--color-ink); }
+
+.env__hint {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-slate);
+  pointer-events: none;
+}
+.env__hint p { font-family: var(--font-display); font-style: italic; font-size: 19px; }
+
+/* Schermi bassi (es. iPhone SE, 667 px): nomi e data più compatti */
+@media (max-height: 700px) {
+  .env__name { font-size: 46px; }
+  .env__names { inset-block-start: 9%; }
+  .env__hint { inset-block-end: 28px; }
+  .env__date { inset-block-start: 71%; }
+}
