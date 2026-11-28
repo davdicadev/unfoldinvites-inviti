@@ -38,14 +38,15 @@ src/
   schema.json           bozza dello schema dei contenuti → base del wizard
   i18n/it.json          testi fissi dell'interfaccia
   sections/             una sezione = un modulo { meta, render(), enhance() }
-  effects/              busta (fase 4: apertura, gratta e scopri, conferma RSVP, musica…)
+  effects/              busta, comparsa allo scorrere, gratta e scopri, conferma RSVP, musica
   lib/                  escape HTML, ornamenti SVG, date, arco, countdown, calendario, RSVP
   styles/               tokens.css (design token), base.css, sections.css, effects.css
 assets/
   fonts/                font ridotti ai caratteri latini (WOFF2) + licenze OFL
   photos/               illustrazioni segnaposto (SVG, generate da tools/make-placeholders.py)
   og-image.jpg          anteprima 1200×630 per WhatsApp
-tools/                  script di sviluppo (screenshot, immagini)
+tests/                  test Playwright (node --test) e contenuti estremi
+tools/                  script di sviluppo (screenshot, fotogrammi, fps, immagini, musica)
 ```
 
 ### Regole del codice
@@ -57,13 +58,50 @@ tools/                  script di sviluppo (screenshot, immagini)
 - **Proprietà CSS logiche**, così la pagina regge l'arabo da destra a sinistra.
 - **RSVP simulato.** `lib/rsvp-client.js` non invia nulla finché `content.rsvp.endpoint` è `null`. Con l'URL del Worker Cloudflare invierà la risposta senza cambiare il modulo.
 
+## Test
+
+```bash
+npm install          # solo axe-core e playwright (dipendenze di sviluppo)
+npm test             # 24 test con Playwright su Chromium, viewport 390×844
+```
+
+I test avviano da soli un server statico e coprono:
+
+- screenshot di busta e sezioni in `tests/output/`;
+- apertura della busta, salto col secondo tocco, focus sulla copertina, musica che parte al tocco;
+- gratta e scopri, sia col gesto sia col bottone "Scopri la sorpresa";
+- RSVP: validazione, invio, conferma, modifica, risposta "No", limiti degli accompagnatori;
+- musica: pausa e scelta ricordata nella sessione;
+- FAQ, copia dell'IBAN, visore della galleria;
+- movimento ridotto;
+- contenuti estremi: nomi lunghi, nessuna foto, 3 foto, ordine diverso, sezioni tolte, solo livello Essential, due sezioni libere, evento passato, lingua da destra a sinistra;
+- larghezza 320 px;
+- accessibilità con axe-core (nessuna violazione grave);
+- peso iniziale ≤ 1 MB;
+- precaricamento di tutti i moduli JS.
+
+Se il browser della build di Playwright non è installato, test e strumenti usano `PW_CHROMIUM` o `/opt/pw-browsers/chromium`.
+
 ## Strumenti
 
 ```bash
 node tools/screens.mjs http://localhost:8080/ screens     # screenshot 390×844 di busta e sezioni
+node tools/frames.mjs http://localhost:8080/ frames       # fotogrammi dell'apertura (rallentata ×4)
+node tools/fps.mjs http://localhost:8080/ 4               # fluidità con CPU rallentata ×4
 python3 tools/make-placeholders.py                         # rigenera le foto segnaposto
+python3 tools/make-music.py                                # rigenera il brano segnaposto (ffmpeg)
 node tools/og.mjs http://localhost:8080/                   # rigenera og-image e apple-touch-icon
 ```
+
+## Musica
+
+`assets/audio/placeholder-piano.mp3` è un brano segnaposto **sintetizzato da zero** da `tools/make-music.py` (nessun campione o brano esterno, quindi nessun diritto di terzi):
+
+- pianoforte con archi leggeri, 72 BPM, 53 s in loop senza stacchi;
+- MP3 a 128 kbps, 854 KB;
+- si scarica solo dopo il tocco sulla busta.
+
+Nella piattaforma la musica arriverà dalla libreria Unfold.
 
 ## Font
 

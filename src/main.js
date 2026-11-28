@@ -4,11 +4,13 @@
 import { createContext } from './lib/context.js';
 import { injectSprite } from './lib/ornaments.js';
 import { mountArches } from './lib/arch.js';
+import { mountFit } from './lib/fit.js';
 import { renderSections } from './render.js';
 import { mountEnvelope } from './effects/envelope.js';
 import { mountReveal, digitRoll } from './effects/reveal.js';
 import { mountScratch } from './effects/scratch.js';
 import { rsvpConfirm } from './effects/rsvp-confirm.js';
+import { createMusic } from './effects/music.js';
 
 const here = (p) => new URL(p, import.meta.url);
 
@@ -53,10 +55,15 @@ async function start() {
   mountArches(app);
   mountReveal(app, { reduced: ctx.reducedMotion });
 
+  const music = createMusic(ctx);
+  music?.mountButton(document.body);
+
   // ?open=1 salta la busta (utile per test e anteprima del wizard)
   if (params.get('open') !== '1') {
-    mountEnvelope(document.body, ctx, {});
+    // onOpen è chiamato dentro il tocco: i browser permettono l'audio solo lì
+    mountEnvelope(document.body, ctx, { onOpen: () => music?.onEnvelopeTap() });
   }
+  mountFit(document);
   document.documentElement.classList.add('is-ready');
 }
 

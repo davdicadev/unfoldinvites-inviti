@@ -1,8 +1,7 @@
 // Genera assets/og-image.jpg (1200×630) e assets/apple-touch-icon.png
-import { createRequire } from 'node:module';
-const { chromium } = createRequire(import.meta.url)('playwright');
+import { launch } from './browser.mjs';
 const base = process.argv[2] || 'http://localhost:8080/';
-const b = await chromium.launch();
+const b = await launch();
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
 await p.goto(base + 'tools/og.html', { waitUntil: 'networkidle' });
 await p.evaluate(() => document.fonts.ready);

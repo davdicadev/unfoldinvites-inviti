@@ -105,7 +105,7 @@ export function mountScratch(el, s, ctx, reveal) {
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   canvas.width = Math.round(W * dpr);
   canvas.height = Math.round(H * dpr);
-  const c = canvas.getContext('2d', { willReadFrequently: true });
+  const c = canvas.getContext('2d');
   if (!c) return;
   c.scale(dpr, dpr);
 
@@ -120,20 +120,31 @@ export function mountScratch(el, s, ctx, reveal) {
   let touched = false;
   document.fonts?.load('500 13px Jost').then(() => { if (!touched) draw(); });
 
-  // Pixel coperti all'inizio (solo dentro l'arco), su griglia ridotta
-  const STEP = 4;
-  const countOpaque = () => {
-    const data = c.getImageData(0, 0, canvas.width, canvas.height).data;
-    let n = 0;
-    const stride = Math.max(1, Math.round(STEP * dpr));
-    for (let y = 0; y < canvas.height; y += stride) {
-      for (let x = 0; x < canvas.width; x += stride) {
-        if (data[(y * canvas.width + x) * 4 + 3] > 40) n += 1;
-      }
+  // Superficie grattata calcolata su una griglia di celle dentro l'arco:
+  // nessuna lettura dei pixel (getImageData è lenta sui telefoni economici).
+  const CELL = 8;
+  const archPath = new Path2D(ARCH);
+  const cells = [];
+  for (let y = CELL / 2; y < H; y += CELL) {
+    for (let x = CELL / 2; x < W; x += CELL) {
+      if (c.isPointInPath(archPath, x * dpr, y * dpr)) cells.push({ x, y, done: false });
     }
-    return n;
+  }
+  const total = cells.length;
+  let cleared = 0;
+  const R2 = (BRUSH / 2) ** 2;
+  const markSegment = (a, b) => {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len2 = dx * dx + dy * dy || 1;
+    for (const cell of cells) {
+      if (cell.done) continue;
+      const t = Math.max(0, Math.min(1, ((cell.x - a.x) * dx + (cell.y - a.y) * dy) / len2));
+      const px = a.x + t * dx - cell.x;
+      const py = a.y + t * dy - cell.y;
+      if (px * px + py * py <= R2) { cell.done = true; cleared += 1; }
+    }
   };
-  const total = countOpaque();
 
   let last = null;
   let drawing = false;
@@ -146,6 +157,7 @@ export function mountScratch(el, s, ctx, reveal) {
   };
 
   const stroke = (from, to) => {
+    markSegment(from, to);
     c.save();
     c.globalCompositeOperation = 'destination-out';
     c.lineCap = 'round';
@@ -161,7 +173,7 @@ export function mountScratch(el, s, ctx, reveal) {
   const check = () => {
     checkTimer = null;
     if (box.dataset.state !== 'covered') return;
-    const ratio = 1 - countOpaque() / total;
+    const ratio = cleared / total;
     progress.hidden = false;
     bar.style.setProperty('--p', Math.min(1, ratio / THRESHOLD).toFixed(3));
     progress.setAttribute('aria-label', ctx.t('scratch.progress', { percent: Math.round(ratio * 100) }));

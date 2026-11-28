@@ -1,3 +1,5 @@
 node_modules/
 screens/
+tests/output/
+tests/.tmp/
 .DS_Store

@@ -1,7 +1,6 @@
 // Screenshot a 390×844 della busta e di ogni sezione.
 // Uso: node tools/screens.mjs [url] [cartella]
-import { createRequire } from 'node:module';
-const { chromium } = createRequire(import.meta.url)('playwright');
+import { launch } from './browser.mjs';
 import { mkdirSync } from 'node:fs';
 
 const base = process.argv[2] || 'http://localhost:8080/';
@@ -9,7 +8,7 @@ const out = process.argv[3] || 'screens';
 const scale = Number(process.env.SCALE || 1);
 mkdirSync(out, { recursive: true });
 
-const browser = await chromium.launch();
+const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: scale });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));

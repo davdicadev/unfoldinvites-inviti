@@ -1,10 +1,9 @@
 // Fotogrammi dell'apertura della busta, per controllarla rispetto allo storyboard.
 // Uso: node tools/frames.mjs [url] [cartella]
-import { createRequire } from 'node:module';
-const { chromium } = createRequire(import.meta.url)('playwright');
+import { launch } from './browser.mjs';
 const base = process.argv[2] || 'http://localhost:8080/';
 const out = process.argv[3] || 'frames';
-const b = await chromium.launch();
+const b = await launch();
 const p = await b.newPage({ viewport: { width: 390, height: 844 } });
 const errors = [];
 p.on('pageerror', (e) => errors.push(e.message));
