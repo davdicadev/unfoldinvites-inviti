@@ -179,3 +179,32 @@ test('FAQ, copia IBAN e galleria', async () => {
   assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('gal__btn')), true, 'focus torna alla foto');
   await page.close();
 });
+
+test('galleria: swipe tra le foto, foto 4:3 orizzontali e verticali', async () => {
+  const page = await newPage(browser, { hasTouch: true });
+  await page.goto(`${server.url}?open=1`);
+  await ready(page);
+  await page.click('.gal__btn >> nth=1');
+  await page.waitForTimeout(200);
+  assert.equal(await page.textContent('.lightbox__count'), '2 di 12');
+  const vp = await page.locator('.lightbox__viewport').boundingBox();
+  const swipe = async (from, to) => {
+    await page.mouse.move(vp.x + from, vp.y + vp.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(vp.x + to, vp.y + vp.height / 2 + 4, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForTimeout(400);
+  };
+  await swipe(300, 80); // verso sinistra → successiva
+  assert.equal(await page.textContent('.lightbox__count'), '3 di 12');
+  await swipe(80, 320); // verso destra → precedente
+  assert.equal(await page.textContent('.lightbox__count'), '2 di 12');
+  await swipe(200, 180); // movimento breve → resta
+  assert.equal(await page.textContent('.lightbox__count'), '2 di 12');
+  // Le foto caricate hanno le proporzioni 4:3 o 3:4
+  const ratios = await page.$$eval('.lightbox__img[src]', (imgs) => imgs.map((i) => +(i.naturalWidth / i.naturalHeight).toFixed(2)));
+  assert.ok(ratios.includes(1.33) && ratios.includes(0.75), `proporzioni: ${ratios}`);
+  await page.keyboard.press('Escape');
+  assert.deepEqual(page.errors, []);
+  await page.close();
+});

@@ -149,6 +149,10 @@
   --ease-stamp: cubic-bezier(.34, 1.56, .64, 1);
   --ease-in-out: ease-in-out;
 
+  /* Texture di carta (generate da tools/make-textures.py), usate in multiply */
+  --texture-paper: url('../../assets/textures/paper.jpg');
+  --texture-cotton: url('../../assets/textures/paper-cotton.jpg');
+
   /* Ombre leggere (statiche, mai animate) */
   --shadow-card: 0 8px 24px -16px rgba(110, 90, 60, 0.35);
   --shadow-card-relief: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #E9DFD0;

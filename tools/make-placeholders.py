@@ -6,9 +6,17 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "assets" / "photos"
 OUT.mkdir(parents=True, exist_ok=True)
 
-def svg(body, sky):
+# Ritagli 4:3 della stessa scena (disegnata su 800×1000)
+FORMATS = {
+    "": ("0 0 800 1000", 800, 1000),          # usato da "La nostra storia" (ovale e archi)
+    "-o": ("0 250 800 600", 1200, 900),       # orizzontale 4:3
+    "-v": ("25 0 750 1000", 900, 1200),       # verticale 3:4
+}
+
+
+def svg(body, sky, view="0 0 800 1000", w=800, h=1000):
     a, b = sky
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{view}" preserveAspectRatio="xMidYMid slice">
 <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>
 <radialGradient id="glow" cx=".3" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
 <rect width="800" height="1000" fill="url(#s)"/>{body}<rect width="800" height="1000" fill="url(#glow)"/></svg>'''
@@ -63,5 +71,6 @@ scenes = [
     (path, ("#DCE4EE", "#F3EFE8")),
 ]
 for i, (body, sky) in enumerate(scenes, 1):
-    (OUT / f"foto-{i:02d}.svg").write_text(svg(body, sky))
+    for suffix, (view, w, h) in FORMATS.items():
+        (OUT / f"foto-{i:02d}{suffix}.svg").write_text(svg(body, sky, view, w, h))
 print("ok")

@@ -43,7 +43,8 @@ src/
   styles/               tokens.css (design token), base.css, sections.css, effects.css
 assets/
   fonts/                font ridotti ai caratteri latini (WOFF2) + licenze OFL
-  photos/               illustrazioni segnaposto (SVG, generate da tools/make-placeholders.py)
+  photos/               illustrazioni segnaposto in 4:3, orizzontali (-o) e verticali (-v) (tools/make-placeholders.py)
+  textures/             carta e carta di cotone, generate da tools/make-textures.py (multiply)
   og-image.jpg          anteprima 1200×630 per WhatsApp
 tests/                  test Playwright (node --test) e contenuti estremi
 tools/                  script di sviluppo (screenshot, fotogrammi, fps, immagini, musica)
@@ -89,6 +90,8 @@ node tools/screens.mjs http://localhost:8080/ screens     # screenshot 390×844 
 node tools/frames.mjs http://localhost:8080/ frames       # fotogrammi dell'apertura (rallentata ×4)
 node tools/fps.mjs http://localhost:8080/ 4               # fluidità con CPU rallentata ×4
 python3 tools/make-placeholders.py                         # rigenera le foto segnaposto
+python3 tools/make-textures.py                             # rigenera le texture di carta
+TIMES=0,170,350,550 node tools/frames.mjs                  # fotogrammi a istanti scelti
 python3 tools/make-music.py                                # rigenera il brano segnaposto (ffmpeg)
 node tools/og.mjs http://localhost:8080/                   # rigenera og-image e apple-touch-icon
 ```

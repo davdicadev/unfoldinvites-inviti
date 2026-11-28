@@ -18,6 +18,25 @@ export const SPRITE = `
       <stop offset="0" stop-color="#FBF7F1"/><stop offset="0.5" stop-color="#EFE6DA"/><stop offset="1" stop-color="#CDBFAD"/>
     </radialGradient>
     <path id="p-seal-edge" d="${SEAL_EDGE}"/>
+    <!-- Ceralacca: rilievo lucido dai bordi e grana della cera -->
+    <filter id="f-wax" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="dome"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.7 -0.7 -0.7 0 1.65" result="ink"/>
+      <feGaussianBlur in="ink" stdDeviation="0.7" result="inkSoft"/>
+      <feComposite in="dome" in2="inkSoft" operator="arithmetic" k1="0" k2="1" k3="-0.55" k4="0" result="bump"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="noise"/>
+      <feComposite in="noise" in2="bump" operator="arithmetic" k1="0" k2="0.045" k3="1" k4="0" result="bumpy"/>
+      <feSpecularLighting in="bumpy" surfaceScale="2.4" specularConstant="0.75" specularExponent="22" lighting-color="#FFF6E8" result="spec">
+        <feDistantLight azimuth="235" elevation="48"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="shine"/>
+      <feDiffuseLighting in="bumpy" surfaceScale="2" diffuseConstant="1.08" lighting-color="#FFF1DC" result="shade">
+        <feDistantLight azimuth="235" elevation="55"/>
+      </feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="shade" operator="arithmetic" k1="1.05" k2="0" k3="0" k4="0" result="lit"/>
+      <feComposite in="lit" in2="shine" operator="arithmetic" k1="0" k2="1" k3="0.55" k4="0" result="waxy"/>
+      <feComposite in="waxy" in2="SourceAlpha" operator="in"/>
+    </filter>
     <path id="p-heart" d="M0,16 C-22,2 -20,-16 -9,-16 C-4,-16 -1,-12 0,-9 C1,-12 4,-16 9,-16 C20,-16 22,2 0,16 Z"/>
   </defs>
 
@@ -158,12 +177,13 @@ export function seal({ monogram = '', size = 110, variant = 'wax', heart = false
   return raw(
     `<svg class="${cls}" width="${size}" height="${size}" viewBox="-55 -55 110 110" aria-hidden="true" focusable="false">` +
       `<use href="#p-seal-edge" fill="${pearl ? '#8E7558' : '#7E6A52'}" fill-opacity="${shadowOpacity}" transform="translate(2,4)"/>` +
+      `<g filter="url(#f-wax)">` +
       `<use href="#p-seal-edge" fill="${fill}"/>` +
       `<circle r="35" fill="none" stroke="${ring}" stroke-width="2.2"/>` +
       `<circle r="35" fill="none" stroke="${pearl ? '#FFFFFF' : '#EADCC6'}" stroke-opacity="0.8" stroke-width="1" transform="translate(-0.8,-0.8)"/>` +
       (pearl ? '' : `<circle r="29" fill="none" stroke="#8E7558" stroke-opacity="0.6" stroke-width="0.8" stroke-dasharray="1.5 3"/>`) +
       mark +
-      `</svg>`
+      `</g></svg>`
   );
 }
 

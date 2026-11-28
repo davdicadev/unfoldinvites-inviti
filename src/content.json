@@ -173,52 +173,76 @@
       "title": "I nostri momenti",
       "photos": [
         {
-          "src": "assets/photos/foto-04.svg",
-          "alt": "La villa sul lago tra i cipressi"
+          "src": "assets/photos/foto-04-o.svg",
+          "alt": "La villa sul lago tra i cipressi",
+          "width": 1200,
+          "height": 900
         },
         {
-          "src": "assets/photos/foto-05.svg",
-          "alt": "Una cena d'estate sotto le lucine"
+          "src": "assets/photos/foto-05-v.svg",
+          "alt": "Una cena d'estate sotto le lucine",
+          "width": 900,
+          "height": 1200
         },
         {
-          "src": "assets/photos/foto-06.svg",
-          "alt": "Un sentiero di montagna in primavera"
+          "src": "assets/photos/foto-06-o.svg",
+          "alt": "Un sentiero di montagna in primavera",
+          "width": 1200,
+          "height": 900
         },
         {
-          "src": "assets/photos/foto-01.svg",
-          "alt": "Il lago di Como all'alba, con le montagne sullo sfondo"
+          "src": "assets/photos/foto-01-v.svg",
+          "alt": "Il lago di Como all'alba, con le montagne sullo sfondo",
+          "width": 900,
+          "height": 1200
         },
         {
-          "src": "assets/photos/foto-02.svg",
-          "alt": "Una sera di pioggia a Milano, sotto un ombrello"
+          "src": "assets/photos/foto-02-o.svg",
+          "alt": "Una sera di pioggia a Milano, sotto un ombrello",
+          "width": 1200,
+          "height": 900
         },
         {
-          "src": "assets/photos/foto-03.svg",
-          "alt": "Un tramonto in barca sul lago"
+          "src": "assets/photos/foto-03-v.svg",
+          "alt": "Un tramonto in barca sul lago",
+          "width": 900,
+          "height": 1200
         },
         {
-          "src": "assets/photos/foto-04.svg",
-          "alt": "La villa sul lago tra i cipressi"
+          "src": "assets/photos/foto-04-v.svg",
+          "alt": "La villa sul lago tra i cipressi",
+          "width": 900,
+          "height": 1200
         },
         {
-          "src": "assets/photos/foto-05.svg",
-          "alt": "Una cena d'estate sotto le lucine"
+          "src": "assets/photos/foto-05-o.svg",
+          "alt": "Una cena d'estate sotto le lucine",
+          "width": 1200,
+          "height": 900
         },
         {
-          "src": "assets/photos/foto-06.svg",
-          "alt": "Un sentiero di montagna in primavera"
+          "src": "assets/photos/foto-06-v.svg",
+          "alt": "Un sentiero di montagna in primavera",
+          "width": 900,
+          "height": 1200
         },
         {
-          "src": "assets/photos/foto-01.svg",
-          "alt": "Il lago di Como all'alba, con le montagne sullo sfondo"
+          "src": "assets/photos/foto-01-o.svg",
+          "alt": "Il lago di Como all'alba, con le montagne sullo sfondo",
+          "width": 1200,
+          "height": 900
         },
         {
-          "src": "assets/photos/foto-02.svg",
-          "alt": "Una sera di pioggia a Milano, sotto un ombrello"
+          "src": "assets/photos/foto-02-v.svg",
+          "alt": "Una sera di pioggia a Milano, sotto un ombrello",
+          "width": 900,
+          "height": 1200
         },
         {
-          "src": "assets/photos/foto-03.svg",
-          "alt": "Un tramonto in barca sul lago"
+          "src": "assets/photos/foto-03-o.svg",
+          "alt": "Un tramonto in barca sul lago",
+          "width": 1200,
+          "height": 900
         }
       ]
     },

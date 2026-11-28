@@ -234,3 +234,27 @@ button { cursor: pointer; }
 
 /* Frasi brevi: niente parole orfane a fine riga */
 .phrase, .body-text, .lbl, .title-script { text-wrap: balance; }
+
+/* Carta: grana fotografica sopra lo sfondo di ogni sezione (statica, in multiply) */
+.sec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--texture-paper) 0 0 / 512px 512px repeat;
+  mix-blend-mode: multiply;
+}
+.sec.tone-dark::before { opacity: 0.6; }
+
+/* Carta di cotone per card, biglietto e campi */
+.card,
+.welcome__body,
+.free,
+.rsvp__recap,
+.iban__box,
+.env__card {
+  background-image: var(--texture-cotton);
+  background-size: 384px 384px;
+  background-blend-mode: multiply;
+}

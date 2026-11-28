@@ -15,7 +15,7 @@ await cdp.send('Animation.enable');
 await cdp.send('Animation.setPlaybackRate', { playbackRate: 0.25 });
 await p.click('.env__open');
 const t0 = Date.now();
-for (const ms of [100, 400, 700, 1000, 1400, 1800, 2200, 2500, 3000, 3600]) {
+for (const ms of (process.env.TIMES || "100,400,700,1000,1400,1800,2200,2500,3000,3600").split(",").map(Number)) {
   const target = ms * 4;
   const now = Date.now() - t0;
   if (target > now) await p.waitForTimeout(target - now);
