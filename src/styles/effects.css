@@ -16,17 +16,51 @@
   color: var(--color-ink);
   -webkit-tap-highlight-color: transparent;
 }
-.env__back { position: absolute; inset: 0; background: #E4D9C9; opacity: 0; }
-.env__card { position: absolute; inset: 0; visibility: hidden; }
+/* In apertura lo sfondo lo dà .env__back, che scivola via e lascia vedere la copertina */
+.env[data-state="opening"] { background: transparent; }
+.env__back {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #E8DFD2;
+  background-image: radial-gradient(80% 50% at 50% 30%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 70%);
+}
+.env__body { z-index: 3; }
 .env__body, .env__body > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Biglietto dentro la busta */
+.env__card {
+  position: absolute;
+  z-index: 2;
+  left: calc(30 / 390 * 100%);
+  width: calc(330 / 390 * 100%);
+  top: calc(300 / 844 * 100%);
+  height: calc(560 / 844 * 100%);
+  padding: 22% 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 10px 30px -18px rgba(90, 70, 40, 0.5);
+  transform-origin: 50% 50%;
+}
+.env__card-arch { position: absolute; inset: 7% 9% 7%; }
+.env__card-arch svg { display: block; }
+.env__card-name { position: relative; font-family: var(--font-script); font-size: 50px; line-height: 1.05; color: var(--color-slate); }
+.env__card-and { position: relative; font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1; color: var(--color-slate); }
 .env__flap {
   position: absolute;
   inset-inline: 0;
   inset-block-start: 0;
   height: calc(510 / 844 * 100%);
+  z-index: 4;
   transform-origin: 50% 0;
   transform-style: preserve-3d;
 }
+.env.is-flap-behind .env__flap { z-index: 1; }
+.env[data-state="closed"] .env__card { opacity: 0; }
+.env__names, .env__seal-wrap, .env__date, .env__hint { z-index: 5; }
 .env__flap-front, .env__flap-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .env__flap-back { transform: rotateX(180deg); }
 .env__flap svg { width: 100%; height: 100%; }
@@ -65,7 +99,40 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-80 -80 160 160'%3E%3Ccircle r='78' fill='none' stroke='%233E4E6B' stroke-opacity='0.28' stroke-width='1' stroke-dasharray='2 6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   pointer-events: none;
 }
-.env__seal { pointer-events: none; }
+.env__seal, .env__half { pointer-events: none; }
+.env__half { opacity: 0; }
+.env__half--l { clip-path: polygon(0 0, 52% 0, 47% 28%, 55% 52%, 46% 76%, 51% 100%, 0 100%); }
+.env__half--r { clip-path: polygon(52% 0, 100% 0, 100% 100%, 51% 100%, 46% 76%, 55% 52%, 47% 28%); }
+.env__crumb {
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin: var(--y) 0 0 var(--x);
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0;
+  pointer-events: none;
+}
+/* Invito al tocco: anello che si allarga e svanisce, ogni 2,4 s */
+.env__pulse {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(62, 78, 107, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  animation: env-pulse 2400ms ease-in-out infinite;
+}
+@keyframes env-pulse {
+  0% { opacity: 0.5; transform: scale(1); }
+  66.67% { opacity: 0; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+/* Riflesso perlato che scorre sul lembo */
+.env__sheen { animation: env-sheen 6000ms ease-in-out infinite alternate; transform-box: view-box; }
+@keyframes env-sheen {
+  from { transform: skewX(-18deg) translateX(-10%); }
+  to { transform: skewX(-18deg) translateX(110%); }
+}
 .env__open {
   width: 160px;
   height: 160px;
@@ -108,4 +175,15 @@
   .env__names { inset-block-start: 9%; }
   .env__hint { inset-block-end: 28px; }
   .env__date { inset-block-start: 71%; }
+}
+
+/* Righe della copertina in attesa della rivelazione */
+.is-waiting:not(.is-revealing):not(.is-revealed) { opacity: 0; }
+
+/* Comparsa allo scorrere: nascosti solo quando il JS è attivo */
+.js-reveal .sec:not(.sec--cover) [data-reveal]:not(.is-revealing):not(.is-revealed) { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .env__pulse { animation: none; opacity: 0.4; }
+  .env__sheen { animation: none; }
 }

@@ -59,10 +59,12 @@ export function revealScratch(el, s) {
 }
 
 export function enhance(el, s, ctx) {
-  const btn = el.querySelector('[data-scratch-reveal]');
-  btn.addEventListener('click', () => {
-    const cta = revealScratch(el, s);
-    cta?.focus({ preventScroll: true });
+  const reveal = () => revealScratch(el, s);
+  if (ctx.effects?.scratch) {
+    ctx.effects.scratch(el, s, ctx, reveal);
+    return;
+  }
+  el.querySelector('[data-scratch-reveal]').addEventListener('click', () => {
+    reveal()?.focus({ preventScroll: true });
   });
-  ctx.effects?.scratch?.(el, s, ctx, () => revealScratch(el, s));
 }

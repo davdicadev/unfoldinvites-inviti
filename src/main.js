@@ -6,6 +6,9 @@ import { injectSprite } from './lib/ornaments.js';
 import { mountArches } from './lib/arch.js';
 import { renderSections } from './render.js';
 import { mountEnvelope } from './effects/envelope.js';
+import { mountReveal, digitRoll } from './effects/reveal.js';
+import { mountScratch } from './effects/scratch.js';
+import { rsvpConfirm } from './effects/rsvp-confirm.js';
 
 const here = (p) => new URL(p, import.meta.url);
 
@@ -23,7 +26,11 @@ async function load() {
 async function start() {
   const { content, strings, params } = await load();
   const ctx = createContext(content, strings);
-  ctx.effects = {};
+  ctx.effects = {
+    scratch: mountScratch,
+    rsvpConfirm: rsvpConfirm(ctx.reducedMotion),
+  };
+  ctx.onDigitChange = digitRoll(ctx.reducedMotion);
 
   document.documentElement.lang = content.meta?.lang || 'it';
   document.documentElement.dir = content.meta?.dir || 'ltr';
@@ -44,6 +51,7 @@ async function start() {
     }
   });
   mountArches(app);
+  mountReveal(app, { reduced: ctx.reducedMotion });
 
   // ?open=1 salta la busta (utile per test e anteprima del wizard)
   if (params.get('open') !== '1') {

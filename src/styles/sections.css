@@ -839,7 +839,8 @@ fieldset.field > legend { margin-block-end: 7px; }
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.rsvp__petals { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.rsvp__petals { position: absolute; inset: -40px -26px 0; pointer-events: none; overflow: hidden; }
+.rsvp__petal { position: absolute; opacity: 0; }
 
 /* ───────── Sezione libera ───────── */
 .sec--free { padding: 70px 28px; }
@@ -887,3 +888,5 @@ fieldset.field > legend { margin-block-end: 7px; }
   .cd__grid { gap: 22px 28px; }
   .scratch { transform: scale(0.94); transform-origin: top center; }
 }
+
+.rsvp__thanks-text, .closing__msg, .story__text, .welcome__lead, .gifts__lead, .gifts__text, .cd__after { text-wrap: balance; }
