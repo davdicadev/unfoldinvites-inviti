@@ -2,6 +2,7 @@
 export { madreperla } from './madreperla/index.js';
 export { renderDocument, safeJson } from './core/document.js';
 export { createValidator, sectionCatalog, sectionTiers, tierAllows, TIER_LIMITS, missingTranslations } from './core/schema.js';
+export { createDraft, moveDay, setDayCount, setLanguages, syncDerived, mainDay, zonedIso, addDays, initials } from './core/draft.js';
 export { LOCALES, isLocalizedValue, pickText, resolveLanguage } from './core/l10n.js';
 
 import { madreperla } from './madreperla/index.js';

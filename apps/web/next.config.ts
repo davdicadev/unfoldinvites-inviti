@@ -16,9 +16,15 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  transpilePackages: ["@unfold/templates"],
   reactStrictMode: true,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      // Le pagine /frame (anteprima dell'invito) impostano i propri header: si
+      // possono incorporare nel sito stesso, quindi niente X-Frame-Options DENY.
+      { source: "/((?!frame/).*)", headers: securityHeaders },
+      { source: "/frame/:path*", headers: securityHeaders.filter((h) => h.key !== "X-Frame-Options" && h.key !== "Cross-Origin-Opener-Policy") },
+    ];
   },
 };
 

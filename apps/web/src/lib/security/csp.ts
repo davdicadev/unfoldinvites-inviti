@@ -25,3 +25,26 @@ export function createNonce(): string {
   crypto.getRandomValues(bytes);
   return btoa(String.fromCharCode(...bytes));
 }
+
+/**
+ * CSP della pagina dell'invito mostrata in anteprima (dentro un iframe del sito).
+ * Script solo dal sito (gli asset del template), stili in linea ammessi perché il
+ * template usa variabili CSS negli attributi style (i valori degli sposi sono
+ * sempre passati per l'escape), incorporabile solo dal sito stesso.
+ */
+export function buildFrameCsp({ supabaseUrl }: { supabaseUrl: string }): string {
+  const supabase = new URL(supabaseUrl).origin;
+  return [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob: ${supabase}`,
+    `media-src 'self' ${supabase}`,
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "frame-ancestors 'self'",
+  ].join("; ");
+}

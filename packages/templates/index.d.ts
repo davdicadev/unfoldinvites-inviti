@@ -61,3 +61,18 @@ export const LOCALES: Locale[];
 export function isLocalizedValue(value: unknown): boolean;
 export function pickText(value: LocalizedText, lang: string, primary: string): string;
 export function resolveLanguage<T extends object>(content: T, lang: string): T;
+
+export interface DraftInput {
+  partner1: string; partner2: string; mainDate: string; dayCount: number;
+  languages: Locale[]; tier: Tier; labels?: { before?: LocalizedText; main?: LocalizedText; after?: LocalizedText };
+  completeOnly?: string[];
+}
+export function createDraft(template: TemplateDefinition, input: DraftInput): InvitationContent;
+export function moveDay(content: InvitationContent, dayId: string, date: string): InvitationContent;
+export function setDayCount(content: InvitationContent, count: number, labels?: DraftInput["labels"]): InvitationContent;
+export function setLanguages(content: InvitationContent, languages: Locale[]): InvitationContent;
+export function syncDerived(content: InvitationContent): InvitationContent;
+export function mainDay(content: InvitationContent): InvitationContent["days"][number] | null;
+export function zonedIso(date: string, time: string, timeZone?: string): string;
+export function addDays(date: string, n: number): string;
+export function initials(p1: string, p2: string): string;

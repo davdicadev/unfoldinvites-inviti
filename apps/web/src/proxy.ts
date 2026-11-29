@@ -63,5 +63,5 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   // Anche i prefetch passano di qui: servono la lingua (riscrittura di next-intl) e i controlli di accesso.
-  matcher: ["/((?!api|_next/static|_next/image|_vercel|favicon.ico|.*\\..*).*)"],
+  matcher: ["/((?!api|frame|_next/static|_next/image|_vercel|favicon.ico|.*\\..*).*)"],
 };

@@ -252,6 +252,9 @@ isOneToOne: false
                            },
 "log_staff_sign_in":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"slug_available":
+{ Args: { "p_invitation"?: string,"p_slug": string }; Returns: boolean
                            }
           }
           Enums: {

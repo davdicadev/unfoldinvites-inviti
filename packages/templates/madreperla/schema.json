@@ -48,7 +48,9 @@
         "timeZone": {
           "type": "string",
           "default": "Europe/Rome",
-          "x-widget": "timezone"
+          "x-widget": "timezone",
+          "x-label": "Fuso orario",
+          "x-advanced": true
         },
         "title": {
           "x-localized": true,
@@ -228,7 +230,8 @@
                 "maxLength": 24
               }
             }
-          ]
+          ],
+          "x-label": "Scritta sulla busta"
         },
         "hint": {
           "x-localized": true,
@@ -258,7 +261,8 @@
                 "maxLength": 32
               }
             }
-          ]
+          ],
+          "x-label": "Invito a toccare il sigillo"
         }
       }
     },
@@ -272,7 +276,8 @@
       "properties": {
         "trackId": {
           "type": "string",
-          "x-widget": "music-library"
+          "x-widget": "music-library",
+          "x-label": "Brano"
         },
         "src": {
           "type": "string",
@@ -303,7 +308,8 @@
                 "type": "string"
               }
             }
-          ]
+          ],
+          "x-label": "Titolo"
         }
       }
     },
@@ -583,7 +589,8 @@
         "src": {
           "type": "string",
           "x-widget": "photo-upload",
-          "x-note": "Ricodificata in WebP/AVIF, max 200 KB, senza EXIF/GPS"
+          "x-note": "Ricodificata in WebP/AVIF, max 200 KB, senza EXIF/GPS",
+          "x-label": "Foto"
         },
         "alt": {
           "x-localized": true,
@@ -668,15 +675,19 @@
         },
         "intro": {
           "$ref": "#/$defs/phrase",
-          "default": "Insieme alle loro famiglie"
+          "default": "Insieme alle loro famiglie",
+          "x-label": "Frase sopra i nomi"
         },
         "outro": {
           "$ref": "#/$defs/phrase",
-          "default": "annunciano il loro matrimonio"
+          "default": "annunciano il loro matrimonio",
+          "x-label": "Frase sotto i nomi"
         },
         "showCountdown": {
           "type": "boolean",
-          "default": true
+          "default": true,
+          "x-label": "Mostra il conto alla rovescia",
+          "x-advanced": true
         }
       }
     },
@@ -694,19 +705,24 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Il conto alla rovescia"
+          "default": "Il conto alla rovescia",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "Mancano"
+          "default": "Mancano",
+          "x-label": "Titolo"
         },
         "after": {
           "$ref": "#/$defs/phrase",
-          "default": "al nostro sì"
+          "default": "al nostro sì",
+          "x-label": "Frase dopo il conto alla rovescia"
         },
         "doneMessage": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "Ci siamo sposati!"
+          "default": "Ci siamo sposati!",
+          "x-label": "Messaggio dopo il matrimonio",
+          "x-advanced": true
         }
       }
     },
@@ -727,11 +743,13 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Il grande giorno"
+          "default": "Il grande giorno",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "Dove e quando"
+          "default": "Dove e quando",
+          "x-label": "Titolo"
         },
         "events": {
           "type": "array",
@@ -747,33 +765,42 @@
             "properties": {
               "label": {
                 "$ref": "#/$defs/label",
-                "x-placeholder": "Cerimonia"
+                "x-placeholder": "Cerimonia",
+                "x-label": "Nome del momento"
               },
               "start": {
                 "type": "string",
-                "format": "date-time"
+                "format": "date-time",
+                "x-label": "Data e ora"
               },
               "durationMinutes": {
                 "type": "integer",
                 "minimum": 15,
                 "maximum": 720,
-                "default": 120
+                "default": 120,
+                "x-label": "Durata (minuti)",
+                "x-advanced": true
               },
               "venue": {
                 "type": "string",
-                "maxLength": 48
+                "maxLength": 48,
+                "x-label": "Luogo"
               },
               "address": {
                 "type": "string",
-                "maxLength": 80
+                "maxLength": 80,
+                "x-label": "Indirizzo"
               },
               "mapsQuery": {
                 "type": "string",
                 "maxLength": 120,
-                "x-widget": "place-search"
+                "x-widget": "place-search",
+                "x-label": "Ricerca su Maps (se diversa dall'indirizzo)",
+                "x-advanced": true
               }
             }
-          }
+          },
+          "x-label": "Momenti della giornata"
         }
       }
     },
@@ -794,11 +821,13 @@
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "La giornata"
+          "default": "La giornata",
+          "x-label": "Titolo"
         },
         "subtitle": {
           "$ref": "#/$defs/phrase",
-          "default": "dal primo sì all'ultimo ballo"
+          "default": "dal primo sì all'ultimo ballo",
+          "x-label": "Sottotitolo"
         },
         "items": {
           "type": "array",
@@ -812,7 +841,8 @@
             ],
             "properties": {
               "time": {
-                "$ref": "#/$defs/time"
+                "$ref": "#/$defs/time",
+                "x-label": "Ora"
               },
               "title": {
                 "x-localized": true,
@@ -841,14 +871,17 @@
                       "maxLength": 32
                     }
                   }
-                ]
+                ],
+                "x-label": "Titolo"
               },
               "place": {
                 "type": "string",
-                "maxLength": 40
+                "maxLength": 40,
+                "x-label": "Luogo"
               }
             }
-          }
+          },
+          "x-label": "Programma"
         }
       }
     },
@@ -866,7 +899,8 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Cosa indossare"
+          "default": "Cosa indossare",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "x-localized": true,
@@ -896,11 +930,13 @@
                 "maxLength": 18
               }
             }
-          ]
+          ],
+          "x-label": "Titolo"
         },
         "style": {
           "$ref": "#/$defs/scriptTitle",
-          "x-placeholder": "Elegante estivo"
+          "x-placeholder": "Elegante estivo",
+          "x-label": "Stile"
         },
         "text": {
           "x-localized": true,
@@ -929,7 +965,8 @@
                 "maxLength": 240
               }
             }
-          ]
+          ],
+          "x-label": "Testo"
         },
         "palette": {
           "type": "array",
@@ -943,19 +980,23 @@
             "properties": {
               "name": {
                 "type": "string",
-                "maxLength": 12
+                "maxLength": 12,
+                "x-label": "Nome del colore"
               },
               "color": {
                 "type": "string",
                 "pattern": "^#[0-9A-Fa-f]{6}$",
-                "x-widget": "color"
+                "x-widget": "color",
+                "x-label": "Colore"
               }
             }
-          }
+          },
+          "x-label": "Colori consigliati"
         },
         "avoid": {
           "type": "string",
-          "maxLength": 40
+          "maxLength": 40,
+          "x-label": "Da evitare"
         }
       }
     },
@@ -973,11 +1014,13 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Come è cominciata"
+          "default": "Come è cominciata",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "La nostra storia"
+          "default": "La nostra storia",
+          "x-label": "Titolo"
         },
         "text": {
           "x-localized": true,
@@ -1006,7 +1049,8 @@
                 "maxLength": 280
               }
             }
-          ]
+          ],
+          "x-label": "Testo"
         },
         "photos": {
           "type": "array",
@@ -1015,7 +1059,8 @@
           "items": {
             "$ref": "#/$defs/photo"
           },
-          "x-note": "1 ovale + 2 ad arco"
+          "x-note": "1 ovale + 2 ad arco",
+          "x-label": "Foto"
         }
       }
     },
@@ -1037,7 +1082,8 @@
           "const": "free"
         },
         "eyebrow": {
-          "$ref": "#/$defs/label"
+          "$ref": "#/$defs/label",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "x-localized": true,
@@ -1066,7 +1112,8 @@
                 "maxLength": 40
               }
             }
-          ]
+          ],
+          "x-label": "Titolo"
         },
         "text": {
           "x-localized": true,
@@ -1097,7 +1144,8 @@
                 "maxLength": 480
               }
             }
-          ]
+          ],
+          "x-label": "Testo"
         },
         "photo": {
           "oneOf": [
@@ -1107,7 +1155,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "x-label": "Foto"
         }
       }
     },
@@ -1125,11 +1174,13 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Conferma la presenza"
+          "default": "Conferma la presenza",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "Ci sarai?"
+          "default": "Ci sarai?",
+          "x-label": "Titolo"
         }
       }
     },
@@ -1150,11 +1201,13 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Galleria"
+          "default": "Galleria",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "I nostri momenti"
+          "default": "I nostri momenti",
+          "x-label": "Titolo"
         },
         "photos": {
           "type": "array",
@@ -1162,7 +1215,8 @@
           "maxItems": 12,
           "items": {
             "$ref": "#/$defs/photo"
-          }
+          },
+          "x-label": "Foto"
         }
       }
     },
@@ -1180,11 +1234,13 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Regali"
+          "default": "Regali",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "Lista nozze"
+          "default": "Lista nozze",
+          "x-label": "Titolo"
         },
         "lead": {
           "x-localized": true,
@@ -1214,7 +1270,8 @@
                 "maxLength": 80
               }
             }
-          ]
+          ],
+          "x-label": "Frase d'apertura"
         },
         "text": {
           "x-localized": true,
@@ -1243,26 +1300,32 @@
                 "maxLength": 120
               }
             }
-          ]
+          ],
+          "x-label": "Testo"
         },
         "ibanHolder": {
           "type": "string",
-          "maxLength": 48
+          "maxLength": 48,
+          "x-label": "Intestatario del conto"
         },
         "iban": {
           "type": "string",
           "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9 ]{11,40}$",
-          "x-widget": "iban"
+          "x-widget": "iban",
+          "x-label": "IBAN"
         },
         "listUrl": {
           "type": "string",
           "format": "uri",
-          "pattern": "^https://"
+          "pattern": "^https://",
+          "x-label": "Link alla lista nozze"
         },
         "listLabel": {
           "type": "string",
           "maxLength": 28,
-          "default": "Vai alla lista nozze"
+          "default": "Vai alla lista nozze",
+          "x-label": "Testo del link alla lista nozze",
+          "x-advanced": true
         }
       },
       "anyOf": [
@@ -1292,11 +1355,13 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Per chi viene da lontano"
+          "default": "Per chi viene da lontano",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "Viaggio e alloggi"
+          "default": "Viaggio e alloggi",
+          "x-label": "Titolo"
         },
         "items": {
           "type": "array",
@@ -1317,7 +1382,8 @@
                   "star",
                   "pin",
                   "calendar"
-                ]
+                ],
+                "x-label": "Icona"
               },
               "title": {
                 "x-localized": true,
@@ -1346,7 +1412,8 @@
                       "maxLength": 28
                     }
                   }
-                ]
+                ],
+                "x-label": "Titolo"
               },
               "text": {
                 "x-localized": true,
@@ -1375,14 +1442,18 @@
                       "maxLength": 220
                     }
                   }
-                ]
+                ],
+                "x-label": "Testo"
               },
               "mapsQuery": {
                 "type": "string",
-                "maxLength": 120
+                "maxLength": 120,
+                "x-label": "Ricerca su Maps (se diversa dall'indirizzo)",
+                "x-advanced": true
               }
             }
-          }
+          },
+          "x-label": "Informazioni"
         }
       }
     },
@@ -1404,34 +1475,44 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Prima del grande giorno"
+          "default": "Prima del grande giorno",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "Welcome party"
+          "default": "Welcome party",
+          "x-label": "Titolo"
         },
         "lead": {
-          "$ref": "#/$defs/phrase"
+          "$ref": "#/$defs/phrase",
+          "x-label": "Frase d'apertura"
         },
         "start": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "x-label": "Data e ora"
         },
         "durationMinutes": {
           "type": "integer",
-          "default": 180
+          "default": 180,
+          "x-label": "Durata (minuti)",
+          "x-advanced": true
         },
         "venue": {
           "type": "string",
-          "maxLength": 48
+          "maxLength": 48,
+          "x-label": "Luogo"
         },
         "address": {
           "type": "string",
-          "maxLength": 80
+          "maxLength": 80,
+          "x-label": "Indirizzo"
         },
         "mapsQuery": {
           "type": "string",
-          "maxLength": 120
+          "maxLength": 120,
+          "x-label": "Ricerca su Maps (se diversa dall'indirizzo)",
+          "x-advanced": true
         }
       }
     },
@@ -1452,11 +1533,13 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Tutto quello che c'è da sapere"
+          "default": "Tutto quello che c'è da sapere",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "Domande frequenti"
+          "default": "Domande frequenti",
+          "x-label": "Titolo"
         },
         "items": {
           "type": "array",
@@ -1496,7 +1579,8 @@
                       "maxLength": 80
                     }
                   }
-                ]
+                ],
+                "x-label": "Domanda"
               },
               "a": {
                 "x-localized": true,
@@ -1525,10 +1609,12 @@
                       "maxLength": 400
                     }
                   }
-                ]
+                ],
+                "x-label": "Risposta"
               }
             }
-          }
+          },
+          "x-label": "Domande"
         }
       }
     },
@@ -1549,23 +1635,30 @@
         },
         "eyebrow": {
           "$ref": "#/$defs/label",
-          "default": "Una sorpresa per voi"
+          "default": "Una sorpresa per voi",
+          "x-label": "Piccola scritta sopra il titolo"
         },
         "title": {
           "$ref": "#/$defs/scriptTitle",
-          "default": "Gratta e scopri"
+          "default": "Gratta e scopri",
+          "x-label": "Titolo"
         },
         "hint": {
           "$ref": "#/$defs/phrase",
-          "default": "Passa il dito sulla perla per scoprire il messaggio"
+          "default": "Passa il dito sulla perla per scoprire il messaggio",
+          "x-label": "Suggerimento"
         },
         "hintHalf": {
           "$ref": "#/$defs/phrase",
-          "default": "Ancora un po'…"
+          "default": "Ancora un po'…",
+          "x-label": "Suggerimento a metà",
+          "x-advanced": true
         },
         "hintDone": {
           "$ref": "#/$defs/phrase",
-          "default": "Che bella notizia!"
+          "default": "Che bella notizia!",
+          "x-label": "Messaggio finale",
+          "x-advanced": true
         },
         "message": {
           "x-localized": true,
@@ -1596,7 +1689,8 @@
                 "maxLength": 16
               }
             }
-          ]
+          ],
+          "x-label": "Messaggio da scoprire"
         },
         "cta": {
           "x-localized": true,
@@ -1626,7 +1720,8 @@
                 "maxLength": 28
               }
             }
-          ]
+          ],
+          "x-label": "Testo del pulsante"
         }
       }
     },
@@ -1671,7 +1766,8 @@
                 "maxLength": 90
               }
             }
-          ]
+          ],
+          "x-label": "Messaggio da scoprire"
         },
         "signoff": {
           "x-localized": true,
@@ -1701,7 +1797,8 @@
                 "maxLength": 24
               }
             }
-          ]
+          ],
+          "x-label": "Saluto"
         }
       }
     }

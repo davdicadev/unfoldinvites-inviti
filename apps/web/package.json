@@ -9,11 +9,15 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test --trace off"
+    "test:e2e": "playwright test --trace off",
+    "templates:sync": "node scripts/sync-templates.mjs",
+    "predev": "npm run templates:sync",
+    "prebuild": "npm run templates:sync"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
+    "@unfold/templates": "*",
     "next": "16.4.6",
     "next-intl": "^4.16.2",
     "react": "19.3.0",
