@@ -235,7 +235,7 @@ select.input { appearance: auto; }
 }
 
 /* Area cliente */
-.inv__actions { margin-top: 8px; }
+.inv__actions { margin-top: 8px; flex-wrap: wrap; gap: 4px 14px; }
 .area__new { margin-top: 18px; text-align: center; }
 
 /* ---------- Pubblicazione ---------- */
