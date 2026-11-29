@@ -919,3 +919,28 @@ fieldset.field > legend { margin-block-end: 7px; }
 }
 
 .rsvp__thanks-text, .closing__msg, .story__text, .welcome__lead, .gifts__lead, .gifts__text, .cd__after { text-wrap: balance; }
+
+/* ===== Separatore dei giorni (inviti su più giorni) =====
+   Una pausa tra le sezioni: maiuscoletto con il numero del giorno, data, nome
+   del giorno in corsivo. Stessa carta Perla delle sezioni, con un filo sopra. */
+.day-marker {
+  position: relative;
+  padding: 56px var(--gutter) 8px;
+  text-align: center;
+  background-color: var(--color-pearl);
+}
+.day-marker::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin: 0 auto 22px;
+  background: var(--color-ornament);
+}
+.day-marker__date {
+  margin-block-start: 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--color-ink);
+}
+.day-marker__title { font-size: 44px; }

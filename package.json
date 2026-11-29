@@ -2,14 +2,15 @@
   "name": "unfold",
   "private": true,
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "packages/*"
   ],
   "scripts": {
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
     "lint": "npm run lint -w apps/web",
     "typecheck": "npm run typecheck -w apps/web",
-    "test": "npm run test -w apps/web",
+    "test": "npm run test -w apps/web && npm run test -w packages/templates",
     "test:e2e": "npm run test:e2e -w apps/web",
     "db:start": "supabase start",
     "db:stop": "supabase stop",

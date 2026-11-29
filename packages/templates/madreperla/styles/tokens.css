@@ -2,35 +2,35 @@
 
 @font-face {
   font-family: 'Pinyon Script';
-  src: url('../../assets/fonts/pinyon.woff2') format('woff2');
+  src: url('../assets/fonts/pinyon.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Cormorant Garamond';
-  src: url('../../assets/fonts/cormorant.woff2') format('woff2');
+  src: url('../assets/fonts/cormorant.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Cormorant Garamond';
-  src: url('../../assets/fonts/cormorant-italic.woff2') format('woff2');
+  src: url('../assets/fonts/cormorant-italic.woff2') format('woff2');
   font-weight: 300 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'EB Garamond';
-  src: url('../../assets/fonts/ebgaramond.woff2') format('woff2');
+  src: url('../assets/fonts/ebgaramond.woff2') format('woff2');
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Jost';
-  src: url('../../assets/fonts/jost.woff2') format('woff2');
+  src: url('../assets/fonts/jost.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -150,8 +150,8 @@
   --ease-in-out: ease-in-out;
 
   /* Texture di carta (generate da tools/make-textures.py), usate in multiply */
-  --texture-paper: url('../../assets/textures/paper.jpg');
-  --texture-cotton: url('../../assets/textures/paper-cotton.jpg');
+  --texture-paper: url('../assets/textures/paper.jpg');
+  --texture-cotton: url('../assets/textures/paper-cotton.jpg');
 
   /* Ombre leggere (statiche, mai animate) */
   --shadow-card: 0 8px 24px -16px rgba(110, 90, 60, 0.35);

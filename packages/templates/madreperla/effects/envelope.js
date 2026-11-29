@@ -12,12 +12,15 @@ import { seal, icon } from '../lib/ornaments.js';
 import { archPath } from '../lib/arch.js';
 import { animate, EASE, finished, revealSequence } from '../lib/motion.js';
 
+// La texture sta negli asset del template: il percorso si calcola da questo file, non dalla pagina.
+const PAPER = new URL('../assets/textures/paper.jpg', import.meta.url).href;
+
 const POCKET = `<svg class="env__pocket" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="envSideL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9DFD1"/><stop offset="1" stop-color="#F3ECE3"/></linearGradient>
 <linearGradient id="envSideR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#E6DCCD"/><stop offset="1" stop-color="#F1E9DF"/></linearGradient>
 <linearGradient id="envBottom" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#EBE2D5"/><stop offset="1" stop-color="#F6F0E8"/></linearGradient>
-<pattern id="envPaper" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/textures/paper.jpg" width="256" height="256"/></pattern>
+<pattern id="envPaper" patternUnits="userSpaceOnUse" width="256" height="256"><image href="${PAPER}" width="256" height="256"/></pattern>
 <clipPath id="envPocketClip"><path d="M0,844 L0,0 L195,560 Z M390,844 L390,0 L195,560 Z M0,844 L195,520 L390,844 Z"/></clipPath>
 </defs>
 <path d="M0,844 L0,0 L195,560 Z" fill="url(#envSideL)"/>
@@ -33,7 +36,7 @@ const FLAP = `<svg class="env__flap-svg" viewBox="0 0 390 510" preserveAspectRat
 <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F2EB"/><stop offset="0.55" stop-color="#F1E9DE"/><stop offset="1" stop-color="#E9DECF"/></linearGradient>
 <radialGradient id="envSheen" cx="0.3" cy="0.2" r="0.7"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.8"/><stop offset="0.5" stop-color="#EEE8F2" stop-opacity="0.35"/><stop offset="1" stop-color="#E6EDF2" stop-opacity="0"/></radialGradient>
 <clipPath id="envFlapClip"><path d="M0,0 L390,0 L390,4 L195,498 L0,4 Z"/></clipPath>
-<pattern id="envFlapPaper" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/textures/paper.jpg" width="256" height="256"/></pattern>
+<pattern id="envFlapPaper" patternUnits="userSpaceOnUse" width="256" height="256"><image href="${PAPER}" width="256" height="256"/></pattern>
 </defs>
 <path class="env__flap-shadow" d="M-4,8 L195,498 L394,8 Z" fill="#B9A688" fill-opacity="0.22" transform="translate(0,10)"/>
 <path class="env__flap-shadow" d="M-4,8 L195,498 L394,8 Z" fill="#B9A688" fill-opacity="0.16" transform="translate(0,4)"/>
@@ -46,7 +49,7 @@ const FLAP = `<svg class="env__flap-svg" viewBox="0 0 390 510" preserveAspectRat
 </svg>`;
 
 const LINING = `<svg class="env__lining-svg" viewBox="0 0 390 510" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-<defs><pattern id="envLiningPaper" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/textures/paper.jpg" width="256" height="256"/></pattern><clipPath id="envLiningClip"><path d="M0,0 L390,0 L390,4 L195,498 L0,4 Z"/></clipPath></defs>
+<defs><pattern id="envLiningPaper" patternUnits="userSpaceOnUse" width="256" height="256"><image href="${PAPER}" width="256" height="256"/></pattern><clipPath id="envLiningClip"><path d="M0,0 L390,0 L390,4 L195,498 L0,4 Z"/></clipPath></defs>
 <path d="M0,0 L390,0 L390,4 L195,498 L0,4 Z" fill="#F6EAE5"/>
 <rect width="390" height="510" fill="url(#envLiningPaper)" clip-path="url(#envLiningClip)" style="mix-blend-mode:multiply"/>
 <path d="M14,8 L195,468 L376,8" fill="none" stroke="#E7D3CB" stroke-width="1" vector-effect="non-scaling-stroke"/>

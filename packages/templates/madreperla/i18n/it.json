@@ -71,5 +71,7 @@
   "music.play": "Avvia la musica",
   "music.pause": "Metti in pausa la musica",
   "signature": "creato con Unfold",
-  "signatureLabel": "creato con Unfold (si apre in una nuova scheda)"
+  "signatureLabel": "creato con Unfold (si apre in una nuova scheda)",
+  "preview.watermark": "Anteprima",
+  "day.label": "Giorno {n} di {total}"
 }

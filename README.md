@@ -8,7 +8,7 @@ Inviti di matrimonio digitali (unfoldinvites.com). Le regole del progetto sono i
 |---|---|
 | `apps/web` | Sito, accesso, area cliente e backoffice: Next.js 16 (App Router, TypeScript), next-intl |
 | `supabase` | Configurazione locale, migrazioni, regole di accesso (RLS), dati finti, test del database |
-| `prototipi/invito-vetrina` | Il prototipo statico dell'invito Madreperla (diventerà il primo template) |
+| `packages/templates` | I template degli inviti: schema dei contenuti, composizione HTML, comportamenti nel browser (Madreperla è il primo) |
 
 ## Avvio in locale
 
