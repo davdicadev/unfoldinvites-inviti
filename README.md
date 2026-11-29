@@ -9,6 +9,7 @@ Inviti di matrimonio digitali (unfoldinvites.com). Le regole del progetto sono i
 | `apps/web` | Sito, accesso, area cliente e backoffice: Next.js 16 (App Router, TypeScript), next-intl |
 | `supabase` | Configurazione locale, migrazioni, regole di accesso (RLS), dati finti, test del database |
 | `packages/templates` | I template degli inviti: schema dei contenuti, composizione HTML, comportamenti nel browser (Madreperla è il primo) |
+| `scripts` | Utilità: chiavi locali (`env-locale.sh`), contenuti degli inviti di prova (`seed-invitations.mjs`) |
 
 ## Avvio in locale
 
@@ -22,6 +23,8 @@ npm run dev           # http://localhost:3000
 ```
 
 Le email non escono: si leggono in Mailpit su http://localhost:54324.
+
+Percorsi utili: `/catalogo` (buste e demo), `/area` (i vostri inviti), `/area/inviti/<id>/modifica/giorni` (wizard), `/area/inviti/<id>/anteprima`.
 
 Utenti di prova (si entra con email e codice):
 
