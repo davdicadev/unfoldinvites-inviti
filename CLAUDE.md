@@ -112,9 +112,9 @@ Documenti di riferimento (sono la fonte di verità: in caso di dubbio prevalgono
 ## 6. Design
 
 - Sito **elegante, classico e neutro**: fa da cornice ai template, senza competere con loro.
-- Colori: bianco `#FFFFFF`, nero `#141414`, testo secondario `#4A4A4A` e `#6B6B6B`, bordi `#E6E4E0`, accento **bordeaux `#8B3A47`**, usato solo per azioni e dettagli.
+- Colori: bianco `#FFFFFF`, nero `#141414`, testo secondario `#4A4A4A` e `#6B6B6B`, bordi `#E6E4E0`, accento **verde salvia `#4F6B5A`** (hover `#3E5547`), usato solo per azioni e dettagli.
 - Font: titoli **Cormorant Garamond** (500/600), testi **Inter** (400/500/600); per l'arabo Amiri (titoli) e Noto Sans Arabic (testi).
-- Logo: simbolo della **busta che si apre**, a linea sottile con il lembo in bordeaux, e logotipo **Unfold** con la sola iniziale maiuscola (Cormorant Garamond 500).
+- Logo: simbolo della **busta che si apre**, a linea sottile con il lembo in verde salvia, e logotipo **Unfold** con la sola iniziale maiuscola (Cormorant Garamond 500).
 - Raggi di bordo minimi (2–4 px), touch target ≥ 44 px, testo ≥ 16 px su mobile, contrasto AA.
 - Componenti già disegnati nel canvas: bottoni, campo email, campo OTP a 6 cifre, stepper del wizard, card template, toast, modale di pubblicazione con codice regalo.
 
