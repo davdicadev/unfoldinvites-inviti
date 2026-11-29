@@ -9,7 +9,7 @@ export function buildCsp({ nonce, isDev, supabaseUrl, upgradeInsecure = !isDev }
     "img-src": ["'self'", "blob:", "data:", supabase],
     "font-src": ["'self'"],
     "connect-src": ["'self'", supabase, ...(isDev ? ["ws:"] : [])],
-    "frame-src": [turnstile],
+    "frame-src": ["'self'", turnstile],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
     "form-action": ["'self'"],

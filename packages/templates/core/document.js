@@ -22,14 +22,15 @@ export function safeJson(data) {
  * @param {object} p.content      contenuti dell'invito (come salvati nel database)
  * @param {string} [p.lang]        lingua da mostrare (tra quelle dell'invito)
  * @param {string} p.assetBase     URL della cartella del template (CSS, JS, font, foto di esempio)
+ * @param {string|null} [p.mediaBase] URL da cui servire le foto caricate (upload://…)
  * @param {boolean} [p.open]       salta la busta (anteprima dentro il wizard)
  * @param {string|null} [p.watermark] testo della filigrana, null per la pagina pubblicata
  */
-export function renderDocument({ template, content, lang, assetBase, open = false, watermark = null }) {
+export function renderDocument({ template, content, lang, assetBase, mediaBase = null, open = false, watermark = null }) {
   const languages = content.languages?.length ? content.languages : ['it'];
   const pageLang = languages.includes(lang) ? lang : languages[0];
   const base = assetBase.endsWith('/') ? assetBase : `${assetBase}/`;
-  const resolved = resolveAssets(resolveLanguage(content, pageLang), base);
+  const resolved = resolveAssets(resolveLanguage(content, pageLang), base, mediaBase);
   const strings = template.strings[pageLang] ?? template.strings.it;
   const ctx = template.createContext(resolved, strings);
   const tiers = sectionTiers(template.schema);

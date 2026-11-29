@@ -15,7 +15,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           <h1 className="title-xl">{t("title")}</h1>
           <p className="lead">{t("subtitle")}</p>
           <div className="hero-actions">
-            <Link href="/accedi" className="pill">{t("start")}</Link>
+            <Link href="/catalogo" className="pill">{t("start")}</Link>
             <Link href="/area" className="link-serif">{t("login")}</Link>
           </div>
         </section>

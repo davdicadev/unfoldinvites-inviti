@@ -145,3 +145,12 @@ describe('pagina dell\'invito', () => {
     expect(doc(madreperla.demo, { lang: 'fr' })).toContain('<html lang="it"');
   });
 });
+
+describe('foto caricate', () => {
+  it('upload:// diventa un URL del sito, mai un percorso grezzo', () => {
+    const c = clone(madreperla.demo);
+    c.sections.find((s) => s.type === 'story').photos[0].src = 'upload://u1/i1/foto.webp';
+    expect(doc(c, { mediaBase: '/frame/media/' })).toContain('/frame/media/u1/i1/foto.webp');
+    expect(doc(c)).not.toContain('upload://');
+  });
+});

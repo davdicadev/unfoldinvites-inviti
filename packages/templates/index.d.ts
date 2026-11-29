@@ -45,7 +45,7 @@ export const templates: Record<string, TemplateDefinition>;
 export function getTemplate(id: string): TemplateDefinition | null;
 
 export function renderDocument(p: {
-  template: TemplateDefinition; content: InvitationContent; lang?: string; assetBase: string;
+  template: TemplateDefinition; content: InvitationContent; lang?: string; assetBase: string; mediaBase?: string | null;
   open?: boolean; watermark?: string | null;
 }): string;
 export function safeJson(data: unknown): string;

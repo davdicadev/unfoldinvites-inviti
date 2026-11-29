@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteHeader } from "@/components/SiteHeader";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
+import "@/styles/wizard.css";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -53,12 +54,17 @@ export default async function CustomerArea({ params }: PageProps<"/[locale]/area
                   {inv.tier ? ` · ${t(`tier.${inv.tier}`)}` : ""}
                 </p>
                 <p className="small">{inv.slug ? `unfoldinvites.com/${inv.slug}` : t("noLink")}</p>
+                <div className="row inv__actions">
+                  <Link href={`/area/inviti/${inv.id}/modifica/giorni`} className="pill pill-sm">{t("edit")}</Link>
+                  <Link href={`/area/inviti/${inv.id}/anteprima`} className="link-serif">{t("preview")}</Link>
+                </div>
               </li>
             ))}
           </ul>
         ) : (
           <p className="panel-sage notice">{t("empty")}</p>
         )}
+        <p className="area__new"><Link href="/catalogo" className="link-serif">+ {t("new")}</Link></p>
       </main>
     </>
   );

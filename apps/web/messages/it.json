@@ -67,7 +67,11 @@
       "essential": "Essential",
       "complete": "Complete"
     },
-    "noLink": "Link non ancora scelto"
+    "noLink": "Link non ancora scelto",
+    "open": "Apri",
+    "edit": "Modifica",
+    "preview": "Anteprima",
+    "new": "Nuovo invito"
   },
   "admin": {
     "eyebrow": "Backoffice",
@@ -95,5 +99,187 @@
       "collaborator": "collaboratore",
       "customer": "cliente"
     }
+  },
+  "catalog": {
+    "eyebrow": "Il catalogo",
+    "title": "Scegliete la vostra busta",
+    "intro": "Ogni busta si apre davvero. Dentro, il vostro giorno o il vostro weekend.",
+    "from": "da {price}",
+    "openDemo": "Aprite la demo",
+    "customize": "Personalizzate",
+    "demoHint": "Toccate il sigillo per aprire la busta.",
+    "tiers": "Due versioni",
+    "essential": "Essential",
+    "complete": "Complete",
+    "freeDraft": "Create gratis, pagate solo per pubblicare.",
+    "back": "Tutte le buste"
+  },
+  "start": {
+    "eyebrow": "Nuova bozza",
+    "title": "Iniziate da qui",
+    "intro": "Vi prepariamo la bozza con la busta {template}: la vedete subito, gratis.",
+    "partner1": "Primo nome",
+    "partner2": "Secondo nome",
+    "mainDate": "Il grande giorno",
+    "dayCount": "Quanti giorni di festa",
+    "days": "{count, plural, one {# giorno} other {# giorni}}",
+    "languages": "Lingue dell'invito",
+    "languagesHint": "L'italiano c'è sempre. L'inglese è incluso nella versione Complete.",
+    "tier": "Versione",
+    "tierHint": "Potete cambiarla fino alla pubblicazione.",
+    "submit": "Create la bozza",
+    "creating": "Preparazione…",
+    "errors": {
+      "names": "Scrivete i due nomi.",
+      "date": "Scegliete una data futura.",
+      "generic": "Non siamo riusciti a creare la bozza. Riprovate."
+    }
+  },
+  "wizard": {
+    "step": "Passo {n} di {total}",
+    "exit": "Salva ed esci",
+    "preview": "anteprima",
+    "back": "Indietro",
+    "saving": "Salvataggio…",
+    "saved": "Salvato",
+    "notSaved": "Non salvato",
+    "conflict": "Modificato altrove: ricaricate la pagina.",
+    "steps": {
+      "giorni": {
+        "title": "I vostri giorni",
+        "subtitle": "Un pomeriggio o un intero weekend: ogni giorno avrà la sua pagina.",
+        "next": "Avanti: le pagine",
+        "nav": "I giorni"
+      },
+      "pagine": {
+        "title": "Le pagine dell'invito",
+        "subtitle": "Accendete, spegnete e riordinate. Toccate una pagina per scriverla.",
+        "next": "Avanti: le foto",
+        "nav": "Le pagine"
+      },
+      "foto": {
+        "title": "Le vostre foto",
+        "subtitle": "Poche, belle, per raccontarvi.",
+        "next": "Avanti: la musica",
+        "nav": "Le foto"
+      },
+      "musica": {
+        "title": "La musica",
+        "subtitle": "Parte piano quando l'ospite rompe il sigillo.",
+        "next": "Avanti: le lingue",
+        "nav": "La musica"
+      },
+      "lingue": {
+        "title": "Le traduzioni",
+        "subtitle": "Ogni testo, in ogni lingua dell'invito.",
+        "next": "Avanti: il link",
+        "nav": "Le lingue"
+      },
+      "link": {
+        "title": "Il vostro link",
+        "subtitle": "Quello che manderete agli ospiti su WhatsApp.",
+        "next": "Guardate l'anteprima",
+        "nav": "Il link"
+      }
+    },
+    "couple": "Gli sposi",
+    "monogram": "Monogramma del sigillo",
+    "howLong": "Quanto dura la festa?",
+    "dayN": "Giorno {n}",
+    "mainDay": "Il grande giorno",
+    "dayName": "Nome del giorno",
+    "date": "Data",
+    "dayHint": "Il conto alla rovescia e la busta mostrano il grande giorno. Gli orari delle pagine di un giorno seguono la sua data.",
+    "languages": "Lingue dell'invito",
+    "primary": "principale",
+    "addLanguage": "Aggiungi",
+    "removeLanguage": "Togli {lang}",
+    "languagesLimit": "La versione {tier} permette {count, plural, one {# lingua} other {fino a # lingue}}.",
+    "version": "Versione",
+    "versionHint": "Potete cambiarla fino alla pubblicazione. Passando a Essential, le pagine Complete si spengono.",
+    "writing": "Lingua in cui state scrivendo",
+    "groups": {
+      "opening": "Apertura",
+      "day": "{date}",
+      "guests": "Per gli ospiti",
+      "closing": "Chiusura",
+      "off": "Spente"
+    },
+    "sectionOn": "Mostra {name}",
+    "moveUp": "Sposta su {name}",
+    "moveDown": "Sposta giù {name}",
+    "edit": "Scrivi",
+    "close": "Chiudi",
+    "remove": "Togli",
+    "addSection": "Aggiungi una pagina",
+    "onlyComplete": "Solo Complete",
+    "fixed": "Sempre presente",
+    "dayOf": "Giorno della pagina",
+    "moreOptions": "Altre opzioni",
+    "addItem": "Aggiungi",
+    "removeItem": "Togli",
+    "itemN": "{n}",
+    "photos": {
+      "empty": "Nessuna foto in questa pagina.",
+      "upload": "Scegliete una foto",
+      "replace": "Cambia",
+      "remove": "Togli la foto",
+      "uploading": "Caricamento…",
+      "alt": "Descrizione della foto (per chi non vede)",
+      "privacy": "Ricomprimiamo ogni foto per il telefono e togliamo la posizione GPS e gli altri dati nascosti. JPG, PNG o WebP fino a 15 MB.",
+      "tooBig": "La foto supera i 15 MB.",
+      "badType": "Formato non supportato: usate JPG, PNG o WebP.",
+      "failed": "Caricamento non riuscito. Riprovate.",
+      "none": "Le pagine accese non hanno foto. Accendete la galleria o la vostra storia nel passo precedente.",
+      "add": "Aggiungi foto",
+      "count": "{n} di {max}",
+      "atLeast": "Servono almeno {min} foto."
+    },
+    "music": {
+      "on": "Musica nell'invito",
+      "onHint": "Gli ospiti possono sempre spegnerla.",
+      "play": "Ascolta {title}",
+      "pause": "Pausa",
+      "choose": "Scegli {title}",
+      "onlyComplete": "Complete",
+      "tierHint": "Con Essential scegliete il brano base. Con Complete avete tutta la libreria."
+    },
+    "translations": {
+      "done": "Tutto tradotto.",
+      "single": "L'invito ha una sola lingua: non c'è niente da tradurre. Potete aggiungerne nel primo passo.",
+      "count": "{count, plural, one {# testo} other {# testi}} da tradurre in {lang}",
+      "original": "Testo in {lang}"
+    },
+    "link": {
+      "label": "Indirizzo dell'invito",
+      "checking": "Controllo…",
+      "free": "Libero. È vostro.",
+      "taken": "Questo link non è disponibile.",
+      "invalid": "Usate da 3 a 50 caratteri: lettere minuscole, numeri e trattini.",
+      "saved": "Link salvato.",
+      "save": "Salva il link",
+      "summary": "Il vostro invito",
+      "template": "Busta",
+      "days": "Giorni",
+      "languages": "Lingue",
+      "pages": "Pagine accese",
+      "noindex": "L'invito non compare su Google. Resta online fino a un anno dopo la festa."
+    },
+    "previewTitle": "Anteprima",
+    "previewNote": "Così la vedranno gli ospiti. La scritta Anteprima sparisce con la pubblicazione.",
+    "editBack": "Modifica",
+    "dayJump": "Vai al giorno",
+    "langSwitch": "Lingua dell'anteprima",
+    "livePreview": "Anteprima dal vivo"
+  },
+  "languages": {
+    "it": "Italiano",
+    "en": "English",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
+    "pt": "Português",
+    "nl": "Nederlands",
+    "ar": "العربية"
   }
 }

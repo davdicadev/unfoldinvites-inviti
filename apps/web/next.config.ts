@@ -17,6 +17,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   transpilePackages: ["@unfold/templates"],
+  serverExternalPackages: ["sharp"],
+  experimental: {
+    // Le foto arrivano alle server action: fino a 15 MB più il resto del modulo.
+    serverActions: { bodySizeLimit: "16mb" },
+    proxyClientMaxBodySize: "16mb",
+  },
   reactStrictMode: true,
   async headers() {
     return [

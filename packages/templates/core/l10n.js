@@ -36,9 +36,14 @@ export function resolveLanguage(content, lang) {
   return resolved;
 }
 
-/** Percorsi relativi agli asset del template ("assets/…") → URL completi. */
-export function resolveAssets(content, assetBase) {
+/**
+ * Percorsi relativi → URL completi:
+ *   "assets/…"  asset del template (foto di esempio, audio di prova)
+ *   "upload://…" foto caricate dagli sposi (storage privato, servite da mediaBase)
+ */
+export function resolveAssets(content, assetBase, mediaBase = null) {
   const base = assetBase.endsWith('/') ? assetBase : `${assetBase}/`;
+  const media = mediaBase && (mediaBase.endsWith('/') ? mediaBase : `${mediaBase}/`);
   const walk = (v) => {
     if (Array.isArray(v)) return v.map(walk);
     if (v && typeof v === 'object') {
@@ -47,6 +52,7 @@ export function resolveAssets(content, assetBase) {
       return out;
     }
     if (typeof v === 'string' && v.startsWith('assets/')) return base + v;
+    if (typeof v === 'string' && v.startsWith('upload://')) return media ? media + v.slice(9) : '';
     return v;
   };
   return walk(content);

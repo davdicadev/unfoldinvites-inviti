@@ -67,7 +67,11 @@
       "essential": "Essential",
       "complete": "Complete"
     },
-    "noLink": "Link not chosen yet"
+    "noLink": "Link not chosen yet",
+    "open": "Open",
+    "edit": "Edit",
+    "preview": "Preview",
+    "new": "New invitation"
   },
   "admin": {
     "eyebrow": "Back office",
@@ -95,5 +99,187 @@
       "collaborator": "collaborator",
       "customer": "customer"
     }
+  },
+  "catalog": {
+    "eyebrow": "The catalogue",
+    "title": "Choose your envelope",
+    "intro": "Every envelope really opens. Inside, your day or your weekend.",
+    "from": "from {price}",
+    "openDemo": "Open the demo",
+    "customize": "Customise",
+    "demoHint": "Tap the seal to open the envelope.",
+    "tiers": "Two versions",
+    "essential": "Essential",
+    "complete": "Complete",
+    "freeDraft": "Create for free, pay only to publish.",
+    "back": "All envelopes"
+  },
+  "start": {
+    "eyebrow": "New draft",
+    "title": "Start here",
+    "intro": "We'll prepare your draft with the {template} envelope: you'll see it right away, for free.",
+    "partner1": "First name",
+    "partner2": "Second name",
+    "mainDate": "The big day",
+    "dayCount": "How many days of celebration",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "languages": "Invitation languages",
+    "languagesHint": "Italian is always included. English comes with the Complete version.",
+    "tier": "Version",
+    "tierHint": "You can change it until you publish.",
+    "submit": "Create the draft",
+    "creating": "Preparing…",
+    "errors": {
+      "names": "Write both names.",
+      "date": "Choose a future date.",
+      "generic": "We couldn't create the draft. Please try again."
+    }
+  },
+  "wizard": {
+    "step": "Step {n} of {total}",
+    "exit": "Save and exit",
+    "preview": "preview",
+    "back": "Back",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "notSaved": "Not saved",
+    "conflict": "Changed elsewhere: reload the page.",
+    "steps": {
+      "giorni": {
+        "title": "Your days",
+        "subtitle": "An afternoon or a whole weekend: every day gets its own page.",
+        "next": "Next: the pages",
+        "nav": "The days"
+      },
+      "pagine": {
+        "title": "The invitation pages",
+        "subtitle": "Switch on, switch off and reorder. Tap a page to write it.",
+        "next": "Next: the photos",
+        "nav": "The pages"
+      },
+      "foto": {
+        "title": "Your photos",
+        "subtitle": "A few beautiful ones, to tell your story.",
+        "next": "Next: the music",
+        "nav": "The photos"
+      },
+      "musica": {
+        "title": "The music",
+        "subtitle": "It starts softly when the guest breaks the seal.",
+        "next": "Next: the languages",
+        "nav": "The music"
+      },
+      "lingue": {
+        "title": "Translations",
+        "subtitle": "Every text, in every language of the invitation.",
+        "next": "Next: the link",
+        "nav": "The languages"
+      },
+      "link": {
+        "title": "Your link",
+        "subtitle": "The one you'll send to your guests on WhatsApp.",
+        "next": "See the preview",
+        "nav": "The link"
+      }
+    },
+    "couple": "The couple",
+    "monogram": "Seal monogram",
+    "howLong": "How long is the celebration?",
+    "dayN": "Day {n}",
+    "mainDay": "The big day",
+    "dayName": "Name of the day",
+    "date": "Date",
+    "dayHint": "The countdown and the envelope show the big day. The times on a day's pages follow its date.",
+    "languages": "Invitation languages",
+    "primary": "main",
+    "addLanguage": "Add",
+    "removeLanguage": "Remove {lang}",
+    "languagesLimit": "The {tier} version allows {count, plural, one {# language} other {up to # languages}}.",
+    "version": "Version",
+    "versionHint": "You can change it until you publish. Switching to Essential turns off the Complete pages.",
+    "writing": "Language you are writing in",
+    "groups": {
+      "opening": "Opening",
+      "day": "{date}",
+      "guests": "For the guests",
+      "closing": "Closing",
+      "off": "Switched off"
+    },
+    "sectionOn": "Show {name}",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "edit": "Write",
+    "close": "Close",
+    "remove": "Remove",
+    "addSection": "Add a page",
+    "onlyComplete": "Complete only",
+    "fixed": "Always there",
+    "dayOf": "Day of the page",
+    "moreOptions": "More options",
+    "addItem": "Add",
+    "removeItem": "Remove",
+    "itemN": "{n}",
+    "photos": {
+      "empty": "No photos on this page.",
+      "upload": "Choose a photo",
+      "replace": "Change",
+      "remove": "Remove the photo",
+      "uploading": "Uploading…",
+      "alt": "Photo description (for people who can't see it)",
+      "privacy": "We recompress every photo for phones and remove the GPS location and other hidden data. JPG, PNG or WebP up to 15 MB.",
+      "tooBig": "The photo is larger than 15 MB.",
+      "badType": "Unsupported format: use JPG, PNG or WebP.",
+      "failed": "Upload failed. Please try again.",
+      "none": "The pages that are on have no photos. Switch on the gallery or your story in the previous step.",
+      "add": "Add photos",
+      "count": "{n} of {max}",
+      "atLeast": "At least {min} photos are needed."
+    },
+    "music": {
+      "on": "Music in the invitation",
+      "onHint": "Guests can always switch it off.",
+      "play": "Listen to {title}",
+      "pause": "Pause",
+      "choose": "Choose {title}",
+      "onlyComplete": "Complete",
+      "tierHint": "With Essential you choose the basic track. With Complete you get the whole library."
+    },
+    "translations": {
+      "done": "Everything is translated.",
+      "single": "The invitation has one language: nothing to translate. You can add languages in the first step.",
+      "count": "{count, plural, one {# text} other {# texts}} to translate into {lang}",
+      "original": "Text in {lang}"
+    },
+    "link": {
+      "label": "Invitation address",
+      "checking": "Checking…",
+      "free": "Available. It's yours.",
+      "taken": "This link isn't available.",
+      "invalid": "Use 3 to 50 characters: lowercase letters, numbers and hyphens.",
+      "saved": "Link saved.",
+      "save": "Save the link",
+      "summary": "Your invitation",
+      "template": "Envelope",
+      "days": "Days",
+      "languages": "Languages",
+      "pages": "Pages on",
+      "noindex": "The invitation doesn't appear on Google. It stays online until one year after the celebration."
+    },
+    "previewTitle": "Preview",
+    "previewNote": "This is how your guests will see it. The Preview label disappears when you publish.",
+    "editBack": "Edit",
+    "dayJump": "Go to day",
+    "langSwitch": "Preview language",
+    "livePreview": "Live preview"
+  },
+  "languages": {
+    "it": "Italiano",
+    "en": "English",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
+    "pt": "Português",
+    "nl": "Nederlands",
+    "ar": "العربية"
   }
 }

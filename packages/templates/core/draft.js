@@ -171,5 +171,14 @@ export function createDraft(template, input) {
     c.sections = c.sections.map((s) => (input.completeOnly.includes(s.type) ? { ...s, enabled: false } : s));
   }
   c = setLanguages(c, input.languages);
+
+  // Testi d'esempio che contengono i nomi della coppia demo: si riscrivono con i nomi veri.
+  const p1 = c.couple.partner1;
+  const p2 = c.couple.partner2;
+  const byLang = { it: `Matrimonio di ${p1} e ${p2}`, en: `${p1} & ${p2}'s wedding` };
+  const langs = c.languages;
+  c.event = { ...c.event, calendarTitle: langs.length === 1 ? (byLang[langs[0]] ?? byLang.it) : Object.fromEntries(langs.map((l) => [l, byLang[l] ?? byLang.it])) };
+  c.sections = c.sections.map((s) => (s.type === 'gifts' && s.ibanHolder ? { ...s, ibanHolder: `${p1} e ${p2}` } : s));
+  if (c.meta) delete c.meta.description;
   return syncDerived(c);
 }

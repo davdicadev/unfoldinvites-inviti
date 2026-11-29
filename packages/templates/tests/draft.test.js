@@ -65,3 +65,11 @@ describe('giorni e lingue', () => {
     expect(validate(c1).errors).toEqual([]);
   });
 });
+
+describe('testi con i nomi', () => {
+  it('nessun nome della coppia di esempio nella bozza', () => {
+    const c = createDraft(madreperla, { ...base, languages: ['it', 'en'] });
+    expect(JSON.stringify(c)).not.toMatch(/\bGiulia\b|\bMarco\b/);
+    expect(c.event.calendarTitle).toEqual({ it: 'Matrimonio di Sara e Tommaso', en: "Sara & Tommaso's wedding" });
+  });
+});

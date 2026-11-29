@@ -193,7 +193,9 @@
                 "maxLength": 80
               }
             }
-          ]
+          ],
+          "x-label": "Titolo nel calendario degli ospiti",
+          "x-advanced": true
         }
       }
     },
@@ -284,32 +286,8 @@
           "x-derived": "dalla libreria"
         },
         "title": {
-          "x-localized": true,
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "object",
-              "minProperties": 1,
-              "propertyNames": {
-                "enum": [
-                  "it",
-                  "en",
-                  "es",
-                  "fr",
-                  "de",
-                  "pt",
-                  "nl",
-                  "ar"
-                ]
-              },
-              "additionalProperties": {
-                "type": "string"
-              }
-            }
-          ],
-          "x-label": "Titolo"
+          "type": "string",
+          "x-derived": "dalla libreria"
         }
       }
     },
