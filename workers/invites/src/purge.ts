@@ -1,0 +1,30 @@
+// Pulizia notturna: gli inviti scaduti perdono invito e foto e restano solo con la
+// pagina di chiusura (nomi, data, ringraziamento). I dati personali non restano su R2.
+
+import type { Env, SiteMeta } from "./index";
+
+export async function purgeExpired(env: Env, now = Date.now()): Promise<number> {
+  let purged = 0;
+  let cursor: string | undefined;
+  do {
+    const list = await env.SITES.list({ prefix: "sites/", cursor, delimiter: "/" });
+    for (const prefix of list.delimitedPrefixes) {
+      const obj = await env.SITES.get(`${prefix}meta.json`);
+      if (!obj) continue;
+      const meta = (await obj.json()) as SiteMeta;
+      if (meta.purged || Date.parse(meta.expiresAt) > now) continue;
+      const keys: string[] = [`${prefix}index.html`];
+      let c: string | undefined;
+      do {
+        const media = await env.SITES.list({ prefix: `${prefix}media/`, cursor: c });
+        keys.push(...media.objects.map((o) => o.key));
+        c = media.truncated ? media.cursor : undefined;
+      } while (c);
+      await env.SITES.delete(keys);
+      await env.SITES.put(`${prefix}meta.json`, JSON.stringify({ ...meta, purged: true, pin: null }), { httpMetadata: { contentType: "application/json" } });
+      purged++;
+    }
+    cursor = list.truncated ? list.cursor : undefined;
+  } while (cursor);
+  return purged;
+}

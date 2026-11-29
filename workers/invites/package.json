@@ -1,0 +1,19 @@
+{
+  "name": "@unfold/invites-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Worker Cloudflare che serve gli inviti pubblicati da R2 (unfoldinvites.com/<link>).",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787 --persist-to ../../.wrangler-state",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1"
+  }
+}

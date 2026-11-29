@@ -69,6 +69,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"gift_code_attempts": {
+                  Row: {
+                    "created_at": string,"id": number,"success": boolean,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"success": boolean,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"success"?: boolean,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gift_code_attempts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"gift_codes": {
                   Row: {
                     "code": string,"created_at": string,"created_by": string | null,"expires_at": string | null,"note": string | null,"product": Database["public"]['Enums']["product_kind"],"tier": Database["public"]['Enums']["invitation_tier"] | null,"used_at": string | null,"used_by": string | null,"used_for": string | null
@@ -101,16 +121,36 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"invitations": {
+                },"invitation_slugs": {
                   Row: {
-                    "content": NonNullable<Json>,"created_at": string,"event_date": string | null,"event_end_date": string | null,"expires_at": string | null,"id": string,"languages": (unknown)[],"owner_id": string,"product": Database["public"]['Enums']["product_kind"],"published_at": string | null,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"template_id": string,"tier": Database["public"]['Enums']["invitation_tier"] | null,"updated_at": string
+                    "created_at": string,"invitation_id": string,"slug": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"event_date"?: string | null,"event_end_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (unknown)[],"owner_id"?: string,"product"?: Database["public"]['Enums']["product_kind"],"published_at"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"template_id": string,"tier"?: Database["public"]['Enums']["invitation_tier"] | null,"updated_at"?: string
+                    "created_at"?: string,"invitation_id": string,"slug": string
                   }
                   Update: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"event_date"?: string | null,"event_end_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (unknown)[],"owner_id"?: string,"product"?: Database["public"]['Enums']["product_kind"],"published_at"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"template_id"?: string,"tier"?: Database["public"]['Enums']["invitation_tier"] | null,"updated_at"?: string
+                    "created_at"?: string,"invitation_id"?: string,"slug"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invitation_slugs_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: false
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"invitations": {
+                  Row: {
+                    "content": NonNullable<Json>,"created_at": string,"event_date": string | null,"event_end_date": string | null,"expires_at": string | null,"id": string,"languages": (unknown)[],"owner_id": string,"pin": string | null,"product": Database["public"]['Enums']["product_kind"],"publish_version": number,"published_at": string | null,"published_slug": string | null,"slug": string | null,"slug_changes": number,"status": Database["public"]['Enums']["invitation_status"],"template_id": string,"tier": Database["public"]['Enums']["invitation_tier"] | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content"?: NonNullable<Json>,"created_at"?: string,"event_date"?: string | null,"event_end_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (unknown)[],"owner_id"?: string,"pin"?: string | null,"product"?: Database["public"]['Enums']["product_kind"],"publish_version"?: number,"published_at"?: string | null,"published_slug"?: string | null,"slug"?: string | null,"slug_changes"?: number,"status"?: Database["public"]['Enums']["invitation_status"],"template_id": string,"tier"?: Database["public"]['Enums']["invitation_tier"] | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "content"?: NonNullable<Json>,"created_at"?: string,"event_date"?: string | null,"event_end_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (unknown)[],"owner_id"?: string,"pin"?: string | null,"product"?: Database["public"]['Enums']["product_kind"],"publish_version"?: number,"published_at"?: string | null,"published_slug"?: string | null,"slug"?: string | null,"slug_changes"?: number,"status"?: Database["public"]['Enums']["invitation_status"],"template_id"?: string,"tier"?: Database["public"]['Enums']["invitation_tier"] | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -247,11 +287,20 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "admin_set_role":
+            "admin_create_gift_codes":
+{ Args: { "p_count": number,"p_expires_at": string,"p_note": string,"p_product": Database["public"]['Enums']["product_kind"] }; Returns: string[]
+                           },
+"admin_set_role":
 { Args: { "p_role": Database["public"]['Enums']["user_role"],"p_user_id": string }; Returns: undefined
                            },
 "log_staff_sign_in":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"publish_invitation":
+{ Args: { "p_code": string,"p_invitation": string }; Returns: Json
+                           },
+"republish_invitation":
+{ Args: { "p_invitation": string }; Returns: Json
                            },
 "slug_available":
 { Args: { "p_invitation"?: string,"p_slug": string }; Returns: boolean
