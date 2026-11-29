@@ -111,12 +111,15 @@ Documenti di riferimento (sono la fonte di verità: in caso di dubbio prevalgono
 
 ## 6. Design
 
+Direzione approvata: **Direzione 3 · dai riferimenti** (canvas della piattaforma, pagina "Direzione 3"): https://claude.ai/artifact/H9PgHS1A6cRDA5LBJ9Mxu2
+
 - Sito **elegante, classico e neutro**: fa da cornice ai template, senza competere con loro.
-- Colori: bianco `#FFFFFF`, nero `#141414`, testo secondario `#4A4A4A` e `#6B6B6B`, bordi `#E6E4E0`, accento **verde salvia `#4F6B5A`** (hover `#3E5547`), usato solo per azioni e dettagli.
-- Font: titoli **Cormorant Garamond** (500/600), testi **Inter** (400/500/600); per l'arabo Amiri (titoli) e Noto Sans Arabic (testi).
+- Colori: fondo **avorio `#FBF8F2`**, superfici `#FFFFFF` e `#FFFDF9`, testo `#1F2A22`, testo secondario `#55554F`, maiuscoletto `#5E6B5F`, linee `#E2D9C9`, pannelli salvia chiaro `#E9EDE6`, accento **verde salvia `#4F6B5A`** (hover `#3E5547`) solo per azioni e dettagli, barre scure `#1F2A22`.
+- Font: titoli **Cormorant Garamond** (300–600, anche corsivo), testi **Inter** (400/500/600), etichette in maiuscoletto spaziato; per l'arabo Amiri (titoli) e Noto Sans Arabic (testi).
 - Logo: simbolo della **busta che si apre**, a linea sottile con il lembo in verde salvia, e logotipo **Unfold** con la sola iniziale maiuscola (Cormorant Garamond 500).
-- Raggi di bordo minimi (2–4 px), touch target ≥ 44 px, testo ≥ 16 px su mobile, contrasto AA.
-- Componenti già disegnati nel canvas: bottoni, campo email, campo OTP a 6 cifre, stepper del wizard, card template, toast, modale di pubblicazione con codice regalo.
+- Forme: riquadri con il bordo superiore **smerlato**, card con raggi 10–18 px, **bottoni a pillola**, barre di navigazione scure arrotondate in basso su mobile.
+- Touch target ≥ 44 px, testo ≥ 16 px su mobile (anche nei campi), contrasto AA.
+- I design token sono in `apps/web/src/styles/globals.css`.
 
 ---
 

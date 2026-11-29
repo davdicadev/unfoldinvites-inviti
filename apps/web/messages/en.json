@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "title": "Unfold · Digital wedding invitations",
+    "description": "A wedding invitation that opens like a real envelope. You make it yourselves, from your phone."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "home": "Unfold, home",
+    "signOut": "Sign out",
+    "back": "Back",
+    "siteLanguage": "Site language"
+  },
+  "home": {
+    "eyebrow": "Digital wedding invitations",
+    "title": "An invitation that opens like a real envelope",
+    "subtitle": "For one day or a whole weekend, in Italian and English.",
+    "start": "Start here",
+    "login": "Sign in"
+  },
+  "auth": {
+    "email": {
+      "eyebrow": "Free draft",
+      "title": "Let's start with your email",
+      "intro": "We'll send you a 6-digit code. No password to remember.",
+      "label": "Email",
+      "submit": "Get the code",
+      "sending": "Sending…",
+      "legal": "By continuing you accept the terms and the privacy policy."
+    },
+    "code": {
+      "eyebrow": "Check your inbox",
+      "title": "Enter the code",
+      "intro": "We sent it to <b>{email}</b>. It is valid for 10 minutes.",
+      "label": "6-digit code",
+      "submit": "Sign in",
+      "checking": "Checking…",
+      "changeEmail": "Use another email",
+      "resend": "Send a new code",
+      "resent": "We sent you a new code.",
+      "spamHint": "Can't find the email? Check Promotions or Spam: it comes from Unfold."
+    },
+    "errors": {
+      "invalidEmail": "Please check the email address: it looks incomplete.",
+      "invalidCode": "The code has 6 digits.",
+      "wrongCode": "The code is wrong or has expired. Check it or ask for a new one.",
+      "tooMany": "Too many attempts in a short time. Wait a minute and try again.",
+      "captcha": "We couldn't verify that you are not a robot. Reload the page and try again.",
+      "missingEmail": "Let's start again from the email.",
+      "generic": "Something went wrong. Please try again shortly."
+    }
+  },
+  "area": {
+    "title": "Your invitations",
+    "empty": "You don't have an invitation yet. Pick an envelope from the catalogue to start.",
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "product": {
+      "invitation": "Invitation",
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "3D Pop-Up Save the Date",
+      "proposal": "Proposal"
+    },
+    "tier": {
+      "essential": "Essential",
+      "complete": "Complete"
+    },
+    "noLink": "Link not chosen yet"
+  },
+  "admin": {
+    "eyebrow": "Back office",
+    "verify": {
+      "title": "Second step",
+      "introChallenge": "Enter the 6-digit code from your authenticator app.",
+      "introEnroll": "The back office requires two-step verification. Scan the QR code with your authenticator app (for example Google Authenticator or 1Password), then enter the code.",
+      "qrAlt": "QR code for the authenticator app",
+      "secret": "Can't scan it? Enter this key by hand:",
+      "label": "App code",
+      "submit": "Verify",
+      "wrong": "Invalid code. Check your phone's clock and try again.",
+      "notice": "Every back office sign-in is logged."
+    },
+    "overview": {
+      "title": "Overview",
+      "invitations": "Invitations",
+      "published": "Published",
+      "freeCodes": "Unused gift codes",
+      "applications": "Applications to review",
+      "role": "Signed in as {role}"
+    },
+    "roles": {
+      "admin": "admin",
+      "collaborator": "collaborator",
+      "customer": "customer"
+    }
+  }
+}

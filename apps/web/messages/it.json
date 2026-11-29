@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "title": "Unfold · Inviti di matrimonio digitali",
+    "description": "Un invito di matrimonio che si apre come una busta vera. Lo create voi, dal telefono."
+  },
+  "common": {
+    "skipToContent": "Vai al contenuto",
+    "home": "Unfold, home",
+    "signOut": "Esci",
+    "back": "Indietro",
+    "siteLanguage": "Lingua del sito"
+  },
+  "home": {
+    "eyebrow": "Inviti di matrimonio digitali",
+    "title": "Un invito che si apre come una busta vera",
+    "subtitle": "Per un giorno o un intero weekend, in italiano e in inglese.",
+    "start": "Iniziate da qui",
+    "login": "Accedete"
+  },
+  "auth": {
+    "email": {
+      "eyebrow": "Bozza gratuita",
+      "title": "Iniziamo dalla vostra email",
+      "intro": "Vi mandiamo un codice di 6 cifre. Niente password da ricordare.",
+      "label": "Email",
+      "submit": "Ricevete il codice",
+      "sending": "Invio in corso…",
+      "legal": "Continuando accettate i termini e l'informativa privacy."
+    },
+    "code": {
+      "eyebrow": "Controllate la posta",
+      "title": "Inserite il codice",
+      "intro": "L'abbiamo inviato a <b>{email}</b>. Vale 10 minuti.",
+      "label": "Codice di 6 cifre",
+      "submit": "Entrate",
+      "checking": "Verifica…",
+      "changeEmail": "Cambiate email",
+      "resend": "Mandate un nuovo codice",
+      "resent": "Vi abbiamo mandato un nuovo codice.",
+      "spamHint": "Non trovate l'email? Guardate in Promozioni o Spam: arriva da Unfold."
+    },
+    "errors": {
+      "invalidEmail": "Controllate l'indirizzo email: sembra incompleto.",
+      "invalidCode": "Il codice ha 6 cifre.",
+      "wrongCode": "Il codice non è giusto oppure è scaduto. Controllate o chiedetene uno nuovo.",
+      "tooMany": "Troppi tentativi ravvicinati. Aspettate un minuto e riprovate.",
+      "captcha": "Non siamo riusciti a verificare che non siete un robot. Ricaricate la pagina e riprovate.",
+      "missingEmail": "Ricominciamo dall'email.",
+      "generic": "Qualcosa non ha funzionato. Riprovate tra poco."
+    }
+  },
+  "area": {
+    "title": "I vostri inviti",
+    "empty": "Non avete ancora un invito. Scegliete una busta dal catalogo per iniziare.",
+    "status": {
+      "draft": "Bozza",
+      "published": "Pubblicato",
+      "archived": "Archiviato"
+    },
+    "product": {
+      "invitation": "Invito",
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "Save the Date Pop-Up 3D",
+      "proposal": "Proposal"
+    },
+    "tier": {
+      "essential": "Essential",
+      "complete": "Complete"
+    },
+    "noLink": "Link non ancora scelto"
+  },
+  "admin": {
+    "eyebrow": "Backoffice",
+    "verify": {
+      "title": "Secondo passaggio",
+      "introChallenge": "Inserite il codice a 6 cifre dell'app di autenticazione.",
+      "introEnroll": "Per entrare nel backoffice serve la verifica in due passaggi. Inquadrate il QR code con l'app di autenticazione (per esempio Google Authenticator o 1Password), poi inserite il codice.",
+      "qrAlt": "QR code per l'app di autenticazione",
+      "secret": "Non riuscite a inquadrarlo? Inserite questa chiave a mano:",
+      "label": "Codice dell'app",
+      "submit": "Verifica",
+      "wrong": "Codice non valido. Controllate l'ora del telefono e riprovate.",
+      "notice": "Ogni accesso al backoffice finisce nel registro."
+    },
+    "overview": {
+      "title": "Panoramica",
+      "invitations": "Inviti",
+      "published": "Pubblicati",
+      "freeCodes": "Codici regalo liberi",
+      "applications": "Candidature da valutare",
+      "role": "Accesso come {role}"
+    },
+    "roles": {
+      "admin": "admin",
+      "collaborator": "collaboratore",
+      "customer": "cliente"
+    }
+  }
+}

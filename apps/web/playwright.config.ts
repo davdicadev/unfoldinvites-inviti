@@ -1,0 +1,30 @@
+import { defineConfig, devices } from "@playwright/test";
+
+/**
+ * Test end-to-end in locale: servono Supabase locale (npm run db:start) e .env.local
+ * (npm run env:local). L'app viene compilata e avviata in modalità produzione.
+ */
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined;
+
+export default defineConfig({
+  testDir: "./tests/e2e",
+  globalSetup: "./tests/e2e/global-setup.ts",
+  fullyParallel: false,
+  workers: 1,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+  use: {
+    baseURL: "http://localhost:3000",
+    locale: "it-IT",
+    launchOptions: executablePath ? { executablePath } : undefined,
+  },
+  projects: [
+    { name: "mobile", use: { ...devices["Pixel 7"] } },
+  ],
+  webServer: {
+    command: "npm run build && npm run start -- -p 3000",
+    url: "http://localhost:3000",
+    reuseExistingServer: !process.env.CI,
+    timeout: 240_000,
+  },
+});

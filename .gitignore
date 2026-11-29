@@ -1,5 +1,7 @@
 node_modules/
-screens/
-tests/output/
-tests/.tmp/
 .DS_Store
+*.log
+.env
+.env.*
+!.env.example
+prototipi/invito-vetrina/tests/output/
