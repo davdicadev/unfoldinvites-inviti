@@ -13,7 +13,7 @@ export async function purgeExpired(env: Env, now = Date.now()): Promise<number> 
       if (!obj) continue;
       const meta = (await obj.json()) as SiteMeta;
       if (meta.purged || Date.parse(meta.expiresAt) > now) continue;
-      const keys: string[] = [`${prefix}index.html`];
+      const keys: string[] = [`${prefix}index.html`, ...["it", "en", "es", "fr", "de", "pt", "nl", "ar"].map((l) => `${prefix}index.${l}.html`)];
       let c: string | undefined;
       do {
         const media = await env.SITES.list({ prefix: `${prefix}media/`, cursor: c });

@@ -34,6 +34,8 @@ export async function signIn(page: Page, email: string, start = "/accedi") {
   const code = await readOtp(email, sentAt);
   await page.getByRole("textbox", { name: "Codice di 6 cifre" }).fill(code);
   await page.getByRole("button", { name: "Entrate" }).click();
+  // Login completato solo quando si lascia /accedi (i cookie di sessione sono impostati).
+  await page.waitForURL((url) => !url.pathname.includes("/accedi"));
 }
 
 /** Codice TOTP (RFC 6238) da una chiave base32, come l'app di autenticazione. */

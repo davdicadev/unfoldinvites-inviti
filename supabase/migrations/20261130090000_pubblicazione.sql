@@ -293,3 +293,38 @@ grant execute on function public.admin_create_gift_codes(integer, public.product
 
 revoke all on function private.random_gift_code() from public, anon, authenticated;
 revoke all on function private.invitation_expiry(date) from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Controllo del codice prima di caricare i file (non lo consuma, conta gli errori)
+-- ---------------------------------------------------------------------------
+create function public.check_gift_code(p_invitation uuid, p_code text)
+returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_user uuid := (select auth.uid());
+  v_product public.product_kind;
+  v_code public.gift_codes;
+  v_reason text;
+begin
+  select product into v_product from public.invitations where id = p_invitation and owner_id = v_user;
+  if not found then return 'notFound'; end if;
+  if (select count(*) from public.gift_code_attempts
+      where user_id = v_user and not success and created_at > now() - interval '1 hour') >= 10 then
+    return 'tooMany';
+  end if;
+  select * into v_code from public.gift_codes where code = upper(regexp_replace(coalesce(p_code, ''), '\s', '', 'g'));
+  v_reason := case
+    when not found then 'invalid'
+    when v_code.used_at is not null then 'used'
+    when v_code.expires_at is not null and v_code.expires_at <= now() then 'expired'
+    when v_code.product <> v_product then 'product'
+  end;
+  if v_reason is not null then
+    insert into public.gift_code_attempts (user_id, success) values (v_user, false);
+    return v_reason;
+  end if;
+  return 'ok';
+end;
+$$;
+revoke all on function public.check_gift_code(uuid, text) from public, anon;
+grant execute on function public.check_gift_code(uuid, text) to authenticated;

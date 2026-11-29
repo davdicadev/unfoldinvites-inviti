@@ -944,3 +944,17 @@ fieldset.field > legend { margin-block-end: 7px; }
   color: var(--color-ink);
 }
 .day-marker__title { font-size: 44px; }
+
+/* ===== Pagina di chiusura (dopo la scadenza dell'invito) ===== */
+.farewell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 48px var(--gutter);
+  text-align: center;
+  background-color: var(--color-pearl);
+}
+.farewell__inner { display: grid; gap: 18px; justify-items: center; max-width: 420px; }
+.farewell__names { margin: 0; font-family: var(--font-script); font-weight: 400; font-size: 58px; line-height: 1.05; color: var(--color-slate); }
+.farewell__date { margin: 0; font-family: var(--font-display); font-size: 20px; letter-spacing: 0.12em; color: var(--color-ink); }
+.farewell__thanks { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 21px; color: var(--color-ink-soft); }

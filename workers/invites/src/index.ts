@@ -157,8 +157,11 @@ async function serveInvite(request: Request, env: Env, slug: string, sub: string
     }
   }
   if (sub) return notFound();
-  const page = await env.SITES.get(`sites/${meta.id}/index.html`);
-  return page ? new Response(page.body, { headers: htmlHeaders() }) : notFound();
+  // ?lang=en → la pagina in quella lingua, se l'invito la prevede; altrimenti la principale.
+  const lang = new URL(request.url).searchParams.get("lang");
+  const localized = lang && /^(it|en|es|fr|de|pt|nl|ar)$/.test(lang) ? await env.SITES.get(`sites/${meta.id}/index.${lang}.html`) : null;
+  const page = localized ?? (await env.SITES.get(`sites/${meta.id}/index.html`));
+  return page ? new Response(page.body, { headers: htmlHeaders({ "Content-Language": localized ? lang! : meta.lang }) }) : notFound();
 }
 
 async function serveMedia(request: Request, env: Env, id: string, file: string): Promise<Response> {
@@ -178,12 +181,20 @@ async function proxy(request: Request, env: Env): Promise<Response> {
   const headers = new Headers(request.headers);
   headers.set("X-Forwarded-Host", url.host);
   headers.set("X-Forwarded-Proto", url.protocol.replace(":", ""));
-  return fetch(target.toString(), {
-    method: request.method,
-    headers,
-    body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body,
-    redirect: "manual",
-  });
+  try {
+    return await fetch(target.toString(), {
+      method: request.method,
+      headers,
+      body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body,
+      redirect: "manual",
+    });
+  } catch {
+    // La piattaforma è giù: gli inviti funzionano comunque, il resto del sito no.
+    return new Response("Il sito non è raggiungibile in questo momento. Gli inviti pubblicati restano online.", {
+      status: 502,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" },
+    });
+  }
 }
 
 export default {
@@ -192,6 +203,7 @@ export default {
     const parts = url.pathname.split("/").filter(Boolean);
 
     if (parts[0] === "_internal") return handleInternal(request, env, url);
+    if (url.pathname === "/_health") return new Response("ok", { headers: { "Cache-Control": "no-store" } });
 
     if (parts[0] === "t" && (request.method === "GET" || request.method === "HEAD")) {
       const path = parts.slice(1).join("/");

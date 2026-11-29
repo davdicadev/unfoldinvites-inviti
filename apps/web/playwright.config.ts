@@ -21,10 +21,20 @@ export default defineConfig({
   projects: [
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
-  webServer: {
-    command: "npm run build && npm run start -- -p 3000",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-    timeout: 240_000,
-  },
+  webServer: [
+    {
+      command: "npm run build && npm run start -- -p 3000",
+      url: "http://localhost:3000",
+      reuseExistingServer: !process.env.CI,
+      timeout: 240_000,
+    },
+    {
+      // Worker degli inviti (R2 emulato in locale).
+      command: "npm run dev -w workers/invites",
+      cwd: "../..",
+      url: "http://localhost:8787/_health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
 });

@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
@@ -30,6 +31,7 @@ export default async function AdminOverview({ params }: PageProps<"/[locale]/adm
         <p className="caps">{t("eyebrow")}</p>
         <h1 className="title">{t("overview.title")}</h1>
         <p className="small">{t("overview.role", { role: t(`roles.${user.role}`) })}</p>
+        <p><Link href="/admin/codici" className="link-serif">{t("nav.codes")} →</Link></p>
         <div className="admin-grid">
           {kpis.map((k) => (
             <div key={k.label} className="card kpi">

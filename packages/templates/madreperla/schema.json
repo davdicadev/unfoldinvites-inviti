@@ -41,9 +41,7 @@
     },
     "meta": {
       "type": "object",
-      "required": [
-        "title"
-      ],
+      "required": [],
       "properties": {
         "timeZone": {
           "type": "string",
@@ -81,7 +79,8 @@
                 "maxLength": 70
               }
             }
-          ]
+          ],
+          "x-note": "Se vuoto: i nomi degli sposi"
         },
         "description": {
           "x-localized": true,

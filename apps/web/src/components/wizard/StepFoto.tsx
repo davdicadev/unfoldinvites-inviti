@@ -45,7 +45,8 @@ export function StepFoto() {
     const r = await uploadPhoto(id, fd);
     setBusy(null);
     if (!r.ok) { setError(t(r.error)); return null; }
-    return { src: r.src, width: r.width, height: r.height, alt: "" };
+    // Senza descrizione: va scritta (è obbligatoria per pubblicare, serve a chi non vede).
+    return { src: r.src, width: r.width, height: r.height };
   }
 
   if (!slots.length) return <div className="step"><p className="panel panel--sage">{t("none")}</p></div>;
@@ -63,7 +64,8 @@ export function StepFoto() {
           const old = photos[k];
           if (old?.src?.startsWith("upload://") && (!p || p.src !== old.src)) void deletePhoto(old.src);
           if (!slot.list) return setValue(slot.i, slot.key, p);
-          const next = p ? photos.map((x, j) => (j === k ? { ...p, alt: x.alt ?? p.alt } : x)) : photos.filter((_, j) => j !== k);
+          // Foto nuova, descrizione nuova: quella vecchia parlava di un'altra foto.
+          const next = p ? photos.map((x, j) => (j === k ? p : x)) : photos.filter((_, j) => j !== k);
           setValue(slot.i, slot.key, next);
         };
         return (

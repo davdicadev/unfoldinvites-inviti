@@ -131,3 +131,13 @@ describe("pulizia notturna", () => {
     expect(await purgeExpired(env as unknown as Env)).toBe(0);
   });
 });
+
+describe("lingue", () => {
+  it("?lang=en serve la pagina inglese, una lingua non prevista la principale", async () => {
+    await publish();
+    await api(`/object?key=sites/${ID}/index.en.html`, { method: "PUT", body: "<h1>Giulia and Marco</h1>", headers: { "Content-Type": "text/html" } });
+    expect(await (await call("/giulia-e-marco?lang=en")).text()).toContain("Giulia and Marco");
+    expect(await (await call("/giulia-e-marco?lang=fr")).text()).toContain("Giulia e Marco");
+    expect(await (await call("/giulia-e-marco?lang=../x")).text()).toContain("Giulia e Marco");
+  });
+});

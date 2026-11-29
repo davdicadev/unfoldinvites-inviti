@@ -71,7 +71,11 @@
     "open": "Open",
     "edit": "Edit",
     "preview": "Preview",
-    "new": "New invitation"
+    "new": "New invitation",
+    "publish": "Publish",
+    "republish": "Republish",
+    "online": "Online",
+    "offline": "Offline version"
   },
   "admin": {
     "eyebrow": "Back office",
@@ -98,6 +102,10 @@
       "admin": "admin",
       "collaborator": "collaborator",
       "customer": "customer"
+    },
+    "nav": {
+      "overview": "Overview",
+      "codes": "Gift codes"
     }
   },
   "catalog": {
@@ -178,7 +186,7 @@
       "link": {
         "title": "Your link",
         "subtitle": "The one you'll send to your guests on WhatsApp.",
-        "next": "See the preview",
+        "next": "Next: publish",
         "nav": "The link"
       }
     },
@@ -281,5 +289,108 @@
     "pt": "Português",
     "nl": "Nederlands",
     "ar": "العربية"
+  },
+  "publish": {
+    "eyebrow": "Publishing",
+    "title": "Publish the invitation",
+    "intro": "Do you have a gift code? Enter it here and the invitation goes online right away, without the watermark.",
+    "code": "Gift code",
+    "submit": "Publish now",
+    "publishing": "Publishing…",
+    "or": "or",
+    "onePayment": "One-off payment, no subscription",
+    "buy": "Buy",
+    "republishTitle": "Republish the invitation",
+    "republishIntro": "Your changes become visible to guests. The link stays the same.",
+    "republish": "Republish",
+    "slugChange": "The link changes from {old} to {new}: the old one will lead to the new one. Changes left: {left} of 5.",
+    "missingTitle": "Something is missing before publishing",
+    "missingIntro": "Complete these points in the wizard:",
+    "noSlug": "Choose the invitation link",
+    "missingIn": "{section}: {count, plural, one {# detail} other {# details}}",
+    "missingGeneral": "General details",
+    "fix": "Fix",
+    "samplesTitle": "Some pages still have sample texts or photos",
+    "samplesIntro": "Guests would see content that isn't yours.",
+    "samplePhotos": "sample photos",
+    "sampleTexts": "{count, plural, one {# sample text} other {# sample texts}}",
+    "publishAnyway": "Publish anyway",
+    "fixFirst": "I'll fix them first",
+    "errors": {
+      "invalid": "This code doesn't exist. Check that you typed it correctly.",
+      "used": "This code has already been used.",
+      "expired": "This code has expired.",
+      "product": "This code is for another product.",
+      "tooMany": "Too many wrong attempts. Try again in an hour.",
+      "slugLimit": "You have already changed the link 5 times: it can't be changed again.",
+      "slugTaken": "This link is no longer available: choose another one.",
+      "error": "Publishing failed. Try again shortly: the code was not used.",
+      "notFound": "Invitation not found.",
+      "alreadyPublished": "The invitation is already published.",
+      "incomplete": "Some details are missing."
+    }
+  },
+  "waitlist": {
+    "eyebrow": "Almost there",
+    "title": "Payments open soon",
+    "intro": "For now we publish only with gift codes from the couples helping us test Unfold. We'll write to you as soon as you can buy.",
+    "notify": "Let us know",
+    "notified": "Done: we'll write to you as soon as you can buy.",
+    "draftSaved": "Your draft stays saved. You can keep editing it.",
+    "back": "Back to the invitation"
+  },
+  "published": {
+    "eyebrow": "It's online",
+    "title": "Your invitation is ready to send",
+    "copy": "Copy",
+    "copied": "Copied",
+    "pin": "PIN for guests: {pin}",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "shareText": "Here is our invitation: {url}",
+    "emailSubject": "Our invitation",
+    "qr": "QR code",
+    "qrText": "For grandparents, paper announcements and the welcome table.",
+    "qrAlt": "QR code of the invitation",
+    "until": "Online until {date}. We'll remind you a month before.",
+    "edits": "Unlimited edits: republish and the link stays the same.",
+    "offline": "Download the offline version",
+    "manage": "Go to your invitations",
+    "open": "Open the invitation"
+  },
+  "pin": {
+    "label": "Protect with a PIN",
+    "hint": "Guests enter it only once. It applies from the next publication.",
+    "field": "4-6 digit PIN",
+    "invalid": "The PIN has 4 to 6 digits.",
+    "saved": "PIN saved."
+  },
+  "giftCodes": {
+    "title": "Gift codes",
+    "eyebrow": "Publishing without payment",
+    "newTitle": "New codes",
+    "count": "How many",
+    "product": "Product",
+    "expires": "Expiry (optional)",
+    "note": "Internal note",
+    "generate": "Generate {count} codes",
+    "generated": "{count, plural, one {Created # code} other {Created # codes}}. Copy them now:",
+    "copyAll": "Copy all",
+    "single": "Each code can be used once and publishes both Essential and Complete.",
+    "list": "Latest codes",
+    "status": "Status",
+    "free": "Unused",
+    "usedOn": "Used",
+    "expiredS": "Expired",
+    "code": "Code",
+    "noteCol": "Note",
+    "created": "Created",
+    "error": "The codes could not be created.",
+    "products": {
+      "invitation": "Wedding invitation",
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "3D Pop-Up Save the Date",
+      "proposal": "Proposal"
+    }
   }
 }

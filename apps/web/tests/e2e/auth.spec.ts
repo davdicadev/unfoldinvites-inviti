@@ -83,6 +83,16 @@ test.describe("backoffice", () => {
     await expect(page.getByRole("heading", { name: "Panoramica" })).toBeVisible();
     // Con la verifica completata il database mostra gli inviti di tutti (2 nel seed).
     await expect(page.getByTestId("kpi").first()).toHaveText("2");
+
+    // Codici regalo monouso generati dal backoffice.
+    await page.getByRole("link", { name: "Codici regalo →" }).click();
+    await page.getByLabel("Quanti").fill("3");
+    await page.getByLabel("Nota interna").fill("Coppie di prova");
+    await page.getByRole("button", { name: "Genera 3 codici" }).click();
+    const codes = (await page.getByTestId("new-codes").textContent())!.split("\n");
+    expect(codes).toHaveLength(3);
+    for (const c of codes) expect(c).toMatch(/^UNF-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+    await expect(page.getByRole("cell", { name: codes[0] })).toBeVisible();
   });
 });
 

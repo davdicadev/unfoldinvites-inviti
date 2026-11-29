@@ -81,7 +81,7 @@ select throws_ok($$insert into public.gift_codes (code, product, tier) values ('
 
 -- ===== Admin con 2FA =====
 select set_config('request.jwt.claims', format('{"sub":%s,"role":"authenticated","aal":"aal2"}', to_json(:admin::text)), true);
-select is((select count(*)::int from public.gift_codes), 4, 'admin con 2FA: vede i codici');
+select is((select count(*)::int from public.gift_codes), 6, 'admin con 2FA: vede i codici');
 select lives_ok(format($$select public.admin_set_role(%L, 'collaborator')$$, :anna), 'admin con 2FA: cambia un ruolo');
 select is((select count(*)::int from public.audit_log where action = 'profile.role_changed'), 1,
   'il cambio di ruolo finisce nel registro');

@@ -4,6 +4,7 @@
 import { cpSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 import { templates } from "@unfold/templates";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -17,5 +18,17 @@ for (const t of Object.values(templates)) {
   mkdirSync(dest, { recursive: true });
   for (const dir of t.publicDirs) cpSync(path.join(src, dir), path.join(dest, dir), { recursive: true });
   for (const file of t.publicFiles) cpSync(path.join(src, file), path.join(dest, file));
+  // Versione "in un solo file" per l'invito offline (ZIP): i moduli ES non si caricano da file://.
+  // import.meta.url diventa l'indirizzo dello script stesso (offline/bundle.js, accanto a effects/).
+  await build({
+    entryPoints: [path.join(src, t.runtime)],
+    bundle: true,
+    format: "iife",
+    minify: true,
+    target: "es2019",
+    outfile: path.join(dest, "offline", "bundle.js"),
+    define: { "import.meta.url": "document.currentScript.src" },
+    logLevel: "warning",
+  });
   console.log(`template ${t.id} v${t.version} → public/t/${t.id}/v${t.version}`);
 }

@@ -1,7 +1,7 @@
 -- Test della pubblicazione: codici regalo, tentativi, link, ripubblicazione.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(27);
+select plan(29);
 
 \set admin    '\'11111111-1111-4111-8111-111111111111\''
 \set giulia   '\'33333333-3333-4333-8333-333333333333\''
@@ -20,6 +20,9 @@ select is((select public.publish_invitation(:inv_a, 'UNF-XXXX-XXXX') ->> 'reason
 select is((select public.publish_invitation(:inv_a, 'UNF-7K2M-Q9XA') ->> 'reason'), 'used', 'codice già usato');
 select is((select public.publish_invitation(:inv_a, 'UNF-W4QE-81NZ') ->> 'reason'), 'product', 'codice di un altro prodotto (Save the Date)');
 select is((select public.publish_invitation(:inv_g, 'UNF-3HD8-PL2C') ->> 'reason'), 'notFound', 'non si pubblica l''invito di un altro');
+
+select is((select public.check_gift_code(:inv_a, 'UNF-9TRB-6MKD')), 'ok', 'controllo preliminare: codice valido');
+select is((select used_at from public.gift_codes where code = 'UNF-9TRB-6MKD'), null, 'il controllo non consuma il codice');
 
 -- Un codice "Complete" pubblica anche un invito Essential, scritto anche minuscolo e con spazi.
 select is((select public.publish_invitation(:inv_a, ' unf-3hd8-pl2c ') ->> 'ok'), 'true', 'il codice pubblica la bozza Essential');
@@ -65,7 +68,7 @@ select throws_ok(format($$update public.invitations set slug = 'anna-e-luca' whe
 -- ===== Troppi tentativi =====
 select set_config('request.jwt.claims', format('{"sub":%s,"role":"authenticated","aal":"aal1"}', to_json(:anna::text)), true);
 insert into public.invitations (template_id, tier, slug, event_date) values ('madreperla', 'complete', 'anna-seconda', '2027-08-01');
-select is((select count(*)::int from (select public.publish_invitation(id, 'UNF-NOPE-' || lpad(g::text, 4, '0')) from public.invitations, generate_series(1, 9) g
+select is((select count(*)::int from (select public.check_gift_code(id, 'UNF-NOPE-' || lpad(g::text, 4, '0')) from public.invitations, generate_series(1, 9) g
   where slug = 'anna-seconda') x), 9, 'altri tentativi sbagliati');
 select is((select public.publish_invitation(id, 'UNF-9TRB-6MKD') ->> 'reason' from public.invitations where slug = 'anna-seconda'), 'tooMany',
   'dopo 10 errori in un''ora anche il codice giusto è bloccato');

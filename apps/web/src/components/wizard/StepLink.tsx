@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
+import { savePin } from "@/lib/publish/actions";
 import { checkSlug, saveSlug, type SlugCheck } from "@/lib/wizard/actions";
 import { useWizard } from "./WizardContext";
 
@@ -10,9 +11,17 @@ function suggest(p1: string, p2: string): string {
   return [clean(p1), "e", clean(p2)].filter(Boolean).join("-").slice(0, 50);
 }
 
-export function StepLink({ initialSlug }: { initialSlug: string | null }) {
+export function StepLink({ initialSlug, initialPin, slugChangesLeft }: { initialSlug: string | null; initialPin: string | null; slugChangesLeft: number | null }) {
   const t = useTranslations("wizard");
   const tl = useTranslations("languages");
+  const tp = useTranslations("pin");
+  const [pinOn, setPinOn] = useState(!!initialPin);
+  const [pin, setPin] = useState(initialPin ?? "");
+  const [pinState, setPinState] = useState<"saved" | "invalid" | null>(null);
+  const storePin = async (on: boolean, value: string) => {
+    if (on && !/^\d{4,6}$/.test(value)) { setPinState("invalid"); return; }
+    setPinState((await savePin(id, on ? value : null)) ? "saved" : "invalid");
+  };
   const format = useFormatter();
   const { id, content, templateName } = useWizard();
   const [slug, setSlug] = useState(initialSlug ?? suggest(content.couple.partner1, content.couple.partner2));
@@ -52,7 +61,23 @@ export function StepLink({ initialSlug }: { initialSlug: string | null }) {
         </div>
         <p id="slug-state" className={`small slug__state slug__state--${state}`} role="status">{message[state]}</p>
         {state === "free" ? <button type="button" className="pill" onClick={onSave}>{t("link.save")}</button> : null}
+        {slugChangesLeft !== null ? <p className="small">{`Cambi del link rimasti: ${slugChangesLeft} di 5`}</p> : null}
         <p className="small">{t("link.noindex")}</p>
+      </section>
+      <section className="panel" aria-labelledby="pin-title">
+        <div className="field field--row">
+          <span><span id="pin-title" className="field__label">{tp("label")}</span><span className="small block">{tp("hint")}</span></span>
+          <button type="button" role="switch" aria-checked={pinOn} aria-labelledby="pin-title" className="switch"
+            onClick={() => { const on = !pinOn; setPinOn(on); if (!on) void storePin(false, ""); }} />
+        </div>
+        {pinOn ? (
+          <div className="row">
+            <label className="field field--narrow"><span className="field__label">{tp("field")}</span>
+              <input className="input mono" inputMode="numeric" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
+                onBlur={() => void storePin(true, pin)} aria-invalid={pinState === "invalid" || undefined} /></label>
+            <span className="small" role="status">{pinState === "saved" ? tp("saved") : pinState === "invalid" ? tp("invalid") : ""}</span>
+          </div>
+        ) : null}
       </section>
       <section className="panel panel--sage" aria-labelledby="riepilogo">
         <h2 id="riepilogo" className="caps">{t("link.summary")}</h2>

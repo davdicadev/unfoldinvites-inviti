@@ -38,7 +38,10 @@ export default async function WizardStep({ params }: PageProps<"/[locale]/area/i
     }
     case "lingue":
       return <StepLingue />;
-    case "link":
-      return <StepLink initialSlug={inv.slug} />;
+    case "link": {
+      const supabase = await createClient();
+      const { data: row } = await supabase.from("invitations").select("pin, slug_changes").eq("id", id).single();
+      return <StepLink initialSlug={inv.slug} initialPin={row?.pin ?? null} slugChangesLeft={inv.status === "published" ? 5 - (row?.slug_changes ?? 0) : null} />;
+    }
   }
 }

@@ -293,6 +293,9 @@ isOneToOne: false
 "admin_set_role":
 { Args: { "p_role": Database["public"]['Enums']["user_role"],"p_user_id": string }; Returns: undefined
                            },
+"check_gift_code":
+{ Args: { "p_code": string,"p_invitation": string }; Returns: string
+                           },
 "log_staff_sign_in":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },

@@ -73,3 +73,12 @@ describe('testi con i nomi', () => {
     expect(c.event.calendarTitle).toEqual({ it: 'Matrimonio di Sara e Tommaso', en: "Sara & Tommaso's wedding" });
   });
 });
+
+describe('bozza pronta da pubblicare', () => {
+  it('una bozza nuova non ha informazioni mancanti', () => {
+    for (const tier of ['essential', 'complete']) {
+      const c = createDraft(madreperla, { ...base, tier, completeOnly, languages: tier === 'complete' ? ['it', 'en'] : ['it'] });
+      expect(validate(c)).toEqual({ errors: [], missing: [] });
+    }
+  });
+});

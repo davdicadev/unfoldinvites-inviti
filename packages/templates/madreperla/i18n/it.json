@@ -73,5 +73,7 @@
   "signature": "creato con Unfold",
   "signatureLabel": "creato con Unfold (si apre in una nuova scheda)",
   "preview.watermark": "Anteprima",
-  "day.label": "Giorno {n} di {total}"
+  "day.label": "Giorno {n} di {total}",
+  "farewell.thanks": "Grazie per aver festeggiato con noi",
+  "farewell.title": "{p1} & {p2}"
 }

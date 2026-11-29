@@ -19,10 +19,12 @@ Documenti di riferimento (sono la fonte di verità: in caso di dubbio prevalgono
 - **Mercato di partenza:** Italia, interfaccia in italiano. Il sito è predisposto per 8 lingue (it, en, es, fr, de, pt, nl, ar con RTL) e 6 valute (EUR, USD, GBP, AUD, CHF, AED), da attivare in seguito.
 - **Personalizzazione:** solo contenuti e sezioni. Il cliente modifica testi, data, luoghi, foto e musica, e aggiunge, toglie o riordina le sezioni. Colori, font e layout del template restano **fissi**.
 - **Modello:** crea gratis, paga per pubblicare. L'anteprima completa è visibile con la filigrana "Preview".
-- **MVP senza pagamenti:** la pubblicazione avviene con un **codice regalo** monouso. Il prezzo pieno resta visibile, e il pulsante "Acquista" porta a una lista d'attesa e registra il click come metrica.
+- **MVP senza pagamenti:** la pubblicazione avviene con un **codice regalo** monouso, generato dall'admin nel backoffice. Un codice pubblica sia Essential sia Complete (vale la versione scelta nella bozza) ed è legato al prodotto. Il prezzo pieno resta visibile, e il pulsante "Acquista" porta a una lista d'attesa e registra il click come metrica.
 - **Link:** `unfoldinvites.com/<slug>`, con lo slug scelto dal cliente. Esiste una lista di slug riservati.
-- **Modifiche:** illimitate fino all'evento. "Ripubblica" aggiorna la pagina mantenendo lo stesso link; se cambia lo slug, il vecchio link fa redirect al nuovo. Il cambio template è gratis nei primi 7 giorni dopo la pubblicazione.
-- **Durata:** online fino a 12 mesi dopo l'evento. La versione offline (ZIP che si apre nel browser) è sempre scaricabile. Un mese prima della scadenza parte un'email di promemoria.
+- **Modifiche:** illimitate fino all'evento. "Ripubblica" aggiorna la pagina mantenendo lo stesso link; se cambia lo slug, il vecchio link fa redirect al nuovo finché l'invito è online e nessun altro può prenderlo. Dopo la pubblicazione il link si può cambiare **al massimo 5 volte**. Il cambio template è gratis nei primi 7 giorni dopo la pubblicazione.
+- **Pubblicazione con testi d'esempio:** se restano testi o foto d'esempio, la coppia vede l'elenco delle pagine da sistemare e può "Pubblicare comunque".
+- **Durata:** online fino a 12 mesi dopo l'ultimo giorno di festa. Poi l'invito è sostituito da una **pagina di chiusura** nello stile del template (nomi, data, "Grazie per aver festeggiato con noi") e foto, luoghi e IBAN vengono cancellati. La versione offline (ZIP che si apre nel browser) è sempre scaricabile. Un mese prima della scadenza parte un'email di promemoria.
+- **Più giorni e più lingue:** un invito può durare da 1 a 3 giorni (uno è il grande giorno). Con Complete fino a 3 lingue: gli ospiti scelgono la lingua dall'invito. Le traduzioni le scrivono gli sposi (proposta automatica con l'AI più avanti).
 - **Musica:** solo una libreria di brani propri, caricati dall'admin. **Gli utenti non possono caricare audio.**
 - **Assistenza:** assistente AI nel sito, con passaggio all'email per i casi che non risolve.
 

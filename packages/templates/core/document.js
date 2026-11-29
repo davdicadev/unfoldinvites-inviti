@@ -25,8 +25,10 @@ export function safeJson(data) {
  * @param {string|null} [p.mediaBase] URL da cui servire le foto caricate (upload://…)
  * @param {boolean} [p.open]       salta la busta (anteprima dentro il wizard)
  * @param {string|null} [p.watermark] testo della filigrana, null per la pagina pubblicata
+ * @param {((lang: string) => string)|null} [p.languageHref] link alle altre lingue (selettore per gli ospiti)
+ * @param {boolean} [p.offline] versione da aprire con un doppio clic (ZIP): script classico in un solo file
  */
-export function renderDocument({ template, content, lang, assetBase, mediaBase = null, open = false, watermark = null }) {
+export function renderDocument({ template, content, lang, assetBase, mediaBase = null, open = false, watermark = null, languageHref = null, offline = false }) {
   const languages = content.languages?.length ? content.languages : ['it'];
   const pageLang = languages.includes(lang) ? lang : languages[0];
   const base = assetBase.endsWith('/') ? assetBase : `${assetBase}/`;
@@ -50,18 +52,71 @@ ${resolved.meta?.description ? `<meta name="description" content="${esc(resolved
 <meta name="theme-color" content="${esc(template.themeColor ?? '#ffffff')}">
 ${template.fonts.map((f) => `<link rel="preload" href="${esc(base + f)}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 ${template.stylesheets.map((s) => `<link rel="stylesheet" href="${esc(base + s)}">`).join('\n')}
-<link rel="modulepreload" href="${esc(base + template.runtime)}">
-<script type="module" src="${esc(base + template.runtime)}"></script>
+${offline
+    ? `<script src="${esc(`${base}offline/bundle.js`)}" defer></script>`
+    : `<link rel="modulepreload" href="${esc(base + template.runtime)}">\n<script type="module" src="${esc(base + template.runtime)}"></script>`}
 ${watermark ? WATERMARK_STYLE : ''}
+${languageHref && languages.length > 1 ? LANG_STYLE : ''}
 </head>
 <body${open ? ' class="is-open"' : ''}>
 ${template.sprite}
 <div id="app"><a class="skip-link" href="#invito">${esc(strings.skipToContent)}</a><main id="invito" class="invite">${sections.map((s) => s.markup).join('')}</main></div>
 <script type="application/json" id="unfold-data">${safeJson(data)}</script>
+${languageHref && languages.length > 1 ? languageSwitch(languages, pageLang, languageHref) : ''}
 ${watermark ? watermarkMarkup(watermark) : ''}
 </body>
 </html>`;
 }
+
+/**
+ * Pagina di chiusura: dopo la scadenza sostituisce l'invito. Solo nomi, data e
+ * ringraziamento, nello stile del template: niente luoghi, foto, IBAN o risposte.
+ */
+export function renderClosingDocument({ template, content, assetBase }) {
+  const lang = content.languages?.[0] ?? 'it';
+  const base = assetBase.endsWith('/') ? assetBase : `${assetBase}/`;
+  const resolved = resolveLanguage(content, lang);
+  const strings = template.strings[lang] ?? template.strings.it;
+  const ctx = template.createContext(resolved, strings);
+  const p1 = resolved.couple?.partner1 ?? '';
+  const p2 = resolved.couple?.partner2 ?? '';
+  const main = (resolved.days ?? []).find((d) => d.main) ?? resolved.days?.[0];
+  const date = main ? ctx.fmt.dateLong(`${main.date}T12:00:00`) : '';
+  const t = (k) => strings[k] ?? '';
+  return `<!doctype html>
+<html lang="${esc(lang)}" dir="${esc(resolved.meta.dir)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>${esc(`${p1} & ${p2}`)}</title>
+${template.stylesheets.map((s) => `<link rel="stylesheet" href="${esc(base + s)}">`).join('\n')}
+</head>
+<body>
+<main class="farewell"><div class="farewell__inner">
+<p class="farewell__names">${esc(p1)}<br>&amp;<br>${esc(p2)}</p>
+<p class="farewell__date">${esc(date)}</p>
+<p class="farewell__thanks">${esc(t('farewell.thanks'))}</p>
+</div></main>
+</body>
+</html>`;
+}
+
+const LANG_NAMES = { it: 'Italiano', en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', pt: 'Português', nl: 'Nederlands', ar: 'العربية' };
+
+/** Selettore della lingua per gli ospiti: link semplici, funziona anche senza JavaScript. */
+function languageSwitch(languages, current, href) {
+  const items = languages.map((l) => (l === current
+    ? `<span aria-current="true" lang="${esc(l)}" title="${esc(LANG_NAMES[l] ?? l)}">${esc(l.toUpperCase())}</span>`
+    : `<a href="${esc(href(l))}" hreflang="${esc(l)}" lang="${esc(l)}" title="${esc(LANG_NAMES[l] ?? l)}">${esc(l.toUpperCase())}</a>`)).join('');
+  return `<nav class="unfold-lang" aria-label="Language / Lingua">${items}</nav>`;
+}
+
+const LANG_STYLE = `<style>
+.unfold-lang{position:fixed;z-index:2147482000;inset-block-start:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:12px;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,253,249,.86);box-shadow:0 2px 10px rgba(40,30,20,.12);backdrop-filter:blur(6px)}
+.unfold-lang a,.unfold-lang span{min-width:40px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font:600 12px/1 system-ui,sans-serif;letter-spacing:.06em;color:#3E4E6B;text-decoration:none}
+.unfold-lang span{background:#3E4E6B;color:#fff}
+</style>`;
 
 const WATERMARK_STYLE = `<style>
 .unfold-watermark{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;display:grid;grid-template-columns:repeat(2,1fr);align-content:space-around;justify-items:center;opacity:.13}

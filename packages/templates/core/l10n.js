@@ -43,7 +43,9 @@ export function resolveLanguage(content, lang) {
  */
 export function resolveAssets(content, assetBase, mediaBase = null) {
   const base = assetBase.endsWith('/') ? assetBase : `${assetBase}/`;
-  const media = mediaBase && (mediaBase.endsWith('/') ? mediaBase : `${mediaBase}/`);
+  // mediaBase: prefisso URL, oppure funzione percorso → URL (pubblicazione).
+  const media = typeof mediaBase === 'function' ? mediaBase
+    : mediaBase ? (p) => (mediaBase.endsWith('/') ? mediaBase : `${mediaBase}/`) + p : null;
   const walk = (v) => {
     if (Array.isArray(v)) return v.map(walk);
     if (v && typeof v === 'object') {
@@ -52,7 +54,7 @@ export function resolveAssets(content, assetBase, mediaBase = null) {
       return out;
     }
     if (typeof v === 'string' && v.startsWith('assets/')) return base + v;
-    if (typeof v === 'string' && v.startsWith('upload://')) return media ? media + v.slice(9) : '';
+    if (typeof v === 'string' && v.startsWith('upload://')) return media ? media(v.slice(9)) : '';
     return v;
   };
   return walk(content);

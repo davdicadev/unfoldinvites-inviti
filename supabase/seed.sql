@@ -65,7 +65,9 @@ insert into public.gift_codes (code, product, tier, note, expires_at, used_by, u
   ('UNF-7K2M-Q9XA', 'invitation', 'complete', 'Prova: già usato', '2027-03-31', '33333333-3333-4333-8333-333333333333', now() - interval '2 days', 'aaaaaaaa-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111'),
   ('UNF-3HD8-PL2C', 'invitation', 'complete', 'Prova: libero', '2027-03-31', null, null, null, '11111111-1111-4111-8111-111111111111'),
   ('UNF-9TRB-6MKD', 'invitation', 'essential', 'Prova: libero', '2027-03-31', null, null, null, '11111111-1111-4111-8111-111111111111'),
-  ('UNF-W4QE-81NZ', 'save_the_date', null, 'Prova: libero', '2027-03-31', null, null, null, '11111111-1111-4111-8111-111111111111');
+  ('UNF-W4QE-81NZ', 'save_the_date', null, 'Prova: libero', '2027-03-31', null, null, null, '11111111-1111-4111-8111-111111111111'),
+  ('UNF-TEST-0003', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
+  ('UNF-TEST-0004', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111');
 
 insert into public.music_tracks (title, mood, storage_path, duration_seconds, min_tier, sort_order) values
   ('Prima luce', 'Romantico', 'prima-luce.mp3', 168, 'essential', 1),

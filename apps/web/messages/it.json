@@ -71,7 +71,11 @@
     "open": "Apri",
     "edit": "Modifica",
     "preview": "Anteprima",
-    "new": "Nuovo invito"
+    "new": "Nuovo invito",
+    "publish": "Pubblica",
+    "republish": "Ripubblica",
+    "online": "Online",
+    "offline": "Versione offline"
   },
   "admin": {
     "eyebrow": "Backoffice",
@@ -98,6 +102,10 @@
       "admin": "admin",
       "collaborator": "collaboratore",
       "customer": "cliente"
+    },
+    "nav": {
+      "overview": "Panoramica",
+      "codes": "Codici regalo"
     }
   },
   "catalog": {
@@ -178,7 +186,7 @@
       "link": {
         "title": "Il vostro link",
         "subtitle": "Quello che manderete agli ospiti su WhatsApp.",
-        "next": "Guardate l'anteprima",
+        "next": "Avanti: pubblicate",
         "nav": "Il link"
       }
     },
@@ -281,5 +289,108 @@
     "pt": "Português",
     "nl": "Nederlands",
     "ar": "العربية"
+  },
+  "publish": {
+    "eyebrow": "Pubblicazione",
+    "title": "Pubblicate l'invito",
+    "intro": "Avete un codice regalo? Inseritelo qui e l'invito va online subito, senza filigrana.",
+    "code": "Codice regalo",
+    "submit": "Pubblicate ora",
+    "publishing": "Pubblicazione…",
+    "or": "oppure",
+    "onePayment": "Pagamento unico, nessun abbonamento",
+    "buy": "Acquista",
+    "republishTitle": "Ripubblicate l'invito",
+    "republishIntro": "Le modifiche diventano visibili agli ospiti. Il link resta lo stesso.",
+    "republish": "Ripubblicate",
+    "slugChange": "Il link cambia da {old} a {new}: il vecchio porterà al nuovo. Cambi rimasti: {left} di 5.",
+    "missingTitle": "Prima di pubblicare manca qualcosa",
+    "missingIntro": "Completate questi punti nel wizard:",
+    "noSlug": "Scegliete il link dell'invito",
+    "missingIn": "{section}: {count, plural, one {# informazione} other {# informazioni}}",
+    "missingGeneral": "Dati generali",
+    "fix": "Sistemate",
+    "samplesTitle": "Alcune pagine hanno ancora testi o foto d'esempio",
+    "samplesIntro": "Gli ospiti vedrebbero contenuti che non sono vostri.",
+    "samplePhotos": "foto d'esempio",
+    "sampleTexts": "{count, plural, one {# testo d'esempio} other {# testi d'esempio}}",
+    "publishAnyway": "Pubblica comunque",
+    "fixFirst": "Li sistemo prima",
+    "errors": {
+      "invalid": "Il codice non esiste. Controllate di averlo scritto giusto.",
+      "used": "Questo codice è già stato usato.",
+      "expired": "Questo codice è scaduto.",
+      "product": "Questo codice vale per un altro prodotto.",
+      "tooMany": "Troppi tentativi sbagliati. Riprovate tra un'ora.",
+      "slugLimit": "Avete già cambiato il link 5 volte: non si può più cambiare.",
+      "slugTaken": "Questo link non è più disponibile: sceglietene un altro.",
+      "error": "La pubblicazione non è riuscita. Riprovate tra poco: il codice non è stato usato.",
+      "notFound": "Invito non trovato.",
+      "alreadyPublished": "L'invito è già pubblicato.",
+      "incomplete": "Mancano alcune informazioni."
+    }
+  },
+  "waitlist": {
+    "eyebrow": "Ci siamo quasi",
+    "title": "I pagamenti aprono a breve",
+    "intro": "In questi mesi pubblichiamo solo con i codici regalo delle coppie che ci aiutano a provare Unfold. Vi scriviamo appena potete acquistare.",
+    "notify": "Avvisateci",
+    "notified": "Fatto: vi scriviamo appena si può acquistare.",
+    "draftSaved": "La bozza resta salvata. Potete continuare a modificarla.",
+    "back": "Torna all'invito"
+  },
+  "published": {
+    "eyebrow": "È online",
+    "title": "Il vostro invito è pronto da spedire",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "pin": "PIN per gli ospiti: {pin}",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "shareText": "Ecco il nostro invito: {url}",
+    "emailSubject": "Il nostro invito",
+    "qr": "QR code",
+    "qrText": "Per i nonni, le partecipazioni di carta e il tavolo all'ingresso.",
+    "qrAlt": "QR code dell'invito",
+    "until": "Online fino al {date}. Vi avvisiamo un mese prima.",
+    "edits": "Modifiche illimitate: ripubblicate e il link resta lo stesso.",
+    "offline": "Scarica la versione offline",
+    "manage": "Vai ai vostri inviti",
+    "open": "Apri l'invito"
+  },
+  "pin": {
+    "label": "Proteggi con un PIN",
+    "hint": "Gli ospiti lo inseriscono una volta sola. Vale dalla prossima pubblicazione.",
+    "field": "PIN di 4-6 cifre",
+    "invalid": "Il PIN ha da 4 a 6 cifre.",
+    "saved": "PIN salvato."
+  },
+  "giftCodes": {
+    "title": "Codici regalo",
+    "eyebrow": "Pubblicazione senza pagamento",
+    "newTitle": "Nuovi codici",
+    "count": "Quanti",
+    "product": "Prodotto",
+    "expires": "Scadenza (facoltativa)",
+    "note": "Nota interna",
+    "generate": "Genera {count} codici",
+    "generated": "{count, plural, one {Creato # codice} other {Creati # codici}}. Copiateli ora:",
+    "copyAll": "Copia tutti",
+    "single": "Ogni codice si usa una volta sola e pubblica sia Essential sia Complete.",
+    "list": "Ultimi codici",
+    "status": "Stato",
+    "free": "Libero",
+    "usedOn": "Usato",
+    "expiredS": "Scaduto",
+    "code": "Codice",
+    "noteCol": "Nota",
+    "created": "Creato",
+    "error": "Non è stato possibile creare i codici.",
+    "products": {
+      "invitation": "Invito di matrimonio",
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "Save the Date Pop-Up 3D",
+      "proposal": "Proposal"
+    }
   }
 }

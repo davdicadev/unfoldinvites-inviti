@@ -15,7 +15,7 @@ export function WizardShell({ children }: { children: ReactNode }) {
   const { id, status, savedVersion, activeLang } = useWizard();
   const base = `/area/inviti/${id}`;
   const prev = n > 0 ? `${base}/modifica/${STEPS[n - 1]}` : "/area";
-  const next = n < STEPS.length - 1 ? `${base}/modifica/${STEPS[n + 1]}` : `${base}/anteprima`;
+  const next = n < STEPS.length - 1 ? `${base}/modifica/${STEPS[n + 1]}` : `${base}/pubblica`;
   const statusText = { idle: "", saving: t("saving"), saved: t("saved"), error: t("notSaved"), conflict: t("conflict") }[status];
 
   return (

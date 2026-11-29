@@ -45,8 +45,8 @@ export const templates: Record<string, TemplateDefinition>;
 export function getTemplate(id: string): TemplateDefinition | null;
 
 export function renderDocument(p: {
-  template: TemplateDefinition; content: InvitationContent; lang?: string; assetBase: string; mediaBase?: string | null;
-  open?: boolean; watermark?: string | null;
+  template: TemplateDefinition; content: InvitationContent; lang?: string; assetBase: string; mediaBase?: string | ((path: string) => string) | null;
+  open?: boolean; watermark?: string | null; languageHref?: ((lang: string) => string) | null; offline?: boolean;
 }): string;
 export function safeJson(data: unknown): string;
 
@@ -76,3 +76,6 @@ export function mainDay(content: InvitationContent): InvitationContent["days"][n
 export function zonedIso(date: string, time: string, timeZone?: string): string;
 export function addDays(date: string, n: number): string;
 export function initials(p1: string, p2: string): string;
+
+export function renderClosingDocument(p: { template: TemplateDefinition; content: InvitationContent; assetBase: string }): string;
+export function sampleContent(content: InvitationContent, demo: InvitationContent): { index: number; type: string; photos: boolean; texts: number }[];

@@ -140,6 +140,7 @@ test.describe("foto", () => {
     const other = await browser.newContext();
     const otherPage = await other.newPage();
     await signIn(otherPage, uniqueEmail("altra"));
+    await expect(otherPage).toHaveURL(/\/area$/);
     expect((await otherPage.request.get(src!)).status()).toBe(404);
     expect((await otherPage.request.get(`/frame/invito/${id}`)).status()).toBe(404);
     await other.close();

@@ -21,7 +21,7 @@ export default async function CustomerArea({ params }: PageProps<"/[locale]/area
   // Le regole del database (RLS) restituiscono solo gli inviti di questo utente.
   const { data: invitations } = await supabase
     .from("invitations")
-    .select("id, product, tier, status, slug, event_date, event_end_date, templates(name)")
+    .select("id, product, tier, status, slug, published_slug, event_date, event_end_date, templates(name)")
     .order("created_at", { ascending: false });
 
   return (
@@ -53,10 +53,13 @@ export default async function CustomerArea({ params }: PageProps<"/[locale]/area
                   {t(`product.${inv.product}`)}
                   {inv.tier ? ` · ${t(`tier.${inv.tier}`)}` : ""}
                 </p>
-                <p className="small">{inv.slug ? `unfoldinvites.com/${inv.slug}` : t("noLink")}</p>
+                <p className="small">{inv.published_slug ? `unfoldinvites.com/${inv.published_slug}` : inv.slug ? `unfoldinvites.com/${inv.slug}` : t("noLink")}</p>
                 <div className="row inv__actions">
                   <Link href={`/area/inviti/${inv.id}/modifica/giorni`} className="pill pill-sm">{t("edit")}</Link>
                   <Link href={`/area/inviti/${inv.id}/anteprima`} className="link-serif">{t("preview")}</Link>
+                  <Link href={`/area/inviti/${inv.id}/pubblica`} className="link-serif">{inv.status === "published" ? t("republish") : t("publish")}</Link>
+                  {inv.status === "published" ? <Link href={`/area/inviti/${inv.id}/pubblicato`} className="link-serif">{t("online")}</Link> : null}
+                  <a href={`/area/inviti/${inv.id}/offline`} className="link-serif" download>{t("offline")}</a>
                 </div>
               </li>
             ))}

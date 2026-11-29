@@ -7,7 +7,7 @@
 
 import type { Env, SiteMeta, SlugRecord } from "./index";
 
-const KEY = /^(templates\/[a-z0-9-]+\/v\d{1,4}\/[A-Za-z0-9._/-]+|music\/[a-z0-9][a-z0-9._-]{0,80}\.mp3|sites\/[0-9a-f-]{36}\/(index\.html|closing\.html|media\/[0-9a-f-]{36}\.webp))$/;
+const KEY = /^(templates\/[a-z0-9-]+\/v\d{1,4}\/[A-Za-z0-9._/-]+|music\/[a-z0-9][a-z0-9._-]{0,80}\.mp3|sites\/[0-9a-f-]{36}\/(index\.html|index\.(?:it|en|es|fr|de|pt|nl|ar)\.html|closing\.html|media\/[0-9a-f-]{36}\.webp))$/;
 const SITE_PREFIX = /^sites\/[0-9a-f-]{36}\/(media\/)?$/;
 const SLUG = /^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
