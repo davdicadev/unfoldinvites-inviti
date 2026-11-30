@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import worker, { type Env } from "../src/index";
 import { hashPin } from "../src/pin";
 import { purgeExpired } from "../src/purge";
+import { MemoryD1 } from "./d1mock";
 import { MemoryR2 } from "./r2mock";
 
 const SECRET = "s".repeat(40);
@@ -29,7 +30,7 @@ async function publish(opts: { slug?: string; oldSlugs?: string[]; expiresAt?: s
 }
 
 beforeEach(() => {
-  env = { SITES: new MemoryR2(), ORIGIN: "https://app.esempio.test", PUBLISH_SECRET: SECRET, PIN_SECRET: "p".repeat(40) } as never;
+  env = { SITES: new MemoryR2(), RSVP: new MemoryD1(), ORIGIN: "https://app.esempio.test", PUBLISH_SECRET: SECRET, PIN_SECRET: "p".repeat(40) } as never;
   vi.restoreAllMocks();
 });
 
@@ -139,5 +140,16 @@ describe("lingue", () => {
     expect(await (await call("/giulia-e-marco?lang=en")).text()).toContain("Giulia and Marco");
     expect(await (await call("/giulia-e-marco?lang=fr")).text()).toContain("Giulia e Marco");
     expect(await (await call("/giulia-e-marco?lang=../x")).text()).toContain("Giulia e Marco");
+  });
+});
+
+describe("file dei template", () => {
+  it("si caricano e si servono solo con l'impronta del contenuto, e restano in cache per sempre", async () => {
+    expect((await api("/object?key=templates/madreperla/v2/main.js", { method: "PUT", body: "x" })).status).toBe(400);
+    expect((await api("/object?key=templates/madreperla/v2-0123456789/main.js", { method: "PUT", body: "ok", headers: { "Content-Type": "text/javascript" } })).status).toBe(200);
+    const r = await call("/t/madreperla/v2-0123456789/main.js");
+    expect(r.status).toBe(200);
+    expect(r.headers.get("Cache-Control")).toContain("immutable");
+    expect((await call("/t/madreperla/v2/main.js")).status).toBe(404);
   });
 });

@@ -37,7 +37,46 @@ export type ActivatePayload = {
   lang: string;
   version: number;
   pin: { hash: string; salt: string } | null;
+  rsvp: import("./rsvp").RsvpConfig | null;
 };
+
+export type RsvpResponse = {
+  id: string;
+  name: string;
+  days: Record<string, boolean>;
+  attending: boolean;
+  companions: number;
+  allergies: string | null;
+  notes: string | null;
+  lang: string;
+  late: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/** Risposte degli ospiti di un invito (D1 del Worker). Il controllo del proprietario lo fa chi chiama. */
+export async function listRsvp(invitationId: string): Promise<RsvpResponse[]> {
+  const res = await call(`/rsvp?invitation=${encodeURIComponent(invitationId)}`, { method: "GET" });
+  const body = (await res.json()) as { responses: Record<string, unknown>[] };
+  return body.responses.map((r) => ({
+    id: String(r.id),
+    name: String(r.name),
+    days: JSON.parse(String(r.days)) as Record<string, boolean>,
+    attending: r.attending === 1,
+    companions: Number(r.companions),
+    allergies: (r.allergies as string | null) ?? null,
+    notes: (r.notes as string | null) ?? null,
+    lang: String(r.lang),
+    late: r.late === 1,
+    createdAt: String(r.created_at),
+    updatedAt: String(r.updated_at),
+  }));
+}
+
+export async function deleteRsvp(invitationId: string, responseId: string): Promise<boolean> {
+  const res = await call(`/rsvp?invitation=${encodeURIComponent(invitationId)}&id=${encodeURIComponent(responseId)}`, { method: "DELETE" });
+  return ((await res.json()) as { ok: boolean }).ok;
+}
 
 export async function activate(payload: ActivatePayload): Promise<void> {
   await call("/activate", { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json" } });

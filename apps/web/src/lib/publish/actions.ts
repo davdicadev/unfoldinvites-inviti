@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { loadInvitation, UUID, validatorFor } from "@/lib/wizard/server";
 import { hashPin } from "./pin";
+import { rsvpConfig } from "./rsvp";
 import { uploadSite } from "./site";
 import { activate } from "./worker-client";
 
@@ -87,6 +88,7 @@ export async function publishInvitation(id: string, code: string | null, acceptS
       lang: inv.content.languages[0],
       version: result.version,
       pin: row?.pin ? hashPin(row.pin) : null,
+      rsvp: rsvpConfig(inv.content),
     });
   } catch (e) {
     console.error("[pubblicazione] attivazione", e);

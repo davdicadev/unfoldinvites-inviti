@@ -75,7 +75,8 @@
     "publish": "Pubblica",
     "republish": "Ripubblica",
     "online": "Online",
-    "offline": "Versione offline"
+    "offline": "Versione offline",
+    "responses": "Risposte"
   },
   "admin": {
     "eyebrow": "Backoffice",
@@ -429,5 +430,50 @@
       "save_the_date_popup": "Save the Date Pop-Up 3D",
       "proposal": "Proposal (dopo l'MVP)"
     }
+  },
+  "responses": {
+    "title": "Le risposte",
+    "eyebrow": "Conferma la presenza",
+    "subtitle": "{count, plural, =0 {Ancora nessuna risposta} one {# risposta} other {# risposte}}",
+    "notPublished": "Le risposte arrivano dopo la pubblicazione dell'invito.",
+    "essential": "La conferma della presenza è inclusa nella versione Complete.",
+    "coming": "{count, plural, one {# persona} other {# persone}}",
+    "guests": "{count, plural, one {# risposta sì} other {# risposte sì}}",
+    "notComing": "Non vengono",
+    "allergies": "Con allergie",
+    "late": "In ritardo",
+    "search": "Cerca un ospite",
+    "filters": {
+      "all": "Tutti",
+      "allergies": "Allergie",
+      "no": "Non vengono",
+      "late": "In ritardo"
+    },
+    "companions": "{count, plural, =0 {da solo} one {+# accompagnatore} other {+# accompagnatori}}",
+    "lateTag": "arrivata in ritardo",
+    "received": "Ricevuta il {date}",
+    "export": "Scarica per Excel",
+    "delete": "Elimina",
+    "confirmDelete": "Eliminare la risposta di {name}?",
+    "confirm": "Sì, elimina",
+    "cancel": "Annulla",
+    "deleted": "Risposta eliminata.",
+    "privacy": "Allergie e intolleranze sono dati sanitari: le vedete solo voi. Tutte le risposte si cancellano da sole 90 giorni dopo la festa: scaricatele prima, se vi servono.",
+    "empty": "Quando gli ospiti rispondono, le risposte compaiono qui.",
+    "none": "Nessuna risposta con questo filtro.",
+    "yes": "Sì",
+    "no": "No",
+    "day": "{day}",
+    "unavailable": "Le risposte non sono raggiungibili in questo momento. Riprovate tra poco.",
+    "csv": {
+      "name": "Nome",
+      "companions": "Accompagnatori",
+      "allergies": "Allergie",
+      "notes": "Note",
+      "lang": "Lingua",
+      "late": "In ritardo",
+      "received": "Ricevuta"
+    },
+    "daysLabel": "Giorni"
   }
 }

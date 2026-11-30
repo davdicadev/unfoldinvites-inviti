@@ -16,9 +16,11 @@
 import { pinCookieName, pinCookieValue, pinPage, verifyPin } from "./pin";
 import { handleInternal } from "./internal";
 import { purgeExpired } from "./purge";
+import { handleRsvp, type RsvpConfig } from "./rsvp";
 
 export interface Env {
   SITES: R2Bucket;
+  RSVP: D1Database;
   ORIGIN: string;
   PUBLISH_SECRET: string;
   PIN_SECRET: string;
@@ -31,7 +33,9 @@ export type SiteMeta = {
   lang: string;
   pin?: { hash: string; salt: string } | null;
   purged?: boolean;
+  rsvpPurged?: boolean;
   version: number;
+  rsvp?: RsvpConfig | null;
 };
 
 export type SlugRecord = { kind: "site"; id: string } | { kind: "redirect"; to: string };
@@ -39,7 +43,7 @@ export type SlugRecord = { kind: "site"; id: string } | { kind: "redirect"; to: 
 const SLUG = /^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const MEDIA_FILE = /^[0-9a-f-]{36}\.webp$/;
-const ASSET_PATH = /^[a-z0-9-]+\/v\d{1,4}\/[A-Za-z0-9._/-]+$/;
+const ASSET_PATH = /^[a-z0-9-]+\/v\d{1,4}-[0-9a-f]{10}\/[A-Za-z0-9._/-]+$/;
 const MUSIC_FILE = /^[a-z0-9][a-z0-9._-]{0,80}\.mp3$/;
 
 /** CSP dell'invito: solo risorse dello stesso dominio, niente iframe esterni. */
@@ -213,6 +217,13 @@ export default {
     if (parts[0] === "m" && parts.length === 3 && request.method === "GET") {
       if (!UUID.test(parts[1]) || !MEDIA_FILE.test(parts[2])) return notFound();
       return serveMedia(request, env, parts[1], parts[2]);
+    }
+    // Risposte degli ospiti: POST /r/<invito>
+    if (parts[0] === "r" && parts.length === 2 && UUID.test(parts[1])) {
+      if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
+      const meta = await readJson<SiteMeta>(env, `sites/${parts[1]}/meta.json`);
+      if (!meta || isExpired(meta)) return notFound();
+      return handleRsvp(request, env, meta, await hasPinAccess(request, env, meta));
     }
     if (parts[0] === "a" && parts[1] === "music" && parts.length === 3 && request.method === "GET") {
       if (!MUSIC_FILE.test(parts[2])) return notFound();

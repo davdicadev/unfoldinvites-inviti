@@ -3,6 +3,8 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { renderClosingDocument, renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
 import { createClient } from "@/lib/supabase/server";
+import { assetDir } from "@/lib/templates/assets";
+import { rsvpEnabled, rsvpEndpoint } from "./rsvp";
 import { hasObject, putObject } from "./worker-client";
 
 const TYPES: Record<string, string> = {
@@ -11,7 +13,7 @@ const TYPES: Record<string, string> = {
   ".mp3": "audio/mpeg", ".txt": "text/plain; charset=utf-8",
 };
 
-const templateAssetBase = (t: TemplateDefinition) => `/t/${t.id}/v${t.version}/`;
+const templateAssetBase = (t: TemplateDefinition) => `/t/${t.id}/${assetDir(t)}/`;
 
 /** File del template sul disco (cartella pubblica generata da templates:sync). */
 async function listFiles(dir: string, base = dir): Promise<string[]> {
@@ -24,12 +26,12 @@ async function listFiles(dir: string, base = dir): Promise<string[]> {
   return out;
 }
 
-/** Carica su R2 i file del template, una volta per versione (sono immutabili). */
+/** Carica su R2 i file del template, una volta per impronta (sono immutabili). */
 export async function ensureTemplateAssets(t: TemplateDefinition): Promise<void> {
-  const prefix = `templates/${t.id}/v${t.version}`;
+  const prefix = `templates/${t.id}/${assetDir(t)}`;
   const marker = `${prefix}/.complete.json`;
   if (await hasObject(marker)) return;
-  const dir = path.join(process.cwd(), "public", "t", t.id, `v${t.version}`);
+  const dir = path.join(process.cwd(), "public", "t", t.id, assetDir(t));
   const files = (await listFiles(dir)).filter((f) => TYPES[path.extname(f)] && !f.includes(".."));
   // A gruppi, per non aprire troppe connessioni insieme.
   for (let i = 0; i < files.length; i += 8) {
@@ -79,6 +81,9 @@ export async function uploadSite(opts: { id: string; template: TemplateDefinitio
     }
     music.src = `/a/music/${file}`;
   }
+
+  // Risposte degli ospiti: al Worker, solo se l'RSVP è incluso e acceso.
+  content.rsvp = { ...((content.rsvp as object) ?? {}), endpoint: rsvpEnabled(content) ? rsvpEndpoint(id) : null };
 
   const assetBase = templateAssetBase(template);
   const mediaBase = (p: string) => `/m/${id}/${p.split("/").pop()}`;

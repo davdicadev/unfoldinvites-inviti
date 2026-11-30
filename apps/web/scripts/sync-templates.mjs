@@ -1,7 +1,12 @@
-// Copia i file dei template che servono al browser (CSS, JS, font, foto di
-// esempio) in public/t/<id>/v<versione>/, da dove li carica l'anteprima.
+// Copia i file dei template che servono al browser (CSS, JS, font, foto di esempio)
+// in public/t/<id>/<impronta>/, da dove li caricano anteprima e pubblicazione.
+//
+// L'impronta (hash) dipende dal contenuto dei file: ogni modifica al template produce
+// una cartella nuova, così gli inviti pubblicati dopo usano il codice nuovo e quelli già
+// pubblicati restano com'erano (i file su R2 sono immutabili).
 // Gira prima di dev e build. La cartella public/t non va nel repository.
-import { cpSync, mkdirSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -11,13 +16,21 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const pkgRoot = path.dirname(fileURLToPath(import.meta.resolve("@unfold/templates")));
 const outRoot = path.resolve(here, "../public/t");
 
+function listFiles(dir, base = dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const full = path.join(dir, e.name);
+    return e.isDirectory() ? listFiles(full, base) : [path.relative(base, full)];
+  }).sort();
+}
+
 rmSync(outRoot, { recursive: true, force: true });
+const manifest = {};
 for (const t of Object.values(templates)) {
   const src = path.join(pkgRoot, t.id);
-  const dest = path.join(outRoot, t.id, `v${t.version}`);
-  mkdirSync(dest, { recursive: true });
-  for (const dir of t.publicDirs) cpSync(path.join(src, dir), path.join(dest, dir), { recursive: true });
-  for (const file of t.publicFiles) cpSync(path.join(src, file), path.join(dest, file));
+  const staging = path.join(outRoot, t.id, "_build");
+  mkdirSync(staging, { recursive: true });
+  for (const dir of t.publicDirs) cpSync(path.join(src, dir), path.join(staging, dir), { recursive: true });
+  for (const file of t.publicFiles) cpSync(path.join(src, file), path.join(staging, file));
   // Versione "in un solo file" per l'invito offline (ZIP): i moduli ES non si caricano da file://.
   // import.meta.url diventa l'indirizzo dello script stesso (offline/bundle.js, accanto a effects/).
   await build({
@@ -26,9 +39,18 @@ for (const t of Object.values(templates)) {
     format: "iife",
     minify: true,
     target: "es2019",
-    outfile: path.join(dest, "offline", "bundle.js"),
+    outfile: path.join(staging, "offline", "bundle.js"),
     define: { "import.meta.url": "document.currentScript.src" },
     logLevel: "warning",
   });
-  console.log(`template ${t.id} v${t.version} → public/t/${t.id}/v${t.version}`);
+
+  const hash = createHash("sha256");
+  for (const f of listFiles(staging)) hash.update(f).update(readFileSync(path.join(staging, f)));
+  const id = `v${t.version}-${hash.digest("hex").slice(0, 10)}`;
+  const dest = path.join(outRoot, t.id, id);
+  cpSync(staging, dest, { recursive: true });
+  rmSync(staging, { recursive: true, force: true });
+  manifest[t.id] = id;
+  console.log(`template ${t.id} → public/t/${t.id}/${id}`);
 }
+writeFileSync(path.join(outRoot, "manifest.json"), JSON.stringify(manifest, null, 2));

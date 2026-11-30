@@ -2,6 +2,7 @@
 // pagina di chiusura (nomi, data, ringraziamento). I dati personali non restano su R2.
 
 import type { Env, SiteMeta } from "./index";
+import { deleteAllResponses, purgeRate } from "./rsvp";
 
 export async function purgeExpired(env: Env, now = Date.now()): Promise<number> {
   let purged = 0;
@@ -11,7 +12,13 @@ export async function purgeExpired(env: Env, now = Date.now()): Promise<number> 
     for (const prefix of list.delimitedPrefixes) {
       const obj = await env.SITES.get(`${prefix}meta.json`);
       if (!obj) continue;
-      const meta = (await obj.json()) as SiteMeta;
+      let meta = (await obj.json()) as SiteMeta;
+      // Risposte degli ospiti: si cancellano 90 giorni dopo l'ultimo giorno di festa.
+      if (meta.rsvp && !meta.rsvpPurged && Date.parse(meta.rsvp.deleteAfter) <= now) {
+        await deleteAllResponses(env, meta.id);
+        meta = { ...meta, rsvpPurged: true };
+        await env.SITES.put(`${prefix}meta.json`, JSON.stringify(meta), { httpMetadata: { contentType: "application/json" } });
+      }
       if (meta.purged || Date.parse(meta.expiresAt) > now) continue;
       const keys: string[] = [`${prefix}index.html`, ...["it", "en", "es", "fr", "de", "pt", "nl", "ar"].map((l) => `${prefix}index.${l}.html`)];
       let c: string | undefined;
@@ -26,5 +33,6 @@ export async function purgeExpired(env: Env, now = Date.now()): Promise<number> 
     }
     cursor = list.truncated ? list.cursor : undefined;
   } while (cursor);
+  await purgeRate(env);
   return purged;
 }

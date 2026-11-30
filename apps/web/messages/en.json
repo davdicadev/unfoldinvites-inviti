@@ -75,7 +75,8 @@
     "publish": "Publish",
     "republish": "Republish",
     "online": "Online",
-    "offline": "Offline version"
+    "offline": "Offline version",
+    "responses": "Replies"
   },
   "admin": {
     "eyebrow": "Back office",
@@ -429,5 +430,50 @@
       "save_the_date_popup": "3D Pop-Up Save the Date",
       "proposal": "Proposal (after the MVP)"
     }
+  },
+  "responses": {
+    "title": "Replies",
+    "eyebrow": "RSVP",
+    "subtitle": "{count, plural, =0 {No replies yet} one {# reply} other {# replies}}",
+    "notPublished": "Replies arrive after the invitation is published.",
+    "essential": "RSVP is included in the Complete version.",
+    "coming": "{count, plural, one {# person} other {# people}}",
+    "guests": "{count, plural, one {# yes} other {# yes}}",
+    "notComing": "Not coming",
+    "allergies": "With allergies",
+    "late": "Late",
+    "search": "Search a guest",
+    "filters": {
+      "all": "All",
+      "allergies": "Allergies",
+      "no": "Not coming",
+      "late": "Late"
+    },
+    "companions": "{count, plural, =0 {alone} one {+# guest} other {+# guests}}",
+    "lateTag": "arrived late",
+    "received": "Received on {date}",
+    "export": "Download for Excel",
+    "delete": "Delete",
+    "confirmDelete": "Delete {name}'s reply?",
+    "confirm": "Yes, delete",
+    "cancel": "Cancel",
+    "deleted": "Reply deleted.",
+    "privacy": "Allergies and intolerances are health data: only you can see them. All replies are deleted automatically 90 days after the celebration: download them first if you need them.",
+    "empty": "When guests reply, their answers appear here.",
+    "none": "No replies with this filter.",
+    "yes": "Yes",
+    "no": "No",
+    "day": "{day}",
+    "unavailable": "Replies can't be reached right now. Please try again shortly.",
+    "csv": {
+      "name": "Name",
+      "companions": "Guests",
+      "allergies": "Allergies",
+      "notes": "Notes",
+      "lang": "Language",
+      "late": "Late",
+      "received": "Received"
+    },
+    "daysLabel": "Days"
   }
 }

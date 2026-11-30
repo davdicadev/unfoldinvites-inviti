@@ -75,5 +75,15 @@
   "preview.watermark": "Preview",
   "day.label": "Day {n} of {total}",
   "farewell.thanks": "Thank you for celebrating with us",
-  "farewell.title": "{p1} & {p2}"
+  "farewell.title": "{p1} & {p2}",
+  "rsvp.attendingDay": "{day}",
+  "rsvp.daysLegend": "Which days will you attend?",
+  "rsvp.errorAttendingDays": "Please answer for each day",
+  "rsvp.allergiesConsent": "I agree to share this information with the couple to prepare the menu. It will be deleted 90 days after the celebration.",
+  "rsvp.errorConsent": "To mention allergies or intolerances we need your consent",
+  "rsvp.errorRate": "You have sent too many replies. Please try again in an hour.",
+  "rsvp.errorPin": "Your session has expired: reload the invitation and enter the PIN again.",
+  "rsvp.summaryDays": "Attending",
+  "rsvp.none": "no days",
+  "rsvp.saved": "Your reply is saved on this phone: you can change it whenever you like."
 }

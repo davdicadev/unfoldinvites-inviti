@@ -4,6 +4,7 @@ import path from "node:path";
 import { strToU8, zipSync, type Zippable } from "fflate";
 import { renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
 import { createClient } from "@/lib/supabase/server";
+import { assetDir } from "@/lib/templates/assets";
 
 async function addDir(zip: Zippable, dir: string, prefix: string): Promise<void> {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -30,8 +31,8 @@ export async function buildOfflineZip(opts: { template: TemplateDefinition; cont
   const { template } = opts;
   const content = structuredClone(opts.content);
   const zip: Zippable = {};
-  const tplDir = path.join(process.cwd(), "public", "t", template.id, `v${template.version}`);
-  const base = `t/${template.id}/v${template.version}/`;
+  const tplDir = path.join(process.cwd(), "public", "t", template.id, assetDir(template));
+  const base = `t/${template.id}/${assetDir(template)}/`;
   for (const dir of ["styles", "assets", "offline"]) await addDir(zip, path.join(tplDir, dir), `${base}${dir}/`);
 
   const supabase = await createClient();
@@ -59,6 +60,9 @@ export async function buildOfflineZip(opts: { template: TemplateDefinition; cont
       content.music = null;
     }
   }
+
+  // La versione offline è un ricordo: niente modulo di risposta (non potrebbe inviare nulla).
+  content.sections = content.sections.filter((s) => s.type !== "rsvp");
 
   const [primary, ...others] = content.languages;
   const languageHref = (l: string) => (l === primary ? "index.html" : `index.${l}.html`);

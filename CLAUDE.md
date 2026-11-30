@@ -26,6 +26,7 @@ Documenti di riferimento (sono la fonte di verità: in caso di dubbio prevalgono
 - **Pubblicazione con testi d'esempio:** se restano testi o foto d'esempio, la coppia vede l'elenco delle pagine da sistemare e può "Pubblicare comunque".
 - **Durata:** online fino a 12 mesi dopo l'ultimo giorno di festa. Poi l'invito è sostituito da una **pagina di chiusura** nello stile del template (nomi, data, "Grazie per aver festeggiato con noi") e foto, luoghi e IBAN vengono cancellati. La versione offline (ZIP che si apre nel browser) è sempre scaricabile. Un mese prima della scadenza parte un'email di promemoria.
 - **Più giorni e più lingue:** un invito può durare da 1 a 3 giorni (uno è il grande giorno). Con Complete fino a 3 lingue: gli ospiti scelgono la lingua dall'invito. Le traduzioni le scrivono gli sposi (proposta automatica con l'AI più avanti).
+- **RSVP (Complete):** con più giorni gli ospiti rispondono giorno per giorno. Le risposte arrivate dopo la scadenza sono accettate e segnate "in ritardo". Le allergie richiedono il consenso esplicito dell'ospite. I dati degli ospiti si cancellano 90 giorni dopo l'ultimo giorno di festa. L'ospite può modificare la propria risposta dallo stesso dispositivo.
 - **Musica:** solo una libreria di brani propri, caricati dall'admin. **Gli utenti non possono caricare audio.**
 - **Assistenza:** assistente AI nel sito, con passaggio all'email per i casi che non risolve.
 

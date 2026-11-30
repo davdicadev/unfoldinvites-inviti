@@ -24,9 +24,10 @@ test("la versione offline si apre da file, senza internet", async ({ page, conte
 
   const files = unzipSync(new Uint8Array(await res.body()));
   const names = Object.keys(files);
-  expect(names).toEqual(expect.arrayContaining(["index.html", "index.en.html", "LEGGIMI.txt", "t/madreperla/v2/offline/bundle.js"]));
+  expect(names).toEqual(expect.arrayContaining(["index.html", "index.en.html", "LEGGIMI.txt"]));
+  expect(names.some((n) => /^t\/madreperla\/v2-[0-9a-f]{10}\/offline\/bundle\.js$/.test(n))).toBe(true);
   // Il brano di prova è un file del template: sta in t/…/assets/audio.
-  expect(names).toContain("t/madreperla/v2/assets/audio/placeholder-piano.mp3");
+  expect(names.some((n) => n.endsWith("/assets/audio/placeholder-piano.mp3"))).toBe(true);
 
   const dir = mkdtempSync(path.join(tmpdir(), "unfold-offline-"));
   for (const [name, data] of Object.entries(files)) {

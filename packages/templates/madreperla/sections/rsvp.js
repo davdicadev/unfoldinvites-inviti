@@ -1,15 +1,41 @@
-// RSVP simulato: modulo, validazione, conferma. Nessun dato salvato su server.
+// RSVP: modulo, validazione, conferma.
+// Con un giorno solo: "Parteciperai? Sì / No". Con più giorni: Sì / No per ogni giorno.
+// Pubblicato, invia al Worker (content.rsvp.endpoint); in anteprima simula l'invio.
+// Dopo l'invio la risposta resta su questo telefono e si può modificare.
 import { html, toString } from '../lib/html.js';
 import { icon, seal } from '../lib/ornaments.js';
-import { submitRsvp, validateRsvp } from '../lib/rsvp-client.js';
+import { loadSaved, RsvpError, saveLocal, submitRsvp, validateRsvp } from '../lib/rsvp-client.js';
 
 export const meta = { tone: 'light' };
 
 const alert = () => icon('alert', 16, { strokeWidth: 1.6 });
 
+/** I giorni a cui si risponde: tutti quelli dell'invito (almeno uno). */
+function rsvpDays(ctx) {
+  const days = Array.isArray(ctx.content.days) && ctx.content.days.length ? ctx.content.days : [{ id: 'd1' }];
+  const short = (date) => new Intl.DateTimeFormat(ctx.locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
+  return days.map((d) => ({
+    id: d.id,
+    label: [d.date ? ctx.fmt.dayMonth(`${d.date}T12:00:00`) : null, d.title || null].filter(Boolean).join(' · '),
+    short: d.date ? short(d.date) : '',
+  }));
+}
+
+function yesNo(ctx, name, legendHtml, describedBy) {
+  return html`<fieldset class="field" data-field="${name}" aria-describedby="${describedBy}">
+    ${legendHtml}
+    <div class="opts">
+      <label class="opt"><input type="radio" name="${name}" value="yes"><span class="opt__face">${icon('check', 16, { strokeWidth: 1.8, cls: 'opt__check' })}${ctx.t('rsvp.yes')}</span></label>
+      <label class="opt"><input type="radio" name="${name}" value="no"><span class="opt__face">${icon('check', 16, { strokeWidth: 1.8, cls: 'opt__check' })}${ctx.t('rsvp.no')}</span></label>
+    </div>
+  </fieldset>`;
+}
+
 export function render(s, ctx) {
   const r = ctx.content.rsvp || {};
   const max = r.maxCompanions ?? 4;
+  const days = rsvpDays(ctx);
+  const multi = days.length > 1;
   return html`
     <div class="rsvp" data-view="form">
       <header class="sec-head">
@@ -27,14 +53,12 @@ export function render(s, ctx) {
           <p class="field__err" id="rsvp-name-err" hidden>${alert()}<span>${ctx.t('rsvp.errorName')}</span></p>
         </div>
 
-        <fieldset class="field" data-field="attending" aria-describedby="rsvp-att-err">
-          <legend class="field__label">${ctx.t('rsvp.attending')}</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="attending" value="yes"><span class="opt__face">${icon('check', 16, { strokeWidth: 1.8, cls: 'opt__check' })}${ctx.t('rsvp.yes')}</span></label>
-            <label class="opt"><input type="radio" name="attending" value="no"><span class="opt__face">${icon('check', 16, { strokeWidth: 1.8, cls: 'opt__check' })}${ctx.t('rsvp.no')}</span></label>
-          </div>
-          <p class="field__err" id="rsvp-att-err" hidden>${alert()}<span>${ctx.t('rsvp.errorAttending')}</span></p>
-        </fieldset>
+        <div class="rsvp__days" data-field="attending">
+          ${multi ? html`<p class="field__label rsvp__days-legend">${ctx.t('rsvp.daysLegend')}</p>` : ''}
+          ${days.map((d) => yesNo(ctx, `day-${d.id}`,
+            html`<legend class="field__label${multi ? ' rsvp__day-label' : ''}">${multi ? d.label : ctx.t('rsvp.attending')}</legend>`, 'rsvp-att-err'))}
+          <p class="field__err" id="rsvp-att-err" hidden>${alert()}<span>${ctx.t(multi ? 'rsvp.errorAttendingDays' : 'rsvp.errorAttending')}</span></p>
+        </div>
 
         <div class="field rsvp__if-yes" data-field="companions">
           <span class="field__label" id="rsvp-comp-label">${ctx.t('rsvp.companions')}</span>
@@ -48,6 +72,11 @@ export function render(s, ctx) {
         <div class="field rsvp__if-yes" data-field="allergies">
           <label class="field__label" for="rsvp-allergies">${ctx.t('rsvp.allergies')}</label>
           <input class="field__input" id="rsvp-allergies" name="allergies" type="text" maxlength="200" placeholder="${ctx.t('rsvp.allergiesPlaceholder')}">
+          <label class="rsvp__consent" hidden>
+            <input type="checkbox" name="allergiesConsent" aria-describedby="rsvp-consent-err">
+            <span>${ctx.t('rsvp.allergiesConsent')}</span>
+          </label>
+          <p class="field__err" id="rsvp-consent-err" hidden>${alert()}<span>${ctx.t('rsvp.errorConsent')}</span></p>
         </div>
 
         <div class="field" data-field="notes">
@@ -69,6 +98,7 @@ export function render(s, ctx) {
         <h2 class="title-script rsvp__thanks"></h2>
         <p class="rsvp__thanks-text"></p>
         <dl class="rsvp__recap" role="status"></dl>
+        <p class="rsvp__saved">${ctx.t('rsvp.saved')}</p>
         <button type="button" class="rsvp__edit">${ctx.t('rsvp.edit')}</button>
       </div>
     </div>`;
@@ -78,14 +108,20 @@ function firstName(full) {
   return full.trim().split(/\s+/)[0] || full.trim();
 }
 
+const ERROR_TEXT = { rate: 'rsvp.errorRate', pin: 'rsvp.errorPin', name: 'rsvp.errorName', days: 'rsvp.errorAttendingDays', consent: 'rsvp.errorConsent' };
+
 export function enhance(el, s, ctx) {
   const root = el.querySelector('.rsvp');
   const form = root.querySelector('.rsvp__form');
   const summary = root.querySelector('.rsvp__summary');
   const done = root.querySelector('.rsvp__done');
   const out = form.querySelector('.stepper__val');
+  const consent = form.querySelector('.rsvp__consent');
   const max = ctx.content.rsvp?.maxCompanions ?? 4;
-  const state = { companions: 0 };
+  const endpoint = ctx.content.rsvp?.endpoint ?? null;
+  const days = rsvpDays(ctx);
+  const dayIds = days.map((d) => d.id);
+  const state = { companions: 0, edit: null };
 
   const setCompanions = (n) => {
     state.companions = Math.max(0, Math.min(max, n));
@@ -99,63 +135,99 @@ export function enhance(el, s, ctx) {
     b.addEventListener('click', () => setCompanions(state.companions + Number(b.dataset.step)))
   );
 
-  const syncAttending = () => {
-    const v = form.elements.attending.value;
-    root.dataset.attending = v || '';
-    form.querySelectorAll('.rsvp__if-yes').forEach((f) => { f.hidden = v === 'no'; });
+  const dayValue = (id) => {
+    const v = form.elements[`day-${id}`].value;
+    return v === 'yes' ? true : v === 'no' ? false : null;
   };
+  const anyYes = () => dayIds.some((id) => dayValue(id) === true);
+  const allNo = () => dayIds.every((id) => dayValue(id) === false);
+
+  const syncAttending = () => {
+    root.dataset.attending = anyYes() ? 'yes' : allNo() ? 'no' : '';
+    form.querySelectorAll('.rsvp__if-yes').forEach((f) => { f.hidden = allNo(); });
+  };
+  const syncConsent = () => { consent.hidden = !form.elements.allergies.value.trim(); };
   form.addEventListener('change', (e) => {
-    if (e.target.name === 'attending') {
+    if (e.target.name?.startsWith('day-')) {
       syncAttending();
-      setFieldError('attending', null);
+      if (dayIds.every((id) => dayValue(id) !== null)) setFieldError('attending', null);
     }
+    if (e.target.name === 'allergiesConsent' && e.target.checked) setFieldError('allergies', null);
   });
+  form.elements.allergies.addEventListener('input', syncConsent);
   form.elements.name.addEventListener('input', () => {
     if (form.elements.name.value.trim().length >= 2) setFieldError('name', null);
   });
 
   function setFieldError(field, key) {
     const wrap = form.querySelector(`[data-field="${field}"]`);
-    const err = wrap.querySelector('.field__err');
+    const err = wrap.querySelector(':scope > .field__err');
     wrap.classList.toggle('has-error', !!key);
-    err.hidden = !key;
+    if (err) err.hidden = !key;
     if (field === 'name') form.elements.name.setAttribute('aria-invalid', key ? 'true' : 'false');
     if (!form.querySelector('.has-error')) summary.hidden = true;
   }
 
-  const read = () => ({
-    name: form.elements.name.value.trim(),
-    attending: form.elements.attending.value === 'yes' ? true : form.elements.attending.value === 'no' ? false : null,
-    companions: form.elements.attending.value === 'no' ? 0 : state.companions,
-    allergies: form.elements.attending.value === 'no' ? '' : form.elements.allergies.value.trim(),
-    notes: form.elements.notes.value.trim(),
-  });
+  const read = () => {
+    const attending = anyYes();
+    const allergies = attending ? form.elements.allergies.value.trim() : '';
+    return {
+      name: form.elements.name.value.trim(),
+      days: Object.fromEntries(dayIds.map((id) => [id, dayValue(id)])),
+      companions: attending ? state.companions : 0,
+      allergies,
+      allergiesConsent: !!allergies && form.elements.allergiesConsent.checked,
+      notes: form.elements.notes.value.trim(),
+      lang: ctx.locale,
+    };
+  };
+
+  /** Rimette nel modulo una risposta già data (per modificarla). */
+  const fill = (data) => {
+    form.elements.name.value = data.name ?? '';
+    for (const id of dayIds) {
+      const v = data.days?.[id];
+      for (const input of form.querySelectorAll(`input[name="day-${id}"]`)) input.checked = (v === true && input.value === 'yes') || (v === false && input.value === 'no');
+    }
+    setCompanions(data.companions ?? 0);
+    form.elements.allergies.value = data.allergies ?? '';
+    form.elements.allergiesConsent.checked = !!data.allergiesConsent;
+    form.elements.notes.value = data.notes ?? '';
+    syncAttending();
+    syncConsent();
+  };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = read();
-    const errors = validateRsvp(data);
+    const errors = validateRsvp(data, dayIds);
     setFieldError('name', errors.name);
     setFieldError('attending', errors.attending);
+    setFieldError('allergies', errors.consent);
     const count = Object.keys(errors).length;
     if (count) {
       summary.querySelector('span').textContent = ctx.t('rsvp.errorSummary', { count });
       summary.hidden = false;
-      const first = errors.name ? form.elements.name : form.querySelector('input[name="attending"]');
+      const first = errors.name ? form.elements.name : errors.attending ? form.querySelector('input[name^="day-"]') : form.elements.allergiesConsent;
       first.focus();
       return;
     }
     summary.hidden = true;
-    form.querySelector('.rsvp__neterr').hidden = true;
+    const netErr = form.querySelector('.rsvp__neterr');
+    netErr.hidden = true;
     root.classList.add('is-sending');
     const submit = form.querySelector('.rsvp__submit');
     submit.disabled = true;
     submit.setAttribute('aria-label', ctx.t('rsvp.sending'));
     try {
-      await submitRsvp(data, { endpoint: ctx.content.rsvp?.endpoint });
-      showDone(data);
-    } catch {
-      form.querySelector('.rsvp__neterr').hidden = false;
+      const res = await submitRsvp(data, { endpoint, edit: state.edit });
+      if (res.id && res.token) state.edit = { id: res.id, token: res.token };
+      saveLocal(endpoint, { edit: state.edit, data });
+      showDone(data, true);
+    } catch (err) {
+      const code = err instanceof RsvpError ? err.code : 'network';
+      netErr.querySelector('span').textContent = ctx.t(ERROR_TEXT[code] ?? 'rsvp.errorNetwork');
+      netErr.hidden = false;
     } finally {
       root.classList.remove('is-sending');
       submit.disabled = false;
@@ -163,24 +235,31 @@ export function enhance(el, s, ctx) {
     }
   });
 
-  function showDone(data) {
+  function showDone(data, animated) {
+    const attending = Object.values(data.days).some(Boolean);
     const name = firstName(data.name);
-    done.querySelector('.rsvp__thanks').textContent = ctx.t(data.attending ? 'rsvp.thanksYes' : 'rsvp.thanksNo', { name });
-    done.querySelector('.rsvp__thanks-text').textContent = ctx.t(data.attending ? 'rsvp.thanksYesText' : 'rsvp.thanksNoText');
-    const rows = [[ctx.t('rsvp.summaryAttending'), ctx.t(data.attending ? 'rsvp.yes' : 'rsvp.no')]];
-    if (data.attending) rows.push([ctx.t('rsvp.summaryCompanions'), String(data.companions)]);
+    done.querySelector('.rsvp__thanks').textContent = ctx.t(attending ? 'rsvp.thanksYes' : 'rsvp.thanksNo', { name });
+    done.querySelector('.rsvp__thanks-text').textContent = ctx.t(attending ? 'rsvp.thanksYesText' : 'rsvp.thanksNoText');
+    const yesDays = days.filter((d) => data.days[d.id]).map((d) => d.short || d.label);
+    const rows = days.length > 1
+      ? [[ctx.t('rsvp.summaryDays'), yesDays.length ? yesDays.join(', ') : ctx.t('rsvp.none')]]
+      : [[ctx.t('rsvp.summaryAttending'), ctx.t(attending ? 'rsvp.yes' : 'rsvp.no')]];
+    if (attending) rows.push([ctx.t('rsvp.summaryCompanions'), String(data.companions)]);
     done.querySelector('.rsvp__recap').innerHTML = rows
       .map(([k, v]) => toString(html`<div class="rsvp__recap-row"><dt>${k}</dt><dd>${v}</dd></div>`))
       .join('');
+    done.querySelector('.rsvp__saved').hidden = !endpoint;
     const show = () => {
       root.dataset.view = 'done';
       root.querySelector('.sec-head').hidden = true;
       form.hidden = true;
       done.hidden = false;
-      done.focus({ preventScroll: true });
-      done.scrollIntoView({ block: 'center', behavior: ctx.reducedMotion ? 'auto' : 'smooth' });
+      if (animated) {
+        done.focus({ preventScroll: true });
+        done.scrollIntoView({ block: 'center', behavior: ctx.reducedMotion ? 'auto' : 'smooth' });
+      }
     };
-    if (ctx.effects?.rsvpConfirm) ctx.effects.rsvpConfirm(root, { form, done }, show, data);
+    if (animated && ctx.effects?.rsvpConfirm) ctx.effects.rsvpConfirm(root, { form, done }, show, data);
     else show();
   }
 
@@ -188,7 +267,17 @@ export function enhance(el, s, ctx) {
     root.dataset.view = 'form';
     done.hidden = true;
     form.hidden = false;
+    form.style.opacity = '';
+    form.style.transform = '';
     root.querySelector('.sec-head').hidden = false;
     form.elements.name.focus();
   });
+
+  // Risposta già data da questo telefono: si mostra il riepilogo, con "Modifica".
+  const saved = loadSaved(endpoint);
+  if (saved?.data && saved.data.days && dayIds.every((id) => typeof saved.data.days[id] === 'boolean')) {
+    state.edit = saved.edit ?? null;
+    fill(saved.data);
+    showDone(saved.data, false);
+  }
 }

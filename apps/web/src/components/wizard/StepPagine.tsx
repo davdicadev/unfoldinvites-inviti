@@ -105,6 +105,11 @@ export function StepPagine({ sectionDefaults }: { sectionDefaults: Record<string
                 </select>
               </label>
             ) : null}
+            {s.type === "rsvp" && schema.properties.rsvp ? (
+              // Impostazioni delle risposte: valgono per tutto l'invito.
+              <ObjectFields node={schema.properties.rsvp} value={content.rsvp as Record<string, unknown>} path="/rsvp"
+                onChange={(v) => update((c) => ({ ...c, rsvp: { ...v, endpoint: null } }))} />
+            ) : null}
             <ObjectFields node={schema.$defs[s.type]} value={s} path={`/sections/${i}`}
               onChange={(v) => setSections((all) => all.map((x, j) => (j === i ? ({ ...x, ...v, type: x.type, enabled: x.enabled, day: x.day } as Section) : x)))} />
             {meta?.repeatable ? (

@@ -13,6 +13,13 @@ ORIGIN = "http://localhost:3000"
 binding = "SITES"
 bucket_name = "unfold-sites-local"
 
+# Risposte degli ospiti (RSVP).
+[[d1_databases]]
+binding = "RSVP"
+database_name = "unfold-rsvp-local"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
 # Pulizia degli inviti scaduti: ogni notte alle 3:17.
 [triggers]
 crons = ["17 3 * * *"]
@@ -24,8 +31,11 @@ crons = ["17 3 * * *"]
 name = "unfold-invites-staging"
 vars = { ORIGIN = "https://staging.unfoldinvites.com" }
 r2_buckets = [{ binding = "SITES", bucket_name = "unfold-sites-staging" }]
+# database_id: da creare con `wrangler d1 create unfold-rsvp-staging`
+d1_databases = [{ binding = "RSVP", database_name = "unfold-rsvp-staging", database_id = "DA-CREARE", migrations_dir = "migrations" }]
 
 [env.production]
 name = "unfold-invites"
 vars = { ORIGIN = "https://app.unfoldinvites.com" }
 r2_buckets = [{ binding = "SITES", bucket_name = "unfold-sites" }]
+d1_databases = [{ binding = "RSVP", database_name = "unfold-rsvp", database_id = "DA-CREARE", migrations_dir = "migrations" }]

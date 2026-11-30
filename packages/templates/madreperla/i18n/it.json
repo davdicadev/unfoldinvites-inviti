@@ -75,5 +75,15 @@
   "preview.watermark": "Anteprima",
   "day.label": "Giorno {n} di {total}",
   "farewell.thanks": "Grazie per aver festeggiato con noi",
-  "farewell.title": "{p1} & {p2}"
+  "farewell.title": "{p1} & {p2}",
+  "rsvp.attendingDay": "{day}",
+  "rsvp.daysLegend": "A quali giorni ci sarai?",
+  "rsvp.errorAttendingDays": "Rispondi per ogni giorno",
+  "rsvp.allergiesConsent": "Acconsento a condividere questa informazione con gli sposi per preparare il menu. Sarà cancellata 90 giorni dopo la festa.",
+  "rsvp.errorConsent": "Per indicare allergie o intolleranze serve il tuo consenso",
+  "rsvp.errorRate": "Hai inviato troppe risposte. Riprova tra un'ora.",
+  "rsvp.errorPin": "La sessione è scaduta: ricarica l'invito e reinserisci il PIN.",
+  "rsvp.summaryDays": "Ci sarai",
+  "rsvp.none": "nessun giorno",
+  "rsvp.saved": "La tua risposta è salvata su questo telefono: puoi modificarla quando vuoi."
 }

@@ -5,9 +5,9 @@
   "type": "module",
   "description": "Worker Cloudflare che serve gli inviti pubblicati da R2 (unfoldinvites.com/<link>).",
   "scripts": {
-    "dev": "wrangler dev --local --port 8787 --persist-to ../../.wrangler-state",
+    "dev": "CI=true wrangler d1 migrations apply RSVP --local --persist-to ../../.wrangler-state && wrangler dev --local --port 8787 --persist-to ../../.wrangler-state",
     "deploy": "wrangler deploy",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test",
     "test": "vitest run"
   },
   "devDependencies": {

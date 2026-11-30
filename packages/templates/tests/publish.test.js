@@ -60,3 +60,20 @@ describe('selettore della lingua', () => {
     expect(renderDocument({ template: madreperla, content: c1, assetBase: '/t/', languageHref: () => '?' })).not.toContain('class="unfold-lang"');
   });
 });
+
+describe('modulo di risposta (RSVP)', () => {
+  const page = (c) => renderDocument({ template: madreperla, content: c, assetBase: '/t/' });
+  it('con un giorno: una sola domanda Sì / No', () => {
+    const html = page(createDraft(madreperla, base));
+    expect((html.match(/name="day-d1"/g) || []).length).toBe(2);
+    expect(html).not.toContain('class="field__label rsvp__days-legend"');
+  });
+  it('con tre giorni: Sì / No per ogni giorno, con data e nome del giorno', () => {
+    const c = createDraft(madreperla, { ...base, dayCount: 3, labels: { before: 'Welcome party', main: 'Il grande giorno', after: 'Brunch' } });
+    const html = page(c);
+    expect(html).toContain('class="field__label rsvp__days-legend"');
+    for (const d of ['d1', 'd2', 'd3']) expect(html).toContain(`name="day-${d}"`);
+    expect(html).toContain('Venerdì 17 settembre · Welcome party');
+    expect(html).toContain('Acconsento a condividere');
+  });
+});

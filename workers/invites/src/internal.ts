@@ -6,8 +6,9 @@
 //   POST   /_internal/unpublish         toglie un invito e i suoi link
 
 import type { Env, SiteMeta, SlugRecord } from "./index";
+import { deleteAllResponses, deleteResponse, listResponses, type RsvpConfig } from "./rsvp";
 
-const KEY = /^(templates\/[a-z0-9-]+\/v\d{1,4}\/[A-Za-z0-9._/-]+|music\/[a-z0-9][a-z0-9._-]{0,80}\.mp3|sites\/[0-9a-f-]{36}\/(index\.html|index\.(?:it|en|es|fr|de|pt|nl|ar)\.html|closing\.html|media\/[0-9a-f-]{36}\.webp))$/;
+const KEY = /^(templates\/[a-z0-9-]+\/v\d{1,4}-[0-9a-f]{10}\/[A-Za-z0-9._/-]+|music\/[a-z0-9][a-z0-9._-]{0,80}\.mp3|sites\/[0-9a-f-]{36}\/(index\.html|index\.(?:it|en|es|fr|de|pt|nl|ar)\.html|closing\.html|media\/[0-9a-f-]{36}\.webp))$/;
 const SITE_PREFIX = /^sites\/[0-9a-f-]{36}\/(media\/)?$/;
 const SLUG = /^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -37,6 +38,7 @@ type ActivateBody = {
   lang: string;
   version: number;
   pin: { hash: string; salt: string } | null;
+  rsvp: RsvpConfig | null;
 };
 
 export async function handleInternal(request: Request, env: Env, url: URL): Promise<Response> {
@@ -84,7 +86,8 @@ export async function handleInternal(request: Request, env: Env, url: URL): Prom
       const rec = cur ? ((await cur.json()) as SlugRecord) : null;
       if (rec?.kind === "site" && rec.id !== body.id) return json({ error: `link già usato: ${s}` }, 409);
     }
-    const meta: SiteMeta = { id: body.id, slug: body.slug, expiresAt: body.expiresAt, lang: body.lang, pin: body.pin, version: body.version };
+    const rsvp = body.rsvp && validRsvpConfig(body.rsvp) ? body.rsvp : null;
+    const meta: SiteMeta = { id: body.id, slug: body.slug, expiresAt: body.expiresAt, lang: body.lang, pin: body.pin, version: body.version, rsvp };
     await env.SITES.put(`sites/${body.id}/meta.json`, JSON.stringify(meta), { httpMetadata: { contentType: "application/json" } });
     await env.SITES.put(`slugs/${body.slug}.json`, JSON.stringify({ kind: "site", id: body.id } satisfies SlugRecord), { httpMetadata: { contentType: "application/json" } });
     for (const old of body.oldSlugs) {
@@ -94,10 +97,22 @@ export async function handleInternal(request: Request, env: Env, url: URL): Prom
     return json({ ok: true });
   }
 
+  // Risposte degli ospiti per l'area clienti.
+  if (route === "/rsvp") {
+    const invitation = url.searchParams.get("invitation") ?? "";
+    if (!UUID.test(invitation)) return json({ error: "invito non valido" }, 400);
+    if (request.method === "GET") return json({ responses: await listResponses(env, invitation) });
+    if (request.method === "DELETE") {
+      const id = url.searchParams.get("id") ?? "";
+      return json({ ok: await deleteResponse(env, invitation, id) });
+    }
+  }
+
   if (route === "/unpublish" && request.method === "POST") {
     const body = (await request.json().catch(() => null)) as { id: string; slugs: string[] } | null;
     if (!body || !UUID.test(body.id) || !Array.isArray(body.slugs) || !body.slugs.every((s) => SLUG.test(s))) return json({ error: "dati non validi" }, 400);
     await env.SITES.delete(body.slugs.map((s) => `slugs/${s}.json`));
+    await deleteAllResponses(env, body.id);
     let cursor: string | undefined;
     do {
       const list = await env.SITES.list({ prefix: `sites/${body.id}/`, cursor });
@@ -108,4 +123,13 @@ export async function handleInternal(request: Request, env: Env, url: URL): Prom
   }
 
   return json({ error: "non trovato" }, 404);
+}
+
+function validRsvpConfig(c: RsvpConfig): boolean {
+  return typeof c.enabled === "boolean"
+    && (c.deadline === null || /^\d{4}-\d{2}-\d{2}$/.test(c.deadline))
+    && Array.isArray(c.days) && c.days.length >= 1 && c.days.length <= 3
+    && c.days.every((d) => /^d[1-3]$/.test(d.id) && /^\d{4}-\d{2}-\d{2}$/.test(d.date))
+    && Number.isInteger(c.maxCompanions) && c.maxCompanions >= 0 && c.maxCompanions <= 10
+    && !Number.isNaN(Date.parse(c.deleteAfter));
 }

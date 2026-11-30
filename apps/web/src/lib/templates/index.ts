@@ -2,12 +2,13 @@ import "server-only";
 import { getTemplate, renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
 import { publicEnv } from "@/lib/env";
 import { buildFrameCsp } from "@/lib/security/csp";
+import { assetDir } from "./assets";
 
 /** Da qui il browser carica le foto private degli sposi (solo il proprietario le vede). */
 export const MEDIA_BASE = "/frame/media/";
 
 export function assetBase(t: TemplateDefinition): string {
-  return `/t/${t.id}/v${t.version}/`;
+  return `/t/${t.id}/${assetDir(t)}/`;
 }
 
 /** Pagina dell'invito in anteprima: filigrana sempre presente. */

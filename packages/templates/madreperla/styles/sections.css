@@ -958,3 +958,14 @@ fieldset.field > legend { margin-block-end: 7px; }
 .farewell__names { margin: 0; font-family: var(--font-script); font-weight: 400; font-size: 58px; line-height: 1.05; color: var(--color-slate); }
 .farewell__date { margin: 0; font-family: var(--font-display); font-size: 20px; letter-spacing: 0.12em; color: var(--color-ink); }
 .farewell__thanks { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 21px; color: var(--color-ink-soft); }
+
+/* ===== RSVP: più giorni e consenso per le allergie ===== */
+.rsvp__days { display: flex; flex-direction: column; gap: 18px; }
+.rsvp__days-legend { margin: 0; }
+.rsvp__day-label { font-family: var(--font-display); font-size: 19px; letter-spacing: 0; text-transform: none; color: var(--color-ink); }
+.rsvp__days.has-error .opt__face { border-color: var(--color-error, #A2453C); }
+.rsvp__consent { display: flex; align-items: flex-start; gap: 10px; margin-block-start: 10px; text-align: start; font-family: var(--font-body); font-size: 15px; line-height: 1.45; color: var(--color-ink-soft); cursor: pointer; }
+.rsvp__consent input { flex: none; width: 20px; height: 20px; margin-block-start: 2px; accent-color: var(--color-slate); }
+.rsvp__saved { margin-block-start: 14px; font-family: var(--font-body); font-style: italic; font-size: 15px; color: var(--color-ink-soft); }
+.rsvp__consent[hidden] { display: none; }
+.rsvp__days > fieldset + fieldset { margin-block-start: 6px; }
