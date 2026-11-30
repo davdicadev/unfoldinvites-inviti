@@ -105,7 +105,8 @@
     },
     "nav": {
       "overview": "Overview",
-      "codes": "Gift codes"
+      "codes": "Gift codes",
+      "prices": "Prices and discounts"
     }
   },
   "catalog": {
@@ -391,6 +392,42 @@
       "save_the_date": "Save the Date",
       "save_the_date_popup": "3D Pop-Up Save the Date",
       "proposal": "Proposal"
+    }
+  },
+  "prices": {
+    "from": "from",
+    "was": "was",
+    "now": "now",
+    "until": "until {date}"
+  },
+  "priceAdmin": {
+    "title": "Prices and discounts",
+    "eyebrow": "Catalogue",
+    "intro": "Prices in euro, VAT included. The discount is active when there is a sale price and today falls within its dates (if set).",
+    "list": "List price",
+    "sale": "Sale price",
+    "saleHint": "Leave empty for no discount.",
+    "label": "Discount label",
+    "labelPlaceholder": "Spring offer",
+    "starts": "Discount start",
+    "ends": "Discount end",
+    "save": "Save",
+    "saved": "Saved",
+    "preview": "On the site:",
+    "active": "Discount active",
+    "scheduled": "Discount scheduled",
+    "expired": "Discount expired",
+    "noSale": "Full price",
+    "errors": {
+      "invalid": "Check the values: the sale price must be lower than the list price and the end after the start.",
+      "generic": "Could not save."
+    },
+    "products": {
+      "invitation:essential": "Invitation · Essential",
+      "invitation:complete": "Invitation · Complete",
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "3D Pop-Up Save the Date",
+      "proposal": "Proposal (after the MVP)"
     }
   }
 }

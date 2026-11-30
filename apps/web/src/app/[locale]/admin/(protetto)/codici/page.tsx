@@ -34,6 +34,7 @@ export default async function GiftCodesPage({ params }: PageProps<"/[locale]/adm
         <nav className="row" aria-label={ta("eyebrow")}>
           <Link href="/admin" className="link-serif">{ta("nav.overview")}</Link>
           <span aria-current="page" className="tag">{ta("nav.codes")}</span>
+          {user.role === "admin" ? <Link href="/admin/prezzi" className="link-serif">{ta("nav.prices")}</Link> : null}
         </nav>
         <p className="caps">{t("eyebrow")}</p>
         <h1 className="title">{t("title")}</h1>

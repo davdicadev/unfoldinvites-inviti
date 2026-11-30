@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { sectionCatalog } from "@unfold/templates";
 import { PublishForm } from "./PublishForm";
 import { SiteHeader } from "@/components/SiteHeader";
-import { formatEur, PRICES_EUR } from "@/lib/pricing";
+import { PriceTag } from "@/components/PriceTag";
+import { getPrices } from "@/lib/prices";
+import { priceKey } from "@/lib/pricing";
 import { checkReadiness } from "@/lib/publish/actions";
 import { createClient } from "@/lib/supabase/server";
 import { loadInvitation } from "@/lib/wizard/server";
@@ -23,7 +25,7 @@ export default async function PublishPage({ params }: PageProps<"/[locale]/area/
   const t = await getTranslations("publish");
   const labels = Object.fromEntries(sectionCatalog(inv.template.schema).map((s) => [s.type, s.label]));
   const tier = inv.content.tier ?? "complete";
-  const price = formatEur(PRICES_EUR.invitation[tier], await getLocale());
+  const price = (await getPrices())[priceKey(inv.template.product, tier)];
   const republish = inv.status === "published";
 
   return (
@@ -39,7 +41,7 @@ export default async function PublishPage({ params }: PageProps<"/[locale]/area/
             republish={republish}
             readiness={readiness}
             labels={labels}
-            price={price}
+            price={price ? <PriceTag price={price} /> : null}
             tierName={tier === "essential" ? "Essential" : "Complete"}
             slug={inv.slug}
             publishedSlug={row?.published_slug ?? null}

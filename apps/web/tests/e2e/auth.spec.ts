@@ -93,6 +93,28 @@ test.describe("backoffice", () => {
     expect(codes).toHaveLength(3);
     for (const c of codes) expect(c).toMatch(/^UNF-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
     await expect(page.getByRole("cell", { name: codes[0] })).toBeVisible();
+
+    // Prezzi: Complete in sconto, visibile subito sul sito con il listino barrato.
+    await page.goto("/admin/prezzi");
+    const complete = page.getByRole("form", { name: "Invito · Complete" });
+    await complete.getByLabel("Prezzo scontato").fill("89");
+    await complete.getByLabel("Etichetta dello sconto").fill("Offerta di primavera");
+    await expect(complete.locator(".price-card__preview")).toContainText("Offerta di primavera");
+    await complete.getByRole("button", { name: "Salva" }).click();
+    await expect(complete.getByRole("status")).toHaveText("Salvato");
+    await page.goto("/catalogo/madreperla");
+    const tier = page.getByTestId("tier-complete");
+    await expect(tier.locator("s")).toContainText("119");
+    await expect(tier.locator(".price__now")).toContainText("89");
+    await expect(tier).toContainText("Offerta di primavera");
+    await expect(tier).toContainText("−25%");
+    // Essential resta a prezzo pieno.
+    await expect(page.getByTestId("tier-essential").locator("s")).toHaveCount(0);
+    // Un prezzo scontato più alto del listino non si salva.
+    await page.goto("/admin/prezzi");
+    await page.getByRole("form", { name: "Invito · Essential" }).getByLabel("Prezzo scontato").fill("99");
+    await page.getByRole("form", { name: "Invito · Essential" }).getByRole("button", { name: "Salva" }).click();
+    await expect(page.getByRole("form", { name: "Invito · Essential" }).locator(".error")).toContainText("più basso del listino");
   });
 });
 

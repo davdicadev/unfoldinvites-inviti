@@ -31,7 +31,8 @@ export default async function AdminOverview({ params }: PageProps<"/[locale]/adm
         <p className="caps">{t("eyebrow")}</p>
         <h1 className="title">{t("overview.title")}</h1>
         <p className="small">{t("overview.role", { role: t(`roles.${user.role}`) })}</p>
-        <p><Link href="/admin/codici" className="link-serif">{t("nav.codes")} →</Link></p>
+        <p className="row"><Link href="/admin/codici" className="link-serif">{t("nav.codes")} →</Link>
+          {user.role === "admin" ? <Link href="/admin/prezzi" className="link-serif">{t("nav.prices")} →</Link> : null}</p>
         <div className="admin-grid">
           {kpis.map((k) => (
             <div key={k.label} className="card kpi">

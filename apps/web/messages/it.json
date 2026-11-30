@@ -105,7 +105,8 @@
     },
     "nav": {
       "overview": "Panoramica",
-      "codes": "Codici regalo"
+      "codes": "Codici regalo",
+      "prices": "Prezzi e sconti"
     }
   },
   "catalog": {
@@ -391,6 +392,42 @@
       "save_the_date": "Save the Date",
       "save_the_date_popup": "Save the Date Pop-Up 3D",
       "proposal": "Proposal"
+    }
+  },
+  "prices": {
+    "from": "da",
+    "was": "prima",
+    "now": "ora",
+    "until": "fino al {date}"
+  },
+  "priceAdmin": {
+    "title": "Prezzi e sconti",
+    "eyebrow": "Catalogo",
+    "intro": "Prezzi in euro, IVA inclusa. Lo sconto è attivo se c'è un prezzo scontato e oggi è dentro le date (se indicate).",
+    "list": "Prezzo di listino",
+    "sale": "Prezzo scontato",
+    "saleHint": "Lasciate vuoto per nessuno sconto.",
+    "label": "Etichetta dello sconto",
+    "labelPlaceholder": "Offerta di primavera",
+    "starts": "Inizio sconto",
+    "ends": "Fine sconto",
+    "save": "Salva",
+    "saved": "Salvato",
+    "preview": "Sul sito:",
+    "active": "Sconto attivo",
+    "scheduled": "Sconto programmato",
+    "expired": "Sconto scaduto",
+    "noSale": "Prezzo pieno",
+    "errors": {
+      "invalid": "Controllate i valori: il prezzo scontato deve essere più basso del listino e la fine dopo l'inizio.",
+      "generic": "Non è stato possibile salvare."
+    },
+    "products": {
+      "invitation:essential": "Invito · Essential",
+      "invitation:complete": "Invito · Complete",
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "Save the Date Pop-Up 3D",
+      "proposal": "Proposal (dopo l'MVP)"
     }
   }
 }

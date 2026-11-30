@@ -181,6 +181,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"product_prices": {
+                  Row: {
+                    "currency": string,"id": string,"list_price_cents": number,"product": Database["public"]['Enums']["product_kind"],"sale_ends_at": string | null,"sale_label": string | null,"sale_price_cents": number | null,"sale_starts_at": string | null,"sort_order": number,"tier": Database["public"]['Enums']["invitation_tier"] | null,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "currency"?: string,"id": string,"list_price_cents": number,"product": Database["public"]['Enums']["product_kind"],"sale_ends_at"?: string | null,"sale_label"?: string | null,"sale_price_cents"?: number | null,"sale_starts_at"?: string | null,"sort_order"?: number,"tier"?: Database["public"]['Enums']["invitation_tier"] | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "currency"?: string,"id"?: string,"list_price_cents"?: number,"product"?: Database["public"]['Enums']["product_kind"],"sale_ends_at"?: string | null,"sale_label"?: string | null,"sale_price_cents"?: number | null,"sale_starts_at"?: string | null,"sort_order"?: number,"tier"?: Database["public"]['Enums']["invitation_tier"] | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "product_prices_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"display_name": string | null,"email": string,"id": string,"locale": string,"role": Database["public"]['Enums']["user_role"],"updated_at": string

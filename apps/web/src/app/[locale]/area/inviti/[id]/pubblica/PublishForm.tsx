@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { FormError } from "@/components/FormError";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -11,7 +11,7 @@ type Props = {
   republish: boolean;
   readiness: Readiness;
   labels: Record<string, string>;
-  price: string;
+  price: ReactNode;
   tierName: string;
   slug: string | null;
   publishedSlug: string | null;
@@ -111,7 +111,7 @@ export function PublishForm(p: Props) {
           <div className="publish__or" aria-hidden="true"><span>{t("or")}</span></div>
           <div className="row-between">
             <span><b>{`Invito ${p.tierName}`}</b><br /><span className="small">{t("onePayment")}</span></span>
-            <span className="serif publish__price">{p.price}</span>
+            <span className="publish__price">{p.price}</span>
           </div>
           <button type="button" className="pill pill-outline pill-block" disabled={pending}
             onClick={() => start(async () => { await recordPurchaseClick(p.id, false); router.push(`/area/inviti/${p.id}/acquista`); })}>

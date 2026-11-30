@@ -270,3 +270,31 @@ select.input { appearance: auto; }
 .mono { font-family: ui-monospace, Menlo, monospace; letter-spacing: 0.04em; white-space: nowrap; }
 .table-wrap { overflow-x: auto; }
 .new-codes { margin: 0; padding: 12px 14px; border-radius: var(--radius-s); background: var(--c-sand); font: 14px/1.8 ui-monospace, Menlo, monospace; white-space: pre-wrap; user-select: all; }
+
+/* ---------- Prezzi (con sconto) ---------- */
+.price { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: end; }
+.price__row { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.price__from { font-size: 13px; color: var(--c-ink-2); }
+.price__now { font-family: var(--font-serif); font-weight: 600; color: var(--c-ink); }
+.price--sm .price__now { font-size: 22px; }
+.price--md .price__now { font-size: 28px; }
+.price--lg .price__now { font-size: 34px; }
+.price__list { font-family: var(--font-serif); font-size: 0.8em; color: var(--c-ink-2); text-decoration-thickness: 1px; }
+.price--sm .price__list { font-size: 17px; }
+.price--md .price__list, .price--lg .price__list { font-size: 20px; }
+.price--sale .price__now { color: var(--c-sage-hover); }
+.price__off { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--c-sage); color: #fff; font: 600 12px var(--font-sans); }
+.price__label { font: 600 11px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-sage-hover); }
+.price__ends { font-size: 12px; color: var(--c-ink-2); }
+
+/* ---------- Backoffice: prezzi ---------- */
+.price-admin { display: grid; gap: 16px; margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.price-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+.price-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.price-card__name { font-family: var(--font-serif); font-size: 22px; font-weight: 600; }
+.price-card__preview { padding: 12px 14px; border-radius: var(--radius-s); background: var(--c-sand); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--c-ink-2); }
+.input-euro { position: relative; }
+.input-euro .input { padding-inline-start: 30px; }
+.input-euro::before { content: "€"; position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%); color: var(--c-ink-2); }
+.catalog__meta .price { align-items: flex-end; }
+.tier { align-items: center; }
