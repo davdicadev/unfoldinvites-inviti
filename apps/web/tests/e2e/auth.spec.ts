@@ -114,7 +114,10 @@ test.describe("backoffice", () => {
     await page.goto("/admin/prezzi");
     await page.getByRole("form", { name: "Invito · Essential" }).getByLabel("Prezzo scontato").fill("99");
     await page.getByRole("form", { name: "Invito · Essential" }).getByRole("button", { name: "Salva" }).click();
-    await expect(page.getByRole("form", { name: "Invito · Essential" }).locator(".error")).toContainText("più basso del listino");
+    await expect(page.getByRole("form", { name: "Invito · Essential" }).locator(".error")).toContainText("più bassi del listino");
+    // Solo il Save the Date ha il prezzo per chi ha l'invito Complete.
+    await expect(page.getByRole("form", { name: "Save the Date", exact: true }).getByLabel("Prezzo con l'invito Complete")).toHaveValue("29");
+    await expect(page.getByRole("form", { name: "Invito · Complete" }).getByLabel("Prezzo con l'invito Complete")).toHaveCount(0);
   });
 });
 

@@ -122,7 +122,11 @@
     "essential": "Essential",
     "complete": "Complete",
     "freeDraft": "Create for free, pay only to publish.",
-    "back": "All envelopes"
+    "back": "All envelopes",
+    "products": {
+      "invitation": "Wedding invitations",
+      "save_the_date": "Save the Date"
+    }
   },
   "start": {
     "eyebrow": "New draft",
@@ -143,7 +147,9 @@
       "names": "Write both names.",
       "date": "Choose a future date.",
       "generic": "We couldn't create the draft. Please try again."
-    }
+    },
+    "languagesHintStd": "Italian is always included. In the editor you can add up to 3 languages.",
+    "weddingDate": "The wedding day"
   },
   "wizard": {
     "step": "Step {n} of {total}",
@@ -280,7 +286,24 @@
     "editBack": "Edit",
     "dayJump": "Go to day",
     "langSwitch": "Preview language",
-    "livePreview": "Live preview"
+    "livePreview": "Live preview",
+    "weddingDay": "The wedding day",
+    "languagesLimitStd": "The Save the Date can have up to {count} languages.",
+    "std": {
+      "steps": {
+        "giorni": {
+          "title": "Your details",
+          "subtitle": "Names, wedding date and languages of the Save the Date.",
+          "nav": "Details"
+        },
+        "pagine": {
+          "title": "The Save the Date pages"
+        },
+        "lingue": {
+          "subtitle": "Every text, in every language of the Save the Date."
+        }
+      }
+    }
   },
   "languages": {
     "it": "Italiano",
@@ -330,6 +353,14 @@
       "notFound": "Invitation not found.",
       "alreadyPublished": "The invitation is already published.",
       "incomplete": "Some details are missing."
+    },
+    "invitation": "Invitation",
+    "saveTheDate": "Save the Date",
+    "std": {
+      "title": "Publish the Save the Date",
+      "intro": "Do you have a Save the Date gift code? Enter it here and it goes online right away, with no watermark.",
+      "republishTitle": "Republish the Save the Date",
+      "noSlug": "Choose the Save the Date link"
     }
   },
   "waitlist": {
@@ -358,7 +389,14 @@
     "edits": "Unlimited edits: republish and the link stays the same.",
     "offline": "Download the offline version",
     "manage": "Go to your invitations",
-    "open": "Open the invitation"
+    "open": "Open the invitation",
+    "std": {
+      "title": "Your Save the Date is ready to send",
+      "until": "Complete until {date}, the wedding day. Then it stays online as a keepsake.",
+      "open": "Open the Save the Date",
+      "shareText": "Save the date! {url}",
+      "emailSubject": "Save the Date"
+    }
   },
   "pin": {
     "label": "Protect with a PIN",
@@ -399,7 +437,9 @@
     "from": "from",
     "was": "was",
     "now": "now",
-    "until": "until {date}"
+    "until": "until {date}",
+    "completeNote": "{price} with the Complete invitation",
+    "completeYours": "Special price for Complete invitation owners"
   },
   "priceAdmin": {
     "title": "Prices and discounts",
@@ -420,7 +460,7 @@
     "expired": "Discount expired",
     "noSale": "Full price",
     "errors": {
-      "invalid": "Check the values: the sale price must be lower than the list price and the end after the start.",
+      "invalid": "Check the values: the sale price and the Complete price must be lower than the list price, and the end after the start.",
       "generic": "Could not save."
     },
     "products": {
@@ -429,7 +469,9 @@
       "save_the_date": "Save the Date",
       "save_the_date_popup": "3D Pop-Up Save the Date",
       "proposal": "Proposal (after the MVP)"
-    }
+    },
+    "complete": "Price with the Complete invitation",
+    "completeHint": "For couples who published a Complete invitation. Leave empty for no discount."
   },
   "responses": {
     "title": "Replies",

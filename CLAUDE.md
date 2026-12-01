@@ -24,8 +24,9 @@ Documenti di riferimento (sono la fonte di verità: in caso di dubbio prevalgono
 - **Link:** `unfoldinvites.com/<slug>`, con lo slug scelto dal cliente. Esiste una lista di slug riservati.
 - **Modifiche:** illimitate fino all'evento. "Ripubblica" aggiorna la pagina mantenendo lo stesso link; se cambia lo slug, il vecchio link fa redirect al nuovo finché l'invito è online e nessun altro può prenderlo. Dopo la pubblicazione il link si può cambiare **al massimo 5 volte**. Il cambio template è gratis nei primi 7 giorni dopo la pubblicazione.
 - **Pubblicazione con testi d'esempio:** se restano testi o foto d'esempio, la coppia vede l'elenco delle pagine da sistemare e può "Pubblicare comunque".
-- **Durata:** online fino a 12 mesi dopo l'ultimo giorno di festa. Poi l'invito è sostituito da una **pagina di chiusura** nello stile del template (nomi, data, "Grazie per aver festeggiato con noi") e foto, luoghi e IBAN vengono cancellati. La versione offline (ZIP che si apre nel browser) è sempre scaricabile. Un mese prima della scadenza parte un'email di promemoria.
+- **Durata:** l'invito resta completo fino a 12 mesi dopo l'ultimo giorno di festa, il Save the Date fino al giorno delle nozze. Poi sono sostituiti da una **pagina di chiusura** (versione ricordo), che resta online senza scadenza, nello stile del template (nomi, data, "Grazie per aver festeggiato con noi") e foto, luoghi e IBAN vengono cancellati. La versione offline (ZIP che si apre nel browser) è sempre scaricabile. Un mese prima della scadenza parte un'email di promemoria.
 - **Più giorni e più lingue:** un invito può durare da 1 a 3 giorni (uno è il grande giorno). Con Complete fino a 3 lingue: gli ospiti scelgono la lingua dall'invito. Le traduzioni le scrivono gli sposi (proposta automatica con l'AI più avanti).
+- **Save the Date:** prodotto a parte, con un suo codice regalo e un suo link, indipendente da quello dell'invito (i due link restano separati). Un giorno solo (la data delle nozze), fino a 3 lingue, tutta la libreria musicale, niente RSVP. In `/admin/prezzi` l'admin può impostare un "prezzo con Complete", mostrato alle coppie che hanno pubblicato un invito Complete.
 - **RSVP (Complete):** con più giorni gli ospiti rispondono giorno per giorno. Le risposte arrivate dopo la scadenza sono accettate e segnate "in ritardo". Le allergie richiedono il consenso esplicito dell'ospite. I dati degli ospiti si cancellano 90 giorni dopo l'ultimo giorno di festa. L'ospite può modificare la propria risposta dallo stesso dispositivo.
 - **Musica:** solo una libreria di brani propri, caricati dall'admin. **Gli utenti non possono caricare audio.**
 - **Assistenza:** assistente AI nel sito, con passaggio all'email per i casi che non risolve.
@@ -133,7 +134,7 @@ Direzione approvata: **Direzione 3 · dai riferimenti** (canvas della piattaform
 2. Sistema di template a schema + wizard + anteprima con filigrana
 3. Pubblicazione statica su R2 + routing Cloudflare + slug riservati + redirect
 4. RSVP su Workers + D1 + dashboard RSVP nell'area cliente + export
-5. 3 template di invito di matrimonio + 3 Save the Date
+5. 3 template di invito di matrimonio + 3 Save the Date. I design arrivano da Claude Design, seguendo la checklist https://claude.ai/artifact/RQWoo1gMSjz5sNQH9bCfy9; il prodotto Save the Date è pronto con un template provvisorio (Madreperla · Save the Date)
 6. Backoffice /admin: codici regalo, candidature, inviti, template, musica, recensioni, statistiche (funnel del wizard, click su "Acquista")
 7. Hardening di sicurezza, test su telefoni economici, privacy
 8. 3 Save the Date 3D Pop-Up (ultimo: se serve più tempo, slitta dopo il lancio)

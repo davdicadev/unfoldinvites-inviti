@@ -5,6 +5,7 @@ import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { isStep, STEPS, type Step } from "@/lib/wizard/steps";
+import { productText } from "@/lib/product-text";
 import { useWizard } from "./WizardContext";
 
 export function WizardShell({ children }: { children: ReactNode }) {
@@ -12,7 +13,8 @@ export function WizardShell({ children }: { children: ReactNode }) {
   const segment = useSelectedLayoutSegment();
   const step: Step = segment && isStep(segment) ? segment : "giorni";
   const n = STEPS.indexOf(step);
-  const { id, status, savedVersion, activeLang } = useWizard();
+  const { id, status, savedVersion, activeLang, product } = useWizard();
+  const tt = productText(t, product);
   const base = `/area/inviti/${id}`;
   const prev = n > 0 ? `${base}/modifica/${STEPS[n - 1]}` : "/area";
   const next = n < STEPS.length - 1 ? `${base}/modifica/${STEPS[n + 1]}` : `${base}/pubblica`;
@@ -26,7 +28,7 @@ export function WizardShell({ children }: { children: ReactNode }) {
             <li key={s}>
               <Link href={`${base}/modifica/${s}`} aria-current={s === step ? "step" : undefined} className={`wizard__step${i < n ? " is-done" : ""}`}>
                 <span className="num">{i + 1}</span>
-                {t(`steps.${s}.nav`)}
+                {tt(`steps.${s}.nav`)}
               </Link>
             </li>
           ))}
@@ -44,8 +46,8 @@ export function WizardShell({ children }: { children: ReactNode }) {
           <div className="wizard__bars" aria-hidden="true">
             {STEPS.map((s, i) => <span key={s} className={i <= n ? "is-on" : ""} />)}
           </div>
-          <h1 className="title">{t(`steps.${step}.title`)}</h1>
-          <p className="lead">{t(`steps.${step}.subtitle`)}</p>
+          <h1 className="title">{tt(`steps.${step}.title`)}</h1>
+          <p className="lead">{tt(`steps.${step}.subtitle`)}</p>
         </div>
         <div className="wizard__body">{children}</div>
         <nav className="wizard__nav" aria-label={t("step", { n: n + 1, total: STEPS.length })}>

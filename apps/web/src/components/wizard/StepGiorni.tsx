@@ -24,7 +24,9 @@ export function StepGiorni() {
   const t = useTranslations("wizard");
   const tl = useTranslations("languages");
   const ts = useTranslations("start");
-  const { content, update, schema, catalog } = useWizard();
+  const { content, update, schema, catalog, product } = useWizard();
+  // Il Save the Date: un giorno solo, nessuna versione, fino a 3 lingue.
+  const isInvitation = product === "invitation";
   const tier = content.tier ?? "complete";
   const days = content.days;
   const langs = content.languages;
@@ -69,34 +71,34 @@ export function StepGiorni() {
       </section>
 
       <section aria-labelledby="durata">
-        <h2 id="durata" className="step__h2">{t("howLong")}</h2>
-        <div role="radiogroup" aria-labelledby="durata" className="segs">
+        <h2 id="durata" className="step__h2">{isInvitation ? t("howLong") : t("weddingDay")}</h2>
+        {isInvitation ? <div role="radiogroup" aria-labelledby="durata" className="segs">
           {[1, 2, 3].map((n) => (
             <button key={n} type="button" role="radio" aria-checked={days.length === n} className="seg"
               onClick={() => update((c) => setDayCount(c, n, labelsFor(c.languages)))}>
               {ts("days", { count: n })}
             </button>
           ))}
-        </div>
+        </div> : null}
         <ol className="days">
           {days.map((d, i) => (
             <li key={d.id} className={`day-card${d.main ? " is-main" : ""}`}>
-              <div className="day-card__head">
+              {isInvitation ? <div className="day-card__head">
                 <span className="caps">{t("dayN", { n: i + 1 })}</span>
                 <label className="radio">
                   <input type="radio" name="main-day" checked={!!d.main} onChange={() => setMain(d.id)} />
                   {t("mainDay")}
                 </label>
-              </div>
+              </div> : null}
               <div className="grid-2">
                 <label className="field"><span className="field__label">{t("date")}</span>
                   <input className="input" type="date" value={d.date} onChange={(e) => e.target.value && update((c) => moveDay(c, d.id, e.target.value))} /></label>
-                <Field name="title" raw={schema.properties.days.items.properties.title} value={d.title} path={`/days/${i}/title`} onChange={(v) => setDayTitle(d.id, v)} />
+                {isInvitation ? <Field name="title" raw={schema.properties.days.items.properties.title} value={d.title} path={`/days/${i}/title`} onChange={(v) => setDayTitle(d.id, v)} /> : null}
               </div>
             </li>
           ))}
         </ol>
-        <p className="small">{t("dayHint")}</p>
+        {isInvitation ? <p className="small">{t("dayHint")}</p> : null}
       </section>
 
       <section className="panel panel--sage" aria-labelledby="lingue">
@@ -121,17 +123,17 @@ export function StepGiorni() {
             ))}
           </div>
         ) : null}
-        <p className="small">{t("languagesLimit", { tier: tier === "essential" ? "Essential" : "Complete", count: maxLangs })}</p>
+        <p className="small">{isInvitation ? t("languagesLimit", { tier: tier === "essential" ? "Essential" : "Complete", count: maxLangs }) : t("languagesLimitStd", { count: maxLangs })}</p>
       </section>
 
-      <section aria-labelledby="versione">
+      {isInvitation ? <section aria-labelledby="versione">
         <h2 id="versione" className="step__h2">{t("version")}</h2>
         <div role="radiogroup" aria-labelledby="versione" className="segs">
           <button type="button" role="radio" aria-checked={tier === "essential"} className="seg" disabled={!canEssential && tier !== "essential"} onClick={() => setTier("essential")}>Essential</button>
           <button type="button" role="radio" aria-checked={tier === "complete"} className="seg" onClick={() => setTier("complete")}>Complete</button>
         </div>
         <p className="small">{t("versionHint")}</p>
-      </section>
+      </section> : null}
       <p className="visually-hidden" aria-live="polite">{mainDay(content)?.date}</p>
     </div>
   );

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { effectivePrice, formatEur, priceKey, type PriceRow } from "@/lib/pricing";
+import { completePrice, effectivePrice, formatEur, priceKey, type PriceRow } from "@/lib/pricing";
 
 const row = (r: Partial<PriceRow> = {}): PriceRow => ({
   id: "invitation:complete", product: "invitation", tier: "complete", list_price_cents: 11900,
@@ -37,5 +37,21 @@ describe("formato", () => {
   it("chiavi dei prodotti", () => {
     expect(priceKey("invitation", "essential")).toBe("invitation:essential");
     expect(priceKey("save_the_date", null)).toBe("save_the_date");
+  });
+});
+
+describe("Save the Date con l'invito Complete", () => {
+  const std = (r: Partial<PriceRow> = {}) => row({ id: "save_the_date", product: "save_the_date", tier: null, list_price_cents: 3900, ...r });
+  it("senza prezzo con Complete: niente", () => {
+    const r = std();
+    expect(completePrice(r, effectivePrice(r, now))).toBeNull();
+  });
+  it("prezzo riservato, con il listino barrato", () => {
+    const r = std({ complete_price_cents: 2900 });
+    expect(completePrice(r, effectivePrice(r, now))).toMatchObject({ cents: 2900, listCents: 3900, percentOff: 26 });
+  });
+  it("uno sconto per tutti più forte resta lo sconto", () => {
+    const r = std({ complete_price_cents: 2900, sale_price_cents: 2500 });
+    expect(completePrice(r, effectivePrice(r, now))).toBeNull();
   });
 });

@@ -23,6 +23,8 @@ export interface TemplateDefinition {
   version: number;
   product: 'invitation' | 'save_the_date' | 'save_the_date_popup' | 'proposal';
   name: string;
+  /** Cartella dei file, se diversa dall'id (template che condividono i file). */
+  dir?: string;
   schema: JsonSchema;
   demo: InvitationContent;
   strings: Record<string, Record<string, string>>;
@@ -41,6 +43,7 @@ export interface Issue { path: string; kind: 'invalid' | 'missing'; code: string
 export interface SectionInfo { type: string; label: string; tier: Tier; repeatable: boolean; fixed: 'first' | 'last' | null; dayBound: boolean }
 
 export const madreperla: TemplateDefinition;
+export const madreperlaStd: TemplateDefinition;
 export const templates: Record<string, TemplateDefinition>;
 export function getTemplate(id: string): TemplateDefinition | null;
 
@@ -64,7 +67,7 @@ export function resolveLanguage<T extends object>(content: T, lang: string): T;
 
 export interface DraftInput {
   partner1: string; partner2: string; mainDate: string; dayCount: number;
-  languages: Locale[]; tier: Tier; labels?: { before?: LocalizedText; main?: LocalizedText; after?: LocalizedText };
+  languages: Locale[]; tier?: Tier; labels?: { before?: LocalizedText; main?: LocalizedText; after?: LocalizedText };
   completeOnly?: string[];
 }
 export function createDraft(template: TemplateDefinition, input: DraftInput): InvitationContent;

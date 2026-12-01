@@ -40,7 +40,7 @@ export async function loadInvitation(id: string): Promise<WizardInvitation | nul
     status: data.status,
     slug: data.slug,
     updatedAt: data.updated_at,
-    content: { ...content, tier: data.tier ?? content.tier },
+    content: template.product === "invitation" ? { ...content, tier: data.tier ?? content.tier } : content,
     template,
   };
 }

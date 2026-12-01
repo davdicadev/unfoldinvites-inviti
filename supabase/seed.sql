@@ -32,7 +32,7 @@ insert into public.templates (id, product, name, schema_version, is_visible, sor
   ('madreperla', 'invitation', 'Madreperla', 1, true, 1),
   ('inchiostro-di-lago', 'invitation', 'Inchiostro di lago', 1, false, 2),
   ('giardino-di-ulivi', 'invitation', 'Giardino d''ulivi', 1, false, 3),
-  ('madreperla-std', 'save_the_date', 'Madreperla · Save the Date', 1, false, 10);
+  ('madreperla-std', 'save_the_date', 'Madreperla · Save the Date', 1, true, 10);
 
 insert into public.reserved_slugs (slug, reason)
 select s, 'percorso del sito' from unnest(array[
@@ -68,7 +68,12 @@ insert into public.gift_codes (code, product, tier, note, expires_at, used_by, u
   ('UNF-W4QE-81NZ', 'save_the_date', null, 'Prova: libero', '2027-03-31', null, null, null, '11111111-1111-4111-8111-111111111111'),
   ('UNF-TEST-0003', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
   ('UNF-TEST-0004', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
-  ('UNF-TEST-0005', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111');
+  ('UNF-TEST-0005', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
+  ('UNF-TEST-0006', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
+  ('UNF-TEST-0007', 'save_the_date', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111');
+
+-- Prezzo di prova del Save the Date per chi ha un invito Complete (in produzione lo decide l'admin).
+update public.product_prices set complete_price_cents = 2900 where id = 'save_the_date';
 
 insert into public.music_tracks (title, mood, storage_path, duration_seconds, min_tier, sort_order) values
   ('Prima luce', 'Romantico', 'prima-luce.mp3', 168, 'essential', 1),

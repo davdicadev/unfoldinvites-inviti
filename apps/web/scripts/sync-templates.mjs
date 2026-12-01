@@ -26,7 +26,8 @@ function listFiles(dir, base = dir) {
 rmSync(outRoot, { recursive: true, force: true });
 const manifest = {};
 for (const t of Object.values(templates)) {
-  const src = path.join(pkgRoot, t.id);
+  // Alcuni template condividono i file con un altro (es. il Save the Date di Madreperla).
+  const src = path.join(pkgRoot, t.dir ?? t.id);
   const staging = path.join(outRoot, t.id, "_build");
   mkdirSync(staging, { recursive: true });
   for (const dir of t.publicDirs) cpSync(path.join(src, dir), path.join(staging, dir), { recursive: true });

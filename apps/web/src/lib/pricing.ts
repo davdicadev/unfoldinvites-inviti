@@ -12,6 +12,8 @@ export type PriceRow = {
   sale_label: string | null;
   sale_starts_at: string | null;
   sale_ends_at: string | null;
+  /** Solo Save the Date: prezzo per chi ha un invito Complete pubblicato. */
+  complete_price_cents?: number | null;
 };
 
 export type Price = {
@@ -40,6 +42,22 @@ export function effectivePrice(row: PriceRow, now: number = Date.now()): Price {
     };
   }
   return { cents: row.list_price_cents, listCents: null, label: null, endsAt: null, percentOff: null };
+}
+
+/**
+ * Prezzo del Save the Date per chi ha un invito Complete pubblicato.
+ * Vale se è più basso del prezzo in vigore (uno sconto più forte resta lo sconto).
+ */
+export function completePrice(row: PriceRow, current: Price): Price | null {
+  const c = row.complete_price_cents;
+  if (c == null || c >= current.cents) return null;
+  return {
+    cents: c,
+    listCents: row.list_price_cents,
+    label: null,
+    endsAt: null,
+    percentOff: Math.round((1 - c / row.list_price_cents) * 100),
+  };
 }
 
 export function formatEur(cents: number, locale: string): string {

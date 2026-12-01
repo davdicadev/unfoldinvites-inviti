@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { createDraft, createValidator, madreperla, madreperlaStd, renderClosingDocument, renderDocument, sectionCatalog, templates } from '../index.js';
+
+const input = { partner1: 'Ada', partner2: 'Leo', mainDate: '2027-09-18', dayCount: 1, languages: ['it'] };
+const validate = createValidator(madreperlaStd.schema);
+
+describe('Save the Date Madreperla', () => {
+  it('è registrato come prodotto a parte e usa i file di Madreperla', () => {
+    expect(templates['madreperla-std']).toBe(madreperlaStd);
+    expect(madreperlaStd.product).toBe('save_the_date');
+    expect(madreperlaStd.dir).toBe('madreperla');
+    expect(madreperlaStd.runtime).toBe(madreperla.runtime);
+  });
+
+  it('le sezioni hanno le stesse definizioni dell\'invito (niente copie che divergono)', () => {
+    for (const { type } of sectionCatalog(madreperlaStd.schema)) {
+      if (type === 'story') continue; // cambia solo l'etichetta nel wizard
+      expect(madreperlaStd.schema.$defs[type]).toEqual(madreperla.schema.$defs[type]);
+    }
+    const { 'x-label': _a, ...std } = madreperlaStd.schema.$defs.story;
+    const { 'x-label': _b, ...inv } = madreperla.schema.$defs.story;
+    expect(std).toEqual(inv);
+  });
+
+  it('demo valida, poche sezioni, niente RSVP né livelli', () => {
+    expect(validate(madreperlaStd.demo)).toEqual({ errors: [], missing: [] });
+    expect(sectionCatalog(madreperlaStd.schema).map((s) => s.type)).toEqual(['cover', 'countdown', 'story', 'free', 'closing']);
+    expect(madreperlaStd.demo.tier).toBeUndefined();
+    expect(madreperlaStd.demo.rsvp).toBeUndefined();
+  });
+
+  it('la bozza ha un giorno solo e nessun livello', () => {
+    const c = createDraft(madreperlaStd, input);
+    expect(c.tier).toBeUndefined();
+    expect(c.days).toEqual([{ id: 'd1', date: '2027-09-18', main: true }]);
+    expect(validate(c).errors).toEqual([]);
+  });
+
+  it('un giorno solo, sezioni dell\'invito rifiutate, fino a 3 lingue', () => {
+    const c = createDraft(madreperlaStd, { ...input, languages: ['it', 'en'] });
+    expect(validate({ ...c, days: [...c.days, { id: 'd2', date: '2027-09-19' }] }).errors.map((e) => e.path)).toContain('/days');
+    expect(validate({ ...c, sections: [...c.sections.slice(0, -1), { type: 'rsvp' }, c.sections.at(-1)] }).errors.map((e) => e.code)).toContain('unknownSection');
+    expect(validate({ ...c, languages: ['it', 'en', 'fr'] }).errors.filter((e) => e.path === '/languages')).toEqual([]);
+    expect(validate({ ...c, languages: ['it', 'en', 'fr', 'de'] }).errors.length).toBeGreaterThan(0);
+  });
+
+  it('testi propri sulla busta e nella pagina di chiusura', () => {
+    const c = createDraft(madreperlaStd, input);
+    const html = renderDocument({ template: madreperlaStd, content: c, lang: 'it', assetBase: '/t/x/' });
+    expect(html).toContain('Apri il Save the Date toccando il sigillo');
+    expect(html).not.toContain('data-section="rsvp"');
+    const closing = renderClosingDocument({ template: madreperlaStd, content: c, assetBase: '/t/x/' });
+    expect(closing).toContain('Grazie per aver atteso con noi il grande giorno');
+    expect(closing).toContain('Ada');
+    // L'invito resta com'era.
+    expect(madreperla.strings.it['farewell.thanks']).toBe('Grazie per aver festeggiato con noi');
+  });
+});

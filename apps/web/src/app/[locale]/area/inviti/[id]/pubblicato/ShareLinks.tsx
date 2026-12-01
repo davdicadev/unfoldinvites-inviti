@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-export function ShareLinks({ url, display }: { url: string; display: string }) {
+export function ShareLinks({ url, display, shareText, emailSubject }: { url: string; display: string; shareText: string; emailSubject: string }) {
   const t = useTranslations("published");
   const [copied, setCopied] = useState(false);
-  const text = t("shareText", { url });
+  const text = shareText;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
@@ -24,7 +24,7 @@ export function ShareLinks({ url, display }: { url: string; display: string }) {
       </div>
       <div className="share__grid">
         <a className="card share__btn" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener">{t("whatsapp")}</a>
-        <a className="card share__btn" href={`mailto:?subject=${encodeURIComponent(t("emailSubject"))}&body=${encodeURIComponent(text)}`}>{t("email")}</a>
+        <a className="card share__btn" href={`mailto:?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(text)}`}>{t("email")}</a>
       </div>
     </div>
   );

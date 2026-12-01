@@ -1,5 +1,6 @@
 // Registro dei template Unfold.
 export { madreperla } from './madreperla/index.js';
+export { madreperlaStd } from './madreperla/std.js';
 export { renderClosingDocument, renderDocument, safeJson } from './core/document.js';
 export { sampleContent } from './core/samples.js';
 export { createValidator, sectionCatalog, sectionTiers, tierAllows, TIER_LIMITS, missingTranslations } from './core/schema.js';
@@ -7,9 +8,10 @@ export { createDraft, moveDay, setDayCount, setLanguages, syncDerived, mainDay, 
 export { LOCALES, isLocalizedValue, pickText, resolveLanguage } from './core/l10n.js';
 
 import { madreperla } from './madreperla/index.js';
+import { madreperlaStd } from './madreperla/std.js';
 
 /** Tutti i template, per id. Aggiungere un template = aggiungerlo qui. */
-export const templates = { [madreperla.id]: madreperla };
+export const templates = { [madreperla.id]: madreperla, [madreperlaStd.id]: madreperlaStd };
 
 export function getTemplate(id) {
   return Object.hasOwn(templates, id) ? templates[id] : null;

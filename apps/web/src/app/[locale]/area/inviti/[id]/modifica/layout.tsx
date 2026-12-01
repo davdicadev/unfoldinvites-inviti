@@ -17,7 +17,7 @@ export default async function WizardLayout({ children, params }: LayoutProps<"/[
   const inv = await loadInvitation(id);
   if (!inv) notFound();
   return (
-    <WizardProvider id={inv.id} templateName={inv.template.name} schema={inv.template.schema} catalog={sectionCatalog(inv.template.schema)}
+    <WizardProvider id={inv.id} templateName={inv.template.name} product={inv.template.product} schema={inv.template.schema} catalog={sectionCatalog(inv.template.schema)}
       assetBase={assetBase(inv.template)} initialContent={inv.content} initialUpdatedAt={inv.updatedAt}>
       <WizardShell>{children}</WizardShell>
     </WizardProvider>

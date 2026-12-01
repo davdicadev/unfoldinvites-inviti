@@ -13,7 +13,9 @@ I template degli inviti. Ogni template è una cartella con:
 
 `core/` contiene ciò che vale per tutti i template: lingue (`l10n.js`), schema e validazione (`schema.js`), pagina completa con filigrana per l'anteprima (`document.js`).
 
-**Aggiungere un template:** nuova cartella con gli stessi file, poi una riga in `index.js`. Il wizard non cambia.
+**Aggiungere un template:** nuova cartella con gli stessi file, poi una riga in `index.js`. Il wizard non cambia. Il design arriva da Claude Design, seguendo la checklist: https://claude.ai/artifact/RQWoo1gMSjz5sNQH9bCfy9
+
+**Save the Date:** un template con `product: 'save_the_date'`. Ha un giorno solo (`days` con `maxItems: 1`), niente `tier` e niente RSVP. Un template può riusare i file di un altro con `dir`: `madreperla/std.js` (Save the Date Madreperla, provvisorio) usa CSS, animazioni e sezioni di Madreperla, con il suo `schema.std.json` e `demo.std.json`. Le definizioni delle sezioni restano identiche a quelle dell'invito (lo controlla `tests/std.test.js`).
 
 **Testi in più lingue:** un testo traducibile (`x-localized` nello schema) è una stringa nella lingua principale oppure `{ "it": "…", "en": "…" }`.
 

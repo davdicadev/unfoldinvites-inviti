@@ -6,7 +6,8 @@ import { PublishForm } from "./PublishForm";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PriceTag } from "@/components/PriceTag";
 import { getPrices } from "@/lib/prices";
-import { priceKey } from "@/lib/pricing";
+import { productText } from "@/lib/product-text";
+import { completePrice, priceKey } from "@/lib/pricing";
 import { checkReadiness } from "@/lib/publish/actions";
 import { createClient } from "@/lib/supabase/server";
 import { loadInvitation } from "@/lib/wizard/server";
@@ -25,7 +26,19 @@ export default async function PublishPage({ params }: PageProps<"/[locale]/area/
   const t = await getTranslations("publish");
   const labels = Object.fromEntries(sectionCatalog(inv.template.schema).map((s) => [s.type, s.label]));
   const tier = inv.content.tier ?? "complete";
-  const price = (await getPrices())[priceKey(inv.template.product, tier)];
+  const isInvitation = inv.template.product === "invitation";
+  const base = (await getPrices())[priceKey(inv.template.product, isInvitation ? tier : null)];
+  // Save the Date: prezzo riservato se la coppia ha già pubblicato un invito Complete.
+  let price = base;
+  let reserved = false;
+  if (base && !isInvitation) {
+    const { count } = await supabase.from("invitations").select("id", { count: "exact", head: true })
+      .eq("product", "invitation").eq("tier", "complete").eq("status", "published");
+    const special = count ? completePrice(base.row, base) : null;
+    if (special) { price = { ...special, row: base.row }; reserved = true; }
+  }
+  const tp = await getTranslations("prices");
+  const tt = productText(t, inv.template.product);
   const republish = inv.status === "published";
 
   return (
@@ -34,15 +47,17 @@ export default async function PublishPage({ params }: PageProps<"/[locale]/area/
       <main id="main" className="main narrow">
         <section className="scallop-card" aria-labelledby="title">
           <p className="caps">{t("eyebrow")}</p>
-          <h1 id="title" className="title">{republish ? t("republishTitle") : t("title")}</h1>
-          <p className="text">{republish ? t("republishIntro") : t("intro")}</p>
+          <h1 id="title" className="title">{republish ? tt("republishTitle") : tt("title")}</h1>
+          <p className="text">{republish ? tt("republishIntro") : tt("intro")}</p>
           <PublishForm
             id={inv.id}
             republish={republish}
             readiness={readiness}
             labels={labels}
             price={price ? <PriceTag price={price} /> : null}
-            tierName={tier === "essential" ? "Essential" : "Complete"}
+            productName={isInvitation ? `${t("invitation")} ${tier === "essential" ? "Essential" : "Complete"}` : t("saveTheDate")}
+            priceNote={reserved ? tp("completeYours") : null}
+            noSlugText={tt("noSlug")}
             slug={inv.slug}
             publishedSlug={row?.published_slug ?? null}
             slugChanges={row?.slug_changes ?? 0}

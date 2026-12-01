@@ -23,7 +23,7 @@ const startSchema = z.object({
   mainDate: z.iso.date(),
   dayCount: z.coerce.number().int().min(1).max(3),
   english: z.literal("on").optional(),
-  tier: z.enum(["essential", "complete"]),
+  tier: z.enum(["essential", "complete"]).optional(),
 });
 
 export async function createInvitation(_prev: StartState, formData: FormData): Promise<StartState> {
@@ -39,9 +39,14 @@ export async function createInvitation(_prev: StartState, formData: FormData): P
   if (input.mainDate <= today) return { error: "date" };
   const template = getTemplate(input.template);
   if (!template) return { error: "generic" };
+  // Solo l'invito ha Essential e Complete; il Save the Date ha un giorno solo.
+  const isInvitation = template.product === "invitation";
+  if (isInvitation && !input.tier) return { error: "generic" };
+  const tier = isInvitation ? input.tier : undefined;
+  const dayCount = isInvitation ? input.dayCount : 1;
 
-  // L'inglese come seconda lingua è incluso solo nella versione Complete.
-  const languages: ("it" | "en")[] = input.english && input.tier === "complete" ? ["it", "en"] : ["it"];
+  // L'inglese come seconda lingua: con Complete e con il Save the Date (non con Essential).
+  const languages: ("it" | "en")[] = input.english && tier !== "essential" ? ["it", "en"] : ["it"];
   const labels = languages.length > 1
     ? { before: { it: "Welcome party", en: "Welcome party" }, main: { it: "Il grande giorno", en: "The big day" }, after: { it: "Il giorno dopo", en: "The day after" } }
     : { before: "Welcome party", main: "Il grande giorno", after: "Il giorno dopo" };
@@ -49,9 +54,9 @@ export async function createInvitation(_prev: StartState, formData: FormData): P
     partner1: input.partner1,
     partner2: input.partner2,
     mainDate: input.mainDate,
-    dayCount: input.dayCount,
+    dayCount,
     languages,
-    tier: input.tier,
+    tier,
     labels,
     completeOnly: completeOnlySections(template),
   });
@@ -63,7 +68,7 @@ export async function createInvitation(_prev: StartState, formData: FormData): P
     .from("invitations")
     .insert({
       product: template.product,
-      tier: input.tier,
+      tier: tier ?? null,
       template_id: template.id,
       content: content as unknown as NonNullable<Json>,
       languages,
@@ -96,6 +101,9 @@ export async function saveContent(id: string, content: InvitationContent, expect
   if (content.template !== inv.content.template || content.schemaVersion !== inv.content.schemaVersion) {
     return { ok: false, reason: "invalid", errors: [{ path: "/template", message: "Template non modificabile" }] };
   }
+  const isInvitation = inv.template.product === "invitation";
+  // Il Save the Date non ha livelli: un tier nei contenuti non si salva.
+  if (!isInvitation) delete content.tier;
   const { errors } = validatorFor(inv.template)(content);
   if (errors.length) return { ok: false, reason: "invalid", errors: errors.map(({ path, message }) => ({ path, message })) };
 
@@ -120,7 +128,7 @@ export async function saveContent(id: string, content: InvitationContent, expect
     .from("invitations")
     .update({
       content: content as unknown as NonNullable<Json>,
-      tier: inv.status === "draft" ? tier : undefined,
+      tier: inv.status === "draft" && isInvitation ? tier : undefined,
       languages: content.languages,
       event_date: mainDay(content)?.date ?? null,
       event_end_date: content.days.at(-1)?.date ?? null,

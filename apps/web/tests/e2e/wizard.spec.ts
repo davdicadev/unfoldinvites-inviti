@@ -24,7 +24,7 @@ async function waitSaved(page: Page) {
 test.describe("dal catalogo alla bozza", () => {
   test("il catalogo mostra la busta e la demo si apre", async ({ page }) => {
     await page.goto("/catalogo");
-    await page.getByRole("link", { name: /Madreperla/ }).click();
+    await page.getByTestId("template-madreperla").getByRole("link").click();
     await expect(page).toHaveURL(/\/catalogo\/madreperla$/);
     const demo = page.frameLocator('iframe[title="Madreperla"]');
     await expect(demo.locator("[data-watermark]")).toBeAttached();

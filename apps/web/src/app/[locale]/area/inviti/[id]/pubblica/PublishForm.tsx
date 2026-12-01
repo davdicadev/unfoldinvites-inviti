@@ -12,7 +12,9 @@ type Props = {
   readiness: Readiness;
   labels: Record<string, string>;
   price: ReactNode;
-  tierName: string;
+  productName: string;
+  priceNote: string | null;
+  noSlugText: string;
   slug: string | null;
   publishedSlug: string | null;
   slugChanges: number;
@@ -52,7 +54,7 @@ export function PublishForm(p: Props) {
           <h2 className="step__h2">{t("missingTitle")}</h2>
           <p className="small">{t("missingIntro")}</p>
           <ul className="publish__list">
-            {readiness.noSlug ? <li><span>{t("noSlug")}</span><Link href={`${base}/link`} className="link-serif">{t("fix")}</Link></li> : null}
+            {readiness.noSlug ? <li><span>{p.noSlugText}</span><Link href={`${base}/link`} className="link-serif">{t("fix")}</Link></li> : null}
             {[...missingBySection].map(([section, count]) => (
               <li key={section}>
                 <span>{t("missingIn", { section: section ? (p.labels[section] ?? section) : t("missingGeneral"), count })}</span>
@@ -110,7 +112,7 @@ export function PublishForm(p: Props) {
           </button>
           <div className="publish__or" aria-hidden="true"><span>{t("or")}</span></div>
           <div className="row-between">
-            <span><b>{`Invito ${p.tierName}`}</b><br /><span className="small">{t("onePayment")}</span></span>
+            <span><b>{p.productName}</b><br /><span className="small">{p.priceNote ?? t("onePayment")}</span></span>
             <span className="publish__price">{p.price}</span>
           </div>
           <button type="button" className="pill pill-outline pill-block" disabled={pending}

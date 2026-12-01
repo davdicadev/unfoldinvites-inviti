@@ -23,6 +23,8 @@ export function PriceForm({ row, locale, nowMs }: { row: PriceRow; locale: strin
   const [label, setLabel] = useState(row.sale_label ?? "");
   const [starts, setStarts] = useState(day(row.sale_starts_at, false));
   const [ends, setEnds] = useState(day(row.sale_ends_at, true));
+  const [complete, setComplete] = useState(euros(row.complete_price_cents ?? null));
+  const isStd = row.id === "save_the_date";
 
   // Anteprima con i valori che si stanno scrivendo.
   const cents = (v: string) => (/^\d{1,4}([.,]\d{1,2})?$/.test(v.trim()) ? Math.round(Number(v.trim().replace(",", ".")) * 100) : null);
@@ -65,6 +67,14 @@ export function PriceForm({ row, locale, nowMs }: { row: PriceRow; locale: strin
             <label className="label">{t("starts")}<input className="input" type="date" name="starts" value={starts} onChange={(e) => setStarts(e.target.value)} /></label>
             <label className="label">{t("ends")}<input className="input" type="date" name="ends" value={ends} onChange={(e) => setEnds(e.target.value)} /></label>
           </div>
+        </>
+      ) : null}
+      {isStd ? (
+        <>
+          <label className="label">{t("complete")}
+            <span className="input-euro"><input className="input" name="complete" inputMode="decimal" value={complete} onChange={(e) => setComplete(e.target.value)} /></span>
+          </label>
+          <p className="small">{t("completeHint")}</p>
         </>
       ) : null}
       <div className="price-card__preview" aria-live="polite">

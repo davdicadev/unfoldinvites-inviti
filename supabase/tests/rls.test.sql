@@ -23,7 +23,7 @@ select set_config('request.jwt.claims', '{"role":"anon"}', true);
 
 select throws_ok('select * from public.invitations', '42501', null, 'anonimo: non legge gli inviti');
 select throws_ok('select * from public.profiles', '42501', null, 'anonimo: non legge i profili');
-select is((select count(*)::int from public.templates), 1, 'anonimo: vede solo i template visibili');
+select is((select count(*)::int from public.templates), 2, 'anonimo: vede solo i template visibili');
 select throws_ok($$insert into public.applications (names, email) values ('Bot', 'bot@esempio.test')$$,
   '42501', null, 'anonimo: non inserisce candidature senza passare dal server');
 select is((select count(*)::int from public.reviews), 1, 'anonimo: vede solo le recensioni approvate');
@@ -81,7 +81,7 @@ select throws_ok($$insert into public.gift_codes (code, product, tier) values ('
 
 -- ===== Admin con 2FA =====
 select set_config('request.jwt.claims', format('{"sub":%s,"role":"authenticated","aal":"aal2"}', to_json(:admin::text)), true);
-select is((select count(*)::int from public.gift_codes), 7, 'admin con 2FA: vede i codici');
+select is((select count(*)::int from public.gift_codes), 9, 'admin con 2FA: vede i codici');
 select lives_ok(format($$select public.admin_set_role(%L, 'collaborator')$$, :anna), 'admin con 2FA: cambia un ruolo');
 select is((select count(*)::int from public.audit_log where action = 'profile.role_changed'), 1,
   'il cambio di ruolo finisce nel registro');

@@ -5,7 +5,9 @@ import { useTranslations } from "next-intl";
 import { FormError } from "@/components/FormError";
 import { createInvitation, type StartState } from "@/lib/wizard/actions";
 
-export function StartForm({ template, minDate }: { template: string; minDate: string }) {
+export function StartForm({ template, minDate, product }: { template: string; minDate: string; product: string }) {
+  // Il Save the Date ha un giorno solo e nessuna versione da scegliere.
+  const isInvitation = product === "invitation";
   const t = useTranslations("start");
   const [state, action, pending] = useActionState<StartState, FormData>(createInvitation, undefined);
   const [days, setDays] = useState(1);
@@ -14,12 +16,13 @@ export function StartForm({ template, minDate }: { template: string; minDate: st
     <form action={action} className="form" noValidate>
       <input type="hidden" name="template" value={template} />
       <input type="hidden" name="dayCount" value={days} />
-      <input type="hidden" name="tier" value={tier} />
+      {isInvitation ? <input type="hidden" name="tier" value={tier} /> : null}
       <div className="grid-2">
         <label className="label">{t("partner1")}<input className="input" name="partner1" required maxLength={24} autoComplete="given-name" /></label>
         <label className="label">{t("partner2")}<input className="input" name="partner2" required maxLength={24} /></label>
       </div>
-      <label className="label">{t("mainDate")}<input className="input" type="date" name="mainDate" required min={minDate} /></label>
+      <label className="label">{isInvitation ? t("mainDate") : t("weddingDate")}<input className="input" type="date" name="mainDate" required min={minDate} /></label>
+      {isInvitation ? (<>
       <div className="label">
         <span id="days">{t("dayCount")}</span>
         <div role="radiogroup" aria-labelledby="days" className="segs">
@@ -36,11 +39,12 @@ export function StartForm({ template, minDate }: { template: string; minDate: st
         </div>
         <span className="small">{t("tierHint")}</span>
       </div>
+      </>) : null}
       <fieldset className="label plain">
         <legend>{t("languages")}</legend>
         <label className="check"><input type="checkbox" checked disabled /> Italiano</label>
-        <label className="check"><input type="checkbox" name="english" disabled={tier === "essential"} /> <span lang="en">English</span></label>
-        <span className="small">{t("languagesHint")}</span>
+        <label className="check"><input type="checkbox" name="english" disabled={isInvitation && tier === "essential"} /> <span lang="en">English</span></label>
+        <span className="small">{isInvitation ? t("languagesHint") : t("languagesHintStd")}</span>
       </fieldset>
       <FormError id="start-error" message={state?.error ? t(`errors.${state.error}`) : null} />
       <button type="submit" className="pill pill-block" disabled={pending}>{pending ? t("creating") : t("submit")}</button>

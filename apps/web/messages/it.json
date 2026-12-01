@@ -122,7 +122,11 @@
     "essential": "Essential",
     "complete": "Complete",
     "freeDraft": "Create gratis, pagate solo per pubblicare.",
-    "back": "Tutte le buste"
+    "back": "Tutte le buste",
+    "products": {
+      "invitation": "Inviti di matrimonio",
+      "save_the_date": "Save the Date"
+    }
   },
   "start": {
     "eyebrow": "Nuova bozza",
@@ -143,7 +147,9 @@
       "names": "Scrivete i due nomi.",
       "date": "Scegliete una data futura.",
       "generic": "Non siamo riusciti a creare la bozza. Riprovate."
-    }
+    },
+    "languagesHintStd": "L'italiano c'è sempre. Nel wizard potete arrivare a 3 lingue.",
+    "weddingDate": "Il giorno del matrimonio"
   },
   "wizard": {
     "step": "Passo {n} di {total}",
@@ -280,7 +286,24 @@
     "editBack": "Modifica",
     "dayJump": "Vai al giorno",
     "langSwitch": "Lingua dell'anteprima",
-    "livePreview": "Anteprima dal vivo"
+    "livePreview": "Anteprima dal vivo",
+    "weddingDay": "Il giorno del matrimonio",
+    "languagesLimitStd": "Il Save the Date può avere fino a {count} lingue.",
+    "std": {
+      "steps": {
+        "giorni": {
+          "title": "I vostri dati",
+          "subtitle": "Nomi, data del matrimonio e lingue del Save the Date.",
+          "nav": "I dati"
+        },
+        "pagine": {
+          "title": "Le pagine del Save the Date"
+        },
+        "lingue": {
+          "subtitle": "Ogni testo, in ogni lingua del Save the Date."
+        }
+      }
+    }
   },
   "languages": {
     "it": "Italiano",
@@ -330,6 +353,14 @@
       "notFound": "Invito non trovato.",
       "alreadyPublished": "L'invito è già pubblicato.",
       "incomplete": "Mancano alcune informazioni."
+    },
+    "invitation": "Invito",
+    "saveTheDate": "Save the Date",
+    "std": {
+      "title": "Pubblicate il Save the Date",
+      "intro": "Avete un codice regalo per il Save the Date? Inseritelo qui e va online subito, senza filigrana.",
+      "republishTitle": "Ripubblicate il Save the Date",
+      "noSlug": "Scegliete il link del Save the Date"
     }
   },
   "waitlist": {
@@ -358,7 +389,14 @@
     "edits": "Modifiche illimitate: ripubblicate e il link resta lo stesso.",
     "offline": "Scarica la versione offline",
     "manage": "Vai ai vostri inviti",
-    "open": "Apri l'invito"
+    "open": "Apri l'invito",
+    "std": {
+      "title": "Il vostro Save the Date è pronto da spedire",
+      "until": "Completo fino al {date}, il giorno delle nozze. Poi resta online come ricordo.",
+      "open": "Apri il Save the Date",
+      "shareText": "Segnatevi la data! {url}",
+      "emailSubject": "Save the Date"
+    }
   },
   "pin": {
     "label": "Proteggi con un PIN",
@@ -399,7 +437,9 @@
     "from": "da",
     "was": "prima",
     "now": "ora",
-    "until": "fino al {date}"
+    "until": "fino al {date}",
+    "completeNote": "{price} con l'invito Complete",
+    "completeYours": "Prezzo riservato a chi ha l'invito Complete"
   },
   "priceAdmin": {
     "title": "Prezzi e sconti",
@@ -420,7 +460,7 @@
     "expired": "Sconto scaduto",
     "noSale": "Prezzo pieno",
     "errors": {
-      "invalid": "Controllate i valori: il prezzo scontato deve essere più basso del listino e la fine dopo l'inizio.",
+      "invalid": "Controllate i valori: il prezzo scontato e quello con Complete devono essere più bassi del listino, e la fine dopo l'inizio.",
       "generic": "Non è stato possibile salvare."
     },
     "products": {
@@ -429,7 +469,9 @@
       "save_the_date": "Save the Date",
       "save_the_date_popup": "Save the Date Pop-Up 3D",
       "proposal": "Proposal (dopo l'MVP)"
-    }
+    },
+    "complete": "Prezzo con l'invito Complete",
+    "completeHint": "Per le coppie che hanno pubblicato un invito Complete. Lasciate vuoto per nessuno sconto."
   },
   "responses": {
     "title": "Le risposte",

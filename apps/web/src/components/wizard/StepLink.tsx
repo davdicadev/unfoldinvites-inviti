@@ -23,7 +23,7 @@ export function StepLink({ initialSlug, initialPin, slugChangesLeft }: { initial
     setPinState((await savePin(id, on ? value : null)) ? "saved" : "invalid");
   };
   const format = useFormatter();
-  const { id, content, templateName } = useWizard();
+  const { id, content, templateName, product } = useWizard();
   const [slug, setSlug] = useState(initialSlug ?? suggest(content.couple.partner1, content.couple.partner2));
   const [saved, setSaved] = useState(initialSlug);
   const [check, setCheck] = useState<{ slug: string; result: SlugCheck } | null>(null);
@@ -82,7 +82,7 @@ export function StepLink({ initialSlug, initialPin, slugChangesLeft }: { initial
       <section className="panel panel--sage" aria-labelledby="riepilogo">
         <h2 id="riepilogo" className="caps">{t("link.summary")}</h2>
         <dl className="summary">
-          <div><dt>{t("link.template")}</dt><dd>{templateName} · {content.tier === "essential" ? "Essential" : "Complete"}</dd></div>
+          <div><dt>{t("link.template")}</dt><dd>{templateName}{product === "invitation" ? ` · ${content.tier === "essential" ? "Essential" : "Complete"}` : ""}</dd></div>
           <div><dt>{t("link.days")}</dt><dd>{content.days.map((d) => format.dateTime(new Date(`${d.date}T12:00:00`), { day: "numeric", month: "long", year: "numeric" })).join(" · ")}</dd></div>
           <div><dt>{t("link.languages")}</dt><dd>{content.languages.map((l) => tl(l)).join(", ")}</dd></div>
           <div><dt>{t("link.pages")}</dt><dd>{on}</dd></div>

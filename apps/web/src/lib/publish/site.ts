@@ -83,7 +83,8 @@ export async function uploadSite(opts: { id: string; template: TemplateDefinitio
   }
 
   // Risposte degli ospiti: al Worker, solo se l'RSVP è incluso e acceso.
-  content.rsvp = { ...((content.rsvp as object) ?? {}), endpoint: rsvpEnabled(content) ? rsvpEndpoint(id) : null };
+  // Il Save the Date non ha le impostazioni delle risposte.
+  if (content.rsvp) content.rsvp = { ...(content.rsvp as object), endpoint: rsvpEnabled(content) ? rsvpEndpoint(id) : null };
 
   const assetBase = templateAssetBase(template);
   const mediaBase = (p: string) => `/m/${id}/${p.split("/").pop()}`;

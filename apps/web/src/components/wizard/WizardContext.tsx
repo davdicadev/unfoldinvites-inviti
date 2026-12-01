@@ -9,6 +9,8 @@ export type SaveStatus = "idle" | "saving" | "saved" | "error" | "conflict";
 type WizardValue = {
   id: string;
   templateName: string;
+  /** Prodotto: "invitation" (con Essential/Complete e più giorni) o "save_the_date". */
+  product: string;
   schema: JsonSchema;
   catalog: SectionInfo[];
   assetBase: string;
@@ -34,6 +36,8 @@ const DEBOUNCE_MS = 700;
 export function WizardProvider(props: {
   id: string;
   templateName: string;
+  /** Prodotto: "invitation" (con Essential/Complete e più giorni) o "save_the_date". */
+  product: string;
   schema: JsonSchema;
   catalog: SectionInfo[];
   assetBase: string;
@@ -111,9 +115,9 @@ export function WizardProvider(props: {
   const lang: Locale = content.languages.includes(activeLang) ? activeLang : content.languages[0];
 
   const value = useMemo<WizardValue>(() => ({
-    id: props.id, templateName: props.templateName, schema: props.schema, catalog: props.catalog, assetBase: props.assetBase,
+    id: props.id, templateName: props.templateName, product: props.product, schema: props.schema, catalog: props.catalog, assetBase: props.assetBase,
     content, update, status, invalidPaths, savedVersion, activeLang: lang, setActiveLang,
-  }), [props.id, props.templateName, props.schema, props.catalog, props.assetBase, content, update, status, invalidPaths, savedVersion, lang]);
+  }), [props.id, props.templateName, props.product, props.schema, props.catalog, props.assetBase, content, update, status, invalidPaths, savedVersion, lang]);
 
   return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;
 }

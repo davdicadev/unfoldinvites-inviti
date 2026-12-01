@@ -146,11 +146,13 @@ export function syncDerived(content) {
  * Nuova bozza a partire dai contenuti di esempio del template.
  * @param {{ demo: object }} template
  * @param {{ partner1: string, partner2: string, mainDate: string, dayCount: number,
- *           languages: string[], tier: 'essential'|'complete', labels?: object }} input
+ *           languages: string[], tier?: 'essential'|'complete', labels?: object }} input
  */
 export function createDraft(template, input) {
   let c = structuredClone(template.demo);
-  c.tier = input.tier;
+  // Il Save the Date non ha livelli: niente tier nei contenuti.
+  if (input.tier) c.tier = input.tier;
+  else delete c.tier;
   c.couple = { partner1: input.partner1.trim(), partner2: input.partner2.trim(), monogram: initials(input.partner1, input.partner2) };
   delete c.meta?.title;
 

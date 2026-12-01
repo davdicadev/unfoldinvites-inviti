@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { productText } from "@/lib/product-text";
 import QRCode from "qrcode";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { ShareLinks } from "./ShareLinks";
@@ -30,6 +31,7 @@ export default async function PublishedPage({ params }: PageProps<"/[locale]/are
   const qr = await QRCode.toString(url, { type: "svg", margin: 1, color: { dark: "#1F2A22", light: "#FFFFFF" } });
   const t = await getTranslations("published");
   const format = await getFormatter();
+  const tt = productText(t, inv.template.product);
 
   return (
     <>
@@ -38,8 +40,8 @@ export default async function PublishedPage({ params }: PageProps<"/[locale]/are
         <section className="scallop-card" aria-labelledby="title">
           <p className="caps">{t("eyebrow")}</p>
           <p className="published__names">{inv.content.couple.partner1} &amp; {inv.content.couple.partner2}</p>
-          <h1 id="title" className="title">{t("title")}</h1>
-          <ShareLinks url={url} display={display} />
+          <h1 id="title" className="title">{tt("title")}</h1>
+          <ShareLinks url={url} display={display} shareText={tt("shareText", { url })} emailSubject={tt("emailSubject")} />
           {row.pin ? <p className="small">{t("pin", { pin: row.pin })}</p> : null}
         </section>
         <section className="card published__qr" aria-labelledby="qr-title">
@@ -50,12 +52,12 @@ export default async function PublishedPage({ params }: PageProps<"/[locale]/are
           </div>
         </section>
         <ul className="panel panel--sage published__facts">
-          {row.expires_at ? <li>{t("until", { date: format.dateTime(lastOnlineDay(row.expires_at), { day: "numeric", month: "long", year: "numeric" }) })}</li> : null}
+          {row.expires_at ? <li>{tt("until", { date: format.dateTime(lastOnlineDay(row.expires_at), { day: "numeric", month: "long", year: "numeric" }) })}</li> : null}
           <li>{t("edits")}</li>
           <li><a href={`/area/inviti/${id}/offline`} className="link-serif" download>{t("offline")}</a></li>
         </ul>
         <p className="published__actions">
-          <a href={url} className="pill pill-dark" target="_blank" rel="noopener">{t("open")}</a>
+          <a href={url} className="pill pill-dark" target="_blank" rel="noopener">{tt("open")}</a>
           <Link href="/area" className="link-serif">{t("manage")}</Link>
         </p>
       </main>

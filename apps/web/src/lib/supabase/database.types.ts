@@ -183,14 +183,14 @@ isOneToOne: false
                   ]
                 },"product_prices": {
                   Row: {
-                    "currency": string,"id": string,"list_price_cents": number,"product": Database["public"]['Enums']["product_kind"],"sale_ends_at": string | null,"sale_label": string | null,"sale_price_cents": number | null,"sale_starts_at": string | null,"sort_order": number,"tier": Database["public"]['Enums']["invitation_tier"] | null,"updated_at": string,"updated_by": string | null
+                    "complete_price_cents": number | null,"currency": string,"id": string,"list_price_cents": number,"product": Database["public"]['Enums']["product_kind"],"sale_ends_at": string | null,"sale_label": string | null,"sale_price_cents": number | null,"sale_starts_at": string | null,"sort_order": number,"tier": Database["public"]['Enums']["invitation_tier"] | null,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "currency"?: string,"id": string,"list_price_cents": number,"product": Database["public"]['Enums']["product_kind"],"sale_ends_at"?: string | null,"sale_label"?: string | null,"sale_price_cents"?: number | null,"sale_starts_at"?: string | null,"sort_order"?: number,"tier"?: Database["public"]['Enums']["invitation_tier"] | null,"updated_at"?: string,"updated_by"?: string | null
+                    "complete_price_cents"?: number | null,"currency"?: string,"id": string,"list_price_cents": number,"product": Database["public"]['Enums']["product_kind"],"sale_ends_at"?: string | null,"sale_label"?: string | null,"sale_price_cents"?: number | null,"sale_starts_at"?: string | null,"sort_order"?: number,"tier"?: Database["public"]['Enums']["invitation_tier"] | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "currency"?: string,"id"?: string,"list_price_cents"?: number,"product"?: Database["public"]['Enums']["product_kind"],"sale_ends_at"?: string | null,"sale_label"?: string | null,"sale_price_cents"?: number | null,"sale_starts_at"?: string | null,"sort_order"?: number,"tier"?: Database["public"]['Enums']["invitation_tier"] | null,"updated_at"?: string,"updated_by"?: string | null
+                    "complete_price_cents"?: number | null,"currency"?: string,"id"?: string,"list_price_cents"?: number,"product"?: Database["public"]['Enums']["product_kind"],"sale_ends_at"?: string | null,"sale_label"?: string | null,"sale_price_cents"?: number | null,"sale_starts_at"?: string | null,"sort_order"?: number,"tier"?: Database["public"]['Enums']["invitation_tier"] | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {

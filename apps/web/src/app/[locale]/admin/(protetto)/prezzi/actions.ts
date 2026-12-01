@@ -27,6 +27,7 @@ const schema = z.object({
   label: z.string().trim().max(40).optional(),
   starts: z.union([z.literal(""), z.iso.date()]).optional(),
   ends: z.union([z.literal(""), z.iso.date()]).optional(),
+  complete: z.string().optional(),
 });
 
 export async function savePrice(_prev: PriceState, formData: FormData): Promise<PriceState> {
@@ -34,11 +35,14 @@ export async function savePrice(_prev: PriceState, formData: FormData): Promise<
   if (!user || user.role !== "admin" || user.aal !== "aal2") return { error: "generic" };
   const parsed = schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: "invalid" };
-  const { id, list, sale, label, starts, ends } = parsed.data;
+  const { id, list, sale, label, starts, ends, complete } = parsed.data;
   const listCents = toCents(list);
   const saleCents = sale?.trim() ? toCents(sale) : null;
   if (listCents === null || listCents < 100 || (sale?.trim() && (saleCents === null || saleCents >= listCents))) return { error: "invalid" };
   if (starts && ends && starts > ends) return { error: "invalid" };
+  // Prezzo con Complete: solo per il Save the Date, più basso del listino.
+  const completeCents = id === "save_the_date" && complete?.trim() ? toCents(complete) : null;
+  if (id === "save_the_date" && complete?.trim() && (completeCents === null || completeCents >= listCents)) return { error: "invalid" };
 
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -49,6 +53,7 @@ export async function savePrice(_prev: PriceState, formData: FormData): Promise<
       sale_label: saleCents !== null && label ? label : null,
       sale_starts_at: saleCents !== null && starts ? dayBoundary(starts, false) : null,
       sale_ends_at: saleCents !== null && ends ? dayBoundary(ends, true) : null,
+      ...(id === "save_the_date" ? { complete_price_cents: completeCents } : {}),
     })
     .eq("id", id)
     .select("id")

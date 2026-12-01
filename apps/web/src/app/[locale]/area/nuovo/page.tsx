@@ -30,7 +30,7 @@ export default async function NewInvitation({ params, searchParams }: PageProps<
           <p className="caps">{t("eyebrow")}</p>
           <h1 id="title" className="title">{t("title")}</h1>
           <p className="text">{t("intro", { template: template!.name })}</p>
-          <StartForm template={template!.id} minDate={tomorrowIso()} />
+          <StartForm template={template!.id} product={template!.product} minDate={tomorrowIso()} />
         </section>
       </main>
     </>
