@@ -82,6 +82,11 @@ export async function activate(payload: ActivatePayload): Promise<void> {
   await call("/activate", { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json" } });
 }
 
+/** Toglie un invito da R2 (pagine, foto, link) e cancella le sue risposte. */
+export async function unpublish(id: string, slugs: string[]): Promise<void> {
+  await call("/unpublish", { method: "POST", body: JSON.stringify({ id, slugs }), headers: { "Content-Type": "application/json" } });
+}
+
 /** Invito ritirato dall'admin (o rimesso online). */
 export async function setSuspended(id: string, suspended: boolean): Promise<void> {
   await call("/suspend", { method: "POST", body: JSON.stringify({ id, suspended }), headers: { "Content-Type": "application/json" } });

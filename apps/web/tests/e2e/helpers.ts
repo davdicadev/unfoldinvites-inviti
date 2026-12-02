@@ -3,6 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHmac } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
 
+const CONSENT_COOKIES = (JSON.parse(readFileSync(path.join(__dirname, "consent.json"), "utf8")) as { cookies: Parameters<import("@playwright/test").BrowserContext["addCookies"]>[0] }).cookies;
+
 const MAILPIT = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
 
 type MailSummary = { ID: string; To: { Address: string }[]; Subject: string; Created: string };
@@ -28,6 +30,8 @@ export function uniqueEmail(prefix: string): string {
 
 /** Login completo con email e codice. */
 export async function signIn(page: Page, email: string, start = "/accedi") {
+  // Contesti creati a mano nei test: scelte sui cookie già fatte, come in playwright.config.
+  await page.context().addCookies(CONSENT_COOKIES);
   await page.goto(start);
   const sentAt = new Date(Date.now() - 2000);
   await page.getByRole("textbox", { name: "Email" }).fill(email);

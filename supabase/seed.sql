@@ -73,7 +73,8 @@ insert into public.gift_codes (code, product, tier, note, expires_at, used_by, u
   ('UNF-TEST-0006', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
   ('UNF-TEST-0007', 'save_the_date', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
   ('UNF-TEST-0008', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
-  ('UNF-TEST-0009', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111');
+  ('UNF-TEST-0009', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
+  ('UNF-TEST-0010', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111');
 
 -- Prezzo di prova del Save the Date per chi ha un invito Complete (in produzione lo decide l'admin).
 update public.product_prices set complete_price_cents = 2900 where id = 'save_the_date';

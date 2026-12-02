@@ -67,3 +67,25 @@ export function applicationApprovedEmail(p: { names: string; invitationCode: str
 <p>Unfold</p></div>`;
   return { to: "", subject: "I vostri codici regalo Unfold", text, html };
 }
+
+/** Avviso: bozza mai pubblicata, cancellata tra 30 giorni se non la si apre. */
+export function draftDeletionEmail(p: { couple: string; date: string; siteUrl: string }): Omit<Email, "to"> {
+  const area = `${p.siteUrl.replace(/\/$/, "")}/area`;
+  const text = [
+    "Ciao,",
+    "",
+    `la bozza dell'invito di ${p.couple} non viene modificata da quasi un anno e non è mai stata pubblicata.`,
+    `Se non la aprite, il ${p.date} la cancelleremo insieme alle sue foto.`,
+    "",
+    `Per tenerla basta aprirla dall'area clienti: ${area}`,
+    "",
+    "Unfold",
+  ].join("\n");
+  const html = `<div style="font-family:Georgia,serif;color:#1F2A22;font-size:16px;line-height:1.6;max-width:520px">
+<p>Ciao,</p>
+<p>la bozza dell'invito di <b>${esc(p.couple)}</b> non viene modificata da quasi un anno e non è mai stata pubblicata.
+Se non la aprite, il <b>${esc(p.date)}</b> la cancelleremo insieme alle sue foto.</p>
+<p>Per tenerla basta aprirla dall'<a href="${esc(area)}" style="color:#3E5547">area clienti</a>.</p>
+<p>Unfold</p></div>`;
+  return { subject: "La vostra bozza verrà cancellata tra 30 giorni", text, html };
+}

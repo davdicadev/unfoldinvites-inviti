@@ -24,6 +24,7 @@ export default async function AdminOverview({ params, searchParams }: PageProps<
 
   const startOfDay = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Rome" }));
   startOfDay.setHours(0, 0, 0, 0);
+  const pending = (await supabase.rpc("admin_pending_draft_deletions")).data ?? 0;
   const [published, publishedWeek, drafts, clicks, clicksWeek, codesUsed, codesAll, funnel, clickRows, feed] = await Promise.all([
     supabase.from("invitations").select("id", count).eq("status", "published"),
     supabase.from("invitations").select("id", count).eq("status", "published").gte("published_at", weekAgo),
@@ -53,7 +54,7 @@ export default async function AdminOverview({ params, searchParams }: PageProps<
 
   const kpis = [
     { label: t("overview.published"), value: String(published.count ?? 0), note: t("overview.thisWeek", { n: publishedWeek.count ?? 0 }) },
-    { label: t("overview.drafts"), value: String(drafts.count ?? 0), note: t(`overview.range.${range}`) },
+    { label: t("overview.drafts"), value: String(drafts.count ?? 0), note: pending ? t("overview.pendingDeletion", { n: pending }) : t(`overview.range.${range}`) },
     { label: t("overview.clicks"), value: String(clicks.count ?? 0), note: t("overview.thisWeek", { n: clicksWeek.count ?? 0 }) },
     { label: t("overview.codesUsed"), value: `${codesUsed.count ?? 0} / ${codesAll.count ?? 0}`, note: t("overview.codesFree", { n: (codesAll.count ?? 0) - (codesUsed.count ?? 0) }) },
   ];

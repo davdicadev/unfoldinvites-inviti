@@ -22,7 +22,8 @@
     "reviewsEyebrow": "Couples",
     "reviewsTitle": "What they say about Unfold",
     "reviewVideo": "Video by {name}",
-    "rating": "{n} stars out of 5"
+    "rating": "{n} stars out of 5",
+    "accountDeleted": "Your account has been deleted, with all its data."
   },
   "auth": {
     "email": {
@@ -84,7 +85,8 @@
     "online": "Online",
     "offline": "Offline version",
     "responses": "Replies",
-    "review": "Review"
+    "review": "Review",
+    "account": "Your account"
   },
   "admin": {
     "eyebrow": "Back office",
@@ -143,7 +145,8 @@
       "clickCol": "Clicks",
       "noClicks": "No clicks in this period yet.",
       "today": "Last 24 hours",
-      "quiet": "No activity in the last 24 hours."
+      "quiet": "No activity in the last 24 hours.",
+      "pendingDeletion": "{n} awaiting deletion"
     },
     "roles": {
       "admin": "admin",
@@ -836,5 +839,51 @@
       "invalid": "Check the details and try again.",
       "error": "Could not send the review. Please try again."
     }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "We only use technical cookies, needed for the site to work. If we ever use statistics or marketing cookies, they will only run with your consent.",
+    "policy": "Cookie policy",
+    "choices": "Your choices",
+    "necessary": "Necessary",
+    "necessaryHint": "always on: sign-in, language, these choices",
+    "stats": "Statistics",
+    "statsHint": "none used today",
+    "marketing": "Marketing",
+    "marketingHint": "none used today",
+    "reject": "Reject",
+    "customize": "Customise",
+    "save": "Save choices",
+    "acceptAll": "Accept all",
+    "closeReject": "Close and reject optional cookies",
+    "settings": "Cookie settings"
+  },
+  "footer": {
+    "label": "Legal information",
+    "privacy": "Privacy policy",
+    "cookie": "Cookie policy",
+    "apply": "Free trial"
+  },
+  "account": {
+    "back": "Your invitations",
+    "title": "Your account",
+    "dataTitle": "Your data",
+    "dataText": "A file with everything we hold about you: account, drafts, invitations, guest replies, reviews and applications.",
+    "download": "Download your data",
+    "deleteTitle": "Delete the account",
+    "deleteText": "Published invitations go offline immediately and are deleted with their photos and guest replies. This cannot be undone: if you need them, first download your data and the offline version of your invitations.",
+    "delete": "Delete the account…",
+    "deleteWarning": "We are about to delete the account and all its data. To confirm, type ELIMINA.",
+    "confirmLabel": "Type ELIMINA",
+    "confirmDelete": "Delete forever",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "errors": {
+      "confirm": "Type ELIMINA to confirm.",
+      "staff": "Staff accounts are closed from the back office.",
+      "generic": "The account could not be deleted. Try again or write to us."
+    },
+    "privacy": "How we handle data:",
+    "privacyLink": "privacy policy"
   }
 }

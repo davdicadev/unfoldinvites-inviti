@@ -30,7 +30,7 @@ export default async function CustomerArea({ params }: PageProps<"/[locale]/area
       <main id="main" className="main narrow">
         <div className="page-head">
           <h1 className="title">{t("title")}</h1>
-          <p className="lead">{user!.email}</p>
+          <p className="lead">{user!.email} · <Link href="/area/account" className="link-serif">{t("account")}</Link></p>
         </div>
         {invitations && invitations.length > 0 ? (
           <ul className="list">

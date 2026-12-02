@@ -335,3 +335,9 @@ select.input { appearance: auto; }
 .stars-input { display: flex; gap: 4px; }
 .star-btn { width: 44px; height: 44px; border: 0; background: none; font-size: 28px; color: var(--c-line); cursor: pointer; border-radius: var(--radius-s); }
 .star-btn.is-on { color: var(--c-sage); }
+
+/* Il vostro account */
+.account-card { padding: 20px; display: grid; gap: 12px; justify-items: start; margin-top: 16px; }
+.panel-danger { background: var(--c-danger-bg); border-radius: var(--radius-m); padding: 16px; width: 100%; }
+.pill-danger { background: var(--c-danger); color: #fff; }
+.pill-danger:hover { background: #6f2f28; color: #fff; }

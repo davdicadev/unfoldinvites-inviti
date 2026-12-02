@@ -16,6 +16,8 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:3000",
     locale: "it-IT",
+    // Scelte sui cookie già fatte: il banner non copre i pulsanti (ha i suoi test in privacy.spec.ts).
+    storageState: "tests/e2e/consent.json",
     launchOptions: executablePath ? { executablePath } : undefined,
   },
   projects: [

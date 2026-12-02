@@ -22,7 +22,8 @@
     "reviewsEyebrow": "Le coppie",
     "reviewsTitle": "Cosa dicono di Unfold",
     "reviewVideo": "Video di {name}",
-    "rating": "{n} stelle su 5"
+    "rating": "{n} stelle su 5",
+    "accountDeleted": "Il vostro account è stato eliminato, con tutti i suoi dati."
   },
   "auth": {
     "email": {
@@ -84,7 +85,8 @@
     "online": "Online",
     "offline": "Versione offline",
     "responses": "Risposte",
-    "review": "Recensione"
+    "review": "Recensione",
+    "account": "Il vostro account"
   },
   "admin": {
     "eyebrow": "Backoffice",
@@ -143,7 +145,8 @@
       "clickCol": "Click",
       "noClicks": "Ancora nessun click nel periodo.",
       "today": "Ultime 24 ore",
-      "quiet": "Nessuna attività nelle ultime 24 ore."
+      "quiet": "Nessuna attività nelle ultime 24 ore.",
+      "pendingDeletion": "{n, plural, one {# in attesa di cancellazione} other {# in attesa di cancellazione}}"
     },
     "roles": {
       "admin": "admin",
@@ -836,5 +839,51 @@
       "invalid": "Controllate i dati e riprovate.",
       "error": "Non è stato possibile inviare la recensione. Riprovate."
     }
+  },
+  "cookies": {
+    "title": "Cookie",
+    "text": "Usiamo solo cookie tecnici, necessari al funzionamento del sito. Se un giorno useremo cookie di statistica o marketing, partiranno solo con il vostro consenso.",
+    "policy": "Cookie policy",
+    "choices": "Le vostre scelte",
+    "necessary": "Necessari",
+    "necessaryHint": "sempre attivi: accesso, lingua, queste scelte",
+    "stats": "Statistiche",
+    "statsHint": "oggi non ne usiamo",
+    "marketing": "Marketing",
+    "marketingHint": "oggi non ne usiamo",
+    "reject": "Rifiuta",
+    "customize": "Personalizza",
+    "save": "Salva le scelte",
+    "acceptAll": "Accetta tutti",
+    "closeReject": "Chiudi e rifiuta i cookie facoltativi",
+    "settings": "Impostazioni cookie"
+  },
+  "footer": {
+    "label": "Informazioni legali",
+    "privacy": "Privacy policy",
+    "cookie": "Cookie policy",
+    "apply": "Prova gratuita"
+  },
+  "account": {
+    "back": "I vostri inviti",
+    "title": "Il vostro account",
+    "dataTitle": "I vostri dati",
+    "dataText": "Un file con tutto quello che abbiamo di voi: account, bozze, inviti, risposte degli ospiti, recensioni e candidature.",
+    "download": "Scarica i vostri dati",
+    "deleteTitle": "Eliminare l'account",
+    "deleteText": "Gli inviti pubblicati vanno offline subito e vengono cancellati con le foto e le risposte degli ospiti. Non si può annullare: se vi servono, scaricate prima i vostri dati e la versione offline degli inviti.",
+    "delete": "Elimina l'account…",
+    "deleteWarning": "Stiamo per cancellare l'account e tutti i suoi dati. Per confermare scrivete ELIMINA.",
+    "confirmLabel": "Scrivete ELIMINA",
+    "confirmDelete": "Elimina per sempre",
+    "deleting": "Eliminazione…",
+    "cancel": "Annulla",
+    "errors": {
+      "confirm": "Scrivete ELIMINA per confermare.",
+      "staff": "Gli account dello staff si chiudono dal backoffice.",
+      "generic": "Non è stato possibile eliminare l'account. Riprovate o scriveteci."
+    },
+    "privacy": "Come trattiamo i dati:",
+    "privacyLink": "privacy policy"
   }
 }

@@ -81,6 +81,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"draft_deletion_notices": {
+                  Row: {
+                    "delete_after": string,"invitation_id": string,"warned_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "delete_after": string,"invitation_id": string,"warned_at"?: string
+                  }
+                  Update: {
+                    "delete_after"?: string,"invitation_id"?: string,"warned_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "draft_deletion_notices_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: true
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"funnel_counters": {
                   Row: {
                     "count": number,"day": string,"step": string
@@ -361,6 +381,9 @@ isOneToOne: false
               "step": string,"total": number
             }[]
                            },
+"admin_pending_draft_deletions":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "admin_set_invitation_suspended":
 { Args: { "p_id": string,"p_reason"?: string,"p_suspended": boolean }; Returns: Json
                            },
@@ -373,11 +396,27 @@ isOneToOne: false
 "check_gift_code":
 { Args: { "p_code": string,"p_invitation": string }; Returns: string
                            },
+"keep_draft":
+{ Args: { "p_invitation": string }; Returns: boolean
+                           },
 "log_staff_sign_in":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "mark_application_email_sent":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"privacy_drafts_to_delete":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "invitation_id": string,"owner_id": string
+            }[]
+                           },
+"privacy_drafts_to_warn":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "couple": string,"email": string,"invitation_id": string,"updated_at": string
+            }[]
+                           },
+"privacy_purge_applications":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "publish_invitation":
 { Args: { "p_code": string,"p_invitation": string }; Returns: Json

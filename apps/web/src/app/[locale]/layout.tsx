@@ -5,6 +5,8 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { textDirection } from "@/i18n/locales";
+import { CookieBanner } from "@/components/CookieBanner";
+import { SiteFooter } from "@/components/SiteFooter";
 import "@/styles/globals.css";
 
 const inter = localFont({
@@ -38,7 +40,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} dir={textDirection(locale)} className={`${inter.variable} ${cormorant.variable}`}>
       <body>
         <a className="skip-link" href="#main">{t("skipToContent")}</a>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {children}
+          <SiteFooter />
+          <CookieBanner />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

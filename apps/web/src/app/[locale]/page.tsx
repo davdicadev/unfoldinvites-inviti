@@ -3,8 +3,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export default async function Home({ params }: PageProps<"/[locale]">) {
+export default async function Home({ params, searchParams }: PageProps<"/[locale]">) {
   const { locale } = await params;
+  const deleted = (await searchParams).account === "eliminato";
   setRequestLocale(locale);
   const t = await getTranslations("home");
   // Recensioni scelte dallo staff per la home (approvate e "in home").
@@ -21,6 +22,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     <>
       <SiteHeader />
       <main id="main" className="main">
+        {deleted ? <p className="panel-sage notice" role="status" data-testid="account-deleted">{t("accountDeleted")}</p> : null}
         <section className="hero">
           <p className="caps">{t("eyebrow")}</p>
           <h1 className="title-xl">{t("title")}</h1>

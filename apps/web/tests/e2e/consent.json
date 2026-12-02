@@ -1,0 +1,15 @@
+{
+  "cookies": [
+    {
+      "name": "unfold_consent",
+      "value": "%7B%22v%22%3A1%2C%22stats%22%3Afalse%2C%22marketing%22%3Afalse%2C%22at%22%3A%222026-12-02T00%3A00%3A00.000Z%22%7D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
