@@ -14,7 +14,7 @@ import { completeOnlySections, loadInvitation, UUID, validatorFor } from "./serv
 // Nuova bozza
 // ---------------------------------------------------------------------------
 
-export type StartState = { error?: "names" | "date" | "generic" } | undefined;
+export type StartState = { error?: "names" | "date" | "generic"; values?: { partner1: string; partner2: string; mainDate: string } } | undefined;
 
 const startSchema = z.object({
   template: z.string().regex(/^[a-z0-9-]{2,40}$/),
@@ -29,14 +29,16 @@ const startSchema = z.object({
 export async function createInvitation(_prev: StartState, formData: FormData): Promise<StartState> {
   const user = await getCurrentUser();
   if (!user) return { error: "generic" };
+  // Dopo un errore il modulo ripropone quello che la coppia aveva scritto.
+  const values = { partner1: String(formData.get("partner1") ?? "").slice(0, 24), partner2: String(formData.get("partner2") ?? "").slice(0, 24), mainDate: String(formData.get("mainDate") ?? "").slice(0, 10) };
   const parsed = startSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     const fields = parsed.error.issues.map((i) => i.path[0]);
-    return { error: fields.includes("partner1") || fields.includes("partner2") ? "names" : fields.includes("mainDate") ? "date" : "generic" };
+    return { values, error: fields.includes("partner1") || fields.includes("partner2") ? "names" : fields.includes("mainDate") ? "date" : "generic" };
   }
   const input = parsed.data;
   const today = new Date().toISOString().slice(0, 10);
-  if (input.mainDate <= today) return { error: "date" };
+  if (input.mainDate <= today) return { error: "date", values };
   const template = getTemplate(input.template);
   if (!template) return { error: "generic" };
   // Solo l'invito ha Essential e Complete; il Save the Date ha un giorno solo.

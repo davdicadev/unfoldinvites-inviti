@@ -22,6 +22,7 @@ export function EmailForm({ next, siteKey }: { next: string; siteKey?: string })
           className="input"
           type="email"
           name="email"
+          defaultValue={state?.email}
           autoComplete="email"
           inputMode="email"
           required

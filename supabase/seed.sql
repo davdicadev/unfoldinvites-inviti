@@ -42,7 +42,8 @@ select s, 'percorso del sito' from unnest(array[
   'media', 'images', 'fonts', 'frame', 'unfold', 'unfoldinvites', 'www', 'mail', 'blog', 'stato', 'status', 'auth'
 ]) as s
 union all
-select s, 'codice lingua' from unnest(array['it', 'en', 'es', 'fr', 'de', 'pt', 'nl', 'ar']) as s;
+select s, 'codice lingua' from unnest(array['it', 'en', 'es', 'fr', 'de', 'pt', 'nl', 'ar']) as s
+on conflict do nothing;
 
 insert into public.invitations (id, owner_id, product, tier, template_id, slug, status, event_date, event_end_date,
   content, languages, published_at, expires_at)
@@ -70,7 +71,9 @@ insert into public.gift_codes (code, product, tier, note, expires_at, used_by, u
   ('UNF-TEST-0004', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
   ('UNF-TEST-0005', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
   ('UNF-TEST-0006', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
-  ('UNF-TEST-0007', 'save_the_date', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111');
+  ('UNF-TEST-0007', 'save_the_date', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
+  ('UNF-TEST-0008', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111'),
+  ('UNF-TEST-0009', 'invitation', null, 'Prova: per i test automatici', null, null, null, null, '11111111-1111-4111-8111-111111111111');
 
 -- Prezzo di prova del Save the Date per chi ha un invito Complete (in produzione lo decide l'admin).
 update public.product_prices set complete_price_cents = 2900 where id = 'save_the_date';
@@ -81,8 +84,27 @@ insert into public.music_tracks (title, mood, storage_path, duration_seconds, mi
 
 insert into public.applications (names, email, event_date, event_end_date, location, guests, languages, preferred_template, message) values
   ('Sara e Tommaso', 'sara.tommaso@esempio.test', '2027-09-18', '2027-09-19', 'Langhe', 90, '{it,en}', 'madreperla',
-   'Metà degli invitati arriva dall''Olanda: ci serve un invito che parli anche inglese.');
+   'Metà degli invitati arriva dall''Olanda: ci serve un invito che parli anche inglese.'),
+  ('Chiara e Ben', 'chiara.ben@esempio.test', '2027-06-04', '2027-06-04', 'Lago di Garda', 60, '{it,en}', null, null),
+  ('Elena e Marc', 'elena.marc@esempio.test', '2027-07-24', '2027-07-26', 'Puglia', 140, '{it,en,fr}', 'madreperla',
+   'Tre giorni di festa, ospiti da tre paesi.');
 
 insert into public.reviews (author_id, invitation_id, kind, body, rating, display_name, status, approved_at) values
   ('33333333-3333-4333-8333-333333333333', 'aaaaaaaa-0000-4000-8000-000000000001', 'text',
-   'Gli zii inglesi hanno aperto la busta in videochiamata.', 5, 'Giulia e Marco', 'approved', now());
+   'Gli zii inglesi hanno aperto la busta in videochiamata.', 5, 'Giulia e Marco · Lago di Como', 'approved', now());
+update public.reviews set featured_at = now() where invitation_id = 'aaaaaaaa-0000-4000-8000-000000000001';
+
+-- Statistiche di prova: click su "Acquista" e percorso del wizard.
+insert into public.waitlist_events (user_id, product, tier, template_id, created_at) values
+  ('44444444-4444-4444-8444-444444444444', 'invitation', 'complete', 'madreperla', now() - interval '2 days'),
+  ('44444444-4444-4444-8444-444444444444', 'invitation', 'essential', 'madreperla', now() - interval '5 days'),
+  ('33333333-3333-4333-8333-333333333333', 'save_the_date', null, 'madreperla-std', now() - interval '1 day');
+insert into public.funnel_counters (day, step, count) values
+  (current_date - 3, 'template', 42), (current_date - 3, 'email', 21), (current_date - 3, 'code', 18),
+  (current_date - 1, 'template', 30), (current_date - 1, 'email', 12), (current_date - 1, 'code', 11);
+insert into public.invitation_steps (invitation_id, step) values
+  ('aaaaaaaa-0000-4000-8000-000000000002', 'giorni'), ('aaaaaaaa-0000-4000-8000-000000000002', 'pagine'),
+  ('aaaaaaaa-0000-4000-8000-000000000001', 'giorni'), ('aaaaaaaa-0000-4000-8000-000000000001', 'pagine'),
+  ('aaaaaaaa-0000-4000-8000-000000000001', 'foto'), ('aaaaaaaa-0000-4000-8000-000000000001', 'musica'),
+  ('aaaaaaaa-0000-4000-8000-000000000001', 'lingue'), ('aaaaaaaa-0000-4000-8000-000000000001', 'link'),
+  ('aaaaaaaa-0000-4000-8000-000000000001', 'anteprima'), ('aaaaaaaa-0000-4000-8000-000000000001', 'pubblicato');

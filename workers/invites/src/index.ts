@@ -34,6 +34,8 @@ export type SiteMeta = {
   pin?: { hash: string; salt: string } | null;
   purged?: boolean;
   rsvpPurged?: boolean;
+  /** Ritirato dall'admin: non si vede finché non torna online. */
+  suspended?: boolean;
   version: number;
   rsvp?: RsvpConfig | null;
 };
@@ -74,6 +76,17 @@ function htmlHeaders(extra: Record<string, string> = {}): Headers {
     "Cache-Control": "private, no-cache",
     ...extra,
   });
+}
+
+/** Invito ritirato: una pagina semplice, senza nomi né dettagli. */
+function unavailable(lang: string): Response {
+  const en = lang === "en";
+  const title = en ? "This invitation is not available" : "Questo invito non è disponibile";
+  const text = en ? "Please contact the couple who sent you the link." : "Contattate gli sposi che vi hanno mandato il link.";
+  const html = `<!doctype html><html lang="${en ? "en" : "it"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FBF8F2;color:#1F2A22;font:17px/1.5 Georgia,serif;text-align:center;padding:24px}h1{font-weight:400;font-size:26px;margin:0 0 8px}p{color:#55554F;margin:0}</style></head>
+<body><main><h1>${title}</h1><p>${text}</p></main></body></html>`;
+  return new Response(html, { status: 410, headers: htmlHeaders() });
 }
 
 function notFound(): Response {
@@ -133,6 +146,7 @@ async function serveInvite(request: Request, env: Env, slug: string, sub: string
   const meta = await readJson<SiteMeta>(env, `sites/${record.id}/meta.json`);
   if (!meta) return notFound();
 
+  if (meta.suspended) return sub ? notFound() : unavailable(meta.lang);
   if (isExpired(meta)) {
     if (sub) return notFound();
     const closing = await env.SITES.get(`sites/${meta.id}/closing.html`);
@@ -170,7 +184,7 @@ async function serveInvite(request: Request, env: Env, slug: string, sub: string
 
 async function serveMedia(request: Request, env: Env, id: string, file: string): Promise<Response> {
   const meta = await readJson<SiteMeta>(env, `sites/${id}/meta.json`);
-  if (!meta || isExpired(meta)) return notFound();
+  if (!meta || meta.suspended || isExpired(meta)) return notFound();
   if (!(await hasPinAccess(request, env, meta))) return notFound();
   const res = await serveObject(env, `sites/${id}/media/${file}`, { type: "image/webp" });
   if (res.ok) res.headers.set("Cache-Control", meta.pin ? "private, max-age=86400" : "public, max-age=86400");
@@ -222,7 +236,7 @@ export default {
     if (parts[0] === "r" && parts.length === 2 && UUID.test(parts[1])) {
       if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
       const meta = await readJson<SiteMeta>(env, `sites/${parts[1]}/meta.json`);
-      if (!meta || isExpired(meta)) return notFound();
+      if (!meta || meta.suspended || isExpired(meta)) return notFound();
       return handleRsvp(request, env, meta, await hasPinAccess(request, env, meta));
     }
     if (parts[0] === "a" && parts[1] === "music" && parts.length === 3 && request.method === "GET") {

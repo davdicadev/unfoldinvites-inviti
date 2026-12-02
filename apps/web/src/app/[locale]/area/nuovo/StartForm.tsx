@@ -18,10 +18,10 @@ export function StartForm({ template, minDate, product }: { template: string; mi
       <input type="hidden" name="dayCount" value={days} />
       {isInvitation ? <input type="hidden" name="tier" value={tier} /> : null}
       <div className="grid-2">
-        <label className="label">{t("partner1")}<input className="input" name="partner1" required maxLength={24} autoComplete="given-name" /></label>
-        <label className="label">{t("partner2")}<input className="input" name="partner2" required maxLength={24} /></label>
+        <label className="label">{t("partner1")}<input className="input" name="partner1" defaultValue={state?.values?.partner1} required maxLength={24} autoComplete="given-name" /></label>
+        <label className="label">{t("partner2")}<input className="input" name="partner2" defaultValue={state?.values?.partner2} required maxLength={24} /></label>
       </div>
-      <label className="label">{isInvitation ? t("mainDate") : t("weddingDate")}<input className="input" type="date" name="mainDate" required min={minDate} /></label>
+      <label className="label">{isInvitation ? t("mainDate") : t("weddingDate")}<input className="input" type="date" name="mainDate" defaultValue={state?.values?.mainDate} required min={minDate} /></label>
       {isInvitation ? (<>
       <div className="label">
         <span id="days">{t("dayCount")}</span>

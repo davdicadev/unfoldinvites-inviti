@@ -15,7 +15,14 @@
     "title": "Un invito che si apre come una busta vera",
     "subtitle": "Per un giorno o un intero weekend, in italiano e in inglese.",
     "start": "Iniziate da qui",
-    "login": "Accedete"
+    "login": "Accedete",
+    "applyTitle": "Prova gratuita per le coppie del 2027",
+    "applyText": "Vi regaliamo l'invito e il Save the Date in cambio di una breve video-recensione.",
+    "applyCta": "Candidatevi",
+    "reviewsEyebrow": "Le coppie",
+    "reviewsTitle": "Cosa dicono di Unfold",
+    "reviewVideo": "Video di {name}",
+    "rating": "{n} stelle su 5"
   },
   "auth": {
     "email": {
@@ -76,7 +83,8 @@
     "republish": "Ripubblica",
     "online": "Online",
     "offline": "Versione offline",
-    "responses": "Risposte"
+    "responses": "Risposte",
+    "review": "Recensione"
   },
   "admin": {
     "eyebrow": "Backoffice",
@@ -97,7 +105,45 @@
       "published": "Pubblicati",
       "freeCodes": "Codici regalo liberi",
       "applications": "Candidature da valutare",
-      "role": "Accesso come {role}"
+      "role": "Accesso come {role}",
+      "drafts": "Bozze attive",
+      "clicks": "Click su Acquista",
+      "codesUsed": "Codici usati",
+      "thisWeek": "+{n} questa settimana",
+      "codesFree": "{n} ancora liberi",
+      "range": {
+        "7": "ultimi 7 giorni",
+        "30": "ultimi 30 giorni",
+        "tutto": "da sempre"
+      },
+      "rangeTab": {
+        "7": "7 giorni",
+        "30": "30 giorni",
+        "tutto": "Tutto"
+      },
+      "period": "Periodo",
+      "funnel": "Il percorso del wizard",
+      "funnelNote": "I primi tre passi contano le visite (senza dati personali); gli altri le bozze arrivate a ogni passo.",
+      "steps": {
+        "template": "Template aperto",
+        "email": "Email inserita",
+        "code": "Codice verificato",
+        "giorni": "Giorni inseriti",
+        "pagine": "Pagine",
+        "foto": "Foto",
+        "musica": "Musica",
+        "lingue": "Lingue",
+        "link": "Link",
+        "anteprima": "Anteprima",
+        "pubblicato": "Pubblicato"
+      },
+      "clicksTitle": "Click su \"Acquista\"",
+      "product": "Prodotto",
+      "envelope": "Busta",
+      "clickCol": "Click",
+      "noClicks": "Ancora nessun click nel periodo.",
+      "today": "Ultime 24 ore",
+      "quiet": "Nessuna attività nelle ultime 24 ore."
     },
     "roles": {
       "admin": "admin",
@@ -107,7 +153,36 @@
     "nav": {
       "overview": "Panoramica",
       "codes": "Codici regalo",
-      "prices": "Prezzi e sconti"
+      "prices": "Prezzi e sconti",
+      "applications": "Candidature",
+      "invitations": "Inviti",
+      "catalog": "Template e musica",
+      "reviews": "Recensioni"
+    },
+    "verified": "2FA attiva",
+    "products": {
+      "invitation": "Invito",
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "Save the Date Pop-Up 3D",
+      "proposal": "Proposal"
+    },
+    "audit": {
+      "application_submitted": "Nuova candidatura: {names}",
+      "application_approved": "Candidatura approvata: {names}",
+      "application_rejected": "Candidatura rifiutata",
+      "gift_codes_created": "Creati {count} codici regalo",
+      "invitation_published": "Codice {code} usato per pubblicare un invito",
+      "invitation_republished": "Invito ripubblicato: /{slug}",
+      "invitation_suspended": "Invito ritirato: /{slug}",
+      "invitation_restored": "Invito di nuovo online: /{slug}",
+      "price_updated": "Prezzo aggiornato",
+      "profile_role_changed": "Ruolo di un utente cambiato",
+      "review_updated": "Recensione aggiornata",
+      "staff_sign_in": "Accesso al backoffice",
+      "templates_update": "Template aggiornato: {title}",
+      "music_tracks_insert": "Brano caricato: \"{title}\"",
+      "music_tracks_update": "Brano aggiornato: \"{title}\"",
+      "music_tracks_delete": "Brano eliminato: \"{title}\""
     }
   },
   "catalog": {
@@ -431,7 +506,18 @@
       "save_the_date": "Save the Date",
       "save_the_date_popup": "Save the Date Pop-Up 3D",
       "proposal": "Proposal"
-    }
+    },
+    "export": "Esporta CSV",
+    "search": "Cerca codice o nota",
+    "filter": "Stato",
+    "filters": {
+      "all": "Tutti",
+      "free": "Liberi",
+      "used": "Usati"
+    },
+    "invitation": "Invito",
+    "usedAt": "Usato il",
+    "empty": "Nessun codice qui."
   },
   "prices": {
     "from": "da",
@@ -517,5 +603,238 @@
       "received": "Ricevuta"
     },
     "daysLabel": "Giorni"
+  },
+  "applications": {
+    "eyebrow": "Coppie per la prova gratuita",
+    "title": "Candidature",
+    "list": "Elenco delle candidature",
+    "search": "Cerca coppia o email",
+    "filter": "Stato",
+    "filters": {
+      "new": "Da valutare",
+      "approved": "Approvate",
+      "rejected": "Rifiutate",
+      "all": "Tutte"
+    },
+    "couple": "Coppia",
+    "date": "Data",
+    "place": "Luogo",
+    "status": "Stato",
+    "statuses": {
+      "new": "Nuova",
+      "approved": "Codici inviati",
+      "rejected": "Rifiutata"
+    },
+    "empty": "Nessuna candidatura qui.",
+    "receivedOn": "Candidatura del {date}",
+    "email": "Email",
+    "guests": "Ospiti",
+    "template": "Busta preferita",
+    "invitationCode": "Codice invito",
+    "stdCode": "Codice Save the Date",
+    "emailSent": "Email inviata",
+    "notSent": "non ancora",
+    "approve": "Approva e invia i codici",
+    "reject": "Rifiuta",
+    "resend": "Rimanda l'email",
+    "sendAgain": "Invia l'email",
+    "approved": "Approvata: i codici sono partiti per email.",
+    "approvedNoEmail": "Approvata e codici creati, ma l'email non è partita. Riprovate con \"Invia l'email\".",
+    "rejected": "Candidatura rifiutata.",
+    "resent": "Email inviata di nuovo.",
+    "errors": {
+      "notFound": "Candidatura non trovata.",
+      "alreadyReviewed": "Questa candidatura è già stata valutata.",
+      "error": "Non è stato possibile salvare. Riprovate.",
+      "email": "L'email non è partita. Riprovate tra poco."
+    }
+  },
+  "adminInvitations": {
+    "eyebrow": "{n} inviti in totale",
+    "title": "Inviti",
+    "kpi": {
+      "published": "Pubblicati",
+      "lastMonth": "{n} negli ultimi 30 giorni",
+      "drafts": "Bozze",
+      "total": "{n} inviti in tutto",
+      "expiring": "In scadenza",
+      "expiringNote": "diventano ricordo entro 30 giorni",
+      "reserved": "Link riservati",
+      "reservedNote": "admin, accedi, catalogo…"
+    },
+    "search": "Cerca coppia o link",
+    "filter": "Stato",
+    "filters": {
+      "all": "Tutti",
+      "published": "Pubblicati",
+      "draft": "Bozze",
+      "suspended": "Ritirati",
+      "archived": "Archiviati"
+    },
+    "couple": "Coppia",
+    "envelope": "Busta",
+    "product": "Prodotto",
+    "link": "Link",
+    "status": "Stato",
+    "party": "Festa",
+    "until": "Completo fino al",
+    "statuses": {
+      "draft": "Bozza",
+      "published": "Pubblicato",
+      "archived": "Archiviato",
+      "suspended": "Ritirato"
+    },
+    "empty": "Nessun invito qui.",
+    "back": "Tutti gli inviti",
+    "untitled": "Invito senza nomi",
+    "openLink": "Apri il link",
+    "details": "Dettagli",
+    "owner": "Account",
+    "slugChanges": "Cambi di link",
+    "languages": "Lingue",
+    "publishedAt": "Pubblicato il",
+    "pin": "PIN per gli ospiti",
+    "pinOn": "attivo",
+    "pinOff": "no",
+    "createdAt": "Creato il",
+    "suspendedOn": "Ritirato il {date}",
+    "restoreTitle": "Rimettere online",
+    "suspendTitle": "Ritirare l'invito",
+    "restoreHint": "Il link torna a mostrare l'invito, com'era.",
+    "suspendHint": "Gli ospiti vedono \"Questo invito non è disponibile\". Foto e risposte restano salvate. Solo per abusi o su richiesta della coppia: l'azione finisce nel registro.",
+    "preview": "Anteprima",
+    "previewHint": "Con la filigrana. Le foto della coppia sono private e qui non si vedono.",
+    "restore": "Rimetti online",
+    "actionError": "Non è stato possibile completare l'azione. Riprovate.",
+    "reason": "Motivo (finisce nel registro)",
+    "reasonPlaceholder": "Es. richiesta della coppia",
+    "confirmSuspend": "Ritira adesso",
+    "cancel": "Annulla",
+    "suspend": "Ritira l'invito…"
+  },
+  "adminCatalog": {
+    "eyebrow": "Catalogo",
+    "title": "Template e musica",
+    "readOnly": "Come collaboratore vedete il catalogo; le modifiche le fa l'admin.",
+    "templates": "Template",
+    "orderHint": "l'ordine è quello del catalogo",
+    "schema": "schema v{v}",
+    "notInCode": "non ancora nel codice: arriva con il design",
+    "visible": "Visibile",
+    "hidden": "Nascosto",
+    "templatesNote": "Un nuovo template arriva con il suo schema: il wizard si adatta da solo.",
+    "music": "Libreria musicale",
+    "trackTitle": "Titolo",
+    "mood": "Atmosfera",
+    "duration": "Durata",
+    "versionActive": "Versione · attivo",
+    "version": "Versione",
+    "inactive": "non attivo",
+    "musicNote": "Solo brani con i diritti di Unfold: gli sposi non possono caricare audio.",
+    "moveUp": "Sposta {name} più in alto",
+    "moveDown": "Sposta {name} più in basso",
+    "showInCatalog": "Mostra {name} nel catalogo",
+    "tierOf": "Versione per {title}",
+    "trackActive": "{title} disponibile per gli sposi",
+    "uploadTitle": "Carica un brano",
+    "file": "File MP3 (max 20 MB)",
+    "moodPlaceholder": "Romantico, elegante, festa…",
+    "minTier": "Disponibile con",
+    "essentialToo": "anche Essential",
+    "uploadHint": "Durata tra 10 secondi e 15 minuti, letta dal file.",
+    "uploaded": "Brano caricato.",
+    "uploading": "Caricamento…",
+    "upload": "Carica il brano",
+    "errors": {
+      "type": "Serve un file MP3.",
+      "size": "Il file supera i 20 MB.",
+      "fields": "Scrivete titolo e atmosfera.",
+      "upload": "Caricamento non riuscito. Controllate il file e riprovate."
+    }
+  },
+  "adminReviews": {
+    "eyebrow": "Testi e video delle coppie",
+    "title": "Recensioni",
+    "filter": "Stato",
+    "tabs": {
+      "pending": "In attesa",
+      "approved": "Pubblicate",
+      "hidden": "Nascoste"
+    },
+    "statuses": {
+      "pending": "In attesa",
+      "approved": "Pubblicata",
+      "hidden": "Nascosta"
+    },
+    "videoOf": "Video di {name}",
+    "rating": "{n} stelle su 5",
+    "inHomeSince": "In home dal {date}",
+    "empty": "Nessuna recensione qui.",
+    "approve": "Pubblica",
+    "hide": "Nascondi",
+    "feature": "Metti in home",
+    "unfeature": "Togli dalla home",
+    "error": "Non è stato possibile salvare."
+  },
+  "apply": {
+    "eyebrow": "Prova gratuita",
+    "title": "Candidatevi",
+    "intro": "Cerchiamo coppie che si sposano nel 2027: vi regaliamo l'invito e il Save the Date, in cambio di una breve video-recensione.",
+    "legal": "Usiamo questi dati solo per valutare la candidatura e scrivervi. Niente newsletter.",
+    "names": "I vostri nomi",
+    "namesPlaceholder": "Sara e Tommaso",
+    "email": "Email",
+    "optional": "Facoltativo, ma ci aiuta a scegliere",
+    "date": "Data del matrimonio",
+    "guests": "Ospiti (circa)",
+    "location": "Luogo",
+    "locationPlaceholder": "Langhe, Piemonte",
+    "template": "Busta preferita",
+    "templateAny": "Non lo sappiamo ancora",
+    "message": "Due righe su di voi",
+    "messagePlaceholder": "Metà degli invitati arriva dall'estero…",
+    "consent": "Accetto che Unfold usi questi dati per valutare la candidatura e contattarmi.",
+    "sending": "Invio…",
+    "submit": "Inviate la candidatura",
+    "doneTitle": "Candidatura ricevuta",
+    "doneText": "Grazie! Vi rispondiamo per email entro pochi giorni. Se vi scegliamo, nell'email trovate i codici regalo.",
+    "errors": {
+      "names": "Scrivete i vostri nomi.",
+      "email": "Controllate l'indirizzo email.",
+      "date": "La data del matrimonio deve essere nel futuro.",
+      "consent": "Serve il consenso per poter valutare la candidatura.",
+      "captcha": "Verifica anti-bot non riuscita. Riprovate.",
+      "busy": "In questo momento arrivano molte candidature. Riprovate tra poco.",
+      "generic": "Non è stato possibile inviare la candidatura. Riprovate."
+    }
+  },
+  "review": {
+    "eyebrow": "La vostra opinione",
+    "title": "Lasciate una recensione",
+    "intro": "Due righe, le stelle e, se vi va, un breve video (massimo 60 secondi). La leggiamo prima di pubblicarla.",
+    "published": "La vostra recensione è pubblicata. Grazie!",
+    "thanks": "Grazie! La vostra recensione è in attesa di approvazione.",
+    "back": "Torna ai vostri inviti",
+    "rating": "Il vostro voto",
+    "stars": "{n, plural, one {# stella} other {# stelle}}",
+    "body": "La vostra recensione",
+    "bodyPlaceholder": "Com'è andata con gli ospiti?",
+    "video": "Video (facoltativo)",
+    "videoHint": "MP4, MOV o WebM, massimo 60 secondi e 100 MB.",
+    "displayName": "Firma",
+    "displayNameHint": "Come comparirà sul sito, se la mostriamo.",
+    "uploading": "Caricamento del video…",
+    "saving": "Invio…",
+    "submit": "Inviate la recensione",
+    "errors": {
+      "empty": "Scrivete qualcosa o aggiungete un video.",
+      "name": "Scrivete la firma.",
+      "type": "Il video deve essere MP4, MOV o WebM.",
+      "size": "Il video supera i 100 MB.",
+      "long": "Il video dura più di 60 secondi.",
+      "upload": "Caricamento del video non riuscito. Riprovate.",
+      "invalid": "Controllate i dati e riprovate.",
+      "error": "Non è stato possibile inviare la recensione. Riprovate."
+    }
   }
 }

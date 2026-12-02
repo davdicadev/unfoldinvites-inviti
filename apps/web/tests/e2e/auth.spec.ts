@@ -1,3 +1,4 @@
+import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { readOtp, signIn, totp, uniqueEmail } from "./helpers";
 
@@ -72,6 +73,9 @@ test.describe("backoffice", () => {
     await expect(page).toHaveURL(/\/admin\/verifica$/);
     await expect(page.getByRole("img", { name: "QR code per l'app di autenticazione" })).toBeVisible();
     const secret = (await page.getByTestId("totp-secret").textContent())!.trim();
+    // La chiave serve anche agli altri test del backoffice (staffSignIn).
+    mkdirSync("test-results", { recursive: true });
+    writeFileSync("test-results/.totp-admin@unfold.test", secret);
 
     await page.getByRole("textbox", { name: "Codice dell'app" }).fill("000000");
     await page.getByRole("button", { name: "Verifica" }).click();
@@ -81,11 +85,11 @@ test.describe("backoffice", () => {
     await page.getByRole("button", { name: "Verifica" }).click();
     await expect(page).toHaveURL(/\/admin$/);
     await expect(page.getByRole("heading", { name: "Panoramica" })).toBeVisible();
-    // Con la verifica completata il database mostra gli inviti di tutti (2 nel seed).
-    await expect(page.getByTestId("kpi").first()).toHaveText("2");
+    // Con la verifica completata il database mostra i dati di tutti (1 invito pubblicato nel seed).
+    await expect(page.getByTestId("kpi").first()).toHaveText("1");
 
     // Codici regalo monouso generati dal backoffice.
-    await page.getByRole("link", { name: "Codici regalo →" }).click();
+    await page.getByRole("navigation", { name: "Backoffice" }).getByRole("link", { name: "Codici regalo" }).click();
     await page.getByLabel("Quanti").fill("3");
     await page.getByLabel("Nota interna").fill("Coppie di prova");
     await page.getByRole("button", { name: "Genera 3 codici" }).click();

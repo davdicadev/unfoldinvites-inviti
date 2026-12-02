@@ -8,6 +8,9 @@ export function buildCsp({ nonce, isDev, supabaseUrl, upgradeInsecure = !isDev }
     "style-src": ["'self'", `'nonce-${nonce}'`],
     "img-src": ["'self'", "blob:", "data:", supabase],
     "font-src": ["'self'"],
+    // Video delle recensioni (link firmati di Supabase Storage) e file scelti dall'utente
+    // (blob:, per leggerne la durata prima del caricamento).
+    "media-src": ["'self'", "blob:", supabase],
     "connect-src": ["'self'", supabase, ...(isDev ? ["ws:"] : [])],
     "frame-src": ["'self'", turnstile],
     "object-src": ["'none'"],

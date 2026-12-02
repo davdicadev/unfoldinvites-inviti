@@ -15,7 +15,14 @@
     "title": "An invitation that opens like a real envelope",
     "subtitle": "For one day or a whole weekend, in Italian and English.",
     "start": "Start here",
-    "login": "Sign in"
+    "login": "Sign in",
+    "applyTitle": "Free trial for 2027 couples",
+    "applyText": "We give you the invitation and the Save the Date in exchange for a short video review.",
+    "applyCta": "Apply",
+    "reviewsEyebrow": "Couples",
+    "reviewsTitle": "What they say about Unfold",
+    "reviewVideo": "Video by {name}",
+    "rating": "{n} stars out of 5"
   },
   "auth": {
     "email": {
@@ -76,7 +83,8 @@
     "republish": "Republish",
     "online": "Online",
     "offline": "Offline version",
-    "responses": "Replies"
+    "responses": "Replies",
+    "review": "Review"
   },
   "admin": {
     "eyebrow": "Back office",
@@ -97,7 +105,45 @@
       "published": "Published",
       "freeCodes": "Unused gift codes",
       "applications": "Applications to review",
-      "role": "Signed in as {role}"
+      "role": "Signed in as {role}",
+      "drafts": "Active drafts",
+      "clicks": "Buy clicks",
+      "codesUsed": "Codes used",
+      "thisWeek": "+{n} this week",
+      "codesFree": "{n} still free",
+      "range": {
+        "7": "last 7 days",
+        "30": "last 30 days",
+        "tutto": "all time"
+      },
+      "rangeTab": {
+        "7": "7 days",
+        "30": "30 days",
+        "tutto": "All"
+      },
+      "period": "Period",
+      "funnel": "The editor journey",
+      "funnelNote": "The first three steps count visits (no personal data); the others count drafts reaching each step.",
+      "steps": {
+        "template": "Template opened",
+        "email": "Email entered",
+        "code": "Code verified",
+        "giorni": "Days set",
+        "pagine": "Pages",
+        "foto": "Photos",
+        "musica": "Music",
+        "lingue": "Languages",
+        "link": "Link",
+        "anteprima": "Preview",
+        "pubblicato": "Published"
+      },
+      "clicksTitle": "\"Buy\" clicks",
+      "product": "Product",
+      "envelope": "Envelope",
+      "clickCol": "Clicks",
+      "noClicks": "No clicks in this period yet.",
+      "today": "Last 24 hours",
+      "quiet": "No activity in the last 24 hours."
     },
     "roles": {
       "admin": "admin",
@@ -107,7 +153,36 @@
     "nav": {
       "overview": "Overview",
       "codes": "Gift codes",
-      "prices": "Prices and discounts"
+      "prices": "Prices and discounts",
+      "applications": "Applications",
+      "invitations": "Invitations",
+      "catalog": "Templates and music",
+      "reviews": "Reviews"
+    },
+    "verified": "2FA on",
+    "products": {
+      "invitation": "Invitation",
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "3D Pop-Up Save the Date",
+      "proposal": "Proposal"
+    },
+    "audit": {
+      "application_submitted": "New application: {names}",
+      "application_approved": "Application approved: {names}",
+      "application_rejected": "Application rejected",
+      "gift_codes_created": "{count} gift codes created",
+      "invitation_published": "Code {code} used to publish an invitation",
+      "invitation_republished": "Invitation republished: /{slug}",
+      "invitation_suspended": "Invitation taken down: /{slug}",
+      "invitation_restored": "Invitation back online: /{slug}",
+      "price_updated": "Price updated",
+      "profile_role_changed": "A user's role changed",
+      "review_updated": "Review updated",
+      "staff_sign_in": "Back office sign-in",
+      "templates_update": "Template updated: {title}",
+      "music_tracks_insert": "Track uploaded: \"{title}\"",
+      "music_tracks_update": "Track updated: \"{title}\"",
+      "music_tracks_delete": "Track deleted: \"{title}\""
     }
   },
   "catalog": {
@@ -431,7 +506,18 @@
       "save_the_date": "Save the Date",
       "save_the_date_popup": "3D Pop-Up Save the Date",
       "proposal": "Proposal"
-    }
+    },
+    "export": "Export CSV",
+    "search": "Search code or note",
+    "filter": "Status",
+    "filters": {
+      "all": "All",
+      "free": "Free",
+      "used": "Used"
+    },
+    "invitation": "Invitation",
+    "usedAt": "Used on",
+    "empty": "No codes here."
   },
   "prices": {
     "from": "from",
@@ -517,5 +603,238 @@
       "received": "Received"
     },
     "daysLabel": "Days"
+  },
+  "applications": {
+    "eyebrow": "Couples for the free trial",
+    "title": "Applications",
+    "list": "Applications",
+    "search": "Search couple or email",
+    "filter": "Status",
+    "filters": {
+      "new": "To review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "couple": "Couple",
+    "date": "Date",
+    "place": "Place",
+    "status": "Status",
+    "statuses": {
+      "new": "New",
+      "approved": "Codes sent",
+      "rejected": "Rejected"
+    },
+    "empty": "No applications here.",
+    "receivedOn": "Application of {date}",
+    "email": "Email",
+    "guests": "Guests",
+    "template": "Preferred envelope",
+    "invitationCode": "Invitation code",
+    "stdCode": "Save the Date code",
+    "emailSent": "Email sent",
+    "notSent": "not yet",
+    "approve": "Approve and send codes",
+    "reject": "Reject",
+    "resend": "Send the email again",
+    "sendAgain": "Send the email",
+    "approved": "Approved: the codes were emailed.",
+    "approvedNoEmail": "Approved and codes created, but the email did not go out. Try \"Send the email\".",
+    "rejected": "Application rejected.",
+    "resent": "Email sent again.",
+    "errors": {
+      "notFound": "Application not found.",
+      "alreadyReviewed": "This application was already reviewed.",
+      "error": "Could not save. Please try again.",
+      "email": "The email did not go out. Try again shortly."
+    }
+  },
+  "adminInvitations": {
+    "eyebrow": "{n} invitations in total",
+    "title": "Invitations",
+    "kpi": {
+      "published": "Published",
+      "lastMonth": "{n} in the last 30 days",
+      "drafts": "Drafts",
+      "total": "{n} invitations in all",
+      "expiring": "Expiring",
+      "expiringNote": "become keepsakes within 30 days",
+      "reserved": "Reserved links",
+      "reservedNote": "admin, sign-in, catalogue…"
+    },
+    "search": "Search couple or link",
+    "filter": "Status",
+    "filters": {
+      "all": "All",
+      "published": "Published",
+      "draft": "Drafts",
+      "suspended": "Taken down",
+      "archived": "Archived"
+    },
+    "couple": "Couple",
+    "envelope": "Envelope",
+    "product": "Product",
+    "link": "Link",
+    "status": "Status",
+    "party": "Celebration",
+    "until": "Complete until",
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived",
+      "suspended": "Taken down"
+    },
+    "empty": "No invitations here.",
+    "back": "All invitations",
+    "untitled": "Invitation without names",
+    "openLink": "Open the link",
+    "details": "Details",
+    "owner": "Account",
+    "slugChanges": "Link changes",
+    "languages": "Languages",
+    "publishedAt": "Published on",
+    "pin": "Guest PIN",
+    "pinOn": "on",
+    "pinOff": "no",
+    "createdAt": "Created on",
+    "suspendedOn": "Taken down on {date}",
+    "restoreTitle": "Put back online",
+    "suspendTitle": "Take the invitation down",
+    "restoreHint": "The link shows the invitation again, as it was.",
+    "suspendHint": "Guests see \"This invitation is not available\". Photos and replies stay saved. Only for abuse or at the couple's request: the action is logged.",
+    "preview": "Preview",
+    "previewHint": "With the watermark. The couple's photos are private and not shown here.",
+    "restore": "Put back online",
+    "actionError": "Could not complete the action. Please try again.",
+    "reason": "Reason (logged)",
+    "reasonPlaceholder": "E.g. the couple asked",
+    "confirmSuspend": "Take down now",
+    "cancel": "Cancel",
+    "suspend": "Take the invitation down…"
+  },
+  "adminCatalog": {
+    "eyebrow": "Catalogue",
+    "title": "Templates and music",
+    "readOnly": "As a collaborator you can see the catalogue; the admin makes the changes.",
+    "templates": "Templates",
+    "orderHint": "same order as the catalogue",
+    "schema": "schema v{v}",
+    "notInCode": "not in the code yet: comes with the design",
+    "visible": "Visible",
+    "hidden": "Hidden",
+    "templatesNote": "A new template comes with its schema: the editor adapts by itself.",
+    "music": "Music library",
+    "trackTitle": "Title",
+    "mood": "Mood",
+    "duration": "Length",
+    "versionActive": "Version · active",
+    "version": "Version",
+    "inactive": "inactive",
+    "musicNote": "Only tracks Unfold holds the rights to: couples cannot upload audio.",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "showInCatalog": "Show {name} in the catalogue",
+    "tierOf": "Version for {title}",
+    "trackActive": "{title} available to couples",
+    "uploadTitle": "Upload a track",
+    "file": "MP3 file (max 20 MB)",
+    "moodPlaceholder": "Romantic, elegant, party…",
+    "minTier": "Available with",
+    "essentialToo": "Essential too",
+    "uploadHint": "Between 10 seconds and 15 minutes, read from the file.",
+    "uploaded": "Track uploaded.",
+    "uploading": "Uploading…",
+    "upload": "Upload the track",
+    "errors": {
+      "type": "An MP3 file is needed.",
+      "size": "The file is over 20 MB.",
+      "fields": "Enter title and mood.",
+      "upload": "Upload failed. Check the file and try again."
+    }
+  },
+  "adminReviews": {
+    "eyebrow": "Couples' texts and videos",
+    "title": "Reviews",
+    "filter": "Status",
+    "tabs": {
+      "pending": "Pending",
+      "approved": "Published",
+      "hidden": "Hidden"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "approved": "Published",
+      "hidden": "Hidden"
+    },
+    "videoOf": "Video by {name}",
+    "rating": "{n} stars out of 5",
+    "inHomeSince": "On the home page since {date}",
+    "empty": "No reviews here.",
+    "approve": "Publish",
+    "hide": "Hide",
+    "feature": "Show on home",
+    "unfeature": "Remove from home",
+    "error": "Could not save."
+  },
+  "apply": {
+    "eyebrow": "Free trial",
+    "title": "Apply",
+    "intro": "We are looking for couples getting married in 2027: we give you the invitation and the Save the Date in exchange for a short video review.",
+    "legal": "We use this data only to review your application and write to you. No newsletter.",
+    "names": "Your names",
+    "namesPlaceholder": "Sara and Tommaso",
+    "email": "Email",
+    "optional": "Optional, but it helps us choose",
+    "date": "Wedding date",
+    "guests": "Guests (about)",
+    "location": "Place",
+    "locationPlaceholder": "Langhe, Piedmont",
+    "template": "Preferred envelope",
+    "templateAny": "We don't know yet",
+    "message": "A few words about you",
+    "messagePlaceholder": "Half of the guests come from abroad…",
+    "consent": "I agree that Unfold uses this data to review the application and contact me.",
+    "sending": "Sending…",
+    "submit": "Send the application",
+    "doneTitle": "Application received",
+    "doneText": "Thank you! We will reply by email within a few days. If we choose you, the email contains your gift codes.",
+    "errors": {
+      "names": "Enter your names.",
+      "email": "Check the email address.",
+      "date": "The wedding date must be in the future.",
+      "consent": "We need your consent to review the application.",
+      "captcha": "Anti-bot check failed. Please try again.",
+      "busy": "Many applications are arriving right now. Try again shortly.",
+      "generic": "Could not send the application. Please try again."
+    }
+  },
+  "review": {
+    "eyebrow": "Your opinion",
+    "title": "Leave a review",
+    "intro": "A few words, the stars and, if you like, a short video (up to 60 seconds). We read it before publishing it.",
+    "published": "Your review is published. Thank you!",
+    "thanks": "Thank you! Your review is waiting for approval.",
+    "back": "Back to your invitations",
+    "rating": "Your rating",
+    "stars": "{n, plural, one {# star} other {# stars}}",
+    "body": "Your review",
+    "bodyPlaceholder": "How did your guests like it?",
+    "video": "Video (optional)",
+    "videoHint": "MP4, MOV or WebM, up to 60 seconds and 100 MB.",
+    "displayName": "Signature",
+    "displayNameHint": "How it will appear on the site, if we show it.",
+    "uploading": "Uploading the video…",
+    "saving": "Sending…",
+    "submit": "Send the review",
+    "errors": {
+      "empty": "Write something or add a video.",
+      "name": "Enter the signature.",
+      "type": "The video must be MP4, MOV or WebM.",
+      "size": "The video is over 100 MB.",
+      "long": "The video is longer than 60 seconds.",
+      "upload": "Video upload failed. Please try again.",
+      "invalid": "Check the details and try again.",
+      "error": "Could not send the review. Please try again."
+    }
   }
 }

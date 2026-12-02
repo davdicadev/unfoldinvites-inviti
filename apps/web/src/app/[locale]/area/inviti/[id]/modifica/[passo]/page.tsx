@@ -8,6 +8,7 @@ import { StepMusica, type Track } from "@/components/wizard/StepMusica";
 import { StepPagine } from "@/components/wizard/StepPagine";
 import { createClient } from "@/lib/supabase/server";
 import { loadInvitation } from "@/lib/wizard/server";
+import { trackInvitationStep } from "@/lib/admin/funnel";
 import { isStep } from "@/lib/wizard/steps";
 
 export default async function WizardStep({ params }: PageProps<"/[locale]/area/inviti/[id]/modifica/[passo]">) {
@@ -16,6 +17,7 @@ export default async function WizardStep({ params }: PageProps<"/[locale]/area/i
   if (!isStep(passo)) notFound();
   const inv = await loadInvitation(id);
   if (!inv) notFound();
+  if (inv.status === "draft") await trackInvitationStep(inv.id, passo);
 
   switch (passo) {
     case "giorni":

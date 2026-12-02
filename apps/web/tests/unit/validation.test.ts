@@ -18,3 +18,11 @@ describe("codice OTP", () => {
     expect(otpSchema.safeParse(v).success).toBe(false);
   });
 });
+
+import { ilikeAny } from "@/lib/admin/search";
+describe("ricerca nel backoffice", () => {
+  it("ripulisce il testo e lo mette tra virgolette", () => {
+    expect(ilikeAny(["names", "email"], "  Sara,(x)%\"  ")).toBe('names.ilike."%Sara x%",email.ilike."%Sara x%"');
+    expect(ilikeAny(["names"], " ,,% ")).toBeNull();
+  });
+});

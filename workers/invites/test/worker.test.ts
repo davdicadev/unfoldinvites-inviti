@@ -153,3 +153,24 @@ describe("file dei template", () => {
     expect((await call("/t/madreperla/v2/main.js")).status).toBe(404);
   });
 });
+
+describe("invito ritirato dall'admin", () => {
+  it("non si vede, niente foto né risposte; poi torna online", async () => {
+    await publish();
+    expect((await api("/suspend", { method: "POST", body: JSON.stringify({ id: ID, suspended: true }) })).status).toBe(200);
+    const page = await call("/giulia-e-marco");
+    expect(page.status).toBe(410);
+    const html = await page.text();
+    expect(html).toContain("Questo invito non è disponibile");
+    expect(html).not.toContain("Giulia");
+    expect((await call(`/m/${ID}/${PHOTO}`)).status).toBe(404);
+    expect((await call(`/r/${ID}`, { method: "POST", body: "{}" })).status).toBe(404);
+
+    await api("/suspend", { method: "POST", body: JSON.stringify({ id: ID, suspended: false }) });
+    expect((await call("/giulia-e-marco")).status).toBe(200);
+  });
+  it("serve il segreto e un invito esistente", async () => {
+    expect((await call("/_internal/suspend", { method: "POST", body: JSON.stringify({ id: ID, suspended: true }) })).status).toBe(401);
+    expect((await api("/suspend", { method: "POST", body: JSON.stringify({ id: OTHER, suspended: true }) })).status).toBe(404);
+  });
+});

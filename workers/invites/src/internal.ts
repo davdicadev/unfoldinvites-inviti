@@ -108,6 +108,17 @@ export async function handleInternal(request: Request, env: Env, url: URL): Prom
     }
   }
 
+  // Invito ritirato dall'admin (abusi o richiesta della coppia): resta su R2, ma non si vede.
+  if (route === "/suspend" && request.method === "POST") {
+    const body = (await request.json().catch(() => null)) as { id: string; suspended: boolean } | null;
+    if (!body || !UUID.test(body.id) || typeof body.suspended !== "boolean") return json({ error: "dati non validi" }, 400);
+    const obj = await env.SITES.get(`sites/${body.id}/meta.json`);
+    if (!obj) return json({ error: "invito non trovato" }, 404);
+    const meta = (await obj.json()) as SiteMeta;
+    await env.SITES.put(`sites/${body.id}/meta.json`, JSON.stringify({ ...meta, suspended: body.suspended }), { httpMetadata: { contentType: "application/json" } });
+    return json({ ok: true });
+  }
+
   if (route === "/unpublish" && request.method === "POST") {
     const body = (await request.json().catch(() => null)) as { id: string; slugs: string[] } | null;
     if (!body || !UUID.test(body.id) || !Array.isArray(body.slugs) || !body.slugs.every((s) => SLUG.test(s))) return json({ error: "dati non validi" }, 400);

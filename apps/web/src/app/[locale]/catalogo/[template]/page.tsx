@@ -8,6 +8,7 @@ import { PriceTag } from "@/components/PriceTag";
 import { getPrices } from "@/lib/prices";
 import { completePrice, formatEur } from "@/lib/pricing";
 import { createClient } from "@/lib/supabase/server";
+import { trackFunnel } from "@/lib/admin/funnel";
 import "@/styles/wizard.css";
 
 export default async function TemplatePage({ params }: PageProps<"/[locale]/catalogo/[template]">) {
@@ -18,6 +19,7 @@ export default async function TemplatePage({ params }: PageProps<"/[locale]/cata
   const supabase = await createClient();
   const { data: row } = await supabase.from("templates").select("id").eq("id", id).eq("is_visible", true).maybeSingle();
   if (!row) notFound();
+  await trackFunnel("template");
   const t = await getTranslations("catalog");
   const tp = await getTranslations("prices");
   const prices = await getPrices();

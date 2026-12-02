@@ -82,6 +82,11 @@ export async function activate(payload: ActivatePayload): Promise<void> {
   await call("/activate", { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json" } });
 }
 
+/** Invito ritirato dall'admin (o rimesso online). */
+export async function setSuspended(id: string, suspended: boolean): Promise<void> {
+  await call("/suspend", { method: "POST", body: JSON.stringify({ id, suspended }), headers: { "Content-Type": "application/json" } });
+}
+
 /** Indirizzo pubblico degli inviti (in produzione https://unfoldinvites.com). */
 export function invitesBaseUrl(): string {
   return (process.env.NEXT_PUBLIC_INVITES_BASE_URL ?? "http://localhost:8787").replace(/\/$/, "");

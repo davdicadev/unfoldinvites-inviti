@@ -60,6 +60,7 @@ export default async function CustomerArea({ params }: PageProps<"/[locale]/area
                   <Link href={`/area/inviti/${inv.id}/pubblica`} className="link-serif">{inv.status === "published" ? t("republish") : t("publish")}</Link>
                   {inv.status === "published" ? <Link href={`/area/inviti/${inv.id}/pubblicato`} className="link-serif">{t("online")}</Link> : null}
                   {inv.status === "published" && inv.tier === "complete" ? <Link href={`/area/inviti/${inv.id}/risposte`} className="link-serif">{t("responses")}</Link> : null}
+                  {inv.status === "published" ? <Link href={`/area/inviti/${inv.id}/recensione`} className="link-serif">{t("review")}</Link> : null}
                   <a href={`/area/inviti/${inv.id}/offline`} className="link-serif" download>{t("offline")}</a>
                 </div>
               </li>

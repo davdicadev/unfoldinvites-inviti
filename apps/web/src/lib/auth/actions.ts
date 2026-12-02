@@ -10,6 +10,7 @@ import { safeNextPath } from "./redirect";
 import { OTP_EMAIL_COOKIE, type FormState } from "./state";
 import { verifyTurnstile } from "./turnstile";
 import { emailSchema, otpSchema } from "./validation";
+import { trackFunnel } from "@/lib/admin/funnel";
 
 function clientIp(h: Headers): string | null {
   return h.get("cf-connecting-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
@@ -32,15 +33,17 @@ async function sendCode(email: string): Promise<FormState> {
 
 /** Passo 1: email → codice di 6 cifre via email. */
 export async function requestCode(_prev: FormState, formData: FormData): Promise<FormState> {
+  const typed = String(formData.get("email") ?? "").slice(0, 254);
   const parsed = emailSchema.safeParse(formData.get("email"));
-  if (!parsed.success) return { error: "invalidEmail" };
+  if (!parsed.success) return { error: "invalidEmail", email: typed };
 
   const h = await headers();
   const human = await verifyTurnstile(formData.get("cf-turnstile-response")?.toString() ?? null, clientIp(h));
-  if (!human) return { error: "captcha" };
+  if (!human) return { error: "captcha", email: typed };
 
   const failed = await sendCode(parsed.data);
-  if (failed) return failed;
+  if (failed) return { ...failed, email: typed };
+  await trackFunnel("email");
 
   (await cookies()).set(OTP_EMAIL_COOKIE, parsed.data, {
     httpOnly: true,
@@ -66,6 +69,7 @@ export async function verifyCode(_prev: FormState, formData: FormData): Promise<
   const supabase = await createClient();
   const { error } = await supabase.auth.verifyOtp({ email, token: code.data, type: "email" });
   if (error) return { error: isRateLimited(error) ? "tooMany" : "wrongCode" };
+  await trackFunnel("code");
 
   jar.delete(OTP_EMAIL_COOKIE);
   const locale = await getLocale();
