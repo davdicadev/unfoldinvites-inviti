@@ -62,12 +62,13 @@ export function CookieBanner({ initialOpen = false }: { initialOpen?: boolean })
           <label className="check"><input type="checkbox" name="marketing" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} /> <span><b>{t("marketing")}</b> · {t("marketingHint")}</span></label>
         </fieldset>
       ) : null}
+      {/* Rifiutare e accettare hanno lo stesso peso visivo (linee guida del Garante e dell'EDPB). */}
       <div className="cookie-banner__actions">
         <button type="button" className="pill pill-sm pill-outline" onClick={() => done(false, false)}>{t("reject")}</button>
         {details
           ? <button type="button" className="pill pill-sm pill-outline" onClick={() => done(stats, marketing)}>{t("save")}</button>
           : <button type="button" className="pill pill-sm pill-outline" onClick={() => setDetails(true)}>{t("customize")}</button>}
-        <button type="button" className="pill pill-sm" onClick={() => done(true, true)}>{t("acceptAll")}</button>
+        <button type="button" className="pill pill-sm pill-outline" onClick={() => done(true, true)}>{t("acceptAll")}</button>
       </div>
     </section>
   );
