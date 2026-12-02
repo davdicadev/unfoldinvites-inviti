@@ -93,3 +93,50 @@ test("una coppia con l'invito Complete crea e pubblica il Save the Date", async 
   await expect(page.locator(".inv").filter({ hasText: "Save the Date" }).getByText(`unfoldinvites.com/${slug}`)).toBeVisible();
   await expect(page.getByRole("link", { name: "Risposte" })).toHaveCount(1);
 });
+
+test("il 3D Pop-Up: dal catalogo alla pubblicazione, e l'ospite apre il biglietto", async ({ page, browser }) => {
+  await page.goto("/catalogo");
+  const card = page.getByTestId("template-madreperla-popup");
+  await expect(page.getByRole("heading", { name: "Save the Date 3D Pop-Up", exact: true })).toBeVisible();
+  await expect(card).toContainText("59 €");
+
+  await signIn(page, uniqueEmail("popup"), "/accedi?next=/area/nuovo?template=madreperla-popup");
+  await expect(page.getByText("Quanti giorni di festa")).toHaveCount(0);
+  await page.getByLabel("Primo nome").fill("Ada");
+  await page.getByLabel("Secondo nome").fill("Leo");
+  await page.getByLabel("Il giorno del matrimonio").fill("2027-05-22");
+  await page.getByRole("button", { name: "Create la bozza" }).click();
+  await expect(page).toHaveURL(/modifica\/giorni$/);
+  const id = page.url().match(/inviti\/([0-9a-f-]{36})/)![1];
+  const slug = `ada-leo-pop-${Date.now().toString(36)}`;
+  await page.goto(`/area/inviti/${id}/modifica/link`);
+  await page.getByLabel(/Indirizzo/).fill(slug);
+  await page.getByRole("button", { name: "Salva il link" }).click();
+  await expect(page.locator("#slug-state")).toHaveText("Link salvato.");
+  await page.goto(`/area/inviti/${id}/pubblica`);
+  await expect(page.getByText("Save the Date 3D Pop-Up")).toBeVisible();
+  // Un codice del Save the Date normale non pubblica il Pop-Up.
+  await page.getByLabel("Codice regalo").fill("UNF-TEST-0007");
+  await page.getByRole("button", { name: "Pubblicate ora" }).click();
+  await page.getByRole("button", { name: "Pubblica comunque" }).click();
+  await expect(page.locator(".error")).toContainText(/altro prodotto|già stato usato/);
+  await page.getByLabel("Codice regalo").fill("UNF-TEST-0011");
+  await page.getByRole("button", { name: "Pubblica comunque" }).click();
+  await expect(page).toHaveURL(/pubblicato$/);
+
+  // L'ospite tocca il biglietto: si apre, gli strati si alzano, poi la pagina.
+  const guest = await (await browser.newContext()).newPage();
+  await guest.goto(`${WORKER}/${slug}`);
+  await expect(guest.locator(".pop")).toBeVisible();
+  await expect(guest.locator(".env")).toHaveCount(0);
+  await guest.getByRole("button", { name: "Apri il biglietto toccando il sigillo" }).click();
+  await expect(guest.locator(".pop__layer--names")).toContainText("Ada");
+  await expect(guest.locator(".pop")).toHaveCount(0, { timeout: 8000 });
+  await expect(guest.locator(".sec--cover")).toBeVisible();
+
+  // Con il movimento ridotto: solo una dissolvenza.
+  const calm = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
+  await calm.goto(`${WORKER}/${slug}`);
+  await calm.getByRole("button", { name: "Apri il biglietto toccando il sigillo" }).click();
+  await expect(calm.locator(".pop")).toHaveCount(0, { timeout: 2000 });
+});

@@ -24,7 +24,7 @@ export default async function TemplatePage({ params }: PageProps<"/[locale]/cata
   const t = await getTranslations("catalog");
   const tp = await getTranslations("prices");
   const prices = await getPrices();
-  const std = template.product === "save_the_date" ? prices["save_the_date"] : null;
+  const std = template.product !== "invitation" ? prices[template.product] : null;
   const stdComplete = std ? completePrice(std.row, std) : null;
   return (
     <>
@@ -36,7 +36,7 @@ export default async function TemplatePage({ params }: PageProps<"/[locale]/cata
             <DemoFrame title={template.name} src={`/frame/demo/${template.id}`} />
           </div>
           <div className="template-page__info">
-            <p className="caps">{t(`products.${template.product === "save_the_date" ? "save_the_date" : "invitation"}`)}</p>
+            <p className="caps">{t(`products.${template.product === "proposal" ? "invitation" : template.product}`)}</p>
             <h1 className="title-xl">{template.name}</h1>
             <p className="lead">{t("demoHint")}</p>
             {template.product === "invitation" ? (
@@ -49,7 +49,7 @@ export default async function TemplatePage({ params }: PageProps<"/[locale]/cata
               </>
             ) : std ? (
               <div className="card tier tier--hl" data-testid="price-std">
-                <span className="serif tier__name">{t("products.save_the_date")}</span>
+                <span className="serif tier__name">{t(`products.${template.product === "save_the_date_popup" ? "save_the_date_popup" : "save_the_date"}`)}</span>
                 <PriceTag price={std} />
                 {stdComplete ? <span className="small">{tp("completeNote", { price: formatEur(stdComplete.cents, locale) })}</span> : null}
               </div>

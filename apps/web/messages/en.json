@@ -203,7 +203,8 @@
     "back": "All envelopes",
     "products": {
       "invitation": "Wedding invitations",
-      "save_the_date": "Save the Date"
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "3D Pop-Up Save the Date"
     }
   },
   "start": {
@@ -439,7 +440,8 @@
       "intro": "Do you have a Save the Date gift code? Enter it here and it goes online right away, with no watermark.",
       "republishTitle": "Republish the Save the Date",
       "noSlug": "Choose the Save the Date link"
-    }
+    },
+    "saveTheDatePopup": "3D Pop-Up Save the Date"
   },
   "waitlist": {
     "eyebrow": "Almost there",

@@ -24,7 +24,7 @@ export function PriceForm({ row, locale, nowMs }: { row: PriceRow; locale: strin
   const [starts, setStarts] = useState(day(row.sale_starts_at, false));
   const [ends, setEnds] = useState(day(row.sale_ends_at, true));
   const [complete, setComplete] = useState(euros(row.complete_price_cents ?? null));
-  const isStd = row.id === "save_the_date";
+  const isStd = row.id === "save_the_date" || row.id === "save_the_date_popup";
 
   // Anteprima con i valori che si stanno scrivendo.
   const cents = (v: string) => (/^\d{1,4}([.,]\d{1,2})?$/.test(v.trim()) ? Math.round(Number(v.trim().replace(",", ".")) * 100) : null);

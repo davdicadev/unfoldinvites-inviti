@@ -9,7 +9,7 @@ export type SaveStatus = "idle" | "saving" | "saved" | "error" | "conflict";
 type WizardValue = {
   id: string;
   templateName: string;
-  /** Prodotto: "invitation" (con Essential/Complete e più giorni) o "save_the_date". */
+  /** Prodotto: "invitation" (con Essential/Complete e più giorni) o un Save the Date ("save_the_date", "save_the_date_popup"). */
   product: string;
   schema: JsonSchema;
   catalog: SectionInfo[];
@@ -36,7 +36,7 @@ const DEBOUNCE_MS = 700;
 export function WizardProvider(props: {
   id: string;
   templateName: string;
-  /** Prodotto: "invitation" (con Essential/Complete e più giorni) o "save_the_date". */
+  /** Prodotto: "invitation" (con Essential/Complete e più giorni) o un Save the Date ("save_the_date", "save_the_date_popup"). */
   product: string;
   schema: JsonSchema;
   catalog: SectionInfo[];

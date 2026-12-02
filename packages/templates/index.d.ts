@@ -44,6 +44,7 @@ export interface SectionInfo { type: string; label: string; tier: Tier; repeatab
 
 export const madreperla: TemplateDefinition;
 export const madreperlaStd: TemplateDefinition;
+export const madreperlaPopup: TemplateDefinition;
 export const templates: Record<string, TemplateDefinition>;
 export function getTemplate(id: string): TemplateDefinition | null;
 

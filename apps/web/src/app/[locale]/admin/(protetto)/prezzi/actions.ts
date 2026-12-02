@@ -40,9 +40,10 @@ export async function savePrice(_prev: PriceState, formData: FormData): Promise<
   const saleCents = sale?.trim() ? toCents(sale) : null;
   if (listCents === null || listCents < 100 || (sale?.trim() && (saleCents === null || saleCents >= listCents))) return { error: "invalid" };
   if (starts && ends && starts > ends) return { error: "invalid" };
-  // Prezzo con Complete: solo per il Save the Date, più basso del listino.
-  const completeCents = id === "save_the_date" && complete?.trim() ? toCents(complete) : null;
-  if (id === "save_the_date" && complete?.trim() && (completeCents === null || completeCents >= listCents)) return { error: "invalid" };
+  // Prezzo con Complete: solo per Save the Date e Pop-Up, più basso del listino.
+  const withComplete = id === "save_the_date" || id === "save_the_date_popup";
+  const completeCents = withComplete && complete?.trim() ? toCents(complete) : null;
+  if (withComplete && complete?.trim() && (completeCents === null || completeCents >= listCents)) return { error: "invalid" };
 
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -53,7 +54,7 @@ export async function savePrice(_prev: PriceState, formData: FormData): Promise<
       sale_label: saleCents !== null && label ? label : null,
       sale_starts_at: saleCents !== null && starts ? dayBoundary(starts, false) : null,
       sale_ends_at: saleCents !== null && ends ? dayBoundary(ends, true) : null,
-      ...(id === "save_the_date" ? { complete_price_cents: completeCents } : {}),
+      ...(withComplete ? { complete_price_cents: completeCents } : {}),
     })
     .eq("id", id)
     .select("id")

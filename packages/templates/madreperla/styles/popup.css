@@ -1,0 +1,201 @@
+/* Save the Date 3D Pop-Up (template provvisorio, fase 8).
+   La scena è un biglietto aperto a 90°: parete di fondo in piedi, piano orizzontale verso l'ospite.
+   La linea della piega è al 74% dell'altezza; gli strati si alzano dal piano a profondità diverse. */
+
+.pop {
+  --w: min(84vw, 340px);          /* larghezza del biglietto */
+  --hinge: 74%;                    /* linea della piega */
+  --wall-h: calc(var(--w) * 1.28);
+  --floor-d: calc(var(--w) * 0.62);
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: min(100%, var(--page-max));
+  margin-inline: auto;
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 38%;
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.pop__bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-envelope);
+  background-image:
+    var(--texture-paper),
+    radial-gradient(120% 60% at 20% 10%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(70% 40% at 85% 75%, rgba(226, 230, 240, 0.7), rgba(226, 230, 240, 0) 70%);
+  background-size: 512px 512px, auto, auto;
+  background-blend-mode: multiply, normal, normal;
+}
+
+.pop__scene {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: var(--w);
+  margin-inline-start: calc(var(--w) / -2);
+  transform-style: preserve-3d;
+  transform-origin: 50% var(--hinge);
+}
+
+/* Parete di fondo (interno del biglietto) */
+.pop__wall {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--hinge) - var(--wall-h));
+  height: var(--wall-h);
+  background: var(--color-ivory);
+  background-image: var(--texture-cotton);
+  background-size: 384px 384px;
+  background-blend-mode: multiply;
+  box-shadow: inset 0 -30px 40px -30px rgba(120, 100, 70, 0.25);
+}
+.pop__wall-print { position: absolute; inset: 0; }
+.pop__wall-print svg { display: block; }
+.pop__wall-eyebrow {
+  position: absolute;
+  inset-inline: 0;
+  top: 34%;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(30px, 9.5vw, 40px);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-slate);
+}
+
+/* A biglietto chiuso si vede solo la copertina */
+.pop[data-state="closed"] .pop__wall { visibility: hidden; }
+
+/* Piano orizzontale verso l'ospite */
+.pop__floor {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--hinge);
+  height: var(--floor-d);
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background: linear-gradient(to bottom, #EFE7DB, #F8F3EC);
+}
+
+/* Strati che si alzano (la posizione in profondità la mette lo script) */
+.pop__layer {
+  position: absolute;
+  bottom: calc(100% - var(--hinge));
+  transform-origin: 50% 100%;
+  transform: rotateX(-90deg);
+  opacity: 0;
+  backface-visibility: visible;
+}
+.pop__layer--arch {
+  inset-inline: 4%;
+  height: calc(var(--wall-h) * 0.9);
+  filter: drop-shadow(0 6px 8px rgba(110, 90, 60, 0.18));
+}
+.pop__layer--arch svg { display: block; }
+.pop__layer--roses { inset-inline: -12%; height: calc(var(--w) * 0.66); }
+.pop__rose { position: absolute; bottom: 0; width: 50%; height: 100%; }
+.pop__rose--l { inset-inline-start: 0; }
+.pop__rose--r { inset-inline-end: 0; }
+.pop__layer--names {
+  inset-inline: 21%;
+  height: calc(var(--w) * 0.44);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-line);
+  border-radius: 999px 999px 6px 6px;
+  box-shadow: 0 10px 18px -12px rgba(110, 90, 60, 0.45);
+  color: var(--color-slate);
+}
+.pop__name { font-family: var(--font-script); font-size: clamp(24px, 7.6vw, 32px); line-height: 1.05; }
+.pop__and { font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1; }
+.pop__date { margin-top: 6px; color: var(--color-taupe); }
+
+/* Copertina: in piedi sul bordo anteriore del piano, si abbatte verso l'ospite.
+   Rimpicciolita quanto basta perché, più vicina, sembri grande come la parete. */
+.pop__cover-pos {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% var(--hinge);
+  transform: translateZ(var(--floor-d)) scale(0.8);
+  pointer-events: none;
+}
+.pop__cover {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--hinge) - var(--wall-h));
+  height: var(--wall-h);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+.pop__cover-front,
+.pop__cover-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: var(--color-pearl-deep);
+  background-image: var(--texture-cotton);
+  background-size: 384px 384px;
+  background-blend-mode: multiply;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 30px 60px -36px rgba(90, 70, 40, 0.55);
+}
+.pop__cover-back { transform: rotateY(180deg); background-color: var(--color-ivory); box-shadow: none; }
+.pop__cover-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10% 8%;
+  text-align: center;
+}
+.pop__cover-front::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--color-thread);
+  pointer-events: none;
+}
+.pop__eyebrow { color: var(--color-taupe); margin-bottom: 10px; }
+.pop__cover-name { font-family: var(--font-script); font-size: clamp(34px, 11vw, 46px); line-height: 1.05; color: var(--color-slate); }
+.pop__cover-and { font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--color-slate); }
+.pop__seal { display: block; margin-block: 14px 10px; }
+.pop__seal-svg { width: 96px; height: 96px; display: block; }
+.pop__cover-date { color: var(--color-taupe); }
+.pop[data-state="closed"] .pop__seal { animation: pop-breathe 2.4s ease-in-out infinite; }
+@keyframes pop-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+/* Area da toccare: tutto il biglietto chiuso */
+.pop__seal-hit { position: absolute; inset: 12% 6% 22%; z-index: 2; }
+.pop__ring { display: none; }
+.pop__open { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: pointer; border-radius: 12px; }
+.pop__open:focus-visible { outline: 2px solid var(--color-slate); outline-offset: 4px; }
+.pop[data-state="opening"] .pop__seal-hit { inset: 0; }
+
+.pop__hint {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--color-ink-soft);
+}
+.pop__hint .icon { stroke: var(--color-wax-line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pop[data-state="closed"] .pop__seal { animation: none; }
+}

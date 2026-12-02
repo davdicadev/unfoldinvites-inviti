@@ -56,3 +56,31 @@ describe('Save the Date Madreperla', () => {
     expect(madreperla.strings.it['farewell.thanks']).toBe('Grazie per aver festeggiato con noi');
   });
 });
+
+describe('Save the Date 3D Pop-Up Madreperla', () => {
+  it('è un prodotto a parte, con lo schema del Save the Date e la sua apertura', async () => {
+    const { madreperlaPopup } = await import('../index.js');
+    expect(templates['madreperla-popup']).toBe(madreperlaPopup);
+    expect(madreperlaPopup.product).toBe('save_the_date_popup');
+    expect(madreperlaPopup.dir).toBe('madreperla');
+    expect(madreperlaPopup.runtime).toBe('main-popup.js');
+    expect(madreperlaPopup.stylesheets).toContain('styles/popup.css');
+    const { $id: _a, title: _b, description: _c, 'x-template': _d, ...pop } = madreperlaPopup.schema;
+    const { $id: _e, title: _f, description: _g, 'x-template': _h, ...std } = madreperlaStd.schema;
+    expect({ ...pop, properties: { ...pop.properties, template: null, envelope: null } })
+      .toEqual({ ...std, properties: { ...std.properties, template: null, envelope: null } });
+  });
+  it('demo valida, bozza a un giorno, pagina che carica il biglietto pop-up', async () => {
+    const { madreperlaPopup } = await import('../index.js');
+    const v = createValidator(madreperlaPopup.schema);
+    expect(v(madreperlaPopup.demo)).toEqual({ errors: [], missing: [] });
+    const c = createDraft(madreperlaPopup, input);
+    expect(c.days).toHaveLength(1);
+    expect(v(c).errors).toEqual([]);
+    const html = renderDocument({ template: madreperlaPopup, content: c, lang: 'it', assetBase: '/t/x/' });
+    expect(html).toContain('/t/x/main-popup.js');
+    expect(html).toContain('/t/x/styles/popup.css');
+    expect(html).not.toContain('/t/x/main.js"');
+    expect(html).toContain('Apri il biglietto toccando il sigillo');
+  });
+});

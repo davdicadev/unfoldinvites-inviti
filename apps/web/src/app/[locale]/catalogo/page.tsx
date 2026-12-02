@@ -23,9 +23,12 @@ export default async function Catalog({ params }: PageProps<"/[locale]/catalogo"
   // Invito: "da …", il prezzo più basso tra Essential e Complete, con lo sconto se c'è.
   const options = [prices["invitation:essential"], prices["invitation:complete"]].filter(Boolean);
   const cheapest = options.sort((a, b) => a.cents - b.cents)[0];
-  const std = prices["save_the_date"];
-  const stdComplete = std ? completePrice(std.row, std) : null;
-  const groups = (["invitation", "save_the_date"] as const)
+  // Save the Date e Pop-Up: prezzo unico, e il prezzo con Complete se l'admin l'ha impostato.
+  const single = (product: string) => {
+    const p = prices[product];
+    return p ? { price: p, complete: completePrice(p.row, p) } : null;
+  };
+  const groups = (["invitation", "save_the_date", "save_the_date_popup"] as const)
     .map((product) => ({ product, items: items.filter((r) => r.product === product) }))
     .filter((g) => g.items.length);
   return (
@@ -51,9 +54,9 @@ export default async function Catalog({ params }: PageProps<"/[locale]/catalogo"
                       <h3 className="serif catalog__name">{r.name}</h3>
                       {g.product === "invitation"
                         ? (cheapest ? <PriceTag price={cheapest} size="sm" from /> : null)
-                        : (std ? <PriceTag price={std} size="sm" /> : null)}
-                      {g.product === "save_the_date" && stdComplete ? (
-                        <span className="small">{tp("completeNote", { price: formatEur(stdComplete.cents, locale) })}</span>
+                        : (single(g.product) ? <PriceTag price={single(g.product)!.price} size="sm" /> : null)}
+                      {g.product !== "invitation" && single(g.product)?.complete ? (
+                        <span className="small">{tp("completeNote", { price: formatEur(single(g.product)!.complete!.cents, locale) })}</span>
                       ) : null}
                     </div>
                   </Link>

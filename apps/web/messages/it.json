@@ -203,7 +203,8 @@
     "back": "Tutte le buste",
     "products": {
       "invitation": "Inviti di matrimonio",
-      "save_the_date": "Save the Date"
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "Save the Date 3D Pop-Up"
     }
   },
   "start": {
@@ -439,7 +440,8 @@
       "intro": "Avete un codice regalo per il Save the Date? Inseritelo qui e va online subito, senza filigrana.",
       "republishTitle": "Ripubblicate il Save the Date",
       "noSlug": "Scegliete il link del Save the Date"
-    }
+    },
+    "saveTheDatePopup": "Save the Date 3D Pop-Up"
   },
   "waitlist": {
     "eyebrow": "Ci siamo quasi",

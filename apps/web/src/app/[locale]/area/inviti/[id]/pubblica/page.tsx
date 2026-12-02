@@ -55,7 +55,7 @@ export default async function PublishPage({ params }: PageProps<"/[locale]/area/
             readiness={readiness}
             labels={labels}
             price={price ? <PriceTag price={price} /> : null}
-            productName={isInvitation ? `${t("invitation")} ${tier === "essential" ? "Essential" : "Complete"}` : t("saveTheDate")}
+            productName={isInvitation ? `${t("invitation")} ${tier === "essential" ? "Essential" : "Complete"}` : inv.template.product === "save_the_date_popup" ? t("saveTheDatePopup") : t("saveTheDate")}
             priceNote={reserved ? tp("completeYours") : null}
             noSlugText={tt("noSlug")}
             slug={inv.slug}
