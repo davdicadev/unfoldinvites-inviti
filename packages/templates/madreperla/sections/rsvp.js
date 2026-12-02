@@ -86,6 +86,7 @@ export function render(s, ctx) {
 
         <p class="rsvp__neterr" role="alert" hidden>${alert()}<span>${ctx.t('rsvp.errorNetwork')}</span></p>
 
+        ${ctx.content.rsvp?.endpoint && ctx.content.rsvp?.turnstileSiteKey ? html`<div class="rsvp__captcha cf-turnstile" data-sitekey="${ctx.content.rsvp.turnstileSiteKey}" data-size="flexible" data-language="auto"></div>` : ''}
         <button type="submit" class="rsvp__submit"><span class="rsvp__submit-txt">${ctx.t('rsvp.submit')}</span><span class="rsvp__spinner" aria-hidden="true"></span></button>
       </form>
 
@@ -108,7 +109,7 @@ function firstName(full) {
   return full.trim().split(/\s+/)[0] || full.trim();
 }
 
-const ERROR_TEXT = { rate: 'rsvp.errorRate', pin: 'rsvp.errorPin', name: 'rsvp.errorName', days: 'rsvp.errorAttendingDays', consent: 'rsvp.errorConsent' };
+const ERROR_TEXT = { rate: 'rsvp.errorRate', pin: 'rsvp.errorPin', captcha: 'rsvp.errorCaptcha', name: 'rsvp.errorName', days: 'rsvp.errorAttendingDays', consent: 'rsvp.errorConsent' };
 
 export function enhance(el, s, ctx) {
   const root = el.querySelector('.rsvp');
@@ -197,6 +198,14 @@ export function enhance(el, s, ctx) {
     syncConsent();
   };
 
+  if (form.querySelector('.cf-turnstile') && !document.querySelector('script[data-turnstile]')) {
+    const sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    sc.async = true;
+    sc.dataset.turnstile = '1';
+    document.head.append(sc);
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = read();
@@ -220,7 +229,9 @@ export function enhance(el, s, ctx) {
     submit.disabled = true;
     submit.setAttribute('aria-label', ctx.t('rsvp.sending'));
     try {
-      const res = await submitRsvp(data, { endpoint, edit: state.edit });
+      // Verifica anti-bot (solo inviti pubblicati con la chiave Turnstile).
+      const token = form.querySelector('[name="cf-turnstile-response"]')?.value || null;
+      const res = await submitRsvp(token ? { ...data, turnstile: token } : data, { endpoint, edit: state.edit });
       if (res.id && res.token) state.edit = { id: res.id, token: res.token };
       saveLocal(endpoint, { edit: state.edit, data });
       showDone(data, true);
@@ -228,6 +239,8 @@ export function enhance(el, s, ctx) {
       const code = err instanceof RsvpError ? err.code : 'network';
       netErr.querySelector('span').textContent = ctx.t(ERROR_TEXT[code] ?? 'rsvp.errorNetwork');
       netErr.hidden = false;
+      // Un token Turnstile vale una volta sola: se l'invio non è riuscito se ne chiede uno nuovo.
+      try { window.turnstile?.reset(); } catch { /* widget assente */ }
     } finally {
       root.classList.remove('is-sending');
       submit.disabled = false;

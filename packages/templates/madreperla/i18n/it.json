@@ -85,5 +85,6 @@
   "rsvp.errorPin": "La sessione è scaduta: ricarica l'invito e reinserisci il PIN.",
   "rsvp.summaryDays": "Ci sarai",
   "rsvp.none": "nessun giorno",
-  "rsvp.saved": "La tua risposta è salvata su questo telefono: puoi modificarla quando vuoi."
+  "rsvp.saved": "La tua risposta è salvata su questo telefono: puoi modificarla quando vuoi.",
+  "rsvp.errorCaptcha": "Non siamo riusciti a verificare che non sei un robot. Riprova."
 }

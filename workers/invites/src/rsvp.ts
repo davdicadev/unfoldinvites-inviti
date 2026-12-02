@@ -103,6 +103,23 @@ export function validateRsvp(input: RsvpInput, cfg: RsvpConfig): Validated | { e
   return { name, days, attending, companions, allergies: allergiesText, notes: cleanText(input.notes, 500), lang };
 }
 
+/** Verifica anti-bot Cloudflare Turnstile. Senza chiave segreta (in locale) passa. */
+export async function verifyTurnstile(env: Env, token: unknown, ip: string | null, fetcher: typeof fetch = fetch): Promise<boolean> {
+  if (!env.TURNSTILE_SECRET) return true;
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  const body = new FormData();
+  body.set("secret", env.TURNSTILE_SECRET);
+  body.set("response", token);
+  if (ip) body.set("remoteip", ip);
+  try {
+    const res = await fetcher("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+    const data = (await res.json()) as { success?: boolean };
+    return data.success === true;
+  } catch {
+    return false;
+  }
+}
+
 async function rateLimited(env: Env, request: Request, invitationId: string): Promise<boolean> {
   const ip = request.headers.get("CF-Connecting-IP") ?? "local";
   const hour = Math.floor(Date.now() / 3_600_000);
@@ -138,6 +155,9 @@ export async function handleRsvp(request: Request, env: Env, meta: SiteMeta, has
   }
   const v = validateRsvp(input, cfg);
   if ("error" in v) return json({ error: v.error }, 422);
+  if (!(await verifyTurnstile(env, (input as { turnstile?: unknown }).turnstile, request.headers.get("CF-Connecting-IP")))) {
+    return json({ error: "captcha" }, 403);
+  }
   if (await rateLimited(env, request, meta.id)) return json({ error: "rate" }, 429);
 
   const now = new Date().toISOString();

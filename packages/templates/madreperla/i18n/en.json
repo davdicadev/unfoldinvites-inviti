@@ -85,5 +85,6 @@
   "rsvp.errorPin": "Your session has expired: reload the invitation and enter the PIN again.",
   "rsvp.summaryDays": "Attending",
   "rsvp.none": "no days",
-  "rsvp.saved": "Your reply is saved on this phone: you can change it whenever you like."
+  "rsvp.saved": "Your reply is saved on this phone: you can change it whenever you like.",
+  "rsvp.errorCaptcha": "We couldn't verify you're not a robot. Please try again."
 }

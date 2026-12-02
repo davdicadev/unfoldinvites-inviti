@@ -24,6 +24,8 @@ export interface Env {
   ORIGIN: string;
   PUBLISH_SECRET: string;
   PIN_SECRET: string;
+  /** Chiave segreta Turnstile per il modulo RSVP. Senza (in locale) la verifica si salta. */
+  TURNSTILE_SECRET?: string;
 }
 
 export type SiteMeta = {
@@ -51,7 +53,7 @@ const MUSIC_FILE = /^[a-z0-9][a-z0-9._-]{0,80}\.mp3$/;
 /** CSP dell'invito: solo risorse dello stesso dominio, niente iframe esterni. */
 const INVITE_CSP = [
   "default-src 'self'",
-  "script-src 'self'",
+  "script-src 'self' https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "media-src 'self'",
@@ -60,6 +62,7 @@ const INVITE_CSP = [
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
+  "frame-src https://challenges.cloudflare.com",
   "frame-ancestors 'none'",
 ].join("; ");
 

@@ -84,7 +84,15 @@ export async function uploadSite(opts: { id: string; template: TemplateDefinitio
 
   // Risposte degli ospiti: al Worker, solo se l'RSVP è incluso e acceso.
   // Il Save the Date non ha le impostazioni delle risposte.
-  if (content.rsvp) content.rsvp = { ...(content.rsvp as object), endpoint: rsvpEnabled(content) ? rsvpEndpoint(id) : null };
+  if (content.rsvp) {
+    const on = rsvpEnabled(content);
+    content.rsvp = {
+      ...(content.rsvp as object),
+      endpoint: on ? rsvpEndpoint(id) : null,
+      // Verifica anti-bot sul modulo (in locale non c'è la chiave: niente widget).
+      turnstileSiteKey: on ? (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || null) : null,
+    };
+  }
 
   const assetBase = templateAssetBase(template);
   const mediaBase = (p: string) => `/m/${id}/${p.split("/").pop()}`;

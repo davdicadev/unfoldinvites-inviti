@@ -115,3 +115,25 @@ describe("area clienti e pulizia", () => {
 });
 
 void vi;
+
+describe("verifica anti-bot (Turnstile)", () => {
+  it("con la chiave segreta serve un token valido", async () => {
+    env.TURNSTILE_SECRET = "t".repeat(30);
+    const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, init) => {
+      const token = (init?.body as FormData).get("response");
+      return new Response(JSON.stringify({ success: token === "buono" }), { headers: { "Content-Type": "application/json" } });
+    });
+    expect((await answer(ok)).status).toBe(403);
+    expect((await answer({ ...ok, turnstile: "falso" })).status).toBe(403);
+    expect((await answer({ ...ok, turnstile: "buono" })).status).toBe(201);
+    expect(String(spy.mock.calls[0][0])).toContain("challenges.cloudflare.com/turnstile/v0/siteverify");
+  });
+  it("senza chiave (in locale) non si verifica", async () => {
+    expect((await answer(ok)).status).toBe(201);
+  });
+  it("la pagina dell'invito permette lo script di Turnstile", async () => {
+    const csp = (await call("/giulia-e-marco")).headers.get("Content-Security-Policy")!;
+    expect(csp).toContain("script-src 'self' https://challenges.cloudflare.com");
+    expect(csp).toContain("frame-src https://challenges.cloudflare.com");
+  });
+});

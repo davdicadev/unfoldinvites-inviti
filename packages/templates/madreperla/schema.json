@@ -312,6 +312,13 @@
             "null"
           ],
           "x-derived": "URL del Worker RSVP, impostato alla pubblicazione"
+        },
+        "turnstileSiteKey": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-derived": "Chiave pubblica Turnstile, impostata alla pubblicazione"
         }
       }
     },

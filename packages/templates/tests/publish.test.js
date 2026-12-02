@@ -77,3 +77,15 @@ describe('modulo di risposta (RSVP)', () => {
     expect(html).toContain('Acconsento a condividere');
   });
 });
+
+describe('verifica anti-bot nel modulo RSVP', () => {
+  const c = createDraft(madreperla, { ...base, tier: 'complete' });
+  it('il widget compare solo nell\'invito pubblicato con la chiave Turnstile', () => {
+    const withKey = renderDocument({ template: madreperla, content: { ...c, rsvp: { ...c.rsvp, endpoint: '/r/x', turnstileSiteKey: '0x4AAA' } }, lang: 'it', assetBase: '/t/x/' });
+    expect(withKey).toContain('class="rsvp__captcha cf-turnstile" data-sitekey="0x4AAA"');
+    const noKey = renderDocument({ template: madreperla, content: { ...c, rsvp: { ...c.rsvp, endpoint: '/r/x', turnstileSiteKey: null } }, lang: 'it', assetBase: '/t/x/' });
+    expect(noKey).not.toContain('cf-turnstile');
+    const preview = renderDocument({ template: madreperla, content: { ...c, rsvp: { ...c.rsvp, endpoint: null, turnstileSiteKey: '0x4AAA' } }, lang: 'it', assetBase: '/t/x/' });
+    expect(preview).not.toContain('class="rsvp__captcha');
+  });
+});
