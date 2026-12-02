@@ -25,9 +25,10 @@ select is(
       and p.proname not in ('current_user_role', 'has_aal2', 'is_staff', 'is_admin')),
   null, 'le funzioni private non sono eseguibili da chi non è collegato');
 
+-- (In CI il database parte senza lo storage: i bucket possono non esserci.)
 select is(
-  (select array_agg(id order by id) from storage.buckets where public),
-  array['music'], 'solo la libreria musicale è pubblica');
+  (select array_agg(id order by id) from storage.buckets where public and id <> 'music'),
+  null, 'solo la libreria musicale è pubblica');
 
 select is(
   (select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
