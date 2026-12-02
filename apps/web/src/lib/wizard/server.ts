@@ -23,14 +23,22 @@ export type WizardInvitation = {
   template: TemplateDefinition;
 };
 
-/** La bozza di un invito, se l'utente collegato può vederla (RLS). */
+/**
+ * Un invito della coppia collegata. Solo il proprietario: la RLS lascia leggere tutti gli
+ * inviti anche allo staff, ma l'area clienti (risposte degli ospiti, export, pubblicazione,
+ * versione offline) è solo della coppia. Lo staff vede gli inviti dal backoffice.
+ */
 export async function loadInvitation(id: string): Promise<WizardInvitation | null> {
   if (!UUID.test(id)) return null;
   const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  const userId = claims?.claims?.sub;
+  if (!userId) return null;
   const { data } = await supabase
     .from("invitations")
     .select("id, status, slug, updated_at, template_id, tier, content")
     .eq("id", id)
+    .eq("owner_id", userId)
     .maybeSingle();
   const template = data ? getTemplate(data.template_id) : null;
   if (!data || !template) return null;

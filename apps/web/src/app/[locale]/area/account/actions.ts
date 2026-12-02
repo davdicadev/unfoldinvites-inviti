@@ -30,7 +30,7 @@ export async function deleteAccount(_prev: DeleteState, formData: FormData): Pro
     }
     await removeAll(admin, "invitation-photos", user.id);
     await removeAll(admin, "review-videos", user.id);
-    await admin.from("applications").delete().ilike("email", user.email);
+    await admin.from("applications").delete().eq("email", user.email.trim().toLowerCase());
     // Nel registro resta solo che un account è stato eliminato, senza dati personali.
     await admin.from("audit_log").insert({ action: "account.deleted", target_table: "profiles", target_id: user.id, details: {} });
     const { error } = await admin.auth.admin.deleteUser(user.id);

@@ -4,6 +4,7 @@ import path from "node:path";
 import { renderClosingDocument, renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
 import { createClient } from "@/lib/supabase/server";
 import { assetDir } from "@/lib/templates/assets";
+import { resolveMusic } from "./music";
 import { rsvpEnabled, rsvpEndpoint } from "./rsvp";
 import { hasObject, putObject } from "./worker-client";
 
@@ -70,16 +71,12 @@ export async function uploadSite(opts: { id: string; template: TemplateDefinitio
   }
 
   // Musica della libreria: si copia su R2 e si serve da /a/music/.
-  const music = content.music as { src?: string } | null | undefined;
-  if (music?.src && !music.src.startsWith("assets/")) {
-    const file = music.src.split("/").pop()!;
-    if (!/^[a-z0-9][a-z0-9._-]{0,80}\.mp3$/.test(file)) throw new Error("Brano non valido");
-    if (!(await hasObject(`music/${file}`))) {
-      const res = await fetch(music.src);
-      if (!res.ok) throw new Error("Brano non disponibile");
-      await putObject(`music/${file}`, Buffer.from(await res.arrayBuffer()), "audio/mpeg");
-    }
-    music.src = `/a/music/${file}`;
+  // Il file viene dalla libreria (storage), scelto dall'id del brano: mai da un indirizzo nei contenuti.
+  const music = await resolveMusic(content);
+  if (music.kind === "none") content.music = null;
+  if (music.kind === "library") {
+    if (!(await hasObject(`music/${music.file}`))) await putObject(`music/${music.file}`, Buffer.from(await music.download()), "audio/mpeg");
+    (content.music as { src: string }).src = `/a/music/${music.file}`;
   }
 
   // Risposte degli ospiti: al Worker, solo se l'RSVP è incluso e acceso.

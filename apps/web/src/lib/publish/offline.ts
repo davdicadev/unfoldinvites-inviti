@@ -3,6 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { strToU8, zipSync, type Zippable } from "fflate";
 import { renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
+import { resolveMusic } from "./music";
 import { createClient } from "@/lib/supabase/server";
 import { assetDir } from "@/lib/templates/assets";
 
@@ -49,14 +50,14 @@ export async function buildOfflineZip(opts: { template: TemplateDefinition; cont
     if (data) zip[`media/${storagePath.split("/").pop()}`] = new Uint8Array(await data.arrayBuffer());
   }
 
-  const music = content.music as { src?: string } | null | undefined;
-  if (music?.src && !music.src.startsWith("assets/")) {
-    const file = music.src.split("/").pop()!;
-    const res = await fetch(music.src).catch(() => null);
-    if (res?.ok && /^[a-z0-9][a-z0-9._-]{0,80}\.mp3$/.test(file)) {
-      zip[`music/${file}`] = new Uint8Array(await res.arrayBuffer());
-      music.src = `music/${file}`;
-    } else {
+  // Il brano viene dalla libreria (storage), scelto dall'id: mai da un indirizzo nei contenuti.
+  const music = await resolveMusic(content);
+  if (music.kind === "none") content.music = null;
+  if (music.kind === "library") {
+    try {
+      zip[`music/${music.file}`] = await music.download();
+      (content.music as { src: string }).src = `music/${music.file}`;
+    } catch {
       content.music = null;
     }
   }

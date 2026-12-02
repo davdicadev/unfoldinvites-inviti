@@ -47,3 +47,4 @@ next-env.d.ts
 
 # Template copiati da packages/templates (npm run templates:sync)
 /public/t/
+/.e2e-state

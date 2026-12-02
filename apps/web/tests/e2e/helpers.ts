@@ -72,7 +72,7 @@ export function totp(secretBase32: string, at = Date.now()): string {
  * salva la chiave in un file, così i test successivi la riusano.
  */
 export async function staffSignIn(page: Page, email: string) {
-  const file = path.join(process.cwd(), "test-results", `.totp-${email}`);
+  const file = path.join(process.cwd(), ".e2e-state", `totp-${email}`);
   await signIn(page, email, "/accedi?next=/admin");
   await expect(page).toHaveURL(/\/admin\/verifica$/);
   const qr = page.getByTestId("totp-secret");

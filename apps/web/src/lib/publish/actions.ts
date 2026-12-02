@@ -4,6 +4,7 @@ import { sampleContent } from "@unfold/templates";
 import { getCurrentUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { loadInvitation, UUID, validatorFor } from "@/lib/wizard/server";
+import { mediaProblems } from "@/lib/wizard/media-check";
 import { hashPin } from "./pin";
 import { rsvpConfig } from "./rsvp";
 import { uploadSite } from "./site";
@@ -51,6 +52,8 @@ export async function publishInvitation(id: string, code: string | null, acceptS
 
   const readiness = (await checkReadiness(id))!;
   if (readiness.noSlug || readiness.missing.length) return { ok: false, reason: "incomplete", readiness };
+  // I contenuti si possono scrivere anche fuori dal wizard: le foto si ricontrollano qui.
+  if (mediaProblems(inv.content, `${user.id}/${inv.id}/`).length) return { ok: false, reason: "error" };
   if (readiness.samples.length && !acceptSamples) return { ok: false, reason: "samples", readiness };
 
   const supabase = await createClient();
