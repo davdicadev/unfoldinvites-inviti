@@ -5,7 +5,9 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { textDirection } from "@/i18n/locales";
+import { cookies } from "next/headers";
 import { CookieBanner } from "@/components/CookieBanner";
+import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 import { SiteFooter } from "@/components/SiteFooter";
 import "@/styles/globals.css";
 
@@ -35,6 +37,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "common" });
+  const consent = parseConsent((await cookies()).get(CONSENT_COOKIE)?.value);
 
   return (
     <html lang={locale} dir={textDirection(locale)} className={`${inter.variable} ${cormorant.variable}`}>
@@ -43,7 +46,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <NextIntlClientProvider>
           {children}
           <SiteFooter />
-          <CookieBanner />
+          <CookieBanner initialOpen={!consent} />
         </NextIntlClientProvider>
       </body>
     </html>

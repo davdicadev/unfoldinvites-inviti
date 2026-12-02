@@ -32,6 +32,9 @@ Documenti di riferimento (sono la fonte di verità: in caso di dubbio prevalgono
 - **Recensioni:** dopo la pubblicazione la coppia la lascia dall'area clienti: testo, stelle e un video facoltativo (max 60 secondi, 100 MB). Lo staff la approva e sceglie quali mostrare nella home.
 - **Backoffice, ruoli:** l'admin fa tutto. Il collaboratore fa assistenza: vede panoramica, inviti, candidature, codici e catalogo; valuta candidature e recensioni; non crea codici, non cambia prezzi, template e musica. Sugli inviti lo staff vede dettagli e anteprima; solo l'admin può ritirare un invito (offline subito) e rimetterlo online. Lo staff non modifica i contenuti delle coppie.
 - **Statistiche:** percorso del wizard (contatori anonimi per catalogo, email e codice; poi le bozze arrivate a ogni passo) e click su "Acquista".
+- **Privacy (bozza da far rivedere a un consulente):** `/privacy` e `/cookie` descrivono i trattamenti reali; il titolare viene dalle variabili `LEGAL_*` e con `UNFOLD_ENV=production` il sito non parte se mancano. Banner cookie con le scelte (accetta, rifiuta, personalizza; la chiusura vale come rifiuto), pronto per strumenti futuri: oggi solo cookie tecnici.
+- **Conservazione:** bozze mai pubblicate avvisate via email dopo 11 mesi senza modifiche e cancellate 30 giorni dopo (mai senza avviso partito; aprirle le tiene). Candidature non accettate cancellate dopo 6 mesi, accettate dopo 24 mesi o con l'account. Pulizia notturna da Vercel Cron (`/api/cron/pulizia`).
+- **Diritti GDPR:** dall'area clienti ("Il vostro account") la coppia scarica i suoi dati ed elimina l'account; gli inviti pubblicati vanno offline e tutto viene cancellato.
 - **Musica:** solo una libreria di brani propri, caricati dall'admin. **Gli utenti non possono caricare audio.**
 - **Assistenza:** assistente AI nel sito, con passaggio all'email per i casi che non risolve.
 

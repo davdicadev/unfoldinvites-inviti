@@ -24,7 +24,7 @@ migrations_dir = "migrations"
 [triggers]
 crons = ["17 3 * * *"]
 
-# PUBLISH_SECRET e PIN_SECRET sono segreti: in locale stanno in .dev.vars,
+# PUBLISH_SECRET, PIN_SECRET e TURNSTILE_SECRET (anti-bot sul modulo RSVP) sono segreti: in locale stanno in .dev.vars,
 # in staging e produzione si impostano con `wrangler secret put`.
 
 [env.staging]

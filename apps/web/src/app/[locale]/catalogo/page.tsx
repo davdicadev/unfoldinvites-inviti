@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getTemplate } from "@unfold/templates";
+import { DemoFrame } from "@/components/DemoFrame";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -44,7 +45,7 @@ export default async function Catalog({ params }: PageProps<"/[locale]/catalogo"
                 <li key={r.id} className="card catalog__card" data-testid={`template-${r.id}`}>
                   <Link href={`/catalogo/${r.id}`} className="catalog__link">
                     <div className="catalog__thumb">
-                      <iframe title={r.name} src={`/frame/demo/${r.id}`} loading="lazy" tabIndex={-1} aria-hidden="true" />
+                      <DemoFrame title={r.name} src={`/frame/demo/${r.id}`} hidden />
                     </div>
                     <div className="catalog__meta">
                       <h3 className="serif catalog__name">{r.name}</h3>

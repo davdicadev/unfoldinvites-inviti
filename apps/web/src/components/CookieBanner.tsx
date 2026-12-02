@@ -21,18 +21,18 @@ function saveConsent(stats: boolean, marketing: boolean) {
  * Banner dei cookie. Compare finché non c'è una scelta; "Rifiuta" e la chiusura valgono
  * come rifiuto (linee guida del Garante). Si riapre con "Impostazioni cookie".
  */
-export function CookieBanner() {
+export function CookieBanner({ initialOpen = false }: { initialOpen?: boolean }) {
   const t = useTranslations("cookies");
-  const [open, setOpen] = useState(false);
+  // Il server sa già se manca la scelta: il banner arriva con la pagina, senza comparire dopo.
+  const [open, setOpen] = useState(initialOpen);
   const [details, setDetails] = useState(false);
   const [stats, setStats] = useState(false);
   const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
-    const c = readConsent();
-    // Dopo il montaggio: il server non conosce le scelte (pagine uguali per tutti).
+    // Pagine in cache senza il cookie: si controlla anche nel browser.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (!c) setOpen(true);
+    if (!readConsent()) setOpen(true);
     const reopen = () => {
       const cur = readConsent();
       setStats(cur?.stats ?? false);

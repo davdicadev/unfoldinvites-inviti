@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getTemplate } from "@unfold/templates";
+import { DemoFrame } from "@/components/DemoFrame";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -32,7 +33,7 @@ export default async function TemplatePage({ params }: PageProps<"/[locale]/cata
         <Link href="/catalogo" className="link-serif">‹ {t("back")}</Link>
         <div className="template-page__grid">
           <div className="phone phone--demo">
-            <iframe title={template.name} src={`/frame/demo/${template.id}`} />
+            <DemoFrame title={template.name} src={`/frame/demo/${template.id}`} />
           </div>
           <div className="template-page__info">
             <p className="caps">{t(`products.${template.product === "save_the_date" ? "save_the_date" : "invitation"}`)}</p>
