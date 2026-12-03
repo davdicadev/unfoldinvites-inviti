@@ -124,19 +124,21 @@
 .env__seal-wrap > * { grid-area: 1 / 1; }
 /* Invito al tocco: ellisse tratteggiata attorno al sigillo */
 .env__ring { display: block; pointer-events: none; }
-/* Sigillo 124×162 centrato sulla punta del lembo; l'ombra è un'immagine già sfumata */
+/* Sigillo 124×162 sulla punta del lembo: quando il lembo si apre lo porta con sé, intero.
+   L'ombra è un'immagine già sfumata (nessun filtro sui pezzi animati). */
 .env__seal {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: calc(488 / 510 * 100%);
   width: 124px;
   height: 162px;
+  margin: -81px 0 0 -62px;
   pointer-events: none;
+  transform-origin: 50% 15%;
 }
 .env__seal-shadow { position: absolute; left: -20px; top: -20px; width: 164px; height: 202px; max-width: none; }
-.env__seal-half, .env__seal-half > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.env__seal-half > img { display: block; max-width: none; }
+.env__seal-img, .env__mono { position: absolute; inset: 0; width: 100%; height: 100%; display: block; max-width: none; }
 .env__mono { overflow: visible; }
-/* Crepa irregolare: la metà sinistra sta sopra, la destra resta intera finché non si spezza */
-.env__seal-half--a { clip-path: polygon(0 0, 53% 0, 47% 17%, 56% 33%, 45% 50%, 55% 66%, 47% 83%, 52% 100%, 0 100%); }
 /* Impronta lasciata sulla busta quando la ceralacca si stacca (sopra la tasca, sotto il lembo) */
 .env__mark {
   position: absolute;

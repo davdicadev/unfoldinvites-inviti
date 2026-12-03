@@ -1,8 +1,7 @@
 // Busta chiusa a tutto schermo e sequenza di apertura (Storyboard, ≈3,2 s):
 //   0–180     tocco: il sigillo si schiaccia, l'anello sparisce, i nomi si attenuano
-//   180–600   il sigillo si spezza in due metà (clip-path lungo la crepa, monogramma compreso)
-//             che cadono e svaniscono; 4 briciole cadono
-//   500–1300  il lembo ruota (rotateX 0→180°) e passa dietro al biglietto · musica;
+//   180–500   il sigillo si stacca dalla parte inferiore (resta intero, attaccato al lembo), 4 briciole cadono
+//   500–1300  il lembo ruota (rotateX 0→180°) portando con sé il sigillo e passa dietro al biglietto · musica;
 //             le sue ombre portate svaniscono nei primi 300 ms
 //   1200–2300 il biglietto sale; da 1900 la busta scivola in basso e svanisce
 //   2100–2800 il biglietto si ingrandisce e diventa la copertina; poi la rivelazione
@@ -88,9 +87,6 @@ function monogramSvg(couple) {
   return html`<svg class="env__mono" viewBox="0 0 124 162" aria-hidden="true" focusable="false">${RELIEF.map(group)}</svg>`;
 }
 
-// Crepa del sigillo: la metà sinistra è ritagliata in CSS, questa è la destra (stessa linea)
-const CRACK_RIGHT = 'polygon(53% 0, 100% 0, 100% 100%, 52% 100%, 47% 83%, 55% 66%, 45% 50%, 56% 33%, 47% 17%)';
-
 // Briciole che si staccano dal bordo inferiore del sigillo
 const CRUMBS = [
   [-22, 66, 3.2, '#B49A79'],
@@ -102,8 +98,6 @@ const CRUMBS = [
 export function renderEnvelope(ctx) {
   const { couple, event, envelope } = ctx.content;
   const mono = monogramSvg(couple);
-  // Il sigillo è disegnato due volte, ritagliato lungo la stessa crepa: al tocco si spezza in due metà.
-  const half = (side) => html`<span class="env__seal-half env__seal-half--${side}"><img src="${SEAL}" alt="" width="124" height="162" decoding="async">${mono}</span>`;
   return toString(html`<div class="env" data-state="closed">
     <div class="env__back carta" aria-hidden="true"></div>
     <div class="env__card" aria-hidden="true">
@@ -124,6 +118,7 @@ export function renderEnvelope(ctx) {
       <div class="env__flap-front">
         <div class="env__flap-paper"><div class="carta"></div><i class="env__fold"></i></div>
         ${raw(FLAP_EDGE)}
+        <span class="env__seal"><img class="env__seal-shadow" src="${SEAL_SHADOW}" alt="" width="164" height="202" decoding="async"><img class="env__seal-img" src="${SEAL}" alt="" width="124" height="162" decoding="async">${mono}</span>
       </div>
       <div class="env__flap-back"><div class="carta"></div><i></i></div>
     </div>
@@ -136,7 +131,6 @@ export function renderEnvelope(ctx) {
     <div class="env__seal-wrap">
       ${raw(RING)}
       <span class="env__pulse" aria-hidden="true"></span>
-      <span class="env__seal" aria-hidden="true"><img class="env__seal-shadow" src="${SEAL_SHADOW}" alt="" width="164" height="202" decoding="async">${half('a')}${half('b')}</span>
       ${CRUMBS.map(([x, y, r, c]) => html`<span class="env__crumb" style="--x:${x}px;--y:${y}px;--r:${r}px;--c:${c}" aria-hidden="true"></span>`)}
       <button type="button" class="env__open" aria-label="${ctx.t('envelope.open')}"></button>
     </div>
@@ -262,13 +256,11 @@ export function mountEnvelope(host, ctx, { onOpen, onMusicStart } = {}) {
     add(animate($('.env__hint'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }));
     add(animate($('.env__date'), [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 100 }));
 
-    // 180–600 ms · il sigillo si spezza: due metà, X ±16, Y +40, rotate ∓10°, opacità → 0
-    // La metà destra resta intera (sotto la sinistra) finché non si spezza: nessuna riga sottile sulla crepa.
-    [['--a', -16, 10, {}], ['--b', 16, -10, { clipPath: CRACK_RIGHT }]].forEach(([side, x, r, clip]) => add(animate($(`.env__seal-half${side}`), [
-      { ...clip, opacity: 1, transform: 'translate(0,0) rotate(0)' },
-      { ...clip, opacity: 0, transform: `translate(${x}px,40px) rotate(${r}deg)` },
-    ], { duration: 420, delay: 180, easing: EASE.break, fill: 'forwards' })));
-    add(animate($('.env__seal-shadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 240, delay: 180, fill: 'forwards' }));
+    // 180–500 ms · il sigillo si stacca dalla parte inferiore e resta intero sul lembo
+    add(animate($('.env__seal'), [
+      { transform: 'translateY(0) rotate(0) scale(1)' },
+      { transform: 'translateY(-7px) rotate(-3deg) scale(1.04)' },
+    ], { duration: 320, delay: 180, easing: EASE.outSoft, fill: 'forwards' }));
     add(animate($('.env__seal-mark'), [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0.55 }], { duration: 600, delay: 180, fill: 'forwards' }));
     env.querySelectorAll('.env__crumb').forEach((c, i) => add(animate(c, [
       { opacity: 1, transform: 'translateY(0)' },

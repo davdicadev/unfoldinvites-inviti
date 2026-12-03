@@ -28,9 +28,10 @@ describe('busta di Madreperla', () => {
   it('disegna sigillo fotografico, monogramma in rilievo e carta goffrata', () => {
     const out = renderEnvelope(ctx({ monogram: 'A L' }));
     expect(out).toContain('sigillo-ceralacca.webp');
-    expect(out.match(/class="env__seal-half /g)).toHaveLength(2);
-    // tre copie del monogramma (ombra, luce, lettera) per ciascuna metà
-    expect(out.match(/stroke-width="0.45"/g)).toHaveLength(6);
+    // un sigillo solo, intero, sul lembo; tre copie del monogramma (ombra, luce, lettera)
+    expect(out.match(/class="env__seal"/g)).toHaveLength(1);
+    expect(out).toMatch(/class="env__flap-front">[\s\S]*class="env__seal"/);
+    expect(out.match(/stroke-width="0.45"/g)).toHaveLength(3);
     expect(out).toContain('>A</text>');
     expect(out).toContain('env__piece--b');
     expect(out).toContain('rx="92" ry="110"');
