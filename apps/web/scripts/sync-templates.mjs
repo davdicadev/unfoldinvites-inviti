@@ -32,6 +32,19 @@ for (const t of Object.values(templates)) {
   mkdirSync(staging, { recursive: true });
   for (const dir of t.publicDirs) cpSync(path.join(src, dir), path.join(staging, dir), { recursive: true });
   for (const file of t.publicFiles) cpSync(path.join(src, file), path.join(staging, file));
+  // Runtime che importa file di altri template (es. Santorini usa la logica di Madreperla):
+  // gli import fuori cartella non funzionerebbero da /t/<id>/, quindi diventa un solo modulo ES.
+  if (t.bundle) {
+    await build({
+      entryPoints: [path.join(src, t.runtime)],
+      bundle: true,
+      format: "esm",
+      minify: true,
+      target: "es2020",
+      outfile: path.join(staging, t.runtime),
+      logLevel: "warning",
+    });
+  }
   // Versione "in un solo file" per l'invito offline (ZIP): i moduli ES non si caricano da file://.
   // import.meta.url diventa l'indirizzo dello script stesso (offline/bundle.js, accanto a effects/).
   await build({

@@ -3,7 +3,7 @@
 // ricorda la scelta nella sessione (sessionStorage), pausa quando la pagina va in background.
 // Il volume passa da Web Audio (GainNode): su iOS audio.volume non è modificabile.
 
-import { html, toString } from '../lib/html.js';
+import { html, raw, toString } from '../lib/html.js';
 import { icon } from '../lib/ornaments.js';
 
 const KEY = 'unfold:music';
@@ -16,7 +16,11 @@ function remember(v) {
   try { sessionStorage.setItem(KEY, v); } catch { /* navigazione privata */ }
 }
 
-export function createMusic(ctx) {
+/**
+ * @param {object} ctx
+ * @param {{ buttonInner?: string }} [opts] contenuto del bottone (icone) per i template che lo disegnano diversamente
+ */
+export function createMusic(ctx, { buttonInner } = {}) {
   const src = ctx.content.music?.src;
   if (!src) return null;
 
@@ -96,8 +100,8 @@ export function createMusic(ctx) {
 
   const mountButton = (host) => {
     host.insertAdjacentHTML('beforeend', toString(html`<button type="button" class="music" data-playing="false" aria-pressed="false" aria-label="${ctx.t('music.play')}">
-      <span class="music__bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      ${icon('speaker-off', 18, { cls: 'music__off' })}
+      ${buttonInner ? raw(buttonInner) : html`<span class="music__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      ${icon('speaker-off', 18, { cls: 'music__off' })}`}
     </button>`));
     button = host.querySelector('.music');
     button.addEventListener('click', () => {

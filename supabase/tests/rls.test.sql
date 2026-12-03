@@ -23,7 +23,7 @@ select set_config('request.jwt.claims', '{"role":"anon"}', true);
 
 select throws_ok('select * from public.invitations', '42501', null, 'anonimo: non legge gli inviti');
 select throws_ok('select * from public.profiles', '42501', null, 'anonimo: non legge i profili');
-select is((select count(*)::int from public.templates), 3, 'anonimo: vede solo i template visibili');
+select is((select count(*)::int from public.templates), 4, 'anonimo: vede solo i template visibili');
 select throws_ok($$insert into public.applications (names, email) values ('Bot', 'bot@esempio.test')$$,
   '42501', null, 'anonimo: non inserisce candidature senza passare dal server');
 select is((select count(*)::int from public.reviews), 1, 'anonimo: vede solo le recensioni approvate');

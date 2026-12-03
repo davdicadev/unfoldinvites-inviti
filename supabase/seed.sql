@@ -30,6 +30,7 @@ update public.profiles set display_name = 'Anna e Luca' where id = '44444444-444
 
 insert into public.templates (id, product, name, schema_version, is_visible, sort_order) values
   ('madreperla', 'invitation', 'Madreperla', 1, true, 1),
+  ('santorini', 'invitation', 'Santorini', 1, true, 2),
   ('inchiostro-di-lago', 'invitation', 'Inchiostro di lago', 1, false, 2),
   ('giardino-di-ulivi', 'invitation', 'Giardino d''ulivi', 1, false, 3),
   ('madreperla-std', 'save_the_date', 'Madreperla · Save the Date', 1, true, 10),

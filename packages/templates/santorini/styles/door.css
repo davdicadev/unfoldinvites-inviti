@@ -1,0 +1,91 @@
+/* Santorini · apertura "La porta si apre sul mare".
+   Le immagini (768×1152) coprono lo schermo come object-fit: cover, centrate:
+   su un telefono 390×844 occupano 563×844 spostate di −86 px. */
+
+.door {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: var(--door-bg);
+  -webkit-tap-highlight-color: transparent;
+}
+.door__stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 100dvh * 2 / 3);
+  aspect-ratio: 2 / 3;
+  transform: translate(-50%, -50%);
+}
+@supports not (height: 100dvh) {
+  .door__stage { width: max(100vw, 100vh * 2 / 3); }
+}
+.door__zoom {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  perspective-origin: 49.2% 46.9%;
+  transform-origin: 49.2% 46.9%;
+}
+.door__layer { position: absolute; inset: 0; background-size: 100% 100%; background-repeat: no-repeat; }
+.door__sea { background-image: url('../assets/art/mare.webp'); }
+.door__wall { background-image: url('../assets/art/muro.webp'); }
+.door__leaf { backface-visibility: visible; will-change: transform; }
+.door__leaf--l { background-image: url('../assets/art/anta-sinistra.webp'); transform-origin: 26% 50%; }
+.door__leaf--r { background-image: url('../assets/art/anta-destra.webp'); transform-origin: 72.5% 50%; }
+
+/* Gabbiani sul mare, dietro il muro: compaiono quando le ante si aprono */
+.door__gulls { position: absolute; left: 38%; top: 30%; width: 24%; height: auto; overflow: visible; opacity: 0; }
+.door__gull { transform-box: fill-box; transform-origin: 50% 70%; animation: gull-flap 0.9s ease-in-out infinite alternate; }
+.door__gull-drift { animation: gull-drift 6s ease-in-out infinite alternate; }
+.door__gull-drift.is-alt { animation-direction: alternate-reverse; }
+@keyframes gull-flap { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
+@keyframes gull-drift { from { transform: translate(0, 0); } to { transform: translate(19px, -7px); } }
+
+/* Area da toccare: la porta (≈25–73% in larghezza, 19–75% in altezza) */
+.door__open {
+  position: absolute;
+  left: 25%; top: 19%; width: 48%; height: 56%;
+  padding: 0; border: 0; background: transparent;
+  border-radius: 999px 999px 8px 8px;
+  cursor: pointer;
+}
+.door__open:focus-visible { outline: 2px solid var(--egeo); outline-offset: 6px; }
+.door[data-state="opening"] .door__open { inset: -100vh -100vw; width: auto; height: auto; border-radius: 0; }
+
+.door__hint {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(5% + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 26px 24px 4px;
+  text-align: center;
+  color: var(--egeo);
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+  pointer-events: none;
+}
+.door__names { font-family: var(--font-title); font-size: 30px; line-height: 1.1; }
+.door__and { font-style: italic; font-size: 0.7em; }
+.door__tap { font-weight: 600; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ardesia); }
+.door[data-state="closed"] .door__hint { opacity: 1; }
+.door__loading {
+  position: absolute; inset-inline: 0; bottom: 8%;
+  text-align: center; font-family: var(--font-title); font-style: italic; font-size: 18px; color: var(--ardesia);
+  transition: opacity 300ms;
+}
+.door:not([data-state="loading"]) .door__loading { opacity: 0; }
+
+/* Prima del caricamento le ante non si toccano */
+.door[data-state="loading"] .door__open { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .door__gull, .door__gull-drift { animation: none; }
+  .door__hint { transition: none; }
+}
+
+/* Schermi larghi: la scena resta intera in altezza, ai lati il colore del muro */
+@media (min-aspect-ratio: 3/4) {
+  .door__stage { width: calc(100dvh * 2 / 3); }
+}

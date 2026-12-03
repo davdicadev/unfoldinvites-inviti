@@ -11,7 +11,7 @@ export const meta = { tone: 'light' };
 const alert = () => icon('alert', 16, { strokeWidth: 1.6 });
 
 /** I giorni a cui si risponde: tutti quelli dell'invito (almeno uno). */
-function rsvpDays(ctx) {
+export function rsvpDays(ctx) {
   const days = Array.isArray(ctx.content.days) && ctx.content.days.length ? ctx.content.days : [{ id: 'd1' }];
   const short = (date) => new Intl.DateTimeFormat(ctx.locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
   return days.map((d) => ({

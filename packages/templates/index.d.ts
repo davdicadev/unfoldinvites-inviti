@@ -37,6 +37,8 @@ export interface TemplateDefinition {
   runtime: string;
   publicDirs: string[];
   publicFiles: string[];
+  /** Il runtime importa file fuori dalla sua cartella: va servito come un solo modulo ES (bundle). */
+  bundle?: boolean;
 }
 
 export interface Issue { path: string; kind: 'invalid' | 'missing'; code: string; message: string }
@@ -45,6 +47,7 @@ export interface SectionInfo { type: string; label: string; tier: Tier; repeatab
 export const madreperla: TemplateDefinition;
 export const madreperlaStd: TemplateDefinition;
 export const madreperlaPopup: TemplateDefinition;
+export const santorini: TemplateDefinition;
 export const templates: Record<string, TemplateDefinition>;
 export function getTemplate(id: string): TemplateDefinition | null;
 
