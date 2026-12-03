@@ -1,4 +1,13 @@
-/* Busta e momenti wow. Fase 3: solo la disposizione statica. */
+/* Busta e momenti wow.
+   Busta chiusa (direzione A): carta avorio goffrata a pezzi ritagliati, lembo piegato con le sue
+   ombre portate, sigillo di ceralacca fotografico con il monogramma in rilievo.
+   Coordinate dell'artboard 390×844, qui in percentuale dello schermo. */
+
+.carta {
+  background-color: #F3ECE1;
+  background-image: url('../assets/textures/carta-goffrata.webp');
+  background-size: 360px 360px;
+}
 
 .env {
   position: fixed;
@@ -8,27 +17,33 @@
   margin-inline: auto;
   overflow: hidden;
   perspective: 1200px;
-  background-color: var(--color-envelope);
-  background-image:
-    radial-gradient(120% 60% at 20% 10%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 60%),
-    radial-gradient(70% 40% at 85% 75%, rgba(226, 230, 240, 0.7), rgba(226, 230, 240, 0) 70%),
-    radial-gradient(60% 35% at 15% 85%, rgba(240, 226, 232, 0.65), rgba(240, 226, 232, 0) 70%);
+  background-color: #F3ECE1;
   color: var(--color-ink);
   -webkit-tap-highlight-color: transparent;
 }
+/* Finché carta e sigillo non sono pronti si vede solo il colore della carta */
+.env > * { transition: opacity 300ms ease-out; }
+.env:not([data-ready]) > :not(.env__back) { opacity: 0; }
 /* In apertura lo sfondo lo dà .env__back, che scivola via e lascia vedere la copertina */
 .env[data-state="opening"] { background: transparent; }
-.env__back {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-color: #E8DFD2;
-  background-image: var(--texture-paper), radial-gradient(80% 50% at 50% 30%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 70%);
-  background-size: 512px 512px, auto;
-  background-blend-mode: multiply, normal;
-}
-.env__body { z-index: 3; }
-.env__body, .env__body > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.env__back { position: absolute; inset: 0; z-index: 0; }
+
+/* Tasca: fianchi e fondo, ognuno con la sua ombreggiatura */
+.env__body { position: absolute; inset: 0; z-index: 3; }
+.env__piece, .env__piece > i, .env__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.env__piece--l { clip-path: polygon(0 0, 50% 66.351%, 0 100%); }
+.env__piece--l > i { background: linear-gradient(90deg, rgba(110, 85, 55, 0.10), rgba(110, 85, 55, 0.02)); }
+.env__piece--r { clip-path: polygon(100% 0, 100% 100%, 50% 66.351%); }
+.env__piece--r > i { background: linear-gradient(270deg, rgba(110, 85, 55, 0.13), rgba(110, 85, 55, 0.03)); }
+.env__piece--b { clip-path: polygon(0 100%, 50% 61.611%, 100% 100%); background-position: 40px 20px; }
+.env__piece--b > i { background: linear-gradient(0deg, rgba(110, 85, 55, 0.07), rgba(255, 255, 255, 0.18)); }
+
+/* Ombre portate dal lembo: tre fasce nette, nessuna sfocatura */
+.env__cast { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.env__cast > i { position: absolute; inset: 0; }
+.env__cast > i:nth-child(1) { clip-path: polygon(0 0.474%, 100% 0.474%, 100% 2.844%, 50% 61.848%, 0 2.844%); background: rgba(110, 85, 55, 0.07); }
+.env__cast > i:nth-child(2) { clip-path: polygon(0 0.474%, 100% 0.474%, 100% 1.777%, 50% 60.664%, 0 1.777%); background: rgba(110, 85, 55, 0.10); }
+.env__cast > i:nth-child(3) { clip-path: polygon(0 0.474%, 100% 0.474%, 100% 0.948%, 50% 59.716%, 0 0.948%); background: rgba(110, 85, 55, 0.16); }
 
 /* Biglietto dentro la busta */
 .env__card {
@@ -51,6 +66,9 @@
 .env__card-arch svg { display: block; }
 .env__card-name { position: relative; font-family: var(--font-script); font-size: 50px; line-height: 1.05; color: var(--color-slate); }
 .env__card-and { position: relative; font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1; color: var(--color-slate); }
+
+/* Lembo: ruota attorno al bordo superiore. Davanti la carta capovolta (le rose a testa in giù),
+   dietro la stessa carta dritta con un velo. */
 .env__flap {
   position: absolute;
   inset-inline: 0;
@@ -64,8 +82,17 @@
 .env[data-state="closed"] .env__card { opacity: 0; }
 .env__names, .env__seal-wrap, .env__date, .env__hint { z-index: 5; }
 .env__flap-front, .env__flap-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.env__flap-back { transform: rotateX(180deg); }
-.env__flap svg { width: 100%; height: 100%; }
+.env__flap-paper { position: absolute; inset: 0; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 0.784%, 50% 97.647%, 0 0.784%); }
+.env__flap-paper > .carta { position: absolute; inset: 0; transform: rotate(180deg); background-position: 120px 60px; background-color: #F6F0E6; }
+.env__fold {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(110, 85, 55, 0.16) 0px, rgba(255, 255, 255, 0.45) 7px, rgba(255, 255, 255, 0.22) 40px, rgba(255, 255, 255, 0.06) 45%, rgba(110, 85, 55, 0.08) 100%);
+}
+/* Il retro è capovolto: la punta è in alto nel suo riquadro */
+.env__flap-back { transform: rotateX(180deg); clip-path: polygon(0 100%, 100% 100%, 100% 99.216%, 50% 2.353%, 0 99.216%); }
+.env__flap-back > * { position: absolute; inset: 0; }
+.env__flap-back > i { background: rgba(110, 85, 55, 0.06); }
 
 .env__names {
   position: absolute;
@@ -91,27 +118,25 @@
   height: 160px;
   margin: -80px 0 0 -80px;
   display: grid;
+  grid-template: 160px / 160px;
   place-items: center;
 }
 .env__seal-wrap > * { grid-area: 1 / 1; }
-.env__ring {
-  width: 156px;
-  height: 156px;
-  border-radius: 50%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-80 -80 160 160'%3E%3Ccircle r='78' fill='none' stroke='%233E4E6B' stroke-opacity='0.28' stroke-width='1' stroke-dasharray='2 6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  pointer-events: none;
-}
-/* Il sigillo sta sul lembo, sulla punta: quando il lembo si apre lo porta con sé */
+/* Invito al tocco: ellisse tratteggiata attorno al sigillo */
+.env__ring { display: block; pointer-events: none; }
+/* Sigillo 124×162 centrato sulla punta del lembo; l'ombra è un'immagine già sfumata */
 .env__seal {
-  position: absolute;
-  left: 50%;
-  top: calc(488 / 510 * 100%);
-  width: 110px;
-  height: 110px;
-  margin: -55px 0 0 -55px;
+  position: relative;
+  width: 124px;
+  height: 162px;
   pointer-events: none;
-  transform-origin: 50% 15%;
 }
+.env__seal-shadow { position: absolute; left: -20px; top: -20px; width: 164px; height: 202px; max-width: none; }
+.env__seal-half, .env__seal-half > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.env__seal-half > img { display: block; max-width: none; }
+.env__mono { overflow: visible; }
+/* Crepa irregolare: la metà sinistra sta sopra, la destra resta intera finché non si spezza */
+.env__seal-half--a { clip-path: polygon(0 0, 53% 0, 47% 17%, 56% 33%, 45% 50%, 55% 66%, 47% 83%, 52% 100%, 0 100%); }
 /* Impronta lasciata sulla busta quando la ceralacca si stacca (sopra la tasca, sotto il lembo) */
 .env__mark {
   position: absolute;
@@ -125,11 +150,10 @@
   pointer-events: none;
 }
 .env__seal-mark {
-  width: 92px;
-  height: 92px;
+  width: 96px;
+  height: 120px;
   border-radius: 50%;
-  margin-top: 20px;
-  background: radial-gradient(circle at 50% 55%, rgba(156, 130, 99, 0.28), rgba(156, 130, 99, 0.12) 55%, rgba(156, 130, 99, 0) 72%);
+  background: radial-gradient(closest-side, rgba(156, 130, 99, 0.28), rgba(156, 130, 99, 0.12) 70%, rgba(156, 130, 99, 0) 100%);
   opacity: 0;
   pointer-events: none;
 }
@@ -144,8 +168,8 @@
 }
 /* Invito al tocco: anello che si allarga e svanisce, ogni 2,4 s */
 .env__pulse {
-  width: 112px;
-  height: 112px;
+  width: 124px;
+  height: 156px;
   border-radius: 50%;
   border: 1.5px solid rgba(62, 78, 107, 0.5);
   opacity: 0;
@@ -156,12 +180,6 @@
   0% { opacity: 0.5; transform: scale(1); }
   66.67% { opacity: 0; transform: scale(1.25); }
   100% { opacity: 0; transform: scale(1.25); }
-}
-/* Riflesso perlato che scorre sul lembo */
-.env__sheen { animation: env-sheen 6000ms ease-in-out infinite alternate; transform-box: view-box; }
-@keyframes env-sheen {
-  from { transform: skewX(-18deg) translateX(-10%); }
-  to { transform: skewX(-18deg) translateX(110%); }
 }
 .env__open {
   width: 160px;
@@ -185,6 +203,8 @@
   pointer-events: none;
 }
 .env__date-num { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: 0.06em; color: var(--color-ink); }
+/* Etichette sulla carta: #5E5245, contrasto ≥ 4,5:1 anche sulle zone più scure della goffratura */
+.env .lbl { color: #5E5245; }
 
 .env__hint {
   position: absolute;
@@ -215,7 +235,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .env__pulse { animation: none; opacity: 0.4; }
-  .env__sheen { animation: none; }
 }
 
 /* ───────── Bottone musica · 44 px, fisso in basso a destra ───────── */
