@@ -42,3 +42,16 @@ describe('busta di Madreperla', () => {
     expect(out).not.toContain('<b>');
   });
 });
+
+describe('sigillo della chiusura', () => {
+  it('usa il sigillo fotografico con il monogramma, non più quello vettoriale', async () => {
+    const { render } = await import('../madreperla/sections/closing.js');
+    const content = structuredClone(madreperla.demo);
+    Object.assign(content.couple, { monogram: 'M W' });
+    const c = madreperla.createContext(content, madreperla.strings.it);
+    const out = String(render({ message: 'Ciao', signoff: 'Con affetto' }, c).value);
+    expect(out).toContain('class="wax closing__seal"');
+    expect(out).not.toContain('p-seal-edge');
+    expect(out).toContain('>W</text>');
+  });
+});

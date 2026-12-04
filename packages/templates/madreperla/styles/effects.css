@@ -6,7 +6,7 @@
 .carta {
   background-color: #F3ECE1;
   background-image: url('../assets/textures/carta-goffrata.webp');
-  background-size: 360px 360px;
+  background-size: 720px 720px; /* il motivo a grandezza naturale: rose ampie come su carta vera */
 }
 
 .env {

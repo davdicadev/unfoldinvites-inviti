@@ -1,6 +1,7 @@
-// Chiusura: testata Ardesia con onda, sigillo perla, firma degli sposi e di Unfold.
+// Chiusura: testata Ardesia con onda, sigillo di ceralacca, firma degli sposi e di Unfold.
 import { html, raw } from '../lib/html.js';
-import { seal, icon } from '../lib/ornaments.js';
+import { icon } from '../lib/ornaments.js';
+import { waxSeal } from '../lib/wax.js';
 import { names } from './cover.js';
 
 export const meta = { tone: 'light', glow: 'rose', flush: true };
@@ -19,7 +20,7 @@ export function render(s, ctx) {
   return html`
     ${HEAD}
     <div class="closing__body">
-      <div data-reveal>${seal({ monogram: couple.monogram, size: 110, variant: 'pearl', cls: 'seal closing__seal' })}</div>
+      <div data-reveal>${waxSeal(couple, 'closing__seal')}</div>
       <p class="closing__msg" data-reveal>${s.message}</p>
       <p class="closing__signoff" data-reveal>${s.signoff}</p>
       <div data-reveal>${names(couple, 'names closing__names')}</div>
