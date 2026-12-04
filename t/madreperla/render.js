@@ -18,7 +18,9 @@ export function renderSections(ctx, opts = {}) {
   const tiers = opts.sectionTiers || {};
   const days = Array.isArray(ctx.content.days) ? ctx.content.days : [];
   let lastDay = null;
+  let shownDay = null;
   const out = [];
+  const same = (a, b) => typeof a === 'string' && typeof b === 'string' && a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
 
   for (const s of ctx.content.sections || []) {
     if (!s || s.enabled === false || !registry[s.type]) continue;
@@ -30,8 +32,11 @@ export function renderSections(ctx, opts = {}) {
       const index = days.findIndex((d) => d.id === s.day);
       const day = days[index];
       if (day) {
-        out.push({ id: `giorno-${day.id}`, section: null, mod: null, markup: toString(dayMarker(day, index, days.length, ctx)) });
+        // Se la prima sezione del giorno ha lo stesso titolo (es. Welcome party), il titolo resta solo nella sezione
+        const title = same(day.title, s.title) ? '' : day.title;
+        out.push({ id: `giorno-${day.id}`, section: null, mod: null, markup: toString(dayMarker({ ...day, title }, index, days.length, ctx)) });
         lastDay = s.day;
+        shownDay = day;
       }
     }
 
@@ -48,7 +53,9 @@ export function renderSections(ctx, opts = {}) {
     ].filter(Boolean).join(' ');
     let inner;
     try {
-      inner = mod.render(s, ctx);
+      // dayShown: la data del giorno è già scritta nel separatore sopra la sezione
+      const dayShown = Boolean(shownDay && s.day === shownDay.id);
+      inner = mod.render(s, ctx, { dayShown, dayDate: dayShown ? shownDay.date : null });
     } catch (err) {
       // Una sezione con dati incompleti non deve rompere l'invito.
       if (typeof console !== 'undefined') console.error(`[sezione ${s.type}]`, err);

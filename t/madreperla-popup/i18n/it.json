@@ -24,6 +24,7 @@
   "welcome.when": "Quando",
   "welcome.where": "Dove",
   "welcome.timeLine": "{day} · ore {time}",
+  "welcome.timeOnly": "Ore {time}",
   "dresscode.palette": "Colori consigliati",
   "gallery.hint": "Tocca una foto per ingrandirla",
   "gallery.open": "Apri foto {n} di {total}",

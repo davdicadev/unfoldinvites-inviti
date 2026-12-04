@@ -11,7 +11,7 @@ const HEAD = raw(`<div class="closing__head tone-dark" aria-hidden="true">
 <g transform="translate(195,40) scale(0.85)"><circle r="5"/><path d="M0,-5 C-10,-18 10,-22 5,-8 M5,-2 C20,-6 18,12 5,5 M2,5 C6,20 -12,20 -5,5 M-5,2 C-20,3 -17,-15 -5,-3"/></g>
 </g></svg>
 ${roseLine('closing__rose closing__rose--l', 'rotate(-15)').value}${roseLine('closing__rose closing__rose--r', 'rotate(15) scale(-1,1)').value}
-<svg class="closing__wave" viewBox="0 0 390 24" preserveAspectRatio="none" focusable="false"><path d="M0,24 V10 C20,22 40,22 56,10 C74,24 98,24 114,10 C132,24 156,24 174,10 C186,20 204,20 216,10 C234,24 258,24 276,10 C292,24 316,24 334,10 C350,22 370,22 390,10 V24 Z" fill="#F7F3ED"/></svg>
+<svg class="closing__wave" viewBox="0 0 390 24" preserveAspectRatio="none" focusable="false"><path d="M0,0 V10 C20,22 40,22 56,10 C74,24 98,24 114,10 C132,24 156,24 174,10 C186,20 204,20 216,10 C234,24 258,24 276,10 C292,24 316,24 334,10 C350,22 370,22 390,10 V0 Z" fill="#3E4E6B"/></svg>
 </div>`);
 
 export function render(s, ctx) {

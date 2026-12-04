@@ -916,9 +916,9 @@ fieldset.field > legend { margin-block-end: 7px; }
     radial-gradient(60% 30% at 100% 55%, var(--glow-blue), rgba(228, 233, 242, 0) 70%),
     radial-gradient(60% 30% at 0% 85%, var(--glow-rose), rgba(241, 228, 234, 0) 70%);
 }
-.closing__head { position: relative; height: 150px; background: var(--color-slate); display: flex; justify-content: center; overflow: hidden; }
+.closing__head { position: relative; height: 150px; background: linear-gradient(var(--color-slate), var(--color-slate)) 0 0 / 100% calc(100% - 23px) no-repeat; display: flex; justify-content: center; overflow: hidden; }
 .closing__head > svg:first-child { flex: 0 0 auto; }
-.closing__wave { position: absolute; inset-inline: 0; bottom: -1px; width: 100%; height: 24px; }
+.closing__wave { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 24px; }
 .closing__body { padding: 34px 28px 0; display: flex; flex-direction: column; align-items: center; }
 .closing__seal { margin-inline: auto; }
 /* Sigillo di ceralacca fotografico (lo stesso della busta) con l'ombra già sfumata */
@@ -951,9 +951,11 @@ fieldset.field > legend { margin-block-end: 7px; }
    del giorno in corsivo. Stessa carta Perla delle sezioni, con un filo sopra. */
 .day-marker {
   position: relative;
-  padding: 56px var(--gutter) 8px;
+  padding: 56px var(--gutter) 48px;
   text-align: center;
-  background-color: var(--color-pearl);
+  /* Stessa carta delle sezioni: nessuno stacco tra separatore e sezione */
+  background: var(--texture-paper) 0 0 / 512px 512px repeat, var(--color-pearl);
+  background-blend-mode: multiply, normal;
 }
 .day-marker::before {
   content: "";
@@ -970,6 +972,8 @@ fieldset.field > legend { margin-block-end: 7px; }
   color: var(--color-ink);
 }
 .day-marker__title { font-size: 44px; }
+/* Senza titolo (lo porta già la sezione che segue) basta meno spazio sotto la data */
+.day-marker:not(:has(.day-marker__title)) { padding-block-end: 8px; }
 
 /* ===== Pagina di chiusura (dopo la scadenza dell'invito) ===== */
 .farewell {
