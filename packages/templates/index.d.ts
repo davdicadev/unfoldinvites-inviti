@@ -48,6 +48,9 @@ export const madreperla: TemplateDefinition;
 export const madreperlaStd: TemplateDefinition;
 export const madreperlaPopup: TemplateDefinition;
 export const santorini: TemplateDefinition;
+export const zagara: TemplateDefinition;
+export const zagaraStd: TemplateDefinition;
+export const zagaraPopup: TemplateDefinition;
 export const templates: Record<string, TemplateDefinition>;
 export function getTemplate(id: string): TemplateDefinition | null;
 

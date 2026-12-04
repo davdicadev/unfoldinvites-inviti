@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 2,
+  "template": "zagara",
+  "tier": "complete",
+  "meta": {
+    "timeZone": "Europe/Rome",
+    "title": { "it": "Giulia & Matteo — 12 giugno 2027", "en": "Giulia & Matteo — 12 June 2027" },
+    "description": { "it": "Siete invitati al nostro matrimonio a Positano, in Costiera Amalfitana.", "en": "You are invited to our wedding in Positano, on the Amalfi Coast." }
+  },
+  "couple": { "partner1": "Giulia", "partner2": "Matteo" },
+  "event": {
+    "start": "2027-06-12T16:30:00+02:00",
+    "place": "Positano · Costiera Amalfitana",
+    "city": "Positano",
+    "calendarTitle": { "it": "Matrimonio di Giulia e Matteo", "en": "Giulia & Matteo's wedding" }
+  },
+  "envelope": {
+    "eyebrow": { "it": "Siete invitati", "en": "You are invited" },
+    "hint": { "it": "Tocca la busta per aprirla", "en": "Tap the envelope to open it" }
+  },
+  "music": { "trackId": "placeholder-piano", "src": "assets/audio/placeholder-piano.mp3", "title": "Brano segnaposto" },
+  "rsvp": { "deadline": "2027-04-30", "maxCompanions": 2, "endpoint": null },
+  "languages": ["it", "en"],
+  "days": [
+    { "id": "d1", "date": "2027-06-11", "title": { "it": "La sera prima", "en": "The night before" } },
+    { "id": "d2", "date": "2027-06-12", "title": { "it": "Il grande giorno", "en": "The big day" }, "main": true }
+  ],
+  "sections": [
+    {
+      "type": "cover",
+      "intro": { "it": "Insieme alle loro famiglie", "en": "Together with their families" },
+      "outro": { "it": "annunciano il loro matrimonio", "en": "announce their wedding" },
+      "photo": null
+    },
+    {
+      "type": "countdown",
+      "eyebrow": { "it": "Il conto alla rovescia", "en": "The countdown" },
+      "title": { "it": "Mancano", "en": "Only" },
+      "after": { "it": "al nostro sì", "en": "until we say yes" },
+      "doneMessage": { "it": "Ci siamo sposati!", "en": "We got married!" }
+    },
+    {
+      "type": "welcome",
+      "eyebrow": { "it": "Per chi arriva prima", "en": "For early arrivals" },
+      "title": { "it": "Aperitivo di benvenuto", "en": "Welcome drinks" },
+      "lead": {
+        "it": "Per chi arriva il venerdì: un aperitivo informale in terrazza, con il paese che si accende sotto di noi.",
+        "en": "For those arriving on Friday: relaxed drinks on the terrace, with the village lighting up below us."
+      },
+      "start": "2027-06-11T19:30:00+02:00",
+      "durationMinutes": 180,
+      "venue": "Terrazza Le Sirene",
+      "address": "Via Cristoforo Colombo, 84017 Positano (SA)",
+      "mapsQuery": "Via Cristoforo Colombo, Positano",
+      "day": "d1"
+    },
+    {
+      "type": "ceremony",
+      "eyebrow": { "it": "Sabato 12 giugno", "en": "Saturday 12 June" },
+      "title": { "it": "Dove e quando", "en": "Where and when" },
+      "events": [
+        {
+          "label": { "it": "Cerimonia", "en": "Ceremony" },
+          "start": "2027-06-12T16:30:00+02:00",
+          "durationMinutes": 75,
+          "venue": "Chiesa di Santa Maria Assunta",
+          "address": "Piazza Flavio Gioia, 84017 Positano (SA)",
+          "mapsQuery": "Chiesa di Santa Maria Assunta, Positano"
+        },
+        {
+          "label": { "it": "Ricevimento", "en": "Reception" },
+          "start": "2027-06-12T18:30:00+02:00",
+          "durationMinutes": 330,
+          "venue": "Villa dei Limoni",
+          "address": "Via Pasitea, 84017 Positano (SA)",
+          "mapsQuery": "Via Pasitea, Positano"
+        }
+      ],
+      "day": "d2"
+    },
+    {
+      "type": "schedule",
+      "subtitle": { "it": "Sabato 12 giugno", "en": "Saturday 12 June" },
+      "title": { "it": "Il programma", "en": "The programme" },
+      "items": [
+        { "time": "16:30", "title": { "it": "Cerimonia", "en": "Ceremony" }, "place": "Santa Maria Assunta" },
+        { "time": "18:00", "title": { "it": "Aperitivo sul mare", "en": "Drinks by the sea" }, "place": "Terrazza della villa" },
+        { "time": "20:00", "title": { "it": "Cena sotto il pergolato", "en": "Dinner under the pergola" }, "place": "Villa dei Limoni" },
+        { "time": "22:30", "title": { "it": "Taglio della torta", "en": "Cutting the cake" }, "place": "Giardino dei limoni" },
+        { "time": "23:00", "title": { "it": "Si balla", "en": "Dancing" }, "place": "Villa dei Limoni" },
+        { "time": "00:30", "title": { "it": "Fuochi sulla baia", "en": "Fireworks over the bay" }, "place": "Dal belvedere" }
+      ],
+      "day": "d2"
+    },
+    {
+      "type": "dresscode",
+      "eyebrow": { "it": "Cosa indossare", "en": "What to wear" },
+      "title": "Dress code",
+      "style": { "it": "Elegante estivo", "en": "Summer elegant" },
+      "text": {
+        "it": "Lino, seta e colori d'estate. Positano è fatta di scale: scegliete tacchi larghi o scarpe basse. Lasciate il bianco alla sposa.",
+        "en": "Linen, silk and summer colours. Positano is all steps: choose block heels or flat shoes. Please leave white to the bride."
+      },
+      "palette": [
+        { "name": "Limone", "color": "#F0C23B" },
+        { "name": "Cobalto", "color": "#1E3F8F" },
+        { "name": "Salvia", "color": "#8FA67E" },
+        { "name": "Corallo", "color": "#E0806A" }
+      ]
+    },
+    {
+      "type": "story",
+      "eyebrow": { "it": "Come è cominciata", "en": "How it began" },
+      "title": { "it": "La nostra storia", "en": "Our story" },
+      "text": {
+        "it": "Ci siamo conosciuti su un traghetto per Amalfi, una mattina d'agosto, litigando per l'ultimo posto all'ombra. Dieci anni dopo, sulla stessa costa, Matteo ha tirato fuori un anello da un sacchetto di limoni.",
+        "en": "We met on a ferry to Amalfi one August morning, squabbling over the last seat in the shade. Ten years later, on the same coast, Matteo pulled a ring out of a bag of lemons."
+      },
+      "photos": [
+        { "src": "assets/photos/foto-04-v.webp", "alt": { "it": "Una porta blu ad arco tra le buganvillee", "en": "A blue arched door among the bougainvillea" }, "width": 576, "height": 768 }
+      ]
+    },
+    {
+      "type": "gallery",
+      "eyebrow": { "it": "Qualche ricordo", "en": "A few memories" },
+      "title": { "it": "Galleria", "en": "Gallery" },
+      "photos": [
+        { "src": "assets/photos/foto-01-v.webp", "alt": { "it": "Una terrazza con i limoni affacciata sulla baia", "en": "A terrace with lemon trees overlooking the bay" }, "width": 576, "height": 768 },
+        { "src": "assets/photos/foto-03-o.webp", "alt": { "it": "Il traghetto che arriva in porto", "en": "The ferry coming into harbour" }, "width": 768, "height": 512 },
+        { "src": "assets/photos/foto-02-v.webp", "alt": { "it": "La cupola di maioliche della chiesa", "en": "The majolica dome of the church" }, "width": 576, "height": 768 },
+        { "src": "assets/photos/foto-05-o.webp", "alt": { "it": "Una Vespa carica di limoni", "en": "A Vespa loaded with lemons" }, "width": 768, "height": 512 },
+        { "src": "assets/photos/foto-04-v.webp", "alt": { "it": "Una porta blu ad arco tra le buganvillee", "en": "A blue arched door among the bougainvillea" }, "width": 576, "height": 768 },
+        { "src": "assets/photos/foto-06-o.webp", "alt": { "it": "La terrazza di sera, con le luci accese", "en": "The terrace at night, with the lights on" }, "width": 768, "height": 512 },
+        { "src": "assets/photos/foto-01-v.webp", "alt": { "it": "Una terrazza con i limoni affacciata sulla baia", "en": "A terrace with lemon trees overlooking the bay" }, "width": 576, "height": 768 },
+        { "src": "assets/photos/foto-03-o.webp", "alt": { "it": "Il traghetto che arriva in porto", "en": "The ferry coming into harbour" }, "width": 768, "height": 512 }
+      ]
+    },
+    {
+      "type": "gifts",
+      "eyebrow": { "it": "Se vuoi farci un regalo", "en": "If you'd like to give us a gift" },
+      "title": { "it": "Lista nozze", "en": "Gift list" },
+      "lead": { "it": "La vostra presenza è il regalo più bello.", "en": "Your presence is the greatest gift." },
+      "text": {
+        "it": "Se desiderate, potete contribuire al nostro viaggio di nozze tra le isole con un bonifico.",
+        "en": "If you wish, you can contribute to our honeymoon among the islands by bank transfer."
+      },
+      "ibanHolder": "Giulia Esposito e Matteo Ricci",
+      "iban": "IT60 X054 2811 1010 0000 0123 456"
+    },
+    {
+      "type": "travel",
+      "eyebrow": { "it": "Come arrivare", "en": "Getting there" },
+      "title": { "it": "Viaggio e alloggi", "en": "Travel and stay" },
+      "items": [
+        { "icon": "car", "title": { "it": "In traghetto", "en": "By ferry" }, "text": { "it": "Da Salerno e da Amalfi partono traghetti ogni ora: è il modo più bello (e più comodo) per arrivare.", "en": "Ferries leave Salerno and Amalfi every hour: the most beautiful (and easiest) way to arrive." }, "mapsQuery": "Porto di Positano" },
+        { "icon": "pin", "title": { "it": "Navetta per gli ospiti", "en": "Guest shuttle" }, "text": { "it": "Il 12 giugno una navetta parte dal porto alle 15:45 e riporta tutti a fine serata.", "en": "On 12 June a shuttle leaves the harbour at 3:45 pm and brings everyone back at the end of the night." } },
+        { "icon": "bed", "title": { "it": "Dove dormire", "en": "Where to stay" }, "text": { "it": "Abbiamo riservato alcune camere a Positano e a Praiano fino al 31 marzo: citate i nostri nomi.", "en": "We have reserved some rooms in Positano and Praiano until 31 March: mention our names." }, "mapsQuery": "Praiano" }
+      ]
+    },
+    {
+      "type": "faq",
+      "eyebrow": { "it": "Tutto quello che c'è da sapere", "en": "Everything you need to know" },
+      "title": { "it": "Domande frequenti", "en": "FAQ" },
+      "items": [
+        { "q": { "it": "Ci sono molte scale?", "en": "Are there many steps?" }, "a": { "it": "Sì, Positano è tutta in salita. Se vi serve aiuto per spostarvi, scrivetecelo nella risposta: ci organizziamo.", "en": "Yes, Positano is all uphill. If you need help getting around, tell us in your reply and we'll arrange it." } },
+        { "q": { "it": "Che tempo farà a giugno?", "en": "What will the weather be like in June?" }, "a": { "it": "Di giorno 26–28 °C; la sera in terrazza c'è un po' di brezza: portate uno scialle.", "en": "26–28 °C during the day; there's a breeze on the terrace in the evening, so bring a wrap." } },
+        { "q": { "it": "Posso portare i bambini?", "en": "Can I bring children?" }, "a": { "it": "Certo: ci sarà un tavolo tutto per loro con un'animatrice.", "en": "Of course: there will be a table just for them with an entertainer." } },
+        { "q": { "it": "Entro quando rispondere?", "en": "When should I reply by?" }, "a": { "it": "Entro il 30 aprile 2027, dal modulo qui sotto.", "en": "By 30 April 2027, using the form below." } }
+      ]
+    },
+    {
+      "type": "scratch",
+      "eyebrow": { "it": "Una sorpresa", "en": "A surprise" },
+      "title": { "it": "Gratta e scopri", "en": "Scratch to reveal" },
+      "lead": { "it": "Gratta i tre limoni con il dito per scoprire la data.", "en": "Scratch the three lemons to reveal the date." },
+      "hint": { "it": "Gratta con il dito", "en": "Scratch with your finger" },
+      "hintHalf": { "it": "Ancora un po'…", "en": "A little more…" },
+      "message": { "it": "Segnate la data!", "en": "Save the date!" },
+      "hintDone": { "it": "Vi aspettiamo in costiera.", "en": "See you on the coast." },
+      "cta": { "it": "Aggiungi al calendario", "en": "Add to calendar" }
+    },
+    {
+      "type": "rsvp",
+      "eyebrow": { "it": "Rispondi qui", "en": "Reply here" },
+      "title": { "it": "Ci sarai?", "en": "Will you be there?" }
+    },
+    {
+      "type": "free",
+      "eyebrow": { "it": "Un pensiero", "en": "A thought" },
+      "title": { "it": "Dopo la festa", "en": "After the party" },
+      "text": {
+        "it": "La domenica mattina vi aspettiamo in spiaggia per una colazione con granita al limone e cornetti: chi c'è, c'è.",
+        "en": "On Sunday morning we'll be on the beach for a breakfast of lemon granita and pastries: come if you can."
+      },
+      "photo": null
+    },
+    {
+      "type": "closing",
+      "message": { "it": "Non vediamo l'ora di festeggiare con voi, tra i limoni e il mare.", "en": "We can't wait to celebrate with you, among the lemons and the sea." },
+      "signoff": { "it": "Con affetto,", "en": "With love," }
+    }
+  ]
+}

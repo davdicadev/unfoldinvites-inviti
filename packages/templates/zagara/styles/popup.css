@@ -1,0 +1,74 @@
+/* Zagara · Save the Date 3D Pop-Up: il biglietto con la baia, il paese, le barche e i limoni. */
+
+.pop {
+  position: relative;
+  min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0 var(--gutter) 28px;
+  text-align: center;
+  overflow: hidden;
+}
+.pop > .band { align-self: stretch; margin-inline: calc(var(--gutter) * -1); }
+.pop__head { margin-block-start: 96px; }
+.pop__place { margin-block-start: 6px; font-family: var(--font-title); font-style: italic; font-size: 30px; color: var(--cobalto); }
+.pop__head .lbl::first-letter { text-transform: uppercase; }
+
+.pop__area { position: relative; width: 100%; max-width: 360px; height: 470px; margin-block-start: 8px; }
+/* La scena 3D: parete (la baia) e piano che si apre verso di noi; gli strati stanno in piedi sul piano */
+.pop__stage {
+  position: absolute; left: 50%; top: 40px;
+  width: min(320px, 86vw); aspect-ratio: 320 / 290;
+  transform: translateX(-50%);
+  perspective: 1100px; perspective-origin: 50% 0%;
+  opacity: 0;
+}
+.pop__card { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-16deg); }
+.pop__wall { position: absolute; inset: 0; overflow: hidden; border-radius: 3px; background: var(--art-baia) 50% 30% / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(30, 63, 143, 0.25); }
+.pop__video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.pop__floor { position: absolute; left: 0; right: 0; top: 100%; height: 79%; transform-origin: 50% 0; transform: rotateX(180deg); transform-style: preserve-3d; }
+.pop__floor-in, .pop__floor-out { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 3px; }
+.pop__floor-in { background: var(--carta) var(--art-carta) center / cover; box-shadow: inset 0 0 0 1px var(--linea); }
+.pop__floor-out { transform: rotateX(180deg); background: #F3EBDD var(--art-maiolica) center / 150px auto; box-shadow: inset 0 0 0 1px rgba(30, 63, 143, 0.35); }
+.pop__layer { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; transform-origin: 50% 100%; transform: translateZ(var(--zz, var(--z))) rotateX(-90deg); pointer-events: none; }
+.pop__img { background: center bottom / contain no-repeat; }
+.pop__layer--paese .pop__img { width: 103%; aspect-ratio: 330 / 200; margin-block-end: 1px; background-image: url('../assets/art/pop-paese.webp'); filter: drop-shadow(0 6px 5px rgba(20, 30, 60, 0.3)); }
+.pop__layer--barche .pop__img { width: 66%; aspect-ratio: 210 / 110; margin-block-end: 14%; background-image: url('../assets/art/pop-barche.webp'); filter: drop-shadow(0 5px 4px rgba(20, 30, 60, 0.3)); }
+.pop__layer--limoni .pop__img { width: 125%; flex: none; aspect-ratio: 400 / 170; background-image: url('../assets/art/pop-limoni.webp'); filter: drop-shadow(0 6px 7px rgba(20, 40, 20, 0.32)); }
+.pop__tag {
+  width: 56%; margin-block-end: 1px; padding: 8px 0 7px;
+  background: var(--carta) var(--art-carta) center / cover;
+  border: 1px solid var(--linea);
+  box-shadow: 0 8px 14px -8px rgba(0, 0, 0, 0.4);
+}
+.pop__tag .lbl { font-size: 9px; letter-spacing: 0.3em; }
+.pop__tag-names { margin-block-start: 3px; font-family: var(--font-title); font-style: italic; font-size: 21px; line-height: 1.05; color: var(--cobalto); }
+.pop__tag-date { margin-block-start: 3px; font-family: var(--font-title); font-size: 12px; letter-spacing: 0.08em; color: var(--cobalto); }
+
+/* La busta davanti, che si solleva */
+.pop__env {
+  position: absolute; left: 50%; top: 0; z-index: 3;
+  width: min(330px, 88vw); aspect-ratio: 2 / 3; max-height: 100%;
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  border-radius: 3px; overflow: hidden;
+  background: var(--art-busta) 50% 40% / cover no-repeat;
+  box-shadow: 0 30px 40px -30px rgba(30, 40, 70, 0.6);
+  color: #FFFFFF; text-shadow: 0 2px 12px rgba(15, 35, 90, 0.6);
+  padding-block-start: 42px;
+}
+.pop__env-lbl { color: #FFFFFF; }
+.pop__env-names { margin-block-start: 6px; font-family: var(--font-title); font-style: italic; font-size: 36px; line-height: 1.05; }
+/* translateX(-50%) del centramento resta anche durante l'animazione */
+.pop__env { translate: -50% 0; transform: none; }
+.pop__toggle { position: absolute; inset: 0; z-index: 4; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.pop__toggle:focus-visible { outline: 2px solid var(--cobalto); outline-offset: 4px; }
+.pop__hint { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 5; pointer-events: none; }
+.pop__hint span { display: inline-block; padding: 10px 22px; border-radius: 999px; background: rgba(23, 47, 107, 0.85); color: var(--carta); font-style: italic; font-size: 19px; }
+.pop[data-state="open"] .pop__hint, .pop[data-state="opening"] .pop__hint { visibility: hidden; }
+.pop__after { max-width: 330px; margin-block-start: 10px; position: relative; z-index: 5; }
+.pop__scroll { margin-block-start: 22px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font: 500 13px/1 var(--font-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--cobalto); text-decoration: none; }
+.pop .pop__stage { transform: translateX(-50%); }
+
+@media (min-width: 900px) {
+  .pop__area { max-width: 420px; }
+}
