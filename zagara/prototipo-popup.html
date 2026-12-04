@@ -69,6 +69,8 @@
   .btn.fill { background: var(--cob); color: var(--carta); }
   .controls { position: fixed; left: 16px; bottom: 16px; color: #cfd6e2; font: 13px system-ui, sans-serif; }
   .controls label { display: block; margin-top: 6px; }
+  /* on the phone the test controls would sit on the card: hidden, unless the address ends in ?prova */
+  @media (max-width: 500px) { .controls { display: none; } .prova .controls { display: block; z-index: 9; background: rgba(29,36,48,.85); padding: 8px 10px; border-radius: 8px; } }
 </style>
 </head>
 <body>
@@ -100,6 +102,7 @@
 
 <script>
 (() => {
+  if (/[?&]prova\b/.test(location.search)) document.body.classList.add('prova');
   const $ = id => document.getElementById(id);
   const phone = $('phone'), card = $('card'), floor = $('floor'), env = $('env'), bay = $('bay'), stage = $('stage');
   const layers = [...document.querySelectorAll('.layer')];
