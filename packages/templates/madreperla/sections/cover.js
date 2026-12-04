@@ -37,8 +37,8 @@ export function render(s, ctx) {
     ${roseRelief('cover__rose cover__rose--tl')}
     ${roseRelief('cover__rose cover__rose--tr', { flipX: true })}
     ${roseRelief('cover__rose cover__rose--top')}
-    ${roseRelief('cover__rose cover__rose--bl', { flipY: true })}
-    ${roseRelief('cover__rose cover__rose--br', { flipX: true, flipY: true })}
+    ${roseRelief('cover__rose cover__rose--bl')}
+    ${roseRelief('cover__rose cover__rose--br', { flipX: true })}
     <div class="cover__frame" data-arch data-arch-inset="14" data-arch-variant="cover">
       <div class="cover__content">
         <p class="phrase" data-reveal>${s.intro}</p>

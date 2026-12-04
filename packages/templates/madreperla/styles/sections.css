@@ -328,13 +328,32 @@
 
 /* ───────── Programma ───────── */
 .sec--schedule { padding: 96px 30px 72px; }
+/* Sipario: immagini di seta. Il drappo destro è il sinistro specchiato (luce dall'alto). */
 .schedule__curtain {
   position: absolute;
   inset-inline: 0;
   inset-block-start: 0;
-  width: 100%;
-  height: 300px;
+  height: 320px;
   z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.curtain__drape {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: var(--drape-shift, -52px);
+  height: 310px;
+  aspect-ratio: 502 / 900;
+  background: url('../assets/art/tenda-drappo.webp') 0 0 / 100% 100% no-repeat;
+}
+.curtain__drape--r { inset-inline-start: auto; inset-inline-end: var(--drape-shift, -52px); scale: -1 1; }
+.curtain__valance {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-start: -3%;
+  width: 106%;
+  aspect-ratio: 1200 / 206;
+  background: url('../assets/art/tenda-mantovana.webp') 0 0 / 100% 100% no-repeat;
 }
 .schedule__head .phrase { margin-block-start: 6px; }
 .schedule__head .title-script { font-size: 48px; }
@@ -976,3 +995,13 @@ fieldset.field > legend { margin-block-end: 7px; }
 .rsvp__saved { margin-block-start: 14px; font-family: var(--font-body); font-style: italic; font-size: 15px; color: var(--color-ink-soft); }
 .rsvp__consent[hidden] { display: none; }
 .rsvp__days > fieldset + fieldset { margin-block-start: 6px; }
+
+/* ───────── Ornamenti raster ───────── */
+/* Rosa in rilievo nella carta: solo specchiata in orizzontale, la luce resta dall'alto */
+.rose-relief { background: url('../assets/art/rosa-rilievo.webp') center / contain no-repeat; }
+.rose-relief.is-flipped { scale: -1 1; }
+/* Rosa a linea, avorio su Ardesia */
+.rose-line > i { position: absolute; inset: 0; background: url('../assets/art/rosa-linea.webp') center / contain no-repeat; }
+.closing__rose { position: absolute; inset-block-start: 8px; width: 112px; height: 124px; opacity: 0.35; }
+.closing__rose--l { inset-inline-start: calc(50% - 195px + 4px); }
+.closing__rose--r { inset-inline-start: calc(50% - 195px + 274px); }

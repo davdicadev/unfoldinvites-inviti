@@ -168,8 +168,7 @@
 .pop__eyebrow { color: var(--color-taupe); margin-bottom: 10px; }
 .pop__cover-name { font-family: var(--font-script); font-size: clamp(34px, 11vw, 46px); line-height: 1.05; color: var(--color-slate); }
 .pop__cover-and { font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--color-slate); }
-.pop__seal { display: block; margin-block: 14px 10px; }
-.pop__seal-svg { width: 96px; height: 96px; display: block; }
+.pop__seal { --wax-w: 80px; margin-block: 10px 6px; }
 .pop__cover-date { color: var(--color-taupe); }
 .pop[data-state="closed"] .pop__seal { animation: pop-breathe 2.4s ease-in-out infinite; }
 @keyframes pop-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }

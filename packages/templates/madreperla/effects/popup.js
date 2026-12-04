@@ -12,7 +12,8 @@
 // Movimento ridotto: dissolvenza in 400 ms.
 
 import { html, toString } from '../lib/html.js';
-import { seal, icon, roseRelief } from '../lib/ornaments.js';
+import { icon, roseRelief } from '../lib/ornaments.js';
+import { waxSeal } from '../lib/wax.js';
 import { archPath } from '../lib/arch.js';
 import { animate, EASE, finished, revealSequence } from '../lib/motion.js';
 
@@ -59,7 +60,7 @@ export function renderPopup(ctx) {
           <p class="pop__cover-name">${couple.partner1}</p>
           <p class="pop__cover-and">&amp;</p>
           <p class="pop__cover-name">${couple.partner2}</p>
-          <span class="pop__seal">${seal({ monogram: couple.monogram, size: 96, cls: 'seal pop__seal-svg' })}</span>
+          ${waxSeal(couple, 'pop__seal')}
           <p class="lbl pop__cover-date">${ctx.fmt.dateNumeric(event.start)} · ${event.place}</p>
         </div>
         <div class="pop__cover-back"></div>

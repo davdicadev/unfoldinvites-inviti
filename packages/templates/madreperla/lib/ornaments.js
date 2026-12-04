@@ -40,31 +40,7 @@ export const SPRITE = `
     <path id="p-heart" d="M0,16 C-22,2 -20,-16 -9,-16 C-4,-16 -1,-12 0,-9 C1,-12 4,-16 9,-16 C20,-16 22,2 0,16 Z"/>
   </defs>
 
-  <symbol id="o-rose" viewBox="-64 -66 128 132" overflow="visible">
-    <ellipse cx="0" cy="-13" rx="9" ry="13"/>
-    <ellipse cx="0" cy="-13" rx="9" ry="13" transform="rotate(60)"/>
-    <ellipse cx="0" cy="-13" rx="9" ry="13" transform="rotate(120)"/>
-    <ellipse cx="0" cy="-13" rx="9" ry="13" transform="rotate(180)"/>
-    <ellipse cx="0" cy="-13" rx="9" ry="13" transform="rotate(240)"/>
-    <ellipse cx="0" cy="-13" rx="9" ry="13" transform="rotate(300)"/>
-    <ellipse cx="0" cy="-8" rx="6" ry="9" transform="rotate(30)"/>
-    <ellipse cx="0" cy="-8" rx="6" ry="9" transform="rotate(102)"/>
-    <ellipse cx="0" cy="-8" rx="6" ry="9" transform="rotate(174)"/>
-    <ellipse cx="0" cy="-8" rx="6" ry="9" transform="rotate(246)"/>
-    <ellipse cx="0" cy="-8" rx="6" ry="9" transform="rotate(318)"/>
-    <circle r="5"/>
-    <path d="M18,14 C34,10 46,20 52,34 C38,36 24,28 18,14 Z"/>
-    <path d="M-10,22 C-8,38 -18,50 -30,56 C-34,42 -24,28 -10,22 Z"/>
-    <path d="M22,-12 C36,-22 50,-20 60,-10 C46,-2 32,-4 22,-12 Z"/>
-    <circle cx="44" cy="44" r="3"/><circle cx="52" cy="50" r="2.4"/><circle cx="-36" cy="64" r="2.6"/>
-  </symbol>
 
-  <symbol id="o-rose-line" viewBox="-56 -62 112 124" overflow="visible">
-    <circle r="6"/>
-    <path d="M0,-6 C-12,-22 12,-26 6,-10 M6,-2 C24,-8 22,14 6,6 M2,6 C8,24 -14,24 -6,6 M-6,2 C-24,4 -20,-18 -6,-4"/>
-    <path d="M14,18 C34,14 48,26 54,42 C38,42 22,34 14,18 Z"/>
-    <path d="M-8,24 C-8,42 -20,54 -34,60"/>
-  </symbol>
 
   <symbol id="o-leaves" viewBox="0 0 140 18">
     <path d="M4 9h48M88 9h48" stroke="#C5B399" stroke-width="0.9" fill="none"/>
@@ -143,23 +119,18 @@ export function leaves(cls = 'divider-leaves') {
   return raw(`<svg class="${cls}" width="140" height="18" aria-hidden="true" focusable="false"><use href="#o-leaves"/></svg>`);
 }
 
-/** Rosa a rilievo: doppio tratto luce/ombra (rosa-rilievo.svg). */
-export function roseRelief(cls, { flipX = false, flipY = false } = {}) {
-  const t = `scale(${flipX ? -1 : 1},${flipY ? -1 : 1})`;
-  return raw(
-    `<svg class="${cls}" viewBox="-64 -66 128 132" overflow="visible" aria-hidden="true" focusable="false">` +
-      `<g transform="${t}"><use href="#o-rose" x="-64" y="-66" width="128" height="132" fill="#EFE6D9" stroke="#FFFFFF" stroke-width="1.1"/></g>` +
-      `<g transform="translate(1.2,1.4) ${t}"><use href="#o-rose" x="-64" y="-66" width="128" height="132" fill="none" stroke="#C5B399" stroke-width="0.9" stroke-opacity="0.8"/></g>` +
-      `</svg>`
-  );
+/**
+ * Rosa in rilievo nella carta (immagine raster, luce dall'alto).
+ * Si può solo specchiare in orizzontale: capovolta avrebbe la luce dal basso.
+ */
+export function roseRelief(cls, { flipX = false } = {}) {
+  return raw(`<span class="${cls} rose-relief${flipX ? ' is-flipped' : ''}" aria-hidden="true"></span>`);
 }
 
-/** Rosa a linea, per le sezioni su Ardesia (rosa-linea.svg). */
+/** Rosa a linea per le sezioni su Ardesia (immagine raster). transform: rotate(…) / scale(…) come in SVG. */
 export function roseLine(cls, transform = '') {
-  return raw(
-    `<svg class="${cls}" viewBox="-56 -62 112 124" overflow="visible" aria-hidden="true" focusable="false">` +
-      `<g transform="${transform}" fill="none" stroke="#DCE2EC" stroke-width="1.1" stroke-linecap="round"><use href="#o-rose-line" x="-56" y="-62" width="112" height="124"/></g></svg>`
-  );
+  const css = transform.replace(/rotate\((-?[\d.]+)\)/g, 'rotate($1deg)');
+  return raw(`<span class="${cls} rose-line" aria-hidden="true"><i${css ? ` style="transform:${css}"` : ''}></i></span>`);
 }
 
 /** Sigillo di ceralacca col monogramma (sigillo.svg). */
