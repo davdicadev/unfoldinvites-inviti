@@ -7,8 +7,20 @@ import demo from './demo.popup.json' with { type: 'json' };
 import { madreperlaStd } from './std.js';
 
 const overrides = {
-  it: { 'envelope.open': 'Apri il biglietto toccando il sigillo' },
-  en: { 'envelope.open': 'Open the card by tapping the seal' },
+  it: {
+    'envelope.open': 'Apri il biglietto toccando il sigillo',
+    'popup.open': 'Apri il biglietto',
+    'popup.close': 'Chiudi il biglietto',
+    'popup.hintClose': 'Tocca il biglietto per chiuderlo',
+    'popup.scroll': 'Scorri per i dettagli',
+  },
+  en: {
+    'envelope.open': 'Open the card by tapping the seal',
+    'popup.open': 'Open the card',
+    'popup.close': 'Close the card',
+    'popup.hintClose': 'Tap the card to close it',
+    'popup.scroll': 'Scroll for the details',
+  },
 };
 
 /** @type {import('../index.js').TemplateDefinition} */

@@ -83,4 +83,18 @@ describe('Save the Date 3D Pop-Up Madreperla', () => {
     expect(html).not.toContain('/t/x/main.js"');
     expect(html).toContain('Apri il biglietto toccando il sigillo');
   });
+
+  it('il biglietto è una busta di carta chiusa che si apre e si richiude allo stesso tocco', async () => {
+    const { madreperlaPopup, resolveLanguage } = await import('../index.js');
+    const { renderPopup } = await import('../madreperla/effects/popup.js');
+    const content = resolveLanguage(madreperlaPopup.demo, 'it');
+    const ctx = madreperlaPopup.createContext(content, madreperlaPopup.strings.it);
+    const out = renderPopup(ctx);
+    expect(out).toContain('data-state="closed"');
+    expect(out).toMatch(/class="pop__env"[\s\S]*class="wax pop__seal/);
+    expect(out).toContain('aria-expanded="false"');
+    expect(out).toContain('aria-label="Apri il biglietto"');
+    expect(out.match(/class="pop__layer /g)).toHaveLength(3);
+    expect(out).toContain('Tocca il biglietto per chiuderlo');
+  });
 });
