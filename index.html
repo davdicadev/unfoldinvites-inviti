@@ -1,79 +1,44 @@
 <!doctype html>
-<html lang="it" dir="ltr">
+<html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Giulia &amp; Marco — 12 giugno 2027</title>
-  <meta name="description" content="Siete invitati al nostro matrimonio a Bellagio, sul Lago di Como.">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#EEE6DA">
-
-  <!-- Anteprima per WhatsApp e social. Nella piattaforma sarà generata alla pubblicazione da content.json. -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:title" content="Giulia &amp; Marco — 12 giugno 2027">
-  <meta property="og:description" content="Siete invitati al nostro matrimonio a Bellagio, sul Lago di Como.">
-  <meta property="og:image" content="https://davdicadev.github.io/unfoldinvites-inviti/assets/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-
-  <link rel="preload" href="assets/fonts/pinyon.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Tutti i moduli e i contenuti in parallelo: niente catena di import su 4G -->
-  <link rel="modulepreload" href="src/main.js">
-  <link rel="modulepreload" href="src/effects/envelope.js">
-  <link rel="modulepreload" href="src/effects/music.js">
-  <link rel="modulepreload" href="src/effects/reveal.js">
-  <link rel="modulepreload" href="src/effects/rsvp-confirm.js">
-  <link rel="modulepreload" href="src/effects/scratch.js">
-  <link rel="modulepreload" href="src/lib/arch.js">
-  <link rel="modulepreload" href="src/lib/context.js">
-  <link rel="modulepreload" href="src/lib/countdown.js">
-  <link rel="modulepreload" href="src/lib/fit.js">
-  <link rel="modulepreload" href="src/lib/format.js">
-  <link rel="modulepreload" href="src/lib/html.js">
-  <link rel="modulepreload" href="src/lib/links.js">
-  <link rel="modulepreload" href="src/lib/motion.js">
-  <link rel="modulepreload" href="src/lib/ornaments.js">
-  <link rel="modulepreload" href="src/lib/rsvp-client.js">
-  <link rel="modulepreload" href="src/render.js">
-  <link rel="modulepreload" href="src/sections/ceremony.js">
-  <link rel="modulepreload" href="src/sections/closing.js">
-  <link rel="modulepreload" href="src/sections/countdown.js">
-  <link rel="modulepreload" href="src/sections/cover.js">
-  <link rel="modulepreload" href="src/sections/dresscode.js">
-  <link rel="modulepreload" href="src/sections/faq.js">
-  <link rel="modulepreload" href="src/sections/free.js">
-  <link rel="modulepreload" href="src/sections/gallery.js">
-  <link rel="modulepreload" href="src/sections/gifts.js">
-  <link rel="modulepreload" href="src/sections/index.js">
-  <link rel="modulepreload" href="src/sections/rsvp.js">
-  <link rel="modulepreload" href="src/sections/schedule.js">
-  <link rel="modulepreload" href="src/sections/scratch.js">
-  <link rel="modulepreload" href="src/sections/story.js">
-  <link rel="modulepreload" href="src/sections/travel.js">
-  <link rel="modulepreload" href="src/sections/welcome.js">
-  <link rel="preload" href="src/content.json" as="fetch" crossorigin="anonymous">
-  <link rel="preload" href="src/i18n/it.json" as="fetch" crossorigin="anonymous">
-
-  <link rel="stylesheet" href="src/styles/tokens.css">
-  <link rel="stylesheet" href="src/styles/base.css">
-  <link rel="stylesheet" href="src/styles/sections.css">
-  <link rel="stylesheet" href="src/styles/effects.css">
-
-  <script type="module" src="src/main.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Unfold · Template in prova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #FBF8F2; --card: #FFFFFF; --ink: #1F2A22; --soft: #55554F; --caps: #5E6B5F; --line: #E2D9C9; --sage: #4F6B5A; --sage-h: #3E5547; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 16px 64px; }
+  .caps { font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--caps); margin: 0; }
+  h1 { font: 500 44px/1.1 'Cormorant Garamond', serif; margin: 8px 0 8px; }
+  .lead { color: var(--soft); margin: 0 0 32px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .name { flex: 1 1 220px; }
+  .name strong { display: block; font: 500 24px/1.2 'Cormorant Garamond', serif; }
+  .name span { color: var(--soft); font-size: 15px; }
+  .links { display: flex; gap: 8px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px; }
+  a.it { background: var(--sage); color: #fff; }
+  a.it:hover { background: var(--sage-h); }
+  a.en { color: var(--sage); border: 1px solid var(--line); }
+  a:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+</style>
 </head>
 <body>
-  <div id="app">
-    <div class="boot" aria-hidden="true"></div>
-  </div>
-  <noscript>
-    <p style="padding:24px;font-family:Georgia,serif;font-size:18px">Per aprire l’invito attiva JavaScript nel browser.</p>
-  </noscript>
+<main>
+  <p class="caps">Unfold · pagine di prova</p>
+  <h1>Template in prova</h1>
+  <p class="lead">Dati d'esempio, aggiornati dal ramo della piattaforma. Meglio aprirli dal telefono.</p>
+  <ul>
+    <li><div class="name"><strong>Madreperla · Invito</strong><span>Busta con sigillo di ceralacca</span></div><div class="links"><a class="it" href="invito-madreperla.html">Apri</a><a class="en" href="invito-madreperla-en.html">EN</a></div></li>
+    <li><div class="name"><strong>Madreperla · Save the Date</strong><span>Stessa busta, un giorno solo</span></div><div class="links"><a class="it" href="save-the-date-madreperla.html">Apri</a><a class="en" href="save-the-date-madreperla-en.html">EN</a></div></li>
+    <li><div class="name"><strong>Madreperla · Save the Date 3D Pop-Up</strong><span>Biglietto che si apre a strati</span></div><div class="links"><a class="it" href="pop-up-madreperla.html">Apri</a><a class="en" href="pop-up-madreperla-en.html">EN</a></div></li>
+    <li><div class="name"><strong>Santorini · Invito</strong><span>Porta blu che si apre sul mare</span></div><div class="links"><a class="it" href="invito-santorini.html">Apri</a><a class="en" href="invito-santorini-en.html">EN</a></div></li>
+  </ul>
+</main>
 </body>
 </html>
