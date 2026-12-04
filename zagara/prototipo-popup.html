@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zagara · prototipo save the date 3D pop-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --cob: #1E3F8F; --ink: #26324D; --ocra: #7A5A12; --carta: #FBF6EC; --linea: #DCCBAE;
+          --rise: cubic-bezier(.22,1.25,.36,1); }
+  html, body { margin: 0; height: 100%; background: #1d2430; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .phone { position: relative; width: 390px; height: 844px; border-radius: 28px; overflow: hidden; overflow: clip; cursor: pointer;
+           box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #F5EDE0 url("zagara-carta-sfondo.jpg") center / cover;
+           font-family: "Cormorant Garamond", serif; color: var(--ink); }
+  @media (max-width: 500px) { .phone { width: 100vw; height: 100vh; border-radius: 0; } }
+  .band { position: absolute; left: 0; right: 0; top: 0; height: 46px; border-bottom: 3px double var(--cob);
+          background: #F3EBDD url("web/zagara-maiolica.jpg") center / 180px auto repeat; }
+  .head { position: absolute; left: 0; right: 0; top: 76px; text-align: center; }
+  .lbl { margin: 0; font: 500 12px Jost, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--ocra); }
+  .head h1 { margin: 8px 0 0; font: italic 400 30px "Bodoni Moda", serif; color: var(--cob); }
+
+  /* ---------- the 3D scene ---------- */
+  .stage { position: absolute; left: 50%; top: 190px; width: 320px; height: 290px; margin-left: -160px;
+           perspective: 1100px; perspective-origin: 50% 0%; }
+  /* negative rotateX: we look down at the card from above, so the floor shows */
+  .card { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(0deg); }
+  .wall { position: absolute; inset: 0; overflow: hidden; border-radius: 3px; background: #cfe0ee;
+          box-shadow: inset 0 0 0 1px rgba(30,63,143,.25); }
+  .wall video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  /* the floor is hinged at the bottom of the wall: 180deg = card closed, 90deg = open flat toward us */
+  .floor { position: absolute; left: 0; right: 0; top: 100%; height: 230px; transform-origin: 50% 0;
+           transform: rotateX(90deg); transform-style: preserve-3d; }
+  .floor .in, .floor .out { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 3px; }
+  .floor .in { background: var(--carta) url("zagara-carta-sfondo.jpg") center / cover; box-shadow: inset 0 0 0 1px var(--linea); }
+  .floor .out { transform: rotateX(180deg); background: #F3EBDD url("web/zagara-maiolica.jpg") center / 150px auto;
+                box-shadow: inset 0 0 0 1px rgba(30,63,143,.35); }
+  /* standing layers: bottom edge on the floor, at depth --z; they lie flat (-90deg) until they rise */
+  .layer { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center;
+           transform-origin: 50% 100%; transform: translateZ(var(--z)) rotateX(-90deg); }
+  .layer img { display: block; height: auto; }
+  .layer.paese img  { width: 330px; margin-bottom: 4px; filter: drop-shadow(0 6px 5px rgba(20,30,60,.3)); }
+  .layer.barche img { width: 210px; margin-bottom: 46px; filter: drop-shadow(0 5px 4px rgba(20,30,60,.3)); }
+  .layer.limoni img { width: 400px; filter: drop-shadow(0 6px 7px rgba(20,40,20,.32)); }
+  .tag { width: 180px; padding: 8px 0 7px; text-align: center; background: var(--carta) url("zagara-carta-sfondo.jpg") center / cover;
+         border: 1px solid var(--linea); box-shadow: 0 8px 14px -8px rgba(0,0,0,.4); margin-bottom: 2px; }
+  .tag .lbl { font-size: 9px; letter-spacing: .3em; }
+  .tag b { display: block; margin-top: 3px; font: italic 400 22px/1.05 "Bodoni Moda", serif; color: var(--cob); }
+  .tag span { display: block; margin-top: 3px; font: 12px "Bodoni Moda", serif; letter-spacing: .08em; color: var(--cob); }
+  .open .layer { transform: translateZ(var(--z)) rotateX(0deg); }
+
+  /* ---------- the envelope in front, lifting away ---------- */
+  .env { position: absolute; left: 50%; top: 150px; width: 330px; height: 495px; margin-left: -165px; z-index: 3;
+         transform-origin: 50% 0; border-radius: 3px; overflow: hidden; box-shadow: 0 30px 40px -30px rgba(30,40,70,.6); }
+  .env img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+  .env p { position: absolute; left: 0; right: 0; top: 46px; margin: 0; text-align: center; color: #fff;
+           text-shadow: 0 2px 12px rgba(15,35,90,.6); }
+  .env p b { display: block; margin-top: 6px; font: italic 400 36px "Bodoni Moda", serif; }
+
+  .hint { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; z-index: 4; }
+  .hint span { padding: 10px 22px; border-radius: 999px; background: rgba(23,47,107,.85); color: var(--carta); font: italic 19px "Cormorant Garamond", serif; }
+  .after { position: absolute; left: 24px; right: 24px; bottom: 70px; display: flex; gap: 10px; opacity: 0; pointer-events: none; transition: opacity .5s; }
+  .done .after { opacity: 1; pointer-events: auto; }
+  .started .hint { opacity: 0; transition: opacity .3s; }
+  .btn { flex: 1; min-height: 46px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--cob); border-radius: 2px;
+         background: transparent; color: var(--cob); font: 500 13px Jost, sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .btn.fill { background: var(--cob); color: var(--carta); }
+  .controls { position: fixed; left: 16px; bottom: 16px; color: #cfd6e2; font: 13px system-ui, sans-serif; }
+  .controls label { display: block; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="band"></div>
+  <div class="head"><p class="lbl">Sabato 12 giugno 2027</p><h1>Positano</h1></div>
+
+  <div class="stage" id="stage" role="img" aria-label="Biglietto pop-up: la baia sullo sfondo, il paese, le barche, i rami di limone e il cartiglio con i nomi">
+    <div class="card" id="card">
+      <div class="wall"><video id="bay" muted loop playsinline preload="auto" poster="zagara-baia-loop-poster.jpg">
+        <source src="zagara-baia-loop-web.webm" type="video/webm"><source src="zagara-baia-loop-web.mp4" type="video/mp4"></video></div>
+      <div class="floor" id="floor"><div class="in"></div><div class="out"></div></div>
+      <div class="layer paese"  style="--z: 40px"  data-delay="350"><img src="web/zagara-pop-paese.webp" alt=""></div>
+      <div class="layer barche" style="--z: 95px"  data-delay="450"><img src="web/zagara-pop-barche.webp" alt=""></div>
+      <div class="layer tag-l"  style="--z: 140px" data-delay="650"><div class="tag"><p class="lbl">Save the date</p><b>Giulia &amp; Matteo</b><span>12 · 06 · 2027</span></div></div>
+      <div class="layer limoni" style="--z: 185px" data-delay="550"><img src="web/zagara-pop-limoni.webp" alt=""></div>
+    </div>
+  </div>
+
+  <div class="env" id="env"><img src="zagara-apertura-poster.jpg" alt="" id="envImg"><p><span class="lbl" style="color:#fff">Save the date</span><b>Giulia &amp; Matteo</b></p></div>
+  <div class="hint"><span>Tocca per aprire il biglietto</span></div>
+  <div class="after"><button class="btn fill" type="button">Calendario</button><button class="btn" type="button" id="replay">Rivedi</button></div>
+</div>
+<div class="controls">
+  <label><input type="checkbox" id="slow"> Rallenta ×3</label>
+  <label><input type="checkbox" id="reduced"> Simula "Riduci movimento"</label>
+  <div id="tiltInfo" style="margin-top: 8px">Inclinazione: in attesa dell'apertura</div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const phone = $('phone'), card = $('card'), floor = $('floor'), env = $('env'), bay = $('bay'), stage = $('stage');
+  const layers = [...document.querySelectorAll('.layer')];
+  const slow = () => $('slow').checked ? 3 : 1;
+  const reduced = () => $('reduced').checked || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let anims = [], busy = false;
+  const anim = (el, kf, o) => { const a = el.animate(kf, { fill: 'both', ...o, duration: o.duration * slow(), delay: (o.delay || 0) * slow() });
+                                anims.push(a); return a.finished; };
+  const layerT = (el, deg) => `translateZ(${el.style.getPropertyValue('--z')}) rotateX(${deg}deg)`;
+
+  function closed() {                       // card folded shut behind the envelope
+    anims.forEach(a => a.cancel()); anims = [];
+    phone.classList.remove('started', 'done', 'open');
+    floor.style.transform = 'rotateX(180deg)';
+    layers.forEach(l => l.style.transform = layerT(l, -90));
+    env.style.cssText = ''; stage.style.opacity = 0;
+    bay.pause(); bay.currentTime = 0; card.style.transform = '';
+    if (typeof base !== 'undefined') base = null;               // re-centre on the next opening
+  }
+  function settled() {
+    floor.style.transform = 'rotateX(90deg)';
+    layers.forEach(l => l.style.transform = layerT(l, 0));
+    anims.forEach(a => a.cancel()); anims = [];
+    env.style.visibility = 'hidden'; stage.style.opacity = 1;
+    phone.classList.add('open', 'done'); busy = false;
+    if (!reduced()) bay.play().catch(() => {});
+  }
+
+  async function open() {
+    if (busy || phone.classList.contains('started')) return;
+    busy = true; phone.classList.add('started');
+    if (reduced()) {                        // crossfade, everything already standing
+      stage.style.opacity = 1; floor.style.transform = 'rotateX(90deg)'; layers.forEach(l => l.style.transform = layerT(l, 0));
+      await Promise.all([anim(env, [{ opacity: 1 }, { opacity: 0 }], { duration: 400 }),
+                         anim(stage, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 })]);
+      return settled();
+    }
+    // 1. the envelope lifts away around its top edge (0 - 0.6 s)
+    stage.style.opacity = 1;
+    const lift = anim(env, [{ transform: 'none', opacity: 1 },
+                            { transform: 'translateY(-35%) rotateX(70deg)', opacity: 0 }],
+                      { duration: 650, easing: 'cubic-bezier(.5,0,.7,.4)' });
+    // 2. the card unfolds: floor from 180deg (closed) to 90deg (flat toward us) (0.4 - 1.3 s)
+    const unfold = anim(floor, [{ transform: 'rotateX(180deg)' }, { transform: 'rotateX(90deg)' }],
+                        { duration: 900, delay: 400, easing: 'cubic-bezier(.3,.1,.25,1)' });
+    // 3. each layer stands up with a small bounce, one after the other
+    const rises = layers.map(l => anim(l, [{ transform: layerT(l, -90) }, { transform: layerT(l, 0) }],
+                                       { duration: 700, delay: 400 + +l.dataset.delay, easing: 'cubic-bezier(.22,1.25,.36,1)' }));
+    await Promise.all([lift, unfold, ...rises]);
+    settled();
+  }
+
+  // ---------- tilt at rest: up to 6 degrees, to show the depth of the layers ----------
+  // three sources, in order of priority:
+  //   1. the phone's gyroscope (tilt the phone, the card tilts)
+  //   2. the mouse, or a finger dragged across the screen
+  //   3. a slow automatic sway of about 2 degrees when nothing else moves it
+  // with reduced motion the card stays still.
+  const MAX = 6, info = $('tiltInfo');
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  let tx = 0, ty = 0, cx = 0, cy = 0, lastPointer = -1e9, gyroOn = false, gyroAsked = false, base = null;
+  const setInfo = t => { if (info.textContent !== t) info.textContent = t; };
+
+  function onOrientation(e) {
+    if (e.beta == null || e.gamma == null) return;               // desktop browsers fire an empty event
+    if (!base) base = { b: e.beta, g: e.gamma };                 // the way the phone is held when it starts = straight
+    base.b += (e.beta - base.b) * 0.005;                         // follow slow posture changes, so it re-centres by itself
+    base.g += (e.gamma - base.g) * 0.005;
+    tx = clamp((e.gamma - base.g) / 20);                         // 20 degrees of phone tilt = full card tilt
+    ty = clamp((e.beta - base.b) / 20);
+    gyroOn = true;
+  }
+  function askGyro() {                                            // must run inside the tap (iOS asks for permission)
+    if (gyroAsked) return; gyroAsked = true;
+    const D = window.DeviceOrientationEvent;
+    if (!D) return;
+    if (typeof D.requestPermission === 'function') {
+      D.requestPermission().then(s => { if (s === 'granted') addEventListener('deviceorientation', onOrientation); })
+                           .catch(() => {});
+    } else addEventListener('deviceorientation', onOrientation);
+  }
+
+  phone.addEventListener('pointermove', e => {
+    if (gyroOn) return;
+    const r = phone.getBoundingClientRect();
+    tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2);
+    ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2);
+    lastPointer = performance.now();
+  });
+  phone.addEventListener('pointerleave', () => { if (!gyroOn) { tx = ty = 0; lastPointer = -1e9; } });
+
+  function tiltLoop(t) {
+    requestAnimationFrame(tiltLoop);
+    if (!phone.classList.contains('done') || reduced()) {
+      cx = cy = 0; card.style.transform = '';
+      setInfo(reduced() ? 'Inclinazione: spenta (riduci movimento)' : "Inclinazione: in attesa dell'apertura");
+      return;
+    }
+    let gx = tx, gy = ty;
+    if (gyroOn) setInfo('Inclinazione: giroscopio');
+    else if (t - lastPointer < 2500) setInfo('Inclinazione: mouse / dito');
+    else { gx = Math.sin(t / 2600) / 3; gy = Math.sin(t / 3700) / 4; setInfo('Inclinazione: oscillazione automatica'); }
+    cx += (gx - cx) * 0.08; cy += (gy - cy) * 0.08;               // smooth, so sensor noise does not shake the card
+    card.style.transform = `rotateX(${-16 - cy * MAX}deg) rotateY(${cx * MAX}deg)`;
+  }
+  requestAnimationFrame(tiltLoop);
+
+  phone.addEventListener('click', () => { askGyro(); open(); });
+  $('replay').addEventListener('click', e => { e.stopPropagation(); closed(); });
+  closed();
+})();
+</script>
+</body>
+</html>
