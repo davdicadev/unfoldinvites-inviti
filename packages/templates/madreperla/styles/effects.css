@@ -159,15 +159,6 @@
   opacity: 0;
   pointer-events: none;
 }
-.env__crumb {
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  margin: var(--y) 0 0 var(--x);
-  border-radius: 50%;
-  background: var(--c);
-  opacity: 0;
-  pointer-events: none;
-}
 /* Invito al tocco: anello che si allarga e svanisce, ogni 2,4 s */
 .env__pulse {
   width: 124px;

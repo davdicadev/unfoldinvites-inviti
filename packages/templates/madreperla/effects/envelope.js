@@ -1,6 +1,6 @@
 // Busta chiusa a tutto schermo e sequenza di apertura (Storyboard, ≈3,2 s):
 //   0–180     tocco: il sigillo si schiaccia, l'anello sparisce, i nomi si attenuano
-//   180–500   il sigillo si stacca dalla parte inferiore (resta intero, attaccato al lembo), 4 briciole cadono
+//   180–500   il sigillo si stacca dalla parte inferiore (resta intero, attaccato al lembo)
 //   500–1300  il lembo ruota (rotateX 0→180°) portando con sé il sigillo e passa dietro al biglietto · musica;
 //             le sue ombre portate svaniscono nei primi 300 ms
 //   1200–2300 il biglietto sale; da 1900 la busta scivola in basso e svanisce
@@ -32,14 +32,6 @@ const FLAP_EDGE = `<svg class="env__lines" viewBox="0 0 390 510" preserveAspectR
 <path d="M0,3.5 L195,497 L390,3.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
 </svg>`;
 const RING = `<svg class="env__ring" width="188" height="224" viewBox="0 0 188 224" aria-hidden="true" focusable="false"><ellipse cx="94" cy="112" rx="92" ry="110" fill="none" stroke="#3E4E6B" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2 6"/></svg>`;
-
-// Briciole che si staccano dal bordo inferiore del sigillo
-const CRUMBS = [
-  [-22, 66, 3.2, '#B49A79'],
-  [24, 64, 2.6, '#9C8263'],
-  [4, 74, 3.4, '#C2A988'],
-  [-8, 72, 2.2, '#9C8263'],
-];
 
 export function renderEnvelope(ctx) {
   const { couple, event, envelope } = ctx.content;
@@ -77,7 +69,6 @@ export function renderEnvelope(ctx) {
     <div class="env__seal-wrap">
       ${raw(RING)}
       <span class="env__pulse" aria-hidden="true"></span>
-      ${CRUMBS.map(([x, y, r, c]) => html`<span class="env__crumb" style="--x:${x}px;--y:${y}px;--r:${r}px;--c:${c}" aria-hidden="true"></span>`)}
       <button type="button" class="env__open" aria-label="${ctx.t('envelope.open')}"></button>
     </div>
     <div class="env__date" aria-hidden="true">
@@ -208,10 +199,6 @@ export function mountEnvelope(host, ctx, { onOpen, onMusicStart } = {}) {
       { transform: 'translateY(-7px) rotate(-3deg) scale(1.04)' },
     ], { duration: 320, delay: 180, easing: EASE.outSoft, fill: 'forwards' }));
     add(animate($('.env__seal-mark'), [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0.55 }], { duration: 600, delay: 180, fill: 'forwards' }));
-    env.querySelectorAll('.env__crumb').forEach((c, i) => add(animate(c, [
-      { opacity: 1, transform: 'translateY(0)' },
-      { opacity: 0, transform: 'translateY(60px)' },
-    ], { duration: 380, delay: 220 + i * 30, easing: EASE.break })));
 
     // 500–1300 ms · il lembo si apre e a metà corsa passa dietro al biglietto
     at(500, () => onMusicStart?.());

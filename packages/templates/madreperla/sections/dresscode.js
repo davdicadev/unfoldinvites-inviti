@@ -1,6 +1,7 @@
 // Dress code: cornice ad arco, sigillo piccolo, colori consigliati.
 import { html } from '../lib/html.js';
-import { leaves, seal } from '../lib/ornaments.js';
+import { leaves } from '../lib/ornaments.js';
+import { waxSeal } from '../lib/wax.js';
 
 export const meta = { tone: 'light', glow: 'rose' };
 
@@ -22,7 +23,7 @@ export function render(s, ctx) {
         ? html`<p class="dress__avoid" data-reveal><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><circle cx="17" cy="17" r="15" fill="#FFFFFF" stroke="#B9A688" stroke-width="1"/><path d="M7 27L27 7" stroke="#8B4A3E" stroke-width="1.6"/></svg>${s.avoid}</p>`
         : ''}
     </div>
-    ${seal({ monogram: ctx.content.couple.monogram, size: 72, cls: 'seal dress__seal' })}
+    ${waxSeal(ctx.content.couple, 'dress__seal')}
   </div>`;
 }
 
