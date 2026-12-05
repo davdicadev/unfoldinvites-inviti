@@ -134,6 +134,8 @@
   color: var(--color-slate);
 }
 .pop__name { font-family: var(--font-script); font-size: clamp(24px, 7.6vw, 32px); line-height: 1.05; }
+.pop--long .pop__layer--names { height: auto; min-height: calc(var(--w) * 0.44); padding-block: 22px 12px; }
+.pop--long .pop__name { font-size: clamp(20px, 6.2vw, 26px); }
 .pop__and { font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1; }
 .pop__date { margin-top: 6px; color: var(--color-taupe); }
 
@@ -196,6 +198,7 @@
 }
 .pop__env-names .lbl { margin-bottom: 4px; color: #5E5245; }
 .pop__env-name { font-family: var(--font-script); font-size: clamp(30px, 9.6vw, 40px); line-height: 1.02; color: var(--color-slate); }
+.pop--long .pop__env-name { font-size: clamp(26px, 8vw, 34px); }
 .pop__env-and { font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1; color: var(--color-slate); }
 .pop__env-date { position: absolute; inset-inline: 0; bottom: 8%; text-align: center; color: #5E5245; }
 /* Sigillo sulla punta del lembo */
