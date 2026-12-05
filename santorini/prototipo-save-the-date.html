@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Santorini · prototipo Save the Date</title>
+<link rel="preload" as="image" href="../t/santorini/assets/art/muro.webp">
+<link rel="preload" as="image" href="../t/santorini/assets/art/anta-sinistra.webp">
+<link rel="preload" as="image" href="../t/santorini/assets/art/anta-destra.webp">
+<style>
+@font-face{font-family:'Barlow Semi Condensed';font-weight:400 500;font-display:swap;src:url(../t/santorini/assets/fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow Semi Condensed';font-weight:600;font-display:swap;src:url(../t/santorini/assets/fonts/barlow-600.woff2) format('woff2')}
+@font-face{font-family:Fondamento;font-style:normal;font-display:swap;src:url(../t/santorini/assets/fonts/fondamento.woff2) format('woff2')}
+@font-face{font-family:Fondamento;font-style:italic;font-display:swap;src:url(../t/santorini/assets/fonts/fondamento-italic.woff2) format('woff2')}
+html,body{margin:0;background:#F6F3EE}
+body{font-family:'Barlow Semi Condensed',sans-serif;color:#1F3A68;-webkit-tap-highlight-color:transparent}
+p,h1,h2{margin:0}
+.phone{position:relative;width:390px;margin:0 auto;background:#F6F3EE}
+.hero{position:relative;width:390px;height:844px;overflow:hidden;background:#F6F3EE}
+/* door, as in the Santorini invitation */
+.sn-scene{position:absolute;left:-86px;top:0;width:563px;height:844px;transform-origin:277px 396px;transition:transform 1.4s cubic-bezier(.55,0,.25,1)}
+.sn-scene img{position:absolute;left:0;top:0;width:563px;height:844px}
+.sn-leaves{position:absolute;inset:0;perspective:900px;perspective-origin:277px 396px}
+.sn-leaf{transition:transform 1.5s cubic-bezier(.45,.05,.2,1),filter 1.5s}
+.sn-l{transform-origin:146.6px 50%}
+.sn-r{transform-origin:408px 50%}
+.sn-gulls{position:absolute;left:0;top:0;opacity:0;transition:opacity .8s ease .5s}
+.sn-gull{animation:sn-flap .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 60%}
+.sn-gull.b{animation-duration:1.1s;animation-delay:.3s}
+.sn-gull.c{animation-duration:.8s;animation-delay:.15s}
+.sn-drift{animation:sn-drift 6s ease-in-out infinite alternate}
+.sn-tap{position:absolute;left:56px;top:160px;width:270px;height:470px;border:none;background:transparent;cursor:pointer;border-radius:135px 135px 4px 4px}
+.sn-hint{position:absolute;left:0;right:0;bottom:64px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 24px;text-align:center;pointer-events:none;transition:opacity .4s ease}
+.sn-cover{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .9s ease;background:#FBFAF7;overflow:hidden}
+.is-open .sn-l{transform:rotateY(76deg);filter:brightness(.72)}
+.is-open .sn-r{transform:rotateY(-76deg);filter:brightness(.72)}
+.is-open .sn-gulls{opacity:1}
+.is-open .sn-hint{opacity:0}
+.is-open .sn-tap{pointer-events:none}
+.is-zoom .sn-scene{transform:scale(2.3)}
+.is-cover .sn-cover{opacity:1;pointer-events:auto}
+@keyframes sn-flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+@keyframes sn-drift{from{transform:translate(0,0)}to{transform:translate(26px,-10px)}}
+@media (prefers-reduced-motion: reduce){
+.sn-scene,.sn-leaf,.sn-gulls{transition:none}
+.sn-gull,.sn-drift{animation:none}
+.is-open .sn-l,.is-open .sn-r{transform:none}
+.is-zoom .sn-scene{transform:none}
+}
+/* cover content */
+.cv{position:absolute;left:0;right:0;top:92px;display:flex;flex-direction:column;align-items:center;padding:0 28px;text-align:center}
+.caps{font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
+.names{margin-top:18px;font-family:Fondamento,serif;font-weight:400;font-size:60px;line-height:1;color:#1F3A68}
+.names .amp{display:block;margin:6px 0;font-style:italic;font-size:26px}
+.names.is-long{font-size:44px}
+.replay{min-height:44px;padding:0 18px;border:1px solid #1F3A68;border-radius:999px;background:rgba(251,250,247,.9);display:inline-flex;align-items:center;gap:6px;font:600 13px 'Barlow Semi Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1F3A68;cursor:pointer}
+.data{position:relative;width:390px;min-height:700px;background:#FBFAF7;box-sizing:border-box;padding:72px 24px 120px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
+.units div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.units b{width:100%;aspect-ratio:1;box-sizing:border-box;border:1.5px solid #1F3A68;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:500;background:#FFFFFF}
+.units span{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#42597F}
+.btn{width:100%;min-height:52px;border:none;border-radius:999px;background:#1F3A68;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px 'Barlow Semi Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FBFAF7;cursor:pointer;text-decoration:none}
+.btn:hover{background:#2B4F9E}
+.music{position:absolute;right:16px;bottom:20px;z-index:3;width:48px;height:48px;border:none;border-radius:50%;background:#1F3A68;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(31,58,104,.25);cursor:pointer}
+.music .on{display:none}.music.is-on .on{display:inline}.music.is-on .off{display:none}
+@media (min-width:501px){
+html,body{background:#1d2430}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center}
+.phone{height:844px;overflow-y:auto;border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.5);scrollbar-width:none}
+.phone::-webkit-scrollbar{display:none}
+}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+<section class="hero" id="hero">
+<div class="sn-scene">
+<img src="../t/santorini/assets/art/mare.webp" alt="">
+<svg class="sn-gulls" width="563" height="844" viewBox="0 0 563 844" aria-hidden="true">
+<g class="sn-drift" fill="none" stroke="#2C3E5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path class="sn-gull" d="M210 236 q9 -10 18 0 q9 -10 18 0"/>
+<path class="sn-gull b" d="M262 206 q7 -8 14 0 q7 -8 14 0"/>
+<path class="sn-gull c" d="M300 258 q11 -12 22 0 q11 -12 22 0"/>
+<path class="sn-gull b" d="M236 292 q6 -7 12 0 q6 -7 12 0"/>
+</g>
+</svg>
+<img src="../t/santorini/assets/art/muro.webp" alt="">
+<div class="sn-leaves">
+<img class="sn-leaf sn-l" src="../t/santorini/assets/art/anta-sinistra.webp" alt="">
+<img class="sn-leaf sn-r" src="../t/santorini/assets/art/anta-destra.webp" alt="">
+</div>
+</div>
+<button type="button" class="sn-tap" id="tap" aria-label="Apri il Save the Date di Sofia e Andrea"></button>
+<div class="sn-hint">
+<p class="caps" style="font-size: 12px; color: #1F3A68">Save the Date</p>
+<p id="hintNames" style="font-family: Fondamento, serif; font-size: 30px; line-height: 1.1">Sofia &amp; Andrea</p>
+<p class="caps" style="color: #1F3A68">Tocca la porta per aprire</p>
+</div>
+
+<div class="sn-cover">
+<img src="../t/santorini/assets/art/mare.webp" alt="" style="position: absolute; left: -86px; top: 0; width: 563px; height: 844px">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251,250,247,0.97) 0%, rgba(251,250,247,0.95) 62%, rgba(251,250,247,0.25) 86%, rgba(251,250,247,0) 100%)"></div>
+<div class="cv">
+<p class="caps">Save the Date</p>
+<h1 class="names" id="names">Sofia<span class="amp">&amp;</span>Andrea</h1>
+<p class="caps" style="margin-top: 26px; font-size: 14px; letter-spacing: 0.3em; color: #42597F">Sabato</p>
+<div style="margin-top: 8px"><div style="display: flex; align-items: center; justify-content: center; gap: 14px">
+<span style="font-family: Fondamento, serif; font-size: 62px; line-height: 1; color: #1F3A68">18</span>
+<span style="width: 1px; height: 46px; background: #8193B0"></span>
+<span style="font-family: Fondamento, serif; font-size: 62px; line-height: 1; color: #1F3A68">09</span>
+<span style="width: 1px; height: 46px; background: #8193B0"></span>
+<span style="font-family: Fondamento, serif; font-size: 62px; line-height: 1; color: #1F3A68">2027</span>
+</div></div>
+<p class="caps" style="margin-top: 14px; font-size: 15px; letter-spacing: 0.26em">Oia · Santorini</p>
+<p style="margin-top: 16px; max-width: 290px; font-family: Fondamento, serif; font-style: italic; font-size: 21px; line-height: 1.35">L'invito ufficiale arriverà presto</p>
+<button type="button" class="replay" id="replay" style="margin-top: 22px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F3A68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>Rivedi l'apertura</button>
+</div>
+</div>
+
+<button type="button" class="music" id="music" aria-label="Musica: spenta. Tocca per accendere">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBFAF7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><g class="on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g></svg>
+</button>
+</section>
+
+<section class="data">
+<svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><path d="M8 38 H56" stroke="#1F3A68" stroke-width="1.4" stroke-linecap="round"/><rect x="18" y="22" width="28" height="16" fill="none" stroke="#1F3A68" stroke-width="1.4"/><path d="M20 22 C20 8 44 8 44 22 Z" fill="#2B4F9E"/><path d="M32 8 V1 M29 3.5 H35" stroke="#1F3A68" stroke-width="1.4" stroke-linecap="round"/></svg>
+<p class="caps" style="margin-top: 16px; color: #42597F">Manca poco</p>
+<h2 style="margin-top: 8px; font-family: Fondamento, serif; font-weight: 400; font-size: 40px; line-height: 1.1">Conto alla rovescia</h2>
+<div class="units" id="units" style="margin-top: 30px"><div><b>–</b><span>Giorni</span></div><div><b>–</b><span>Ore</span></div><div><b>–</b><span>Min</span></div><div><b>–</b><span>Sec</span></div></div>
+<p style="margin-top: 20px; font-family: Fondamento, serif; font-style: italic; font-size: 20px">al grande giorno</p>
+<a class="btn" id="cal" style="margin-top: 32px" download="save-the-date.ics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBFAF7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Aggiungi al calendario</a>
+<p style="margin-top: 12px; font-size: 15px; color: #42597F">Google, Apple o Outlook: scegli tu.</p>
+</section>
+
+</div>
+<audio id="audio" src="../t/santorini/assets/audio/placeholder-piano.mp3" loop preload="none"></audio>
+
+<script>
+(function () {
+var hero = document.getElementById('hero');
+var audio = document.getElementById('audio');
+var musicBtn = document.getElementById('music');
+var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var phase = 0, timers = [];
+
+function fit() {
+  var p = document.getElementById('phone');
+  p.style.zoom = window.innerWidth <= 500 ? (window.innerWidth / 390).toFixed(4) : '';
+}
+fit(); window.addEventListener('resize', fit);
+
+// names: ?lunghi for the long-names test, ?nomi=Ada,Leo for any pair
+(function () {
+  var q = new URLSearchParams(location.search);
+  var pair = q.has('lunghi') ? ['Maria Vittoria', 'Gianfrancesco'] : (q.get('nomi') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  if (pair.length !== 2) return;
+  var a = pair[0], b = pair[1];
+  var n = document.getElementById('names');
+  n.textContent = '';
+  n.appendChild(document.createTextNode(a));
+  var amp = document.createElement('span'); amp.className = 'amp'; amp.textContent = '&'; n.appendChild(amp);
+  n.appendChild(document.createTextNode(b));
+  if (a.length > 9 || b.length > 9) n.classList.add('is-long');
+  document.getElementById('hintNames').textContent = a + ' & ' + b;
+  document.getElementById('tap').setAttribute('aria-label', 'Apri il Save the Date di ' + a + ' e ' + b);
+})();
+
+function setMusic(on) {
+  musicBtn.classList.toggle('is-on', on);
+  musicBtn.setAttribute('aria-label', on ? 'Musica: accesa. Tocca per spegnere' : 'Musica: spenta. Tocca per accendere');
+  if (on) { var pr = audio.play(); if (pr && pr.catch) pr.catch(function () { musicBtn.classList.remove('is-on'); }); }
+  else audio.pause();
+}
+musicBtn.addEventListener('click', function () { setMusic(audio.paused); });
+
+document.getElementById('tap').addEventListener('click', function () {
+  if (phase !== 0) return;
+  phase = 1;
+  hero.classList.add('is-open');
+  setMusic(true);
+  timers.push(setTimeout(function () { hero.classList.add('is-zoom'); }, still ? 0 : 1600));
+  timers.push(setTimeout(function () { hero.classList.add('is-cover'); phase = 2; }, still ? 300 : 2700));
+});
+document.getElementById('replay').addEventListener('click', function () {
+  timers.forEach(clearTimeout); timers = [];
+  phase = 0;
+  hero.classList.remove('is-open', 'is-zoom', 'is-cover');
+  document.getElementById('phone').scrollTop = 0;
+  window.scrollTo(0, 0);
+});
+
+var target = new Date('2027-09-18T17:00:00+03:00').getTime();
+var cells = document.querySelectorAll('#units b');
+function pad(n) { return n < 10 ? '0' + n : String(n); }
+function tick() {
+  var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  cells[0].textContent = String(Math.floor(s / 86400));
+  cells[1].textContent = pad(Math.floor(s / 3600) % 24);
+  cells[2].textContent = pad(Math.floor(s / 60) % 60);
+  cells[3].textContent = pad(s % 60);
+}
+tick(); setInterval(tick, 1000);
+
+var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Unfold//Save the Date//IT', 'BEGIN:VEVENT',
+  'UID:santorini-std-classico-demo@unfoldinvites.com', 'DTSTAMP:20261205T000000Z', 'DTSTART:20270918T140000Z', 'DTEND:20270918T230000Z',
+  'SUMMARY:Matrimonio di Sofia e Andrea', 'LOCATION:Oia\\, Santorini', 'DESCRIPTION:Save the Date: l\'invito ufficiale arriverà presto.',
+  'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+document.getElementById('cal').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+})();
+</script>
+</body>
+</html>
