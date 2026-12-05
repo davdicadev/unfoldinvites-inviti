@@ -19,6 +19,7 @@ import { html, raw, toString } from '../lib/html.js';
 import { icon, roseRelief } from '../lib/ornaments.js';
 import { waxSeal } from '../lib/wax.js';
 import { archPath } from '../lib/arch.js';
+import { longNames } from '../lib/names.js';
 
 /** Arco ritagliato nel cartoncino: sagoma piena con la finestra ad arco (evenodd). */
 function archCutout(w, h) {
@@ -49,7 +50,7 @@ const ENVELOPE_LINES = `<svg class="pop__env-lines" viewBox="0 0 100 128" preser
 
 export function renderPopup(ctx) {
   const { couple, event, envelope } = ctx.content;
-  return toString(html`<section class="sec pop" data-state="closed" aria-label="${envelope.eyebrow}">
+  return toString(html`<section class="sec pop${longNames(couple) ? ' pop--long' : ''}" data-state="closed" aria-label="${envelope.eyebrow}">
     <div class="pop__stage">
       <div class="pop__tilt"><div class="pop__scene" aria-hidden="true">
         <div class="pop__wall"><div class="pop__wall-print"></div><p class="pop__wall-eyebrow">${envelope.eyebrow}</p></div>

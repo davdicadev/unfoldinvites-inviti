@@ -22,6 +22,7 @@
 }
 .names__one, .names__two { display: block; }
 .names__and { display: block; margin-block: 6px; font-style: italic; font-size: 26px; line-height: 1; }
+.is-squeezed { overflow-wrap: anywhere; }
 .names--long { font-size: 46px; }
 .names--inline { font-size: 54px; line-height: 1.08; }
 .names--inline.names--long { font-size: 42px; }

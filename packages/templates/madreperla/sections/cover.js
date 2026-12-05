@@ -1,12 +1,13 @@
 // Copertina: cornice ad arco, rose a rilievo, nomi, data, countdown compatto.
 import { html } from '../lib/html.js';
 import { roseRelief, icon } from '../lib/ornaments.js';
+import { longNames } from '../lib/names.js';
 import { digits, initialParts, startCountdown, valueFor } from '../lib/countdown.js';
 
 export const meta = { tone: 'light', fullscreen: true };
 
 export function names(couple, cls = 'names') {
-  return html`<h1 class="${cls}">
+  return html`<h1 class="${cls}${longNames(couple) ? ' names--long' : ''}">
     <span class="names__one">${couple.partner1}</span>
     <span class="names__and">&amp;</span>
     <span class="names__two">${couple.partner2}</span>
