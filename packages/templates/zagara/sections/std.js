@@ -6,7 +6,7 @@ import { bindCalendarButtons } from '../../madreperla/lib/links.js';
 import { digits, initialParts, startCountdown, valueFor } from '../../madreperla/lib/countdown.js';
 import { band, icon, limone } from '../lib/ornaments.js';
 import { mountBay } from '../lib/media.js';
-import { art, head, icsData, names, photo } from './common.js';
+import { art, head, icsData, longNames, names, nameSpans, photo } from './common.js';
 
 function weddingIcs(ctx) {
   const { couple, event } = ctx.content;
@@ -101,7 +101,7 @@ export const closing = {
       <div class="stdclose__body">
         ${s.message ? html`<p class="stdclose__msg">${s.message}</p>` : ''}
         ${s.signoff ? html`<p class="lbl stdclose__lbl">${s.signoff}</p>` : ''}
-        <p class="stdclose__names">${couple.partner1} <span class="names__and">&amp;</span> ${couple.partner2}</p>
+        <p class="stdclose__names${longNames(couple) ? ' stdclose__names--long' : ''}">${nameSpans(couple)}</p>
         <p class="stdclose__date">${ctx.fmt.dateLong(event.start)}</p>
         <div class="btn-row btn-row--light">
           <button type="button" class="btn btn--cream" data-ics="${weddingIcs(ctx)}">${icon('calendar')}${ctx.t('actions.calendar')}</button>

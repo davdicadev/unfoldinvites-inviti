@@ -9,6 +9,7 @@ import { icon, injectSprite } from './ornaments.js';
 import { petals } from './petals.js';
 import { mountReveal } from '../effects/reveal.js';
 import { mountScratch } from '../effects/scratch.js';
+import { fitNames, mountFit } from '../../madreperla/lib/fit.js';
 
 function readData() {
   return JSON.parse(document.getElementById('unfold-data').textContent);
@@ -68,8 +69,11 @@ function start({ renderSections, mountOpening, sealed = true }) {
     b.addEventListener('click', () => {
       if (document.querySelector('.pop')) { document.dispatchEvent(new CustomEvent('unfold:replay')); return; }
       mountOpening(document.body, ctx, { onOpen: () => {} });
+      fitNames(document);
     });
   });
+  // Nomi lunghi: il corpo si riduce finché ogni parola entra nella riga (anche sulla busta e nel Pop-Up).
+  mountFit(document);
   root.classList.add('is-ready');
 }
 

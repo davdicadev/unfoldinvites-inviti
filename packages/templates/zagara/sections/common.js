@@ -2,6 +2,7 @@
 import { html } from '../../madreperla/lib/html.js';
 import { mapsUrl } from '../../madreperla/lib/links.js';
 import { icon, limone } from '../lib/ornaments.js';
+import { longNames } from '../lib/names.js';
 
 /** Etichetta ocra, titolo in Bodoni corsivo e il limone come separatore. */
 export function head(eyebrow, title, extra = '', { cls = '' } = {}) {
@@ -47,14 +48,16 @@ export function placeActions(item, ctx, title, { light = false } = {}) {
   </div>`;
 }
 
-/** Nomi lunghi (oltre 10 lettere): corpo più piccolo. */
-export function longNames(couple) {
-  return [couple.partner1, couple.partner2].some((n) => String(n ?? '').length > 10);
+export { longNames };
+
+/** I due nomi in elementi che madreperla/lib/fit.js sa ridurre (la "&" in mezzo resta com'è). */
+export function nameSpans(couple, and = html` <span class="names__and">&amp;</span> `) {
+  return html`<span class="names__one">${couple.partner1}</span>${and}<span class="names__two">${couple.partner2}</span>`;
 }
 
 /** Nomi in Bodoni corsivo, con la "&" piccola su una riga sua. */
 export function names(couple, { tag = 'h1', cls = '' } = {}) {
   const long = longNames(couple) ? ' names--long' : '';
-  const inner = html`<span class="names__one">${couple.partner1}</span> <span class="names__and">&amp;</span> <span class="names__two">${couple.partner2}</span>`;
+  const inner = nameSpans(couple);
   return tag === 'h1' ? html`<h1 class="names${long} ${cls}">${inner}</h1>` : html`<p class="names${long} ${cls}">${inner}</p>`;
 }

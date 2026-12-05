@@ -120,11 +120,14 @@ button { cursor: pointer; }
   font-size: 52px;
   line-height: 1.02;
   color: var(--cobalto);
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 .names > span { display: block; }
 .names .names__and { font-size: 28px; line-height: 1.3; margin-block: 2px; }
+/* Nomi lunghi (oltre 10 caratteri, lib/names.js): si parte da un corpo più piccolo */
 .names--long { font-size: 40px; }
+/* Ultima difesa: una parola che non entra nemmeno al corpo minimo va a capo (madreperla/lib/fit.js) */
+.is-squeezed { overflow-wrap: anywhere; }
 
 /* Cornice ad arco: bordo cobalto con filetto interno */
 .arch {

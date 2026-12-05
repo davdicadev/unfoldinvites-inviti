@@ -12,6 +12,8 @@ import { animate, finished } from '../../madreperla/lib/motion.js';
 import { bindCalendarButtons } from '../../madreperla/lib/links.js';
 import { icon } from '../lib/ornaments.js';
 import { canPlayVideo, makeVideo } from '../lib/media.js';
+import { longNames } from '../lib/names.js';
+import { nameSpans } from '../sections/common.js';
 
 const RISE = 'cubic-bezier(.22,1.25,.36,1)';
 const LAYERS = [
@@ -26,7 +28,7 @@ const MAX = 6;
 export function renderPopup(ctx) {
   const { couple, event, envelope } = ctx.content;
   const d = ctx.fmt.dateLong(event.start);
-  return toString(html`<section class="pop" data-state="closed" aria-label="${envelope?.eyebrow || 'Save the date'}">
+  return toString(html`<section class="pop${longNames(couple) ? ' pop--long' : ''}" data-state="closed" aria-label="${envelope?.eyebrow || 'Save the date'}">
     <div class="band" aria-hidden="true"></div>
     <header class="pop__head">
       <p class="lbl">${d}</p>
@@ -38,13 +40,13 @@ export function renderPopup(ctx) {
           <div class="pop__wall"></div>
           <div class="pop__floor"><div class="pop__floor-in"></div><div class="pop__floor-out"></div></div>
           ${LAYERS.map(([name, z, delay]) => html`<div class="pop__layer pop__layer--${name}" style="--z:${z}px" data-delay="${delay}">
-            ${name === 'tag' ? html`<div class="pop__tag"><p class="lbl">${envelope?.eyebrow || 'Save the date'}</p><p class="pop__tag-names">${couple.partner1} &amp; ${couple.partner2}</p><p class="pop__tag-date">${ctx.fmt.dateNumeric(event.start)}</p></div>` : html`<div class="pop__img"></div>`}
+            ${name === 'tag' ? html`<div class="pop__tag"><p class="lbl">${envelope?.eyebrow || 'Save the date'}</p><p class="pop__tag-names">${nameSpans(couple, html` &amp; `)}</p><p class="pop__tag-date">${ctx.fmt.dateNumeric(event.start)}</p></div>` : html`<div class="pop__img"></div>`}
           </div>`)}
         </div>
       </div>
       <div class="pop__env" aria-hidden="true">
         <p class="lbl pop__env-lbl">${envelope?.eyebrow || 'Save the date'}</p>
-        <p class="pop__env-names">${couple.partner1} &amp; ${couple.partner2}</p>
+        <p class="pop__env-names">${nameSpans(couple, html` &amp; `)}</p>
       </div>
       <button type="button" class="pop__toggle" aria-expanded="false" aria-label="${ctx.t('popup.open')}"></button>
       <p class="pop__hint" aria-hidden="true"><span>${envelope?.hint || ''}</span></p>

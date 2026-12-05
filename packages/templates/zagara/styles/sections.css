@@ -323,6 +323,9 @@
 .closing__signoff { margin-block-start: 6px; font-style: italic; font-size: 21px; }
 .closing__names { font-family: var(--font-title); font-style: italic; font-size: 40px; line-height: 1.1; color: var(--cobalto); }
 .closing__names .names__and { font-size: 0.6em; }
+.closing__names--long { font-size: 34px; }
+/* Nomi lunghi: ogni nome sulla sua riga, la "&" in mezzo */
+.closing__names--long > span, .stdclose__names--long > span { display: block; }
 .closing__date { color: var(--testo-2); }
 .closing__signature {
   margin-block-start: 14px; min-height: 44px; display: inline-flex; align-items: center;
@@ -376,6 +379,7 @@
 .stdclose__lbl { margin-block-start: 8px; color: var(--limone-chiaro); }
 .stdclose__names { font-family: var(--font-title); font-style: italic; font-size: 46px; line-height: 1.1; color: #FFFFFF; }
 .stdclose__names .names__and { font-size: 0.6em; }
+.stdclose__names--long { font-size: 38px; }
 .stdclose__date { font-size: 20px; color: #E8E2D4; }
 .stdclose__date::first-letter { text-transform: uppercase; }
 .sec--closing.tone-dark .btn-row { max-width: 330px; }
@@ -399,7 +403,9 @@
   mask-image: linear-gradient(to bottom, #000 70%, transparent);
 }
 .farewell__inner { position: relative; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-block-start: 330px; }
-.farewell__names { font-family: var(--font-title); font-style: italic; font-size: 48px; line-height: 1.05; color: var(--cobalto); }
+.farewell__names { font-family: var(--font-title); font-style: italic; font-size: 48px; line-height: 1.05; color: var(--cobalto); overflow-wrap: anywhere; }
+/* La pagina ricordo non ha script: il corpo si regola solo sulla lunghezza (core/document.js) e sulla larghezza */
+.farewell__names--long { font-size: clamp(30px, 10vw, 40px); }
 .farewell__date { font: 500 13px/1.4 var(--font-label); letter-spacing: 0.24em; text-transform: uppercase; color: var(--ocra); }
 .farewell__thanks { font-family: var(--font-title); font-style: italic; font-size: 28px; line-height: 1.3; color: var(--cobalto); }
 .farewell__text { font-size: 19px; color: var(--testo-2); }

@@ -42,6 +42,11 @@
 }
 .pop__tag .lbl { font-size: 9px; letter-spacing: 0.3em; }
 .pop__tag-names { margin-block-start: 3px; font-family: var(--font-title); font-style: italic; font-size: 21px; line-height: 1.05; color: var(--cobalto); }
+/* Il cartiglio resta tra i rami di limone: i nomi lunghi vanno a capo tra una parola e l'altra */
+.pop--long .pop__tag { width: 64%; padding-inline: 24px; }
+.pop--long .pop__tag-names { font-size: 16px; }
+/* Nomi lunghi: ogni nome sulla sua riga, la "&" in mezzo */
+.pop--long .pop__tag-names > span, .pop--long .pop__env-names > span { display: block; }
 .pop__tag-date { margin-block-start: 3px; font-family: var(--font-title); font-size: 12px; letter-spacing: 0.08em; color: var(--cobalto); }
 
 /* La busta davanti, che si solleva */
@@ -57,6 +62,7 @@
   padding-block-start: 42px;
 }
 .pop__env-lbl { color: #FFFFFF; }
+.pop--long .pop__env-names { font-size: 27px; padding-inline: 24px; }
 .pop__env-names { margin-block-start: 6px; font-family: var(--font-title); font-style: italic; font-size: 36px; line-height: 1.05; }
 /* translateX(-50%) del centramento resta anche durante l'animazione */
 .pop__env { translate: -50% 0; transform: none; }

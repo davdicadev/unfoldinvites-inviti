@@ -14,6 +14,8 @@ import { html, toString } from '../../madreperla/lib/html.js';
 import { animate, finished } from '../../madreperla/lib/motion.js';
 import { icon } from '../lib/ornaments.js';
 import { canPlayVideo, makeVideo } from '../lib/media.js';
+import { longNames } from '../lib/names.js';
+import { nameSpans } from '../sections/common.js';
 
 const SLIDE = 'cubic-bezier(.22,.8,.3,1)';
 const FLIP = 'cubic-bezier(.4,0,.2,1)';
@@ -23,13 +25,13 @@ export function renderEnvelope(ctx) {
   const { couple, event, envelope } = ctx.content;
   const cover = (ctx.content.sections || []).find((s) => s?.type === 'cover') || {};
   const who = `${couple.partner1} & ${couple.partner2}`;
-  return toString(html`<div class="env" data-state="closed">
+  return toString(html`<div class="env${longNames(couple) ? ' env--long' : ''}" data-state="closed">
     <div class="env__stage">
       <div class="env__still" aria-hidden="true"></div>
       <div class="env__sheet" aria-hidden="true">
         <div class="env__sheet-in">
           ${cover.intro ? html`<p class="env__kicker">${cover.intro}</p>` : ''}
-          <p class="env__names">${couple.partner1}<span class="env__amp">&amp;</span>${couple.partner2}</p>
+          <p class="env__names">${nameSpans(couple, html`<span class="env__amp">&amp;</span>`)}</p>
           ${cover.outro ? html`<p class="env__line">${cover.outro}</p>` : ''}
           <p class="env__date">${ctx.fmt.dateNumeric(event.start)}</p>
           <p class="env__line">${event.place}</p>
@@ -41,7 +43,7 @@ export function renderEnvelope(ctx) {
     <div class="env__front">
       <div class="env__title">
         ${envelope?.eyebrow ? html`<p class="lbl env__eyebrow">${envelope.eyebrow}</p>` : ''}
-        <p class="env__couple">${couple.partner1} <span class="env__and">&amp;</span> ${couple.partner2}</p>
+        <p class="env__couple">${nameSpans(couple, html` <span class="env__and">&amp;</span> `)}</p>
         <p class="env__when">${ctx.fmt.dateNumeric(event.start)}</p>
       </div>
       <button type="button" class="env__open" aria-label="${ctx.t('envelope.open', { names: who })}">${icon('hand', 28, { strokeWidth: 1.4 })}</button>
