@@ -24,6 +24,17 @@
   perspective-origin: 50% 36%;
 }
 
+/* Inclinazione col giroscopio o col mouse (--tilt-x, --tilt-y dallo script, già smorzate):
+   gli strati stanno a profondità diverse, quindi l'inclinazione li fa scorrere l'uno sull'altro. */
+.pop__tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 45%;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  will-change: transform;
+}
+
 .pop__scene {
   position: absolute;
   inset-block: 0;
