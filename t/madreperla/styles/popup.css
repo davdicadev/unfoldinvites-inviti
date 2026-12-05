@@ -278,3 +278,21 @@
   .pop[data-state="closed"] .pop__seal,
   .pop__scroll .icon { animation: none; }
 }
+
+/* Pannellino di prova (?prova): dati del giroscopio */
+.pop__probe {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 64px;
+  z-index: 9;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(29, 36, 48, 0.85);
+  color: #fff;
+  font: 12px/1.45 ui-monospace, monospace;
+  white-space: pre-wrap;
+  text-align: start;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}
