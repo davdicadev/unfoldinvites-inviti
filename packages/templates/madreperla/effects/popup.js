@@ -9,11 +9,17 @@
 // Tutto il movimento sta nelle transizioni CSS (styles/popup.css): un tocco a metà strada
 // inverte il movimento da dove si trova, senza salti.
 // Movimento ridotto: busta e biglietto aperto si scambiano con una dissolvenza.
+//
+// Inclinazione: il biglietto segue il telefono (giroscopio) o il mouse sul desktop, di pochi gradi.
+// Gli strati stanno a profondità diverse, quindi scorrono l'uno sull'altro come carta vera.
+// Su iPhone il permesso del giroscopio si chiede al primo tocco (Safari lo vuole dentro un gesto).
+// Spenta con il movimento ridotto e quando il biglietto non è sullo schermo.
 
 import { html, raw, toString } from '../lib/html.js';
 import { icon, roseRelief } from '../lib/ornaments.js';
 import { waxSeal } from '../lib/wax.js';
 import { archPath } from '../lib/arch.js';
+import { longNames } from '../lib/names.js';
 
 /** Arco ritagliato nel cartoncino: sagoma piena con la finestra ad arco (evenodd). */
 function archCutout(w, h) {
@@ -44,9 +50,9 @@ const ENVELOPE_LINES = `<svg class="pop__env-lines" viewBox="0 0 100 128" preser
 
 export function renderPopup(ctx) {
   const { couple, event, envelope } = ctx.content;
-  return toString(html`<section class="sec pop" data-state="closed" aria-label="${envelope.eyebrow}">
+  return toString(html`<section class="sec pop${longNames(couple) ? ' pop--long' : ''}" data-state="closed" aria-label="${envelope.eyebrow}">
     <div class="pop__stage">
-      <div class="pop__scene" aria-hidden="true">
+      <div class="pop__tilt"><div class="pop__scene" aria-hidden="true">
         <div class="pop__wall"><div class="pop__wall-print"></div><p class="pop__wall-eyebrow">${envelope.eyebrow}</p></div>
         <div class="pop__floor"></div>
         <div class="pop__layer pop__layer--arch" data-depth="0.2"></div>
@@ -77,7 +83,7 @@ export function renderPopup(ctx) {
           ${waxSeal(couple, 'pop__seal')}
           <p class="lbl pop__env-date">${ctx.fmt.dateNumeric(event.start)} · ${event.place}</p>
         </div>
-      </div>
+      </div></div>
       <button type="button" class="pop__toggle" aria-expanded="false" aria-label="${ctx.t('popup.open')}"></button>
     </div>
     <p class="pop__hint" aria-hidden="true">${icon('hand', 22, { strokeWidth: 1.3 })}<span class="pop__hint-open">${envelope.hint}</span><span class="pop__hint-close">${ctx.t('popup.hintClose')}</span></p>
@@ -113,8 +119,14 @@ export function mountPopup(host, ctx, { onOpen } = {}) {
   layout();
   addEventListener('resize', layout);
 
+  const tilt = ctx.reducedMotion ? null : mountTilt(pop);
+  if (!tilt && /[?&]prova\b/.test(location.search)) {
+    mountProbe(pop)({ permission: 'inclinazione spenta: il telefono chiede movimento ridotto' });
+  }
+
   let first = true;
   toggle.addEventListener('click', () => {
+    tilt?.askPermission();
     const open = pop.dataset.state !== 'open';
     pop.dataset.state = open ? 'open' : 'closed';
     toggle.setAttribute('aria-expanded', String(open));
@@ -129,4 +141,119 @@ export function mountPopup(host, ctx, { onOpen } = {}) {
   });
 
   return pop;
+}
+
+const MAX_X = 7; // gradi, avanti e indietro
+const MAX_Y = 10; // gradi, a destra e a sinistra
+const clamp = (v) => Math.max(-1, Math.min(1, v));
+
+/**
+ * Inclina il biglietto seguendo il giroscopio (telefono) o il mouse (desktop).
+ * I valori grezzi diventano un bersaglio in [-1, 1]; un ciclo rAF lo insegue con uno smorzamento
+ * e si ferma da solo quando il biglietto è fermo, per non consumare batteria.
+ * @param {HTMLElement} pop
+ */
+function mountTilt(pop) {
+  const el = pop.querySelector('.pop__tilt');
+  const target = { x: 0, y: 0 };
+  const now = { x: 0, y: 0 };
+  let raf = 0;
+  let visible = true;
+  let base = null; // posizione del telefono alla prima lettura: è la posizione "dritta"
+
+  const frame = () => {
+    now.x += (target.x - now.x) * 0.08;
+    now.y += (target.y - now.y) * 0.08;
+    el.style.setProperty('--tilt-x', `${(now.x * MAX_X).toFixed(2)}deg`);
+    el.style.setProperty('--tilt-y', `${(now.y * MAX_Y).toFixed(2)}deg`);
+    const still = Math.abs(target.x - now.x) < 0.002 && Math.abs(target.y - now.y) < 0.002;
+    raf = still ? 0 : requestAnimationFrame(frame);
+  };
+  const aim = (x, y) => {
+    target.x = clamp(x);
+    target.y = clamp(y);
+    if (!raf && visible) raf = requestAnimationFrame(frame);
+  };
+
+  // Mouse: solo con un puntatore vero (non il dito, che sul telefono tocca e scorre)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const stage = pop.querySelector('.pop__stage');
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = stage.getBoundingClientRect();
+      aim(-((e.clientY - r.top) / r.height - 0.5) * 1.6, ((e.clientX - r.left) / r.width - 0.5) * 1.6);
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => aim(0, 0));
+  }
+
+  // Giroscopio: beta = avanti/indietro, gamma = destra/sinistra (scambiati in orizzontale).
+  // Come in Zagara: 20° di telefono = inclinazione piena; la posizione "dritta" segue lentamente
+  // il modo in cui l'ospite tiene il telefono, così si ricentra da sola.
+  const probe = /[?&]prova\b/.test(location.search) ? mountProbe(pop) : null;
+  let events = 0;
+  const onOrient = (e) => {
+    if (e.beta == null || e.gamma == null) return; // i desktop mandano un evento vuoto
+    events += 1;
+    const angle = Number(screen.orientation?.angle ?? globalThis.orientation ?? 0);
+    let fb = e.beta;
+    let lr = e.gamma;
+    if (angle === 90) [fb, lr] = [-e.gamma, e.beta];
+    else if (angle === -90 || angle === 270) [fb, lr] = [e.gamma, -e.beta];
+    base ??= { fb, lr };
+    base.fb += (fb - base.fb) * 0.004;
+    base.lr += (lr - base.lr) * 0.004;
+    aim(-(fb - base.fb) / 20, (lr - base.lr) / 20);
+    probe?.({ events, beta: e.beta, gamma: e.gamma, angle });
+  };
+  const DOE = globalThis.DeviceOrientationEvent;
+  const needsPermission = typeof DOE?.requestPermission === 'function';
+  let listening = false;
+  const listen = () => {
+    if (listening) return;
+    listening = true;
+    addEventListener('deviceorientation', onOrient);
+  };
+  let permission = !DOE ? 'non supportato' : needsPermission ? 'da chiedere' : 'non serve';
+  probe?.({ permission });
+  if (DOE && !needsPermission) listen();
+
+  // Fermo quando il biglietto esce dallo schermo
+  if ('IntersectionObserver' in globalThis) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(frame);
+    }).observe(pop);
+  }
+
+  return {
+    /** Su iPhone il giroscopio va chiesto dentro un tocco; altrove non serve. */
+    askPermission() {
+      if (!needsPermission || listening || permission === 'chiesto') return;
+      permission = 'chiesto';
+      probe?.({ permission });
+      // Va chiamata dentro il tocco, prima di qualunque attesa
+      DOE.requestPermission()
+        .then((r) => {
+          permission = r;
+          probe?.({ permission });
+          if (r === 'granted') listen();
+        })
+        .catch((err) => {
+          permission = `errore: ${err?.name ?? err}`;
+          probe?.({ permission });
+        });
+    },
+  };
+}
+
+/** Pannellino di prova (solo con ?prova nell'indirizzo): mostra se il giroscopio manda dati. */
+function mountProbe(pop) {
+  const box = document.createElement('pre');
+  box.className = 'pop__probe';
+  pop.append(box);
+  const state = { permission: '', events: 0, beta: 0, gamma: 0, angle: 0, reducedMotion: false };
+  return (patch) => {
+    Object.assign(state, patch);
+    box.textContent = `permesso: ${state.permission}\neventi: ${state.events}\nbeta: ${Number(state.beta).toFixed(1)}  gamma: ${Number(state.gamma).toFixed(1)}\nrotazione schermo: ${state.angle}`;
+  };
 }

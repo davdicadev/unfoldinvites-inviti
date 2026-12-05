@@ -8,6 +8,7 @@
 // Un secondo tocco salta all'ultimo fotogramma (dissolvenza 250 ms).
 // Movimento ridotto: dissolvenza busta → copertina in 400 ms.
 
+import { longNames } from '../lib/names.js';
 import { html, raw, toString } from '../lib/html.js';
 import { icon } from '../lib/ornaments.js';
 import { archPath } from '../lib/arch.js';
@@ -36,7 +37,7 @@ const RING = `<svg class="env__ring" width="188" height="224" viewBox="0 0 188 2
 export function renderEnvelope(ctx) {
   const { couple, event, envelope } = ctx.content;
   const mono = monogramSvg(couple);
-  return toString(html`<div class="env" data-state="closed">
+  return toString(html`<div class="env${longNames(couple) ? ' env--long' : ''}" data-state="closed">
     <div class="env__back carta" aria-hidden="true"></div>
     <div class="env__card" aria-hidden="true">
       <div class="env__card-arch"></div>

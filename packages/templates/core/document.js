@@ -94,7 +94,7 @@ ${template.stylesheets.map((s) => `<link rel="stylesheet" href="${esc(base + s)}
 </head>
 <body>
 <main class="farewell"><div class="farewell__inner">
-<p class="farewell__names">${esc(p1)}<br>&amp;<br>${esc(p2)}</p>
+<p class="farewell__names${[p1, p2].some((n) => String(n).length > 12) ? ' farewell__names--long' : ''}">${esc(p1)}<br>&amp;<br>${esc(p2)}</p>
 <p class="farewell__date">${esc(date)}</p>
 <p class="farewell__thanks">${esc(t('farewell.thanks'))}</p>
 ${t('farewell.text') ? `<p class="farewell__text">${esc(t('farewell.text'))}</p>` : ''}

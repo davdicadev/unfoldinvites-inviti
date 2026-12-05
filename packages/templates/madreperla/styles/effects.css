@@ -108,6 +108,10 @@
 }
 .env__eyebrow { margin-block-end: 6px; }
 .env__name { font-family: var(--font-script); font-size: 54px; line-height: 1.05; color: var(--color-slate); }
+.env--long .env__name { font-size: 44px; }
+/* I nomi stanno sul lembo a V, che si stringe verso il basso: con i nomi lunghi la riga è più corta */
+.env--long .env__names { padding-inline: 96px; }
+.env--long .env__card-name { font-size: 40px; }
 .env__and { font-family: var(--font-display); font-style: italic; font-size: 24px; line-height: 1; color: var(--color-slate); }
 
 .env__seal-wrap {
@@ -215,6 +219,7 @@
 /* Schermi bassi (es. iPhone SE, 667 px): nomi e data più compatti */
 @media (max-height: 700px) {
   .env__name { font-size: 46px; }
+  .env--long .env__name { font-size: 38px; }
   .env__names { inset-block-start: 9%; }
   .env__hint { inset-block-end: 28px; }
   .env__date { inset-block-start: 71%; }

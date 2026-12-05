@@ -24,6 +24,17 @@
   perspective-origin: 50% 36%;
 }
 
+/* Inclinazione col giroscopio o col mouse (--tilt-x, --tilt-y dallo script, già smorzate):
+   gli strati stanno a profondità diverse, quindi l'inclinazione li fa scorrere l'uno sull'altro. */
+.pop__tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 45%;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  will-change: transform;
+}
+
 .pop__scene {
   position: absolute;
   inset-block: 0;
@@ -123,6 +134,8 @@
   color: var(--color-slate);
 }
 .pop__name { font-family: var(--font-script); font-size: clamp(24px, 7.6vw, 32px); line-height: 1.05; }
+.pop--long .pop__layer--names { height: auto; min-height: calc(var(--w) * 0.44); padding-block: 22px 12px; }
+.pop--long .pop__name { font-size: clamp(20px, 6.2vw, 26px); }
 .pop__and { font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1; }
 .pop__date { margin-top: 6px; color: var(--color-taupe); }
 
@@ -185,6 +198,7 @@
 }
 .pop__env-names .lbl { margin-bottom: 4px; color: #5E5245; }
 .pop__env-name { font-family: var(--font-script); font-size: clamp(30px, 9.6vw, 40px); line-height: 1.02; color: var(--color-slate); }
+.pop--long .pop__env-name { font-size: clamp(26px, 8vw, 34px); }
 .pop__env-and { font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1; color: var(--color-slate); }
 .pop__env-date { position: absolute; inset-inline: 0; bottom: 8%; text-align: center; color: #5E5245; }
 /* Sigillo sulla punta del lembo */
@@ -266,4 +280,22 @@
 @media (prefers-reduced-motion: reduce) {
   .pop[data-state="closed"] .pop__seal,
   .pop__scroll .icon { animation: none; }
+}
+
+/* Pannellino di prova (?prova): dati del giroscopio */
+.pop__probe {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 64px;
+  z-index: 9;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(29, 36, 48, 0.85);
+  color: #fff;
+  font: 12px/1.45 ui-monospace, monospace;
+  white-space: pre-wrap;
+  text-align: start;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
 }

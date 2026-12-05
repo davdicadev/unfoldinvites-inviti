@@ -20,6 +20,10 @@
   max-width: 100%;
   overflow-wrap: normal;
 }
+/* Nomi lunghi (oltre 12 caratteri, lib/names.js): si parte da un corpo più piccolo */
+.names--long .names__one, .names--long .names__two { font-size: 48px; }
+/* Ultima difesa: una parola che non entra nemmeno al corpo minimo va a capo (lib/fit.js) */
+.is-squeezed { overflow-wrap: anywhere; }
 .names__and {
   font-family: var(--font-display);
   font-style: italic;
@@ -938,6 +942,7 @@ fieldset.field > legend { margin-block-end: 7px; }
 @media (max-width: 359px) {
   :root { --gutter: 20px; }
   .names__one, .names__two { font-size: 50px; }
+  .names--long .names__one, .names--long .names__two { font-size: 42px; }
   .title-script { font-size: 44px; }
   .sec--cover { padding-inline: 28px; }
   .cd__grid { gap: 22px 28px; }
@@ -985,7 +990,9 @@ fieldset.field > legend { margin-block-end: 7px; }
   background-color: var(--color-pearl);
 }
 .farewell__inner { display: grid; gap: 18px; justify-items: center; max-width: 420px; }
-.farewell__names { margin: 0; font-family: var(--font-script); font-weight: 400; font-size: 58px; line-height: 1.05; color: var(--color-slate); }
+.farewell__names { margin: 0; font-family: var(--font-script); font-weight: 400; font-size: 58px; line-height: 1.05; color: var(--color-slate); overflow-wrap: anywhere; }
+/* La pagina ricordo non ha script: il corpo si regola solo sulla lunghezza e sulla larghezza */
+.farewell__names--long { font-size: clamp(32px, 10vw, 46px); }
 .farewell__date { margin: 0; font-family: var(--font-display); font-size: 20px; letter-spacing: 0.12em; color: var(--color-ink); }
 .farewell__thanks { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 21px; color: var(--color-ink-soft); }
 
