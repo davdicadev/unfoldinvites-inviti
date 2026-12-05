@@ -119,6 +119,9 @@ export function mountPopup(host, ctx, { onOpen } = {}) {
   addEventListener('resize', layout);
 
   const tilt = ctx.reducedMotion ? null : mountTilt(pop);
+  if (!tilt && /[?&]prova\b/.test(location.search)) {
+    mountProbe(pop)({ permission: 'inclinazione spenta: il telefono chiede movimento ridotto' });
+  }
 
   let first = true;
   toggle.addEventListener('click', () => {
@@ -182,24 +185,36 @@ function mountTilt(pop) {
     document.documentElement.addEventListener('mouseleave', () => aim(0, 0));
   }
 
-  // Giroscopio: beta = avanti/indietro, gamma = destra/sinistra (scambiati in orizzontale)
+  // Giroscopio: beta = avanti/indietro, gamma = destra/sinistra (scambiati in orizzontale).
+  // Come in Zagara: 20° di telefono = inclinazione piena; la posizione "dritta" segue lentamente
+  // il modo in cui l'ospite tiene il telefono, così si ricentra da sola.
+  const probe = /[?&]prova\b/.test(location.search) ? mountProbe(pop) : null;
+  let events = 0;
   const onOrient = (e) => {
-    if (e.beta == null || e.gamma == null) return;
+    if (e.beta == null || e.gamma == null) return; // i desktop mandano un evento vuoto
+    events += 1;
     const angle = Number(screen.orientation?.angle ?? globalThis.orientation ?? 0);
     let fb = e.beta;
     let lr = e.gamma;
     if (angle === 90) [fb, lr] = [-e.gamma, e.beta];
     else if (angle === -90 || angle === 270) [fb, lr] = [e.gamma, -e.beta];
     base ??= { fb, lr };
-    // La posizione di riposo segue lentamente il modo in cui l'ospite tiene il telefono
-    base.fb += (fb - base.fb) * 0.01;
-    base.lr += (lr - base.lr) * 0.01;
-    aim(-(fb - base.fb) / 18, (lr - base.lr) / 18);
+    base.fb += (fb - base.fb) * 0.004;
+    base.lr += (lr - base.lr) * 0.004;
+    aim(-(fb - base.fb) / 20, (lr - base.lr) / 20);
+    probe?.({ events, beta: e.beta, gamma: e.gamma, angle });
   };
-  // In ascolto da subito: dove serve un permesso (iPhone) gli eventi arrivano solo dopo il sì
-  addEventListener('deviceorientation', onOrient, { passive: true });
   const DOE = globalThis.DeviceOrientationEvent;
-  let asked = typeof DOE?.requestPermission !== 'function';
+  const needsPermission = typeof DOE?.requestPermission === 'function';
+  let listening = false;
+  const listen = () => {
+    if (listening) return;
+    listening = true;
+    addEventListener('deviceorientation', onOrient);
+  };
+  let permission = !DOE ? 'non supportato' : needsPermission ? 'da chiedere' : 'non serve';
+  probe?.({ permission });
+  if (DOE && !needsPermission) listen();
 
   // Fermo quando il biglietto esce dallo schermo
   if ('IntersectionObserver' in globalThis) {
@@ -212,9 +227,32 @@ function mountTilt(pop) {
   return {
     /** Su iPhone il giroscopio va chiesto dentro un tocco; altrove non serve. */
     askPermission() {
-      if (asked) return;
-      asked = true;
-      DOE.requestPermission().catch(() => {});
+      if (!needsPermission || listening || permission === 'chiesto') return;
+      permission = 'chiesto';
+      probe?.({ permission });
+      // Va chiamata dentro il tocco, prima di qualunque attesa
+      DOE.requestPermission()
+        .then((r) => {
+          permission = r;
+          probe?.({ permission });
+          if (r === 'granted') listen();
+        })
+        .catch((err) => {
+          permission = `errore: ${err?.name ?? err}`;
+          probe?.({ permission });
+        });
     },
+  };
+}
+
+/** Pannellino di prova (solo con ?prova nell'indirizzo): mostra se il giroscopio manda dati. */
+function mountProbe(pop) {
+  const box = document.createElement('pre');
+  box.className = 'pop__probe';
+  pop.append(box);
+  const state = { permission: '', events: 0, beta: 0, gamma: 0, angle: 0, reducedMotion: false };
+  return (patch) => {
+    Object.assign(state, patch);
+    box.textContent = `permesso: ${state.permission}\neventi: ${state.events}\nbeta: ${Number(state.beta).toFixed(1)}  gamma: ${Number(state.gamma).toFixed(1)}\nrotazione schermo: ${state.angle}`;
   };
 }
