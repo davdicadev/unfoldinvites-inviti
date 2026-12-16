@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "lang": "it",
+    "title": "Unfold — Inviti di matrimonio digitali che si aprono come una busta vera",
+    "description": "Inviti di matrimonio digitali disegnati in Italia: gli ospiti aprono la busta dal telefono e confermano in un tocco. Entra in lista d'attesa.",
+    "thanksTitle": "Unfold — Sei in lista d'attesa",
+    "termsTitle": "Unfold — Termini della lista d'attesa",
+    "privacyTitle": "Unfold — Privacy policy",
+    "cookieTitle": "Unfold — Cookie policy"
+  },
+  "common": {
+    "homeLabel": "Unfold, home",
+    "backHome": "← Torna alla home",
+    "skip": "Vai al contenuto"
+  },
+  "topbar": {
+    "desktop": "Lista d'attesa aperta · Inviti gratuiti per le prime coppie · ",
+    "mobile": "Lista d'attesa aperta · ",
+    "strong": "Posti limitati"
+  },
+  "nav": {
+    "label": "Principale",
+    "collections": "Collezioni",
+    "guests": "Per gli ospiti",
+    "features": "Funzioni",
+    "faq": "Domande",
+    "cta": "Richiedi l'invito gratuito",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu",
+    "langLabel": "Lingua"
+  },
+  "hero": {
+    "eyebrow": "Inviti di matrimonio digitali",
+    "eyebrowDesktop": " · Made in Italy",
+    "titleA": "L'invito digitale che si apre come una ",
+    "titleEm": "busta vera",
+    "text": "Gli ospiti rompono il sigillo dal telefono, ascoltano la vostra musica e vi confermano la presenza in un tocco.",
+    "textDesktop": " Voi lo create da soli, in pochi minuti.",
+    "ctaPrimary": "Richiedi il tuo invito gratuito",
+    "ctaSecondary": "Guarda le collezioni",
+    "trust1": "Si apre da WhatsApp, senza app",
+    "trust2": "Conferme degli ospiti in un unico posto",
+    "trustCount": "Già {n} coppie in lista",
+    "phoneCouple": "Giulia & Marco",
+    "phoneTap": "Tocca il sigillo",
+    "phoneDate": "12 · 06 · 2027 — Bellagio",
+    "cardConfirmed": "Zia Paola ha confermato",
+    "cardConfirmedDetail": "2 persone · senza glutine",
+    "cardCountdownLabel": "Mancano",
+    "cardCountdownValue": "178 giorni"
+  },
+  "stats": [
+    {
+      "value": "3",
+      "label": "collezioni disegnate in Italia"
+    },
+    {
+      "value": "10'",
+      "label": "per creare il vostro invito"
+    },
+    {
+      "value": "0",
+      "label": "app da scaricare per gli ospiti"
+    },
+    {
+      "value": "1",
+      "label": "link per tutti gli invitati"
+    }
+  ],
+  "collections": {
+    "eyebrow": "Le collezioni",
+    "titleA": "Tre mondi, ",
+    "titleEm": "un solo sì",
+    "text": "Ogni collezione ha l'invito, il Save the Date e il Save the Date 3D Pop-Up. Apri le demo dal telefono: sono inviti veri, con musica e animazioni.",
+    "filterLabel": "Filtra per prodotto",
+    "filters": {
+      "invito": "Inviti",
+      "std": "Save the Date",
+      "popup": "3D Pop-Up"
+    },
+    "new": "Nuovo",
+    "open": {
+      "invito": "Apri l'invito",
+      "std": "Apri il Save the Date",
+      "popup": "Apri il 3D Pop-Up"
+    },
+    "secondary": {
+      "std": "Save the Date",
+      "popup": "3D"
+    },
+    "dotsLabel": "Collezione {i} di {n}",
+    "items": [
+      {
+        "id": "madreperla",
+        "name": "Madreperla",
+        "tags": [
+          "Classico",
+          "Lago e ville"
+        ],
+        "text": "Busta avorio e sigillo di ceralacca che si rompe al tocco.",
+        "shotAlt": "Copertina dell'invito Madreperla"
+      },
+      {
+        "id": "santorini",
+        "name": "Santorini",
+        "tags": [
+          "Mediterraneo",
+          "Mare"
+        ],
+        "text": "Una porta blu che si apre sul mare, tra terrazze bianche e bouganville.",
+        "shotAlt": "Copertina dell'invito Santorini"
+      },
+      {
+        "id": "zagara",
+        "name": "Zagara",
+        "tags": [
+          "Costiera",
+          "Limoni"
+        ],
+        "text": "La baia di Positano dipinta sulla busta, tra limoni e maioliche.",
+        "shotAlt": "Copertina dell'invito Zagara"
+      }
+    ]
+  },
+  "guests": {
+    "eyebrow": "Cosa vivono i vostri ospiti",
+    "titleA": "Un link, ",
+    "titleEm": "tre emozioni",
+    "chatMessage": "Ciao! Ecco il nostro invito, non vediamo l'ora di festeggiare con te.",
+    "chatCouple": "Giulia & Marco",
+    "chatLink": "unfoldinvites.com/giulia-e-marco",
+    "videoLabel": "Apertura della busta",
+    "rsvpTitle": "Ci sarai?",
+    "rsvpName": "Paola Rossi",
+    "rsvpYes": "Ci sarò",
+    "rsvpNo": "Non posso",
+    "rsvpPlus": "Accompagnatori: 1",
+    "rsvpAllergy": "Allergie: senza glutine",
+    "rsvpSend": "Invia la risposta",
+    "steps": [
+      {
+        "n": "01",
+        "title": "Lo ricevono su WhatsApp",
+        "text": "Un link privato con un'anteprima elegante. Nessuna app da scaricare."
+      },
+      {
+        "n": "02",
+        "title": "Aprono la busta",
+        "text": "Il sigillo si rompe, parte la vostra musica e l'invito si svela."
+      },
+      {
+        "n": "03",
+        "title": "Vi rispondono in un tocco",
+        "text": "Presenza, accompagnatori e allergie arrivano in un'unica pagina per voi."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Tutto incluso",
+    "titleA": "Il vostro matrimonio, ",
+    "titleEm": "in un solo invito",
+    "tabsLabel": "Funzioni dell'invito",
+    "shotLabel": "Screenshot della sezione selezionata",
+    "items": [
+      {
+        "id": "busta",
+        "label": "Busta animata",
+        "text": "Il sigillo si rompe al tocco e la busta si apre: il primo momento che gli ospiti ricorderanno."
+      },
+      {
+        "id": "musica",
+        "label": "Musica",
+        "text": "Una colonna sonora scelta da voi parte all'apertura della busta. Gli ospiti possono metterla in pausa quando vogliono."
+      },
+      {
+        "id": "rsvp",
+        "label": "RSVP",
+        "text": "Presenza, accompagnatori, allergie e note: le risposte arrivano in un'unica pagina, pronte da esportare."
+      },
+      {
+        "id": "mappa",
+        "label": "Mappa",
+        "text": "Cerimonia e ricevimento con il bottone “Apri in Maps” e “Aggiungi al calendario”."
+      },
+      {
+        "id": "programma",
+        "label": "Programma",
+        "text": "La giornata ora per ora, dall'arrivo in chiesa al taglio della torta."
+      },
+      {
+        "id": "countdown",
+        "label": "Countdown",
+        "text": "Giorni, ore e minuti al grande giorno, sempre aggiornati."
+      },
+      {
+        "id": "gratta",
+        "label": "Gratta e scopri",
+        "text": "Una sorpresa da grattare con il dito: la data, una frase, un annuncio."
+      },
+      {
+        "id": "galleria",
+        "label": "Galleria",
+        "text": "Le vostre foto preferite, da sfogliare come un piccolo album."
+      },
+      {
+        "id": "regali",
+        "label": "Regali",
+        "text": "Lista nozze e IBAN da copiare con un tocco, con discrezione."
+      },
+      {
+        "id": "faq",
+        "label": "FAQ",
+        "text": "Parcheggio, dress code, bambini: le risposte prima che ve lo chiedano."
+      }
+    ]
+  },
+  "craft": {
+    "photoLabel": "Foto: dettaglio busta, sigillo e telefono",
+    "eyebrow": "Disegnati in Italia",
+    "titleA": "La cura della carta, ",
+    "titleEm": "la comodità del digitale",
+    "p1": "Ogni collezione nasce da un luogo italiano: il lago, il mare, la costiera. Ornamenti disegnati a mano, tipografia scelta con cura e animazioni pensate per emozionare, non per stupire.",
+    "p2": "E nessuna stampa, nessuna busta persa per strada: modificate l'invito quando volete, fino al giorno del sì."
+  },
+  "signup": {
+    "badge": "Posti limitati",
+    "titleA": "Il vostro invito, ",
+    "titleEm": "in regalo",
+    "titleB": " al lancio",
+    "text": "Iscrivetevi alla lista d'attesa: all'apertura regaliamo l'invito digitale alle coppie in lista, fino a esaurimento dei posti disponibili.",
+    "seatsLabel": "Posti gratuiti assegnati",
+    "seatsValue": "{n} su {tot}",
+    "referralStrong": "Regalalo anche a una coppia di amici.",
+    "referralText": " Dopo l'iscrizione ricevi un link personale: chi si iscrive da lì può ricevere a sua volta l'invito gratuito.",
+    "formTitle": "Entra in lista d'attesa",
+    "name": "Nome",
+    "email": "Email",
+    "when": "Quando vi sposate?",
+    "optional": "(facoltativo)",
+    "month": "Mese",
+    "year": "Anno",
+    "months": [
+      "Gennaio",
+      "Febbraio",
+      "Marzo",
+      "Aprile",
+      "Maggio",
+      "Giugno",
+      "Luglio",
+      "Agosto",
+      "Settembre",
+      "Ottobre",
+      "Novembre",
+      "Dicembre"
+    ],
+    "consentA": "Voglio ricevere la newsletter di Unfold. Ho letto la ",
+    "consentPrivacy": "privacy policy",
+    "consentB": " e i ",
+    "consentTerms": "termini della lista d'attesa",
+    "consentC": ".",
+    "submit": "Richiedi il mio invito gratuito",
+    "sending": "Invio in corso…",
+    "note": "Gli inviti gratuiti sono limitati e assegnati a discrezione di Unfold in base alla disponibilità. Ti mandiamo un'email per confermare l'iscrizione.",
+    "errors": {
+      "name": "Scrivi il tuo nome.",
+      "email": "Controlla l'indirizzo email.",
+      "consent": "Per iscriverti serve il consenso alla newsletter.",
+      "generic": "Qualcosa non ha funzionato. Riprova tra qualche minuto.",
+      "notOpen": "Le iscrizioni non sono ancora attive su questa pagina di anteprima."
+    }
+  },
+  "faq": {
+    "eyebrow": "Domande frequenti",
+    "titleA": "Tutto quello che ",
+    "titleEm": "vorreste sapere",
+    "contactA": "Altre domande? Scriveteci a ",
+    "items": [
+      {
+        "q": "Quando apre Unfold?",
+        "a": "Stiamo preparando l'apertura per l'inizio del 2027. Chi è in lista d'attesa lo saprà per primo."
+      },
+      {
+        "q": "L'invito è davvero gratuito?",
+        "a": "Sì, per le coppie in lista d'attesa, fino a esaurimento dei posti. L'assegnazione è a discrezione di Unfold in base alla disponibilità della piattaforma."
+      },
+      {
+        "q": "Gli ospiti devono scaricare qualcosa?",
+        "a": "No. L'invito è un link privato che si apre nel browser del telefono, anche direttamente da WhatsApp."
+      },
+      {
+        "q": "Come funziona il link per gli amici?",
+        "a": "Dopo l'iscrizione ricevi un link personale. Le coppie che si iscrivono dal tuo link possono ricevere anche loro l'invito gratuito."
+      },
+      {
+        "q": "Posso vedere un invito prima di iscrivermi?",
+        "a": "Certo: apri le demo delle tre collezioni dal telefono. Sono inviti veri, con animazioni e musica."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Inviti di matrimonio digitali che si aprono come una busta vera.",
+    "collections": "Collezioni",
+    "follow": "Seguici",
+    "legal": "Legale",
+    "terms": "Termini della lista d'attesa",
+    "termsShort": "Termini",
+    "privacy": "Privacy policy",
+    "cookie": "Cookie policy",
+    "copyright": "© 2026 Unfold · Alchemist Lab di Davide Di Cataldo · P.IVA [P.IVA]"
+  },
+  "sticky": {
+    "cta": "Richiedi l'invito gratuito"
+  },
+  "thanks": {
+    "titleA": "Sei in lista",
+    "titleName": ", {name}",
+    "titleEnd": ".",
+    "text": "Ultimo passo: conferma l'iscrizione dal link che ti abbiamo appena mandato via email. Ti scriveremo all'apertura per il tuo invito gratuito.",
+    "badge": "Posti gratuiti limitati",
+    "shareTitle": "Regala l'invito a una coppia di amici",
+    "shareText": "Conosci altri futuri sposi? Mandagli il tuo link: se si iscrivono da lì, anche loro possono ricevere l'invito gratuito.",
+    "linkLabel": "Il tuo link personale",
+    "copy": "Copia link",
+    "copied": "Link copiato",
+    "whatsapp": "Condividi su WhatsApp",
+    "whatsappMessage": "Ciao! Ho scoperto Unfold, gli inviti di matrimonio digitali che si aprono come una busta vera. Iscrivendoti alla lista d'attesa da questo link puoi ricevere l'invito in regalo al lancio: {link}",
+    "friendsA": "Amici iscritti dal tuo link: ",
+    "friendsB": " · contano solo le iscrizioni confermate via email.",
+    "noCode": "Il tuo link personale arriverà nell'email di conferma.",
+    "footnote": "Gli inviti gratuiti sono assegnati a discrezione di Unfold in base alla disponibilità. ",
+    "footnoteLink": "Termini della lista d'attesa"
+  },
+  "legalPlaceholder": {
+    "text": "Il testo di questa pagina è in preparazione. Per qualsiasi domanda sul trattamento dei dati scrivici a "
+  },
+  "terms": {
+    "title": "Termini della lista d'attesa e degli inviti gratuiti",
+    "updated": "Ultimo aggiornamento: [DATA]",
+    "sections": [
+      {
+        "h": "1. Chi offre il servizio",
+        "p": [
+          "Il servizio Unfold è offerto da Alchemist Lab di Davide Di Cataldo, P.IVA [P.IVA], [INDIRIZZO] (di seguito \"il Titolare\"). Contatti: {email}."
+        ]
+      },
+      {
+        "h": "2. La lista d'attesa",
+        "p": [
+          "Iscrivendosi alla lista d'attesa su unfoldinvites.com, l'utente chiede di essere avvisato dell'apertura del servizio e di ricevere la newsletter di Unfold. L'iscrizione è gratuita, diventa valida solo dopo la conferma via email e si può annullare in qualsiasi momento."
+        ]
+      },
+      {
+        "h": "3. Inviti gratuiti",
+        "p": [
+          "All'apertura del servizio il Titolare potrà offrire un invito digitale gratuito alle coppie iscritte alla lista d'attesa. Gli inviti gratuiti sono disponibili in numero limitato."
+        ],
+        "highlightStrong": "La concessione dell'invito gratuito è a discrezione del Titolare del servizio, in base alla disponibilità della piattaforma.",
+        "highlightText": " L'iscrizione alla lista d'attesa non dà diritto automatico a ricevere un invito gratuito.",
+        "after": [
+          "L'invito gratuito è personale, non è cedibile e non è convertibile in denaro. Le condizioni di utilizzo (prodotto incluso, scadenza per l'attivazione) saranno comunicate via email al momento dell'assegnazione."
+        ]
+      },
+      {
+        "h": "4. Link per gli amici",
+        "p": [
+          "Dopo l'iscrizione ogni utente riceve un link personale da condividere. Le coppie che si iscrivono da quel link possono ricevere a loro volta un invito gratuito, alle stesse condizioni del punto 3. Valgono solo le iscrizioni confermate via email. Il Titolare può escludere iscrizioni false, duplicate o ottenute in modo scorretto."
+        ]
+      },
+      {
+        "h": "5. Modifiche",
+        "p": [
+          "Il Titolare può modificare, sospendere o terminare la lista d'attesa e l'iniziativa degli inviti gratuiti in qualsiasi momento, dandone comunicazione su questa pagina."
+        ]
+      },
+      {
+        "h": "6. Dati personali",
+        "p": [
+          "I dati forniti (nome, email e, se indicati, mese e anno del matrimonio) sono trattati come descritto nella {privacy}."
+        ]
+      }
+    ],
+    "privacyLink": "privacy policy"
+  }
+}

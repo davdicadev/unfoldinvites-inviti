@@ -1,0 +1,9 @@
+---
+interface Props { class?: string; inner?: boolean; }
+const { class: cls, inner = true } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 200 200" fill="none" aria-hidden="true">
+  <circle cx="100" cy="100" r="98" stroke="#FFFFFF" stroke-width="0.6" />
+  {inner && <circle cx="100" cy="100" r="78" stroke="#FFFFFF" stroke-width="0.6" />}
+  <path d="M100 2 C 130 60, 170 70, 198 100 C 170 130, 130 140, 100 198 C 70 140, 30 130, 2 100 C 30 70, 70 60, 100 2 Z" stroke="#FFFFFF" stroke-width="0.6" />
+</svg>

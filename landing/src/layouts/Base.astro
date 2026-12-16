@@ -1,0 +1,35 @@
+---
+import '@fontsource/playfair-display/latin-400.css';
+import '@fontsource/playfair-display/latin-400-italic.css';
+import '@fontsource/playfair-display/latin-500.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+import '../styles/global.css';
+import { getDict, url } from '../i18n';
+
+interface Props {
+  title: string;
+  description?: string;
+  bodyClass?: string;
+  noindex?: boolean;
+}
+const { title, description, bodyClass, noindex = false } = Astro.props;
+const t = getDict('it');
+---
+<!doctype html>
+<html lang={t.meta.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#4F6B5A" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#contenuto">{t.common.skip}</a>
+    <slot />
+  </body>
+</html>

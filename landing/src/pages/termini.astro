@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import RichText from '../components/RichText.astro';
+import { getDict } from '../i18n';
+const t = getDict('it');
+---
+<Base title={t.meta.termsTitle} bodyClass="page--white">
+  <PageHeader back />
+  <main id="contenuto" class="legal">
+    <h1 class="legal__title">{t.terms.title}</h1>
+    <p class="legal__updated">{t.terms.updated}</p>
+    {t.terms.sections.map((s) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.p.map((p) => <p><RichText text={p} /></p>)}
+        {s.highlightStrong && <p class="legal__highlight"><strong>{s.highlightStrong}</strong>{s.highlightText}</p>}
+        {s.after && s.after.map((p) => <p>{p}</p>)}
+      </>
+    ))}
+  </main>
+</Base>

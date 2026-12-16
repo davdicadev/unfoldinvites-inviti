@@ -1,0 +1,19 @@
+/**
+ * Impostazioni della landing. Si cambiano qui, senza toccare le pagine.
+ */
+export const config = {
+  /** Indirizzo del Worker (fase 3). Vuoto = iscrizioni non ancora attive. */
+  apiBase: '',
+  /** Il numero di coppie in lista appare solo da questa soglia in su (fase 4). */
+  countThreshold: 50,
+  /**
+   * Barra "Posti gratuiti assegnati N su TOT".
+   * Solo numeri reali: con null la barra resta nascosta.
+   */
+  seats: { assigned: null as number | null, total: null as number | null },
+  /** Indirizzo pubblico del sito, usato nel link personale. */
+  publicUrl: 'https://unfoldinvites.com',
+  /** Dove sono pubblicate oggi le demo dei template. */
+  demoBase: 'https://davdicadev.github.io/unfoldinvites-inviti/',
+  contactEmail: 'ciao@unfoldinvites.com',
+};

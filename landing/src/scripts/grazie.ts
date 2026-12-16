@@ -1,0 +1,50 @@
+// Pagina /grazie: nome, link personale, copia, WhatsApp e amici confermati.
+const root = document.querySelector<HTMLElement>('[data-thanks]');
+if (root) {
+  const q = new URLSearchParams(location.search);
+  const name = (q.get('n') ?? '').trim().slice(0, 40);
+  const code = (q.get('code') ?? '').trim().toLowerCase();
+
+  if (name) {
+    root.querySelector('[data-name]')!.textContent = name;
+    root.querySelector<HTMLElement>('[data-name-wrap]')!.hidden = false;
+  }
+
+  if (/^[a-z0-9]{4,20}$/.test(code)) {
+    const base = (root.dataset.publicUrl ?? '').replace(/\/$/, '');
+    const link = `${base}/?ref=${code}`;
+    const input = root.querySelector<HTMLInputElement>('#reflink')!;
+    input.value = link.replace(/^https?:\/\//, '');
+    root.querySelector<HTMLElement>('[data-share]')!.hidden = false;
+    root.querySelector<HTMLElement>('[data-nocode]')!.hidden = true;
+
+    const msg = (root.dataset.wa ?? '').replace('{link}', link);
+    root.querySelector<HTMLAnchorElement>('[data-wa-link]')!.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+    const copied = root.querySelector<HTMLElement>('.share__copied')!;
+    root.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(link);
+      } catch {
+        input.select();
+        document.execCommand('copy');
+      }
+      copied.textContent = root.dataset.copied ?? '';
+      setTimeout(() => (copied.textContent = ''), 2500);
+    });
+
+    // Amici confermati (fase 4: endpoint del Worker).
+    const api = root.dataset.api;
+    if (api) {
+      fetch(`${api.replace(/\/$/, '')}/api/referrals?code=${encodeURIComponent(code)}`)
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((d: { count?: number }) => {
+          if (typeof d.count === 'number') {
+            root.querySelector('[data-friends-n]')!.textContent = String(d.count);
+            root.querySelector<HTMLElement>('[data-friends]')!.hidden = false;
+          }
+        })
+        .catch(() => {});
+    }
+  }
+}
