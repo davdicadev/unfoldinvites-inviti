@@ -12,10 +12,10 @@ npm run dev      # anteprima locale su http://localhost:4321
 npm run build    # pagine pronte in landing/dist
 ```
 
-Per pubblicarla in una sottocartella (es. GitHub Pages) si imposta il prefisso:
+Per l'anteprima su GitHub Pages (sottocartella `landing/` del branch delle demo, con `noindex`):
 
 ```bash
-BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
+PUBLIC_PREVIEW=1 BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
 ```
 
 ## Dove sono le cose

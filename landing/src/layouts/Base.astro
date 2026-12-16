@@ -16,6 +16,8 @@ interface Props {
 }
 const { title, description, bodyClass, noindex = false } = Astro.props;
 const t = getDict('it');
+// Anteprime pubbliche (es. GitHub Pages): mai indicizzate.
+const isPreview = import.meta.env.PUBLIC_PREVIEW === '1';
 ---
 <!doctype html>
 <html lang={t.meta.lang}>
@@ -24,7 +26,7 @@ const t = getDict('it');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || isPreview) && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#4F6B5A" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
   </head>
