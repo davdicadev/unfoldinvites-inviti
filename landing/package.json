@@ -12,5 +12,20 @@
     "@fontsource/montserrat": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
     "astro": "^7.5.2"
-  }
+  },
+  "devDependencies": {
+    "browserslist": "^4.29.6",
+    "lightningcss": "^1.33.0"
+  },
+  "browserslist": [
+    "last 3 Chrome versions",
+    "last 3 Edge versions",
+    "last 3 Firefox versions",
+    "Firefox ESR",
+    "Safari >= 15",
+    "iOS >= 15",
+    "last 3 ChromeAndroid versions",
+    "Samsung >= 20",
+    "not dead"
+  ]
 }

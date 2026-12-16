@@ -38,3 +38,12 @@ referral e contatore, versione inglese, SEO e test.
 - Il form valida i campi ma non invia nulla finché `apiBase` in `src/config.ts` è vuoto.
 - Il numero di coppie in lista e la barra dei posti restano nascosti finché non ci sono numeri reali.
 - I riquadri ancora da riempire: video "Aprono la busta", screenshot dei tab "Tutto incluso", foto "Disegnati in Italia".
+
+## Browser supportati
+
+Chrome, Edge, Firefox (ultime 3 versioni ed ESR), Safari e Safari iOS dalla 15, Chrome per Android,
+Samsung Internet dalla 20 (lista in `browserslist`, `package.json`). Alla build il CSS riceve i prefissi
+necessari (Lightning CSS) e il JavaScript resta in ES2021.
+
+La versione mobile regge da 320 px di larghezza in su: nessun elemento esce dallo schermo, i testi
+lunghi dei bottoni vanno a capo e i titoli si riducono sugli schermi stretti.
