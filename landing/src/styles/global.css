@@ -85,11 +85,11 @@ button, input, select { font: inherit; }
 .btn > span[aria-hidden] { flex: none; }
 .btn--block { display: flex; width: 100%; min-height: 52px; padding: 10px 20px; font-size: 15px; }
 .btn--white { background: var(--white); color: var(--sage-800); }
-.btn--white:hover { background: #F2F5F3; color: var(--sage-800); }
+.btn--white:hover { background: #F6F9F7; color: var(--sage-800); }
 .btn--outline-light { border-color: var(--sage-300); color: var(--white); }
 .btn--outline-light:hover { background: rgba(255,255,255,0.08); color: var(--white); }
 .btn--primary { background: var(--sage); color: var(--white); }
-.btn--primary:hover { background: var(--sage-700); color: var(--white); }
+.btn--primary:hover { background: #5C7A68; color: var(--white); }
 .btn--ghost { border-color: var(--line-2); color: var(--ink); font-weight: 500; padding: 0 16px; }
 .btn--ghost:hover { border-color: var(--sage); color: var(--sage-800); }
 @media (min-width: 768px) { .btn--lg { min-height: 56px; padding: 10px 30px; } }
@@ -155,8 +155,8 @@ body.menu-open { overflow: hidden; }
 .hero__phones { position: relative; margin-top: 8px; --side-w: min(150px, 38vw); --side-h: calc((var(--side-w) - 14px) * 2.164 + 14px); --center-w: min(192px, 49vw); --center-h: calc(var(--center-w) * 2.08); height: calc(var(--center-h) + 92px); }
 .phone { position: relative; overflow: hidden; background: var(--tint, var(--paper)); border: 7px solid var(--frame); border-radius: 30px; }
 .phone--side { position: absolute; bottom: 12px; width: var(--side-w); height: var(--side-h); box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
-.phone--left { left: 4%; transform: rotate(-8deg); }
-.phone--right { right: 4%; transform: rotate(8deg); }
+.phone--left { left: 4%; rotate: -8deg; }
+.phone--right { right: 4%; rotate: 8deg; }
 .phone--center { position: absolute; left: 50%; width: var(--center-w); height: var(--center-h); margin-left: calc(var(--center-w) / -2); bottom: 28px; border-width: 8px; border-radius: 36px; background: var(--paper); box-shadow: 0 30px 60px rgba(0,0,0,0.32); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
 .env__couple { font-family: var(--serif); font-style: italic; font-size: 20px; color: #3A3530; }
 .env { position: relative; width: 140px; height: 94px; background: #F8F3EA; border: 1px solid #D9CFC0; box-shadow: 0 8px 18px rgba(58,53,48,0.12); }
@@ -188,8 +188,8 @@ body.menu-open { overflow: hidden; }
   .hero__trust svg { width: 16px; height: 16px; }
   .hero__phones { flex: 1 1 460px; min-width: 0; height: 600px; margin-top: 0; --side-h: 480px; --center-h: 560px; --side-w: 230px; --side-h: 480px; --center-w: 270px; --center-h: 560px; }
   .phone--side { bottom: -60px; border-width: 9px; border-radius: 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.25); }
-  .phone--left { left: 4%; transform: rotate(-7deg); }
-  .phone--right { right: 2%; transform: rotate(7deg); }
+  .phone--left { left: 4%; rotate: -7deg; }
+  .phone--right { right: 2%; rotate: 7deg; }
   .phone--center { bottom: -30px; border-width: 10px; border-radius: 46px; gap: 22px; box-shadow: 0 40px 80px rgba(0,0,0,0.32); }
   .env__couple { font-size: 26px; }
   .env { width: 196px; height: 130px; }
@@ -227,7 +227,7 @@ body.menu-open { overflow: hidden; }
 }
 
 /* ---------- Chip (filtri e tab) ---------- */
-.chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--gutter) * -1); padding: 2px var(--gutter); }
+.chips { position: relative; display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--gutter) * -1); padding: 2px var(--gutter); }
 .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--white); color: var(--ink); font-weight: 500; font-size: 13px; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
 .chip:hover { border-color: var(--sage); }
 .chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--sage); border-color: var(--sage); color: var(--white); }
@@ -518,3 +518,96 @@ body.menu-open { overflow: hidden; }
 
 /* Il filtro delle collezioni ha solo 3 voci: su mobile va a capo invece di scorrere */
 .chips:not(.chips--tabs) { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+
+/* =================================================================
+   Animazioni (fase 2). Solo transform e opacity.
+   Con "riduci movimento" diventano dissolvenze o si fermano (in fondo).
+   ================================================================= */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes phone-up { from { opacity: 0; translate: 0 90px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fan-left { from { opacity: 0; rotate: 0deg; translate: 45% 40px; } to { opacity: 1; } }
+@keyframes fan-right { from { opacity: 0; rotate: 0deg; translate: -45% 40px; } to { opacity: 1; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-6px); } 75% { transform: translateY(6px); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes halo { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bubble { 0% { opacity: 0; transform: translateY(18px) scale(.96); } 60% { opacity: 1; transform: translateY(-3px) scale(1.01); } 100% { opacity: 1; transform: none; } }
+@keyframes yes-pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(79,107,90,.45); } 50% { transform: scale(1.06); } 100% { transform: scale(1); box-shadow: 0 0 0 10px rgba(79,107,90,0); } }
+@keyframes flap-open { from { transform: scaleY(-1); } to { transform: scaleY(1); } }
+@keyframes fill-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Apertura: ingresso in sequenza (80 ms tra un elemento e l'altro) */
+.hero-in, .hero__title .word { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 80ms + 100ms); }
+.hero__title .word { display: inline-block; }
+
+/* Telefoni a ventaglio, poi fluttuazione continua sfasata */
+.hero__phones .phone--center { animation: phone-up .9s var(--ease) .45s both, float 6s ease-in-out 1.4s infinite; }
+.hero__phones .phone--left { animation: fan-left .9s var(--ease) .55s both, float 6s ease-in-out 3.4s infinite; }
+.hero__phones .phone--right { animation: fan-right .9s var(--ease) .55s both, float 6s ease-in-out 5.4s infinite; }
+
+/* Sigillo che respira: 3 cicli e si ferma */
+.env__seal { animation: breathe 2.4s ease-in-out 1.4s 3; }
+.env__seal::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(79,107,90,.55); opacity: 0; animation: halo 2.4s ease-out 1.4s 3; }
+
+/* Schede fluttuanti */
+.float-card--confirm { animation: pop-in .5s var(--ease) 1.2s both; }
+.float-card--countdown { animation: pop-in .5s var(--ease) 1.6s both; }
+
+/* Motivo circolare */
+.hero__ornament { animation: spin 120s linear infinite; }
+
+/* Comparsa allo scorrere (classe aggiunta dal JS solo agli elementi sotto la piega) */
+.rv { opacity: 0; transform: translateY(24px); }
+.rv.rv-in { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--rv-delay, 0ms); }
+
+/* Card collezioni: hover su desktop con anteprima che scorre */
+.card { transition: translate .35s var(--ease), box-shadow .35s var(--ease); }
+.card .phone--card .slot { overflow: hidden; }
+.card .long { position: absolute; left: 0; top: 0; width: 100%; height: auto !important; object-fit: initial !important; opacity: 0; transform: translateY(0); transition: opacity .4s ease, transform .8s var(--ease); pointer-events: none; }
+.card.is-previewing .long.is-loaded { opacity: 1; transform: translateY(var(--dist, 0px)); transition: opacity .4s ease, transform 14s linear .5s; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { translate: 0 -6px; box-shadow: 0 24px 48px rgba(42,38,34,0.12); }
+}
+
+/* Un link, tre emozioni: sequenza guidata */
+.mock__video { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--paper); }
+.seq-ready .seq-msg { opacity: 0; }
+.seq-play .seq-msg { animation: bubble .7s var(--ease) both; }
+.seq-play .seq-msg--2 { animation-delay: .35s; }
+.seq-ready .mock__yes { background: var(--white); color: var(--ink-2); border: 1px solid var(--line-2); font-weight: 400; transition: background-color .3s, color .3s, border-color .3s; }
+.seq-ready .mock__yes.is-on { background: var(--sage); color: var(--white); border-color: var(--sage); font-weight: 600; animation: yes-pulse .8s var(--ease); }
+
+/* Tutto incluso: dissolvenza incrociata degli screenshot */
+.tabshot { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease; }
+.tabshot.is-active { opacity: 1; }
+.tabshot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.tabpanel__title, .tabpanel__text { transition: opacity .3s ease; }
+.tabpanel.is-switching .tabpanel__title, .tabpanel.is-switching .tabpanel__text { opacity: 0; }
+
+/* Barra dei posti */
+.seats__fill { transform-origin: left center; }
+.seats.is-filled .seats__fill { animation: fill-bar 1.2s var(--ease) .2s both; }
+
+/* Pagina /grazie: la busta si apre, poi il titolo */
+.thanks__env path:first-child { transform-box: fill-box; transform-origin: 50% 100%; animation: flap-open .8s var(--ease) .3s both; }
+.thanks__title { animation: rise .6s var(--ease) 1s both; }
+.thanks__text { animation: rise .6s var(--ease) 1.12s both; }
+.thanks__badge { animation: rise .6s var(--ease) 1.24s both; }
+.thanks .share { animation: rise .7s var(--ease) 1.4s both; }
+
+/* Riduci movimento: solo dissolvenze, niente movimenti continui */
+@media (prefers-reduced-motion: reduce) {
+  .hero-in, .hero__title .word, .thanks__title, .thanks__text, .thanks__badge, .thanks .share { animation: fade .4s ease both; animation-delay: 0s; }
+  .hero__phones .phone--center, .hero__phones .phone--left, .hero__phones .phone--right,
+  .float-card--confirm, .float-card--countdown { animation: fade .4s ease .1s both; }
+  .env__seal, .env__seal::after, .hero__ornament, .thanks__env path:first-child, .seats__fill { animation: none !important; }
+  .rv { transform: none; }
+  .rv.rv-in { transition: opacity .4s ease; transition-delay: 0ms; }
+  .card, .card:hover { translate: none; }
+  .card .long { display: none; }
+  .seq-play .seq-msg { animation: fade .4s ease both; }
+  .seq-ready .mock__yes.is-on { animation: none; }
+  .tabshot, .tabpanel__title, .tabpanel__text { transition: none; }
+}

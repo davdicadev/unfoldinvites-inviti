@@ -4,6 +4,7 @@ import Logo from '../components/Logo.astro';
 import Check from '../components/Check.astro';
 import Ornament from '../components/Ornament.astro';
 import Shot from '../components/Shot.astro';
+import TabShot from '../components/TabShot.astro';
 import { getDict, url, fmt } from '../i18n';
 import { config } from '../config';
 import { collections, type Product } from '../data/collections';
@@ -16,6 +17,9 @@ const seatsPct = seatsKnown ? Math.min(100, Math.round(((config.seats.assigned a
 const termsUrl = url('termini');
 const privacyUrl = url('privacy');
 const cookieUrl = url('cookie');
+// Titolo diviso in parole per l'ingresso in sequenza (--i = posizione).
+const wordsA = t.hero.titleA.trim().split(/\s+/);
+const wordsEm = t.hero.titleEm.trim().split(/\s+/);
 ---
 <Base title={t.meta.title} description={t.meta.description}>
   <div class="topbar">
@@ -68,14 +72,14 @@ const cookieUrl = url('cookie');
 
     <div class="hero__body" id="contenuto">
       <div class="hero__copy">
-        <p class="eyebrow eyebrow--light"><span class="eyebrow__line" aria-hidden="true"></span><span>{t.hero.eyebrow}<span class="d-only">{t.hero.eyebrowDesktop}</span></span></p>
-        <h1 class="hero__title">{t.hero.titleA}<em>{t.hero.titleEm}</em></h1>
-        <p class="hero__text">{t.hero.text}<span class="d-only">{t.hero.textDesktop}</span></p>
-        <div class="hero__ctas">
+        <p class="eyebrow eyebrow--light hero-in" style="--i: 0"><span class="eyebrow__line" aria-hidden="true"></span><span>{t.hero.eyebrow}<span class="d-only">{t.hero.eyebrowDesktop}</span></span></p>
+        <h1 class="hero__title">{wordsA.map((w, i) => <><span class="word" style={`--i: ${i + 1}`}>{w}</span>{' '}</>)}<em>{wordsEm.map((w, i) => <><span class="word" style={`--i: ${wordsA.length + i + 1}`}>{w}</span>{i < wordsEm.length - 1 ? ' ' : ''}</>)}</em></h1>
+        <p class="hero__text hero-in" style={`--i: ${wordsA.length + wordsEm.length + 1}`}>{t.hero.text}<span class="d-only">{t.hero.textDesktop}</span></p>
+        <div class="hero__ctas hero-in" style={`--i: ${wordsA.length + wordsEm.length + 2}`}>
           <a class="btn btn--white btn--lg" href="#iscriviti">{t.hero.ctaPrimary} <span aria-hidden="true">→</span></a>
           <a class="btn btn--outline-light btn--lg" href="#collezioni">{t.hero.ctaSecondary}</a>
         </div>
-        <ul class="hero__trust">
+        <ul class="hero__trust hero-in" style={`--i: ${wordsA.length + wordsEm.length + 3}`}>
           <li><Check />{t.hero.trust1}</li>
           <li><Check />{t.hero.trust2}</li>
           <li class="d-only" data-count-item hidden><Check /><span data-count-text data-template={t.hero.trustCount}></span></li>
@@ -113,7 +117,7 @@ const cookieUrl = url('cookie');
   <section class="stats">
     <ul class="stats__list">
       {t.stats.map((s) => (
-        <li><span class="stats__value">{s.value}</span>{s.label}</li>
+        <li><span class="stats__value" data-count-up>{s.value}</span>{s.label}</li>
       ))}
     </ul>
   </section>
@@ -139,7 +143,7 @@ const cookieUrl = url('cookie');
         {t.collections.items.map((c) => {
           const col = collections[c.id];
           return (
-            <article class="card">
+            <article class="card" data-long={url(`media/anteprima-${c.id}.webp`)}>
               <div class="phone phone--card" style={`--tint: ${col.tint}`}>
                 <div class="slot"><Shot id={c.id as any} alt={c.shotAlt} sizes="(min-width: 768px) 204px, 156px" /></div>
               </div>
@@ -172,7 +176,7 @@ const cookieUrl = url('cookie');
       </div>
     </section>
 
-    <section id="ospiti" class="guests">
+    <section id="ospiti" class="guests" data-seq>
       <div class="container">
         <div class="section-head section-head--center">
           <p class="eyebrow">{t.guests.eyebrow}</p>
@@ -182,8 +186,8 @@ const cookieUrl = url('cookie');
           <li class="step">
             <div class="step__phone-wrap" aria-hidden="true">
               <div class="mock mock--chat">
-                <div class="mock__bubble">{t.guests.chatMessage}</div>
-                <div class="mock__preview">
+                <div class="mock__bubble seq-msg">{t.guests.chatMessage}</div>
+                <div class="mock__preview seq-msg seq-msg--2">
                   <div class="mock__preview-img"><span class="mock__seal"></span></div>
                   <div class="mock__preview-text"><strong>{t.guests.chatCouple}</strong><br />{t.guests.chatLink}</div>
                 </div>
@@ -198,7 +202,10 @@ const cookieUrl = url('cookie');
           <li class="step">
             <div class="step__phone-wrap" aria-hidden="true">
               <div class="mock mock--video">
-                <div class="slot">{t.guests.videoLabel}</div>
+                <video class="mock__video" muted loop playsinline preload="none" poster={url('media/apertura-poster.webp')} data-seq-video>
+                  <source src={url('media/apertura-busta.webm')} type="video/webm" />
+                  <source src={url('media/apertura-busta.mp4')} type="video/mp4" />
+                </video>
               </div>
             </div>
             <div class="step__copy">
@@ -212,7 +219,7 @@ const cookieUrl = url('cookie');
               <div class="mock mock--rsvp">
                 <p class="mock__rsvp-title">{t.guests.rsvpTitle}</p>
                 <div class="mock__field">{t.guests.rsvpName}</div>
-                <div class="mock__row"><div class="mock__yes">{t.guests.rsvpYes}</div><div class="mock__no">{t.guests.rsvpNo}</div></div>
+                <div class="mock__row"><div class="mock__yes" data-seq-yes>{t.guests.rsvpYes}</div><div class="mock__no">{t.guests.rsvpNo}</div></div>
                 <div class="mock__field">{t.guests.rsvpPlus}</div>
                 <div class="mock__field">{t.guests.rsvpAllergy}</div>
                 <div class="mock__send">{t.guests.rsvpSend}</div>
@@ -248,7 +255,7 @@ const cookieUrl = url('cookie');
       </div>
       <div class="features__phone">
         <div class="phone phone--feature" style="--tint: #F3EEE7">
-          <div class="slot" data-tab-shot>{t.features.shotLabel}</div>
+          <div class="slot">{t.features.items.map((f, i) => <TabShot id={f.id} active={i === 0} />)}</div>
         </div>
       </div>
     </section>

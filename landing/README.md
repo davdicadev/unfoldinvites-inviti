@@ -32,12 +32,17 @@ PUBLIC_PREVIEW=1 BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
 
 ## Stato
 
-Fase 1 (pagine statiche) completata. Prossime fasi: animazioni, Worker + Brevo + Turnstile,
-referral e contatore, versione inglese, SEO e test.
+- Fase 1 (pagine statiche): fatta.
+- Fase 2 (animazioni): fatta. CSS in fondo a `src/styles/global.css`, comportamenti in `src/scripts/landing.ts`.
+  Solo `transform` e `opacity`; con "riduci movimento" restano semplici dissolvenze.
+- Prossime fasi: Worker + Brevo + Turnstile, referral e contatore, versione inglese, SEO e test.
 
+Note:
 - Il form valida i campi ma non invia nulla finché `apiBase` in `src/config.ts` è vuoto.
 - Il numero di coppie in lista e la barra dei posti restano nascosti finché non ci sono numeri reali.
-- I riquadri ancora da riempire: video "Aprono la busta", screenshot dei tab "Tutto incluso", foto "Disegnati in Italia".
+- Immagini ricavate dalle demo vere: copertine (`src/assets/shots/`), screenshot dei tab (`src/assets/tabs/`),
+  anteprime lunghe per il passaggio del mouse e video dell'apertura della busta (`public/media/`).
+- Manca ancora la foto "Disegnati in Italia".
 
 ## Browser supportati
 

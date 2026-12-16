@@ -3,6 +3,8 @@
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reduceMotion = () => motionQuery.matches;
 
 /* ---------- Menu a tutto schermo (mobile) ---------- */
 function initMenu() {
@@ -85,37 +87,82 @@ function initCarousel() {
 /* ---------- Tab "Tutto incluso" ---------- */
 function initTabs() {
   const tabs = $$<HTMLButtonElement>('[role="tab"][data-tab]');
+  const list = $('[role="tablist"]');
   const panel = $('#tab-panel');
   const title = $('[data-tab-title]');
   const text = $('[data-tab-text]');
-  if (!tabs.length || !panel || !title || !text) return;
+  const section = $('#funzioni');
+  if (!tabs.length || !list || !panel || !title || !text || !section) return;
+  const shots = $$('[data-tab-shot]');
+  let current = 0;
+  let swapTimer = 0;
 
   const select = (i: number, focus = false) => {
+    if (focus) tabs[i].focus();
+    if (i === current) return;
+    current = i;
     tabs.forEach((t, j) => {
       const on = i === j;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
     });
     const tab = tabs[i];
-    title.textContent = tab.dataset.label ?? '';
-    text.textContent = tab.dataset.text ?? '';
+    const id = tab.id.replace('tab-', '');
+    // Dissolvenza incrociata di screenshot e testo (300 ms).
+    shots.forEach((s) => s.classList.toggle('is-active', s.getAttribute('data-tab-shot') === id));
+    window.clearTimeout(swapTimer);
+    if (reduceMotion()) {
+      title.textContent = tab.dataset.label ?? '';
+      text.textContent = tab.dataset.text ?? '';
+    } else {
+      panel.classList.add('is-switching');
+      swapTimer = window.setTimeout(() => {
+        title.textContent = tab.dataset.label ?? '';
+        text.textContent = tab.dataset.text ?? '';
+        panel.classList.remove('is-switching');
+      }, 150);
+    }
     panel.setAttribute('aria-labelledby', tab.id);
-    if (focus) tab.focus();
-    // Su mobile i tab scorrono in orizzontale: porta in vista quello scelto.
-    tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    // Su mobile i tab scorrono in orizzontale: centra quello scelto senza muovere la pagina.
+    if (list.scrollWidth > list.clientWidth) {
+      const left = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+      list.scrollTo({ left, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    }
   };
 
+  // Rotazione automatica ogni 4 s, solo con la sezione sullo schermo,
+  // in pausa con il focus dentro, e ferma per sempre quando l'utente tocca un tab.
+  let auto = true;
+  let inView = false;
+  let paused = false;
+  let timer = 0;
+  const schedule = () => {
+    window.clearInterval(timer);
+    if (auto && inView && !paused && !reduceMotion()) {
+      timer = window.setInterval(() => select((current + 1) % tabs.length), 4000);
+    }
+  };
+  const stopAuto = () => { auto = false; window.clearInterval(timer); };
+
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('click', () => { stopAuto(); select(i); });
     tab.addEventListener('keydown', (e) => {
       let next = -1;
       if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
       else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
       else if (e.key === 'Home') next = 0;
       else if (e.key === 'End') next = tabs.length - 1;
-      if (next >= 0) { e.preventDefault(); select(next, true); }
+      if (next >= 0) { e.preventDefault(); stopAuto(); select(next, true); }
     });
   });
+  list.addEventListener('touchstart', stopAuto, { passive: true });
+  // Pausa mentre si naviga con la tastiera dentro la sezione.
+  section.addEventListener('focusin', () => { paused = true; schedule(); });
+  section.addEventListener('focusout', () => { paused = false; schedule(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; schedule(); }, { rootMargin: '-30% 0px -30% 0px' }).observe(section);
+  }
+  motionQuery.addEventListener('change', schedule);
 }
 
 /* ---------- Barra fissa in basso (mobile) ---------- */
@@ -224,6 +271,135 @@ function initForm() {
   });
 }
 
+/* ---------- Comparsa allo scorrere (una volta sola) ---------- */
+function initReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  // [selettore, in sequenza a 100 ms]
+  const groups: [string, boolean][] = [
+    ['.section-head', false], ['.collections .chips', false], ['.card', true], ['.dots', false],
+    ['.step', true], ['.chips--tabs', false], ['.tabpanel', false], ['.features__phone', false],
+    ['.craft .slot--photo', false], ['.craft__copy', false],
+    ['.signup__copy > *', true], ['.form', false],
+    ['.faq__head', false], ['.faq__item', true], ['.footer__cols', false],
+  ];
+  const vh = window.innerHeight;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target as HTMLElement;
+      el.classList.add('rv-in');
+      io.unobserve(el);
+      // A comparsa finita si tolgono le classi, così hover e altre transizioni restano pulite.
+      const delay = parseFloat(el.style.getPropertyValue('--rv-delay')) || 0;
+      window.setTimeout(() => { el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rv-delay'); }, 750 + delay);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  groups.forEach(([sel, stagger]) => {
+    $$(sel).forEach((el, i) => {
+      // Solo ciò che è sotto la piega: quello già visibile non viene mai nascosto.
+      if (el.getBoundingClientRect().top < vh) return;
+      el.classList.add('rv');
+      if (stagger) el.style.setProperty('--rv-delay', `${(i % 4) * 100}ms`);
+      io.observe(el);
+    });
+  });
+}
+
+/* ---------- Numeri che contano da 0 (800 ms) ---------- */
+function initCountUp() {
+  const els = $$('[data-count-up]');
+  if (!els.length || !('IntersectionObserver' in window) || reduceMotion()) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target as HTMLElement;
+      const m = (el.textContent ?? '').match(/^(\d+)(.*)$/);
+      if (!m || !Number(m[1])) return;
+      const target = Number(m[1]);
+      const suffix = m[2];
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const p = Math.min(1, (now - t0) / 800);
+        el.textContent = `${Math.round(target * (1 - Math.pow(1 - p, 3)))}${suffix}`;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      el.textContent = `0${suffix}`;
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  els.forEach((el) => io.observe(el));
+}
+
+/* ---------- Un link, tre emozioni: messaggio → busta → "Ci sarò" ---------- */
+function initSequence() {
+  const section = $('[data-seq]');
+  if (!section) return;
+  const video = $<HTMLVideoElement>('[data-seq-video]', section);
+  const yes = $('[data-seq-yes]', section);
+  const playVideo = () => {
+    if (!video || reduceMotion()) return;
+    video.preload = 'auto';
+    video.play().catch(() => {});
+  };
+  if (!('IntersectionObserver' in window)) { playVideo(); return; }
+
+  const reduce = reduceMotion();
+  if (!reduce) section.classList.add('seq-ready');
+  let started = false;
+  new IntersectionObserver(([e]) => {
+    // Il video gira solo con la sezione sullo schermo.
+    if (video && !e.isIntersecting) video.pause();
+    if (!e.isIntersecting) return;
+    if (started) { playVideo(); return; }
+    started = true;
+    if (reduce) { playVideo(); return; }
+    section.classList.add('seq-play');
+    window.setTimeout(playVideo, 1100);
+    window.setTimeout(() => yes?.classList.add('is-on'), 1100 + 3800);
+  }, { rootMargin: '-25% 0px -25% 0px' }).observe(section);
+}
+
+/* ---------- Card collezioni: anteprima della pagina intera al passaggio del mouse ---------- */
+function initCardPreview() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  $$<HTMLElement>('.card[data-long]').forEach((card) => {
+    const slot = $('.phone--card .slot', card);
+    if (!slot) return;
+    let img: HTMLImageElement | null = null;
+    const measure = () => {
+      if (!img || !img.naturalWidth) return;
+      const h = (slot.clientWidth / img.naturalWidth) * img.naturalHeight;
+      card.style.setProperty('--dist', `${-(h - slot.clientHeight)}px`);
+    };
+    card.addEventListener('mouseenter', () => {
+      if (reduceMotion()) return;
+      if (!img) {
+        // Caricata solo al primo passaggio, per non pesare su chi non la vede.
+        img = new Image();
+        img.className = 'long';
+        img.alt = '';
+        img.decoding = 'async';
+        img.addEventListener('load', () => { measure(); img!.classList.add('is-loaded'); });
+        img.src = card.dataset.long!;
+        slot.appendChild(img);
+      } else measure();
+      card.classList.add('is-previewing');
+    });
+    card.addEventListener('mouseleave', () => card.classList.remove('is-previewing'));
+  });
+}
+
+/* ---------- Barra dei posti: si riempie quando entra nello schermo ---------- */
+function initSeats() {
+  const seats = $('.seats');
+  if (!seats || !('IntersectionObserver' in window) || reduceMotion()) return;
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { seats.classList.add('is-filled'); io.disconnect(); }
+  }, { threshold: 0.5 });
+  io.observe(seats);
+}
+
 saveRef();
 initMenu();
 initProductFilter();
@@ -231,3 +407,8 @@ initCarousel();
 initTabs();
 initStickyBar();
 initForm();
+initReveal();
+initCountUp();
+initSequence();
+initCardPreview();
+initSeats();
