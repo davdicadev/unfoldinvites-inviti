@@ -33,7 +33,8 @@ npm run dev        # Worker in locale (serve un file .dev.vars, vedi .dev.vars.e
 
 ## Stato della configurazione
 
-- Brevo: lista #4, modello di conferma #5, modello "sei già in lista" #6, dominio autenticato.
+- Brevo: lista #4, modello di conferma #5 (con tag `optin`, obbligatorio per il double opt-in),
+  modello "sei già in lista" #6, dominio autenticato, blocco IP disattivato per le chiavi API.
 - Cloudflare: spazio KV `unfold-waitlist` (giurisdizione UE), Worker `unfold-waitlist` collegato a GitHub
   (cartella `landing/worker`, deploy automatico a ogni aggiornamento del branch di produzione).
 
@@ -43,7 +44,8 @@ npm run dev        # Worker in locale (serve un file .dev.vars, vedi .dev.vars.e
 1. Lista "Lista d'attesa": il suo numero va in `BREVO_LIST_ID` (`wrangler.jsonc`).
 2. Attributi dei contatti: `NOME` (testo), `MESE_MATRIMONIO` (numero), `ANNO_MATRIMONIO` (numero),
    `LINGUA` (testo), `REF_CODE` (testo), `REFERRED_BY` (testo), `DATA_ISCRIZIONE` (data).
-3. Modello email di **conferma** (double opt-in) in italiano, con il tag `{{ doubleoptin }}` sul bottone:
+3. Modello email di **conferma** (double opt-in) in italiano, con il link `{{ doubleoptin }}` sul bottone
+   e il **tag `optin`** nelle impostazioni del modello (senza, Brevo risponde "An active DOI template does not exist"):
    numero in `BREVO_DOI_TEMPLATE_IT` (`_EN` per l'inglese, più avanti).
 4. Modello email "**sei già in lista**" con i parametri `{{ params.NOME }}` e `{{ params.LINK }}`:
    numero in `BREVO_REMINDER_TEMPLATE_IT`.
@@ -53,7 +55,8 @@ npm run dev        # Worker in locale (serve un file .dev.vars, vedi .dev.vars.e
 1. Turnstile → nuovo widget per `unfoldinvites.com` e `davdicadev.github.io`:
    la **site key** va in `src/config.ts` (`turnstileSiteKey`), la **secret key** nel Worker.
 2. Spazio KV: `npx wrangler kv namespace create WAITLIST_KV`, poi l'id in `wrangler.jsonc`.
-3. Segreti del Worker (mai nel repository, mai in chat):
+3. Segreti del Worker (mai nel repository, mai in chat), in **Settings → Runtime variables and secrets**
+   (non nelle variabili dei Builds, che il Worker non vede):
    ```bash
    npx wrangler secret put BREVO_API_KEY
    npx wrangler secret put TURNSTILE_SECRET

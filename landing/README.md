@@ -36,8 +36,9 @@ PUBLIC_PREVIEW=1 BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
 - Fase 1 (pagine statiche): fatta.
 - Fase 2 (animazioni): fatta. CSS in fondo a `src/styles/global.css`, comportamenti in `src/scripts/landing.ts`.
   Solo `transform` e `opacity`; con "riduci movimento" restano semplici dissolvenze.
-- Fase 3 (Worker + Brevo + Turnstile): codice e test fatti, da mettere online con gli account
-  (vedi `worker/README.md`). Poi si compilano `apiBase` e `turnstileSiteKey` in `src/config.ts`.
+- Fase 3 (Worker + Brevo + Turnstile): fatta e online. Iscrizione, email di conferma e pagina
+  "Iscrizione confermata" provate end-to-end sull'anteprima (dettagli in `worker/README.md`).
+  Al lancio: `SITE_URL` del Worker torna a `https://unfoldinvites.com` e si cancellano i contatti di prova.
 - Prossime fasi: referral e contatore, versione inglese, SEO e test.
 
 Note:
