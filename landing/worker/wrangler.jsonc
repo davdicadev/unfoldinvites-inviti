@@ -8,6 +8,11 @@
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
 
+  // Indirizzo pubblico https://unfold-waitlist.<account>.workers.dev (usato finché il dominio non punta al Worker).
+  "workers_dev": true,
+  // Niente indirizzi di anteprima per ogni versione: il Worker riceve dati personali.
+  "preview_urls": false,
+
   // In produzione il Worker risponde su unfoldinvites.com/api/* (stessa origine del sito).
   // Si attiva togliendo il commento quando il dominio è su Cloudflare.
   // "routes": [{ "pattern": "unfoldinvites.com/api/*", "zone_name": "unfoldinvites.com" }],
