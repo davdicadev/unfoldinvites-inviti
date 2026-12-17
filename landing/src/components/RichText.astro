@@ -7,7 +7,7 @@ const t = getDict(Astro.props.lang);
 const parts = Astro.props.text.split(/(\{email\}|\{privacy\})/);
 ---
 {parts.map((p) =>
-  p === '{email}' ? <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+  p === '{email}' ? <a href={`mailto:${config.contactEmail[Astro.props.lang]}`}>{config.contactEmail[Astro.props.lang]}</a>
   : p === '{privacy}' ? <a href={pageUrl(Astro.props.lang, 'privacy')}>{t.terms.privacyLink}</a>
   : p
 )}

@@ -13,6 +13,6 @@ const heading = kind === 'privacy' ? t.footer.privacy : t.footer.cookie;
   <PageHeader lang={lang} back />
   <main id="contenuto" class="legal">
     <h1 class="legal__title">{heading}</h1>
-    <p>{t.legalPlaceholder.text}<a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.</p>
+    <p>{t.legalPlaceholder.text}<a href={`mailto:${config.contactEmail[lang]}`}>{config.contactEmail[lang]}</a>.</p>
   </main>
 </Base>

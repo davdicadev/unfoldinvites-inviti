@@ -347,7 +347,7 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
       <div class="faq__head">
         <p class="eyebrow">{t.faq.eyebrow}</p>
         <h2 class="h2 h2--sm">{t.faq.titleA}<em>{t.faq.titleEm}</em></h2>
-        <p class="body d-only">{t.faq.contactA}<a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></p>
+        <p class="body d-only">{t.faq.contactA}<a href={`mailto:${config.contactEmail[lang]}`}>{config.contactEmail[lang]}</a></p>
       </div>
       <div class="faq__list">
         {t.faq.items.map((q) => (
@@ -366,7 +366,7 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
         <div class="footer__brand">
           <span class="brand brand--light"><Logo size={30} flap="#E7DCC6" body="#FFFFFF" /><span class="brand__name">Unfold</span></span>
           <p>{t.footer.tagline}</p>
-          <a class="footer__mail" href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+          <a class="footer__mail" href={`mailto:${config.contactEmail[lang]}`}>{config.contactEmail[lang]}</a>
         </div>
         <nav aria-label={t.footer.collections} class="footer__nav d-only">
           <span class="footer__heading">{t.footer.collections}</span>

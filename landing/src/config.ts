@@ -20,5 +20,6 @@ export const config = {
   publicUrl: 'https://unfoldinvites.com',
   /** Dove sono pubblicate oggi le demo dei template. */
   demoBase: 'https://davdicadev.github.io/unfoldinvites-inviti/',
-  contactEmail: 'ciao@unfoldinvites.com',
+  /** Indirizzo di contatto per lingua (anche mittente delle email Brevo in quella lingua). */
+  contactEmail: { it: 'ciao@unfoldinvites.com', en: 'hello@unfoldinvites.com' },
 };
