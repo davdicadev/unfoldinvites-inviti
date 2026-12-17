@@ -8,7 +8,7 @@ export const config = {
    * Chiave pubblica (site key) di Cloudflare Turnstile, il controllo anti-robot del form.
    * È pubblica per natura: la chiave segreta sta solo nel Worker.
    */
-  turnstileSiteKey: '',
+  turnstileSiteKey: '0x4AAAAAAG0NV49hnhZWdtMW',
   /** Il numero di coppie in lista appare solo da questa soglia in su (fase 4). */
   countThreshold: 50,
   /**
