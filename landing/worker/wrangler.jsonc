@@ -21,7 +21,8 @@
     // Siti che possono chiamare il Worker (separati da virgola).
     "ALLOWED_ORIGINS": "https://unfoldinvites.com,https://www.unfoldinvites.com,https://davdicadev.github.io",
     // Indirizzo pubblico del sito: link personali e pagina dopo la conferma.
-    "SITE_URL": "https://unfoldinvites.com",
+    // ANTEPRIMA: al lancio tornare a "https://unfoldinvites.com".
+    "SITE_URL": "https://davdicadev.github.io/unfoldinvites-inviti/landing",
     // Brevo: lista e modelli email (numeri dal pannello Brevo).
     "BREVO_LIST_ID": "4",
     "BREVO_DOI_TEMPLATE_IT": "5",
