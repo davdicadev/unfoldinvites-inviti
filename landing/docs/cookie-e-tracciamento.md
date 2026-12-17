@@ -1,13 +1,13 @@
 # Cookie e strumenti di tracciamento della landing — fonti ufficiali
 
-Ricerca del 17 dicembre 2026, da far verificare al legale insieme a privacy policy e cookie policy.
+Ricerca del 17 dicembre 2026. Non c'è una revisione legale: le scelte sotto si basano solo su queste fonti.
 Citazioni testuali dalle fonti ufficiali, con il link.
 
 ## Cosa usa il sito
 
 | Strumento | Chi | Salva qualcosa nel browser? | Finalità |
 |---|---|---|---|
-| `unfold_ref` | Unfold (prima parte) | Sì, cookie di 30 giorni con il codice del link dell'amico | Collegare l'iscrizione al link dell'amico |
+| Codice dell'amico (`?ref=`) | Unfold (prima parte) | No: resta solo nell'indirizzo della pagina durante la visita (il cookie `unfold_ref` è stato tolto) | Collegare l'iscrizione al link dell'amico |
 | Cloudflare Turnstile | Cloudflare (terza parte, in un iframe) | Sì, cookie della "Challenge Platform" (`cf_clearance`, `cf_chl_rc_i`, `cf_chl_rc_ni`, `cf_chl_rc_m`) | Sicurezza del modulo (anti-robot) |
 | Cloudflare Web Analytics | Cloudflare (terza parte) | No: script che invia i dati della pagina vista | Statistiche aggregate delle visite |
 | Eventi anonimi | Unfold (prima parte, Worker) | No: script che invia totali per evento | Statistiche aggregate (click sulle demo, form, condivisioni) |
@@ -48,9 +48,9 @@ https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/
 https://blog.cloudflare.com/privacy-first-web-analytics/
 - "We don't use any client-side state (like cookies or localStorage) for analytics purposes. Cloudflare also doesn't track users over time via their IP address, User Agent string, or any other immutable attributes".
 
-## Punti aperti per il legale
+## Decisioni e punti aperti
 
-1. **`unfold_ref`**: il visitore che apre il link di un amico "richiede esplicitamente" il collegamento al referral? Se no, è un cookie non tecnico e servirebbe il consenso. Alternativa senza cookie: tenere il codice solo nell'indirizzo della pagina durante la visita.
+1. **`unfold_ref` (deciso: tolto)**: non era certo che il visitatore che apre il link di un amico "richieda esplicitamente" il collegamento al referral, quindi il cookie poteva non essere tecnico. Ora il codice resta solo nell'indirizzo della pagina e passa al cambio lingua; si perde solo chi torna giorni dopo da un'altra strada.
 2. **Turnstile**: i cookie della Challenge Platform si possono considerare tecnici (sicurezza del modulo richiesto dall'utente)? Cloudflare li dichiara strettamente necessari.
 3. **Web Analytics**: Cloudflare dichiara niente cookie, niente fingerprinting e niente tracciamento nel tempo, ma nelle fonti trovate non dichiara esplicitamente il mascheramento dell'IP né il divieto di combinare i dati, cioè due condizioni del par. 7.2 del Garante. Valutare se basta, oppure contare le visite solo con gli eventi di prima parte del Worker.
 4. **Eventi di prima parte**: totali giornalieri anonimi, senza IP né identificativi, usati solo da Unfold: in linea con gli analytics di prima parte del par. 7.2?

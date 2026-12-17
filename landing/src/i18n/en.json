@@ -42,9 +42,6 @@
     "trust1": "Opens straight from WhatsApp, no app needed",
     "trust2": "All your guests' replies in one place",
     "trustCount": "{n} couples already on the list",
-    "phoneCouple": "Giulia & Marco",
-    "phoneTap": "Tap the seal",
-    "phoneDate": "12 · 06 · 2027 — Bellagio",
     "cardConfirmed": "Aunt Paola is coming",
     "cardConfirmedDetail": "2 guests · gluten-free",
     "cardCountdownLabel": "Only",
@@ -472,17 +469,13 @@
   "cookie": {
     "title": "Cookie policy",
     "updated": "Last updated: [DATA]",
-    "intro": "Cookies are small files a website saves in your browser. unfoldinvites.com only uses technical tools: no profiling or advertising cookies and no statistics cookies.",
+    "intro": "Cookies are small files a website stores in your browser. unfoldinvites.com sets no cookies of its own and only uses technical tools: no profiling or advertising cookies and no statistics cookies.",
     "sections": [
       {
         "h": "1. Cookies set by this site",
         "p": [
-          "The site sets a single cookie of its own, a technical one:"
-        ],
-        "list": [
-          "unfold_ref: remembers for 30 days the code of the friend's link you arrived from, so your sign-up is linked to it even if you sign up later. It is only saved if you open a link containing a code (?ref=) and it holds no personal data."
-        ],
-        "after": []
+          "This site sets no cookies of its own. If you arrive from a friend's link, their code stays only in the page address (?ref=) and is used only if you sign up during that visit: it is not saved in your browser."
+        ]
       },
       {
         "h": "2. Third-party cookies and tools",
@@ -500,7 +493,7 @@
       {
         "h": "3. How to delete them",
         "p": [
-          "You can delete or block cookies in your browser settings. If you block unfold_ref the site still works, but a later sign-up may not be linked to your friend's link. If you block Cloudflare's cookies the bot check may not work and your sign-up may not go through.",
+          "You can delete or block cookies in your browser settings. If you block Cloudflare's cookies the bot check may not work and your sign-up may not go through.",
           "For more about your data, read the {privacy} or write to {email}."
         ]
       }

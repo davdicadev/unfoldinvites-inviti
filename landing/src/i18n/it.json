@@ -42,9 +42,6 @@
     "trust1": "Si apre da WhatsApp, senza app",
     "trust2": "Conferme degli ospiti in un unico posto",
     "trustCount": "Già {n} coppie in lista",
-    "phoneCouple": "Giulia & Marco",
-    "phoneTap": "Tocca il sigillo",
-    "phoneDate": "12 · 06 · 2027 — Bellagio",
     "cardConfirmed": "Zia Paola ha confermato",
     "cardConfirmedDetail": "2 persone · senza glutine",
     "cardCountdownLabel": "Mancano",
@@ -472,17 +469,13 @@
   "cookie": {
     "title": "Cookie policy",
     "updated": "Ultimo aggiornamento: [DATA]",
-    "intro": "I cookie sono piccoli file che un sito salva nel browser. unfoldinvites.com usa solo strumenti tecnici: nessun cookie di profilazione o pubblicità e nessun cookie di statistica.",
+    "intro": "I cookie sono piccoli file che un sito salva nel browser. unfoldinvites.com non salva cookie propri e usa solo strumenti tecnici: nessun cookie di profilazione o pubblicità e nessun cookie di statistica.",
     "sections": [
       {
         "h": "1. Cookie di questo sito",
         "p": [
-          "Il sito imposta un solo cookie proprio, tecnico:"
-        ],
-        "list": [
-          "unfold_ref: ricorda per 30 giorni il codice del link di un amico da cui sei arrivato, così l'iscrizione viene collegata a quel link anche se ti iscrivi più tardi. Viene salvato solo se apri un link che contiene un codice (?ref=) e non contiene dati personali."
-        ],
-        "after": []
+          "Il sito non salva cookie propri. Se arrivi dal link di un amico, il suo codice resta solo nell'indirizzo della pagina (?ref=) e viene usato solo se ti iscrivi durante quella visita: non viene salvato nel browser."
+        ]
       },
       {
         "h": "2. Cookie e strumenti di terze parti",
@@ -500,7 +493,7 @@
       {
         "h": "3. Come eliminarli",
         "p": [
-          "Puoi cancellare o bloccare i cookie dalle impostazioni del tuo browser. Se blocchi unfold_ref il sito funziona lo stesso, ma un'iscrizione fatta più tardi potrebbe non essere collegata al link dell'amico. Se blocchi i cookie di Cloudflare il controllo anti-robot potrebbe non funzionare e l'iscrizione non andare a buon fine.",
+          "Puoi cancellare o bloccare i cookie dalle impostazioni del tuo browser. Se blocchi i cookie di Cloudflare il controllo anti-robot potrebbe non funzionare e l'iscrizione non andare a buon fine.",
           "Per altre informazioni sui tuoi dati leggi la {privacy} o scrivi a {email}."
         ]
       }

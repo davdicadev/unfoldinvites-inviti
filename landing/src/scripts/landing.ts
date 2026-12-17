@@ -187,17 +187,20 @@ function initStickyBar() {
   new IntersectionObserver(([e]) => { formVisible = e.isIntersecting; render(); }, { threshold: 0.1 }).observe(form);
 }
 
-/* ---------- Referral: ?ref= salvato per 30 giorni ---------- */
-const REF_COOKIE = 'unfold_ref';
-function saveRef() {
-  const ref = new URLSearchParams(location.search).get('ref');
-  if (ref && /^[a-z0-9]{4,20}$/i.test(ref)) {
-    document.cookie = `${REF_COOKIE}=${encodeURIComponent(ref.toLowerCase())}; Max-Age=${60 * 60 * 24 * 30}; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
-  }
-}
+/* ---------- Referral: ?ref= letto solo dall'indirizzo (nessun cookie) ---------- */
 function readRef(): string {
-  const m = document.cookie.match(new RegExp(`(?:^|; )${REF_COOKIE}=([^;]*)`));
-  return m ? decodeURIComponent(m[1]) : '';
+  const ref = new URLSearchParams(location.search).get('ref') ?? '';
+  return /^[a-z0-9]{4,20}$/i.test(ref) ? ref.toLowerCase() : '';
+}
+// Il cambio lingua porta con sé il codice dell'amico, così non si perde.
+function keepRef() {
+  const ref = readRef();
+  if (!ref) return;
+  document.querySelectorAll<HTMLAnchorElement>('.lang a, a.lang-m').forEach((a) => {
+    const u = new URL(a.href, location.href);
+    u.searchParams.set('ref', ref);
+    a.href = u.pathname + u.search + u.hash;
+  });
 }
 
 /* ---------- Form di iscrizione ---------- */
@@ -512,7 +515,7 @@ function initSeats() {
   io.observe(seats);
 }
 
-saveRef();
+keepRef();
 initMenu();
 initProductFilter();
 initCarousel();

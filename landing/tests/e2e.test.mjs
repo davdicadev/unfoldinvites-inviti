@@ -121,6 +121,14 @@ test('iscrizione: invia lingua e referral, poi apre la pagina di ringraziamento'
   await ctx.close();
 });
 
+test('referral senza cookie: il codice resta nel cambio lingua', async () => {
+  const { page, ctx } = await open('/?ref=amica12345', { width: 1440 });
+  assert.equal(await page.evaluate(() => document.cookie), '');
+  assert.deepEqual((await ctx.cookies()).filter((c) => c.domain.includes('127.0.0.1')), []);
+  assert.match(await page.getAttribute('.lang a[lang=en]', 'href'), /\/en\/\?ref=amica12345$/);
+  await ctx.close();
+});
+
 test('errori del form: email già in lista e troppi tentativi', async () => {
   for (const [res, text] of [[{ json: { status: 'exists' } }, /già in lista/], [{ status: 429, json: { error: 'rate_limited' } }, /Troppi tentativi/]]) {
     const { page, ctx } = await open('/', { waitlist: (r) => r.fulfill({ ...res, headers: { 'access-control-allow-origin': '*' } }) });
