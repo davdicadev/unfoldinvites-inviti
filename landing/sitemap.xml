@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://davdicadev.github.io/unfoldinvites-inviti/landing/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/"/>
+  </url>
+  <url>
+    <loc>https://davdicadev.github.io/unfoldinvites-inviti/landing/en/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/"/>
+  </url>
+  <url>
+    <loc>https://davdicadev.github.io/unfoldinvites-inviti/landing/termini/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/termini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/termini/"/>
+  </url>
+  <url>
+    <loc>https://davdicadev.github.io/unfoldinvites-inviti/landing/en/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/termini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davdicadev.github.io/unfoldinvites-inviti/landing/termini/"/>
+  </url>
+</urlset>
