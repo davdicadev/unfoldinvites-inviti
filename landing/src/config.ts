@@ -4,6 +4,11 @@
 export const config = {
   /** Indirizzo del Worker (fase 3). Vuoto = iscrizioni non ancora attive. */
   apiBase: '',
+  /**
+   * Chiave pubblica (site key) di Cloudflare Turnstile, il controllo anti-robot del form.
+   * È pubblica per natura: la chiave segreta sta solo nel Worker.
+   */
+  turnstileSiteKey: '',
   /** Il numero di coppie in lista appare solo da questa soglia in su (fase 4). */
   countThreshold: 50,
   /**

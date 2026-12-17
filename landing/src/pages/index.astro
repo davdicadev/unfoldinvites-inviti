@@ -294,7 +294,10 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
         <form class="form" novalidate data-signup data-api={config.apiBase} data-thanks={url('grazie')}
           data-err-name={t.signup.errors.name} data-err-email={t.signup.errors.email}
           data-err-consent={t.signup.errors.consent} data-err-generic={t.signup.errors.generic}
-          data-err-not-open={t.signup.errors.notOpen} data-sending={t.signup.sending}>
+          data-err-not-open={t.signup.errors.notOpen} data-sending={t.signup.sending}
+          data-err-disposable={t.signup.errors.disposable} data-err-turnstile={t.signup.errors.turnstile}
+          data-err-rate={t.signup.errors.rateLimited} data-exists={t.signup.exists} data-verifying={t.signup.verifying}
+          data-sitekey={config.turnstileSiteKey}>
           <p class="form__title">{t.signup.formTitle}</p>
           <div class="field">
             <label for="nome">{t.signup.name}</label>
@@ -328,6 +331,7 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
             </label>
             <p class="field__error" id="consent-err" hidden></p>
           </div>
+          <div class="form__turnstile" data-turnstile></div>
           <button type="submit" class="btn btn--primary btn--submit">{t.signup.submit}</button>
           <p class="form__status" role="status" aria-live="polite" hidden></p>
           <p class="form__note">{t.signup.note}</p>

@@ -266,8 +266,13 @@
       "email": "Controlla l'indirizzo email.",
       "consent": "Per iscriverti serve il consenso alla newsletter.",
       "generic": "Qualcosa non ha funzionato. Riprova tra qualche minuto.",
-      "notOpen": "Le iscrizioni non sono ancora attive su questa pagina di anteprima."
-    }
+      "notOpen": "Le iscrizioni non sono ancora attive su questa pagina di anteprima.",
+      "disposable": "Usa un indirizzo email personale: quelli temporanei non sono accettati.",
+      "turnstile": "Non siamo riusciti a verificare che tu non sia un robot. Ricarica la pagina e riprova.",
+      "rateLimited": "Troppi tentativi in poco tempo. Riprova tra un minuto."
+    },
+    "exists": "Questa email è già in lista d'attesa. Ti abbiamo appena riscritto: controlla la casella (anche la cartella spam).",
+    "verifying": "Verifica in corso…"
   },
   "faq": {
     "eyebrow": "Domande frequenti",
@@ -328,7 +333,9 @@
     "friendsB": " · contano solo le iscrizioni confermate via email.",
     "noCode": "Il tuo link personale arriverà nell'email di conferma.",
     "footnote": "Gli inviti gratuiti sono assegnati a discrezione di Unfold in base alla disponibilità. ",
-    "footnoteLink": "Termini della lista d'attesa"
+    "footnoteLink": "Termini della lista d'attesa",
+    "confirmedTitle": "Iscrizione confermata",
+    "confirmedText": "Grazie! Sei ufficialmente nella lista d'attesa di Unfold. Ti scriveremo all'apertura per il tuo invito gratuito."
   },
   "legalPlaceholder": {
     "text": "Il testo di questa pagina è in preparazione. Per qualsiasi domanda sul trattamento dei dati scrivici a "

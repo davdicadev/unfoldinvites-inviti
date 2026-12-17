@@ -29,16 +29,21 @@ PUBLIC_PREVIEW=1 BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
 | Stili | `src/styles/global.css` |
 | Comportamenti (menu, filtri, tab, barra fissa, form) | `src/scripts/` |
 | Screenshot delle demo | `src/assets/shots/` (esportati in AVIF/WebP alla build) |
+| Worker della lista d'attesa (Cloudflare) | `worker/` (istruzioni in `worker/README.md`) |
 
 ## Stato
 
 - Fase 1 (pagine statiche): fatta.
 - Fase 2 (animazioni): fatta. CSS in fondo a `src/styles/global.css`, comportamenti in `src/scripts/landing.ts`.
   Solo `transform` e `opacity`; con "riduci movimento" restano semplici dissolvenze.
-- Prossime fasi: Worker + Brevo + Turnstile, referral e contatore, versione inglese, SEO e test.
+- Fase 3 (Worker + Brevo + Turnstile): codice e test fatti, da mettere online con gli account
+  (vedi `worker/README.md`). Poi si compilano `apiBase` e `turnstileSiteKey` in `src/config.ts`.
+- Prossime fasi: referral e contatore, versione inglese, SEO e test.
 
 Note:
 - Il form valida i campi ma non invia nulla finché `apiBase` in `src/config.ts` è vuoto.
+- Il controllo anti-robot (Turnstile) si carica solo quando il form si avvicina, e compare solo se serve.
+  Quando si attiverà la CSP (fase 6) andrà ammesso `https://challenges.cloudflare.com` in `script-src` e `frame-src`.
 - Il numero di coppie in lista e la barra dei posti restano nascosti finché non ci sono numeri reali.
 - Immagini ricavate dalle demo vere: copertine (`src/assets/shots/`), screenshot dei tab (`src/assets/tabs/`),
   anteprime lunghe per il passaggio del mouse e video dell'apertura della busta (`public/media/`).

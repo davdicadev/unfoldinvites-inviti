@@ -5,7 +5,11 @@ if (root) {
   const name = (q.get('n') ?? '').trim().slice(0, 40);
   const code = (q.get('code') ?? '').trim().toLowerCase();
 
-  if (name) {
+  // Arrivo dal link dell'email di conferma (Brevo, double opt-in).
+  if (q.get('confermato') === '1') {
+    root.querySelector('.thanks__title')!.textContent = root.dataset.confirmedTitle ?? '';
+    root.querySelector('.thanks__text')!.textContent = root.dataset.confirmedText ?? '';
+  } else if (name) {
     root.querySelector('[data-name]')!.textContent = name;
     root.querySelector<HTMLElement>('[data-name-wrap]')!.hidden = false;
   }

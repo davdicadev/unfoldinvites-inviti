@@ -232,20 +232,24 @@ function initForm() {
   consent.addEventListener('change', () => { if (consent.getAttribute('aria-invalid') === 'true') validate(); });
 
   const showStatus = (msg: string) => { status.textContent = msg; status.hidden = false; };
+  const api = (d.api ?? '').replace(/\/$/, '');
+  const turnstile = api && d.sitekey ? initTurnstile(form, d.sitekey) : null;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.hidden = true;
     if (!validate()) return;
-
-    const api = d.api;
     if (!api) { showStatus(d.errNotOpen!); return; }
 
     submit.disabled = true;
-    submit.textContent = d.sending!;
+    submit.textContent = d.verifying!;
+    const restore = () => { submit.disabled = false; submit.textContent = submitLabel; };
     try {
+      const token = turnstile ? await turnstile.token() : '';
+      if (turnstile && !token) { showStatus(d.errTurnstile!); restore(); return; }
+      submit.textContent = d.sending!;
       const fd = new FormData(form);
-      const res = await fetch(`${api.replace(/\/$/, '')}/api/waitlist`, {
+      const res = await fetch(`${api}/api/waitlist`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -255,20 +259,107 @@ function initForm() {
           anno: String(fd.get('anno') ?? ''),
           ref: readRef(),
           lingua: document.documentElement.lang || 'it',
-          turnstile: String(fd.get('cf-turnstile-response') ?? ''),
+          turnstile: token,
         }),
       });
-      if (!res.ok) throw new Error(String(res.status));
-      const data = (await res.json()) as { code?: string };
-      const q = new URLSearchParams({ n: nome.value.trim() });
-      if (data.code) q.set('code', data.code);
-      location.href = `${d.thanks}?${q}`;
-    } catch {
+      const data = (await res.json().catch(() => ({}))) as { status?: string; code?: string; error?: string };
+      if (res.ok && data.status === 'ok') {
+        const q = new URLSearchParams({ n: nome.value.trim() });
+        if (data.code) q.set('code', data.code);
+        location.href = `${d.thanks}?${q}`;
+        return;
+      }
+      // Ogni token Turnstile vale una volta sola: ne serve uno nuovo per riprovare.
+      turnstile?.reset();
+      restore();
+      if (res.ok && data.status === 'exists') return showStatus(d.exists!);
+      if (data.error === 'nome') { setError(nome, 'nome-err', d.errName!); nome.focus(); return; }
+      if (data.error === 'email') { setError(email, 'email-err', d.errEmail!); email.focus(); return; }
+      if (data.error === 'email_disposable') { setError(email, 'email-err', d.errDisposable!); email.focus(); return; }
+      if (data.error === 'turnstile') return showStatus(d.errTurnstile!);
+      if (res.status === 429) return showStatus(d.errRate!);
       showStatus(d.errGeneric!);
-      submit.disabled = false;
-      submit.textContent = submitLabel;
+    } catch {
+      turnstile?.reset();
+      showStatus(d.errGeneric!);
+      restore();
     }
   });
+}
+
+/* ---------- Cloudflare Turnstile (controllo anti-robot) ----------
+   Lo script si carica solo quando il form si avvicina o riceve il focus.
+   In modalità "interaction-only" il riquadro compare solo se serve una verifica. */
+interface TurnstileApi {
+  render(el: HTMLElement, opts: Record<string, unknown>): string;
+  reset(id?: string): void;
+}
+const ts = () => (window as Window & { turnstile?: TurnstileApi }).turnstile;
+
+function initTurnstile(form: HTMLFormElement, sitekey: string) {
+  const box = $<HTMLElement>('[data-turnstile]', form)!;
+  let token = '';
+  let failed = false;
+  let widget: string | null = null;
+  let waiters: ((t: string) => void)[] = [];
+  let loading: Promise<void> | null = null;
+
+  const settle = (t: string) => { token = t; failed = !t; waiters.forEach((w) => w(t)); waiters = []; };
+  const load = () => {
+    if (loading) return loading;
+    loading = new Promise<void>((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.onload = () => {
+        const api = ts();
+        if (!api) return reject(new Error('turnstile'));
+        widget = api.render(box, {
+          sitekey,
+          action: 'waitlist',
+          appearance: 'interaction-only',
+          language: document.documentElement.lang || 'it',
+          size: box.clientWidth >= 300 || form.clientWidth >= 340 ? 'flexible' : 'compact',
+          callback: (t: string) => settle(t),
+          'expired-callback': () => { token = ''; },
+          'error-callback': () => { settle(''); return true; },
+        });
+        resolve();
+      };
+      s.onerror = () => { loading = null; settle(''); reject(new Error('turnstile')); };
+      document.head.appendChild(s);
+    });
+    loading.catch(() => {});
+    return loading;
+  };
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) { io.disconnect(); load(); }
+    }, { rootMargin: '400px 0px' });
+    io.observe(form);
+  }
+  form.addEventListener('focusin', () => load(), { once: true });
+
+  return {
+    /** Il token, aspettando al massimo 15 secondi che la verifica finisca. */
+    async token(): Promise<string> {
+      if (token) return token;
+      try { await load(); } catch { return ''; }
+      if (token) return token;
+      // Verifica già fallita: si riprova al prossimo invio, senza far aspettare.
+      if (failed) { this.reset(); return ''; }
+      return new Promise<string>((resolve) => {
+        const timer = setTimeout(() => resolve(''), 15000);
+        waiters.push((t) => { clearTimeout(timer); resolve(t); });
+      });
+    },
+    reset() {
+      token = '';
+      failed = false;
+      if (widget !== null) ts()?.reset(widget);
+    },
+  };
 }
 
 /* ---------- Comparsa allo scorrere (una volta sola) ---------- */
