@@ -19,7 +19,7 @@
     "SITE_URL": "https://unfoldinvites.com",
     // Brevo: lista e modelli email (numeri dal pannello Brevo).
     "BREVO_LIST_ID": "4",
-    "BREVO_DOI_TEMPLATE_IT": "",
+    "BREVO_DOI_TEMPLATE_IT": "5",
     "BREVO_DOI_TEMPLATE_EN": "",
     "BREVO_REMINDER_TEMPLATE_IT": "",
     "BREVO_REMINDER_TEMPLATE_EN": ""
