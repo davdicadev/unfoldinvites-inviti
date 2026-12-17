@@ -1,9 +1,16 @@
 const API = 'https://api.brevo.com/v3';
 
 export class BrevoError extends Error {
-  constructor(public step: string, public status: number) {
-    super(`brevo_${step}_${status}`);
+  constructor(public step: string, public status: number, detail = '') {
+    super(`brevo_${step}_${status}${detail ? ` ${detail}` : ''}`);
   }
+}
+
+/** Codice e messaggio d'errore di Brevo, con eventuali indirizzi email oscurati. */
+async function brevoError(step: string, res: Response): Promise<BrevoError> {
+  const body = (await res.json().catch(() => ({}))) as { code?: string; message?: string };
+  const detail = [body.code, body.message].filter(Boolean).join(': ').replace(/[^\s@]+@[^\s@]+/g, '[email]').slice(0, 200);
+  return new BrevoError(step, res.status, detail);
 }
 
 function headers(apiKey: string): HeadersInit {
@@ -19,7 +26,7 @@ export interface BrevoContact {
 export async function getContact(apiKey: string, email: string): Promise<BrevoContact | null> {
   const res = await fetch(`${API}/contacts/${encodeURIComponent(email)}`, { headers: headers(apiKey) });
   if (res.status === 404) return null;
-  if (!res.ok) throw new BrevoError('get', res.status);
+  if (!res.ok) throw await brevoError('get', res);
   return (await res.json()) as BrevoContact;
 }
 
@@ -44,7 +51,7 @@ export async function sendDoubleOptIn(apiKey: string, input: DoiInput): Promise<
       redirectionUrl: input.redirectionUrl,
     }),
   });
-  if (!res.ok) throw new BrevoError('doi', res.status);
+  if (!res.ok) throw await brevoError('doi', res);
 }
 
 /** Email transazionale da modello (usata per rimandare il link personale a chi è già iscritto). */
@@ -59,5 +66,5 @@ export async function sendTemplateEmail(
     headers: headers(apiKey),
     body: JSON.stringify({ to: [to], templateId, params }),
   });
-  if (!res.ok) throw new BrevoError('email', res.status);
+  if (!res.ok) throw await brevoError('email', res);
 }
