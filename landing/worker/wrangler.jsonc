@@ -18,7 +18,7 @@
     // Indirizzo pubblico del sito: link personali e pagina dopo la conferma.
     "SITE_URL": "https://unfoldinvites.com",
     // Brevo: lista e modelli email (numeri dal pannello Brevo).
-    "BREVO_LIST_ID": "",
+    "BREVO_LIST_ID": "4",
     "BREVO_DOI_TEMPLATE_IT": "",
     "BREVO_DOI_TEMPLATE_EN": "",
     "BREVO_REMINDER_TEMPLATE_IT": "",
