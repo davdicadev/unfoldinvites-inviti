@@ -40,6 +40,8 @@ describe('eventi', () => {
     expect(parseClientEvent({ e: 'demo_open', c: 'zagara', p: 'std', l: 'en' })).toEqual({ name: 'demo_open', label: 'zagara/std/en' });
     expect(parseClientEvent({ e: 'demo_open', c: 'altro', p: 'std' })).toBeNull();
     expect(parseClientEvent({ e: 'form_open', l: 'xx' })).toEqual({ name: 'form_open', label: 'it' });
+    expect(parseClientEvent({ e: 'page_view', p: 'privacy', l: 'en' })).toEqual({ name: 'page_view', label: 'privacy/en' });
+    expect(parseClientEvent({ e: 'page_view', p: 'admin' })).toBeNull();
     expect(parseClientEvent({ e: 'signup' })).toBeNull();
     expect(parseClientEvent('x')).toBeNull();
   });

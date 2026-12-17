@@ -430,6 +430,8 @@ body.menu-open { overflow: hidden; }
 .footer__nav { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .footer__nav a { display: inline-flex; align-items: center; min-height: 36px; color: var(--sage-300); text-decoration: none; }
 .footer__nav a:hover { color: var(--white); }
+.footer__btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0; border: 0; background: none; font: inherit; color: var(--sage-300); text-align: left; cursor: pointer; }
+.footer__btn:hover { color: var(--white); }
 .footer__heading { font-weight: 600; color: var(--white); margin-bottom: 4px; }
 .footer__copy { padding-top: 18px; border-top: 1px solid var(--sage-700); font-size: 11px; line-height: 1.6; color: var(--sage-400); }
 @media (min-width: 768px) {
@@ -606,3 +608,21 @@ body.menu-open { overflow: hidden; }
   .seq-ready .mock__yes.is-on { animation: none; }
   .tabshot, .tabpanel__title, .tabpanel__text { transition: none; }
 }
+
+/* Banner dei cookie: solo per Cloudflare Web Analytics, che parte dopo "Accetta" */
+.cookie-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 0 12px calc(12px + env(safe-area-inset-bottom)); pointer-events: none; }
+.cookie-bar[hidden] { display: none; }
+.cookie-bar__inner { position: relative; pointer-events: auto; max-width: 880px; margin: 0 auto; padding: 18px 48px 18px 20px; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 12px 32px rgba(20,20,20,0.16); display: flex; flex-direction: column; gap: 14px; }
+.cookie-bar__text { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.cookie-bar__text a { color: var(--sage-800); text-decoration: underline; text-underline-offset: 2px; }
+.cookie-bar__actions { display: flex; gap: 10px; }
+.cookie-bar__actions .btn { flex: 1; }
+.cookie-bar__close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--ink-2); cursor: pointer; border-radius: 4px; }
+.cookie-bar__close:hover { color: var(--ink); }
+@media (min-width: 768px) {
+  .cookie-bar { padding: 0 24px 24px; }
+  .cookie-bar__inner { flex-direction: row; align-items: center; gap: 24px; padding: 18px 64px 18px 24px; }
+  .cookie-bar__actions .btn { flex: none; min-width: 120px; }
+  .cookie-bar__close { top: 50%; margin-top: -22px; right: 8px; }
+}
+.link-btn { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }

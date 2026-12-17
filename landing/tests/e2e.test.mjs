@@ -35,11 +35,14 @@ before(async () => {
 after(async () => { await browser?.close(); server?.close(); });
 
 /** Pagina con il Worker e Turnstile simulati; raccoglie errori, violazioni CSP ed eventi. */
-async function open(path, { count = null, width = 390, waitlist, reducedMotion = 'no-preference' } = {}) {
+async function open(path, { count = null, width = 390, waitlist, reducedMotion = 'no-preference', consent = 0 } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion });
+  // Scelta sul banner già fatta (0 = rifiutato), salvo consent: null per vedere il banner.
+  if (consent !== null) await ctx.addInitScript((a) => localStorage.setItem('unfold_consent', JSON.stringify({ a, t: Date.now() })), consent);
   const page = await ctx.newPage();
   const problems = [];
   const events = [];
+  const beacons = [];
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('console', (m) => { if (/Content Security Policy|Refused to/.test(m.text())) problems.push(m.text()); });
   const cors = { 'access-control-allow-origin': '*' };
@@ -48,13 +51,13 @@ async function open(path, { count = null, width = 390, waitlist, reducedMotion =
   await page.route('**/api/event', (r) => { events.push(JSON.parse(r.request().postData())); r.fulfill({ status: 204 }); });
   await page.route('**/api/waitlist', (r) => waitlist ? waitlist(r) : r.fulfill({ json: { status: 'ok', code: 'giuliaabcde' }, headers: cors }));
   // Cloudflare Web Analytics: nei test non serve (e non deve uscire in rete).
-  await page.route('**/static.cloudflareinsights.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
+  await page.route('**/static.cloudflareinsights.com/**', (r) => { beacons.push(r.request().url()); r.fulfill({ contentType: 'text/javascript', body: '' }); });
   await page.route('**/challenges.cloudflare.com/**', (r) => r.fulfill({
     contentType: 'text/javascript',
     body: 'window.turnstile={render:function(el,o){setTimeout(function(){o.callback("tok")},10);return "w"},reset:function(){},remove:function(){}};',
   }));
   await page.goto(BASE + path);
-  return { page, ctx, problems, events };
+  return { page, ctx, problems, events, beacons };
 }
 
 for (const width of [320, 390, 768, 1440]) {
@@ -167,5 +170,48 @@ test('movimento ridotto: solo dissolvenze, senza movimento né ritardi', async (
     return { name: c.animationName, delay: c.animationDelay };
   });
   assert.deepEqual(s, { name: 'fade', delay: '0s' });
+  await ctx.close();
+});
+
+test('banner cookie: Web Analytics parte solo dopo "Accetta"', async () => {
+  const { page, ctx, problems, beacons, events } = await open('/', { consent: null });
+  const banner = page.locator('[data-consent]');
+  await banner.waitFor();
+  await page.waitForTimeout(300);
+  assert.equal(beacons.length, 0, 'nessuno script prima del consenso');
+  assert.ok(events.some((e) => e.e === 'page_view' && e.p === 'home' && e.l === 'it'), 'pagina vista contata comunque');
+  await page.click('[data-consent-accept]');
+  await page.waitForTimeout(300);
+  assert.ok(await banner.isHidden());
+  assert.equal(beacons.length, 1);
+  assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('unfold_consent'))).a, 1);
+  await page.reload();
+  await page.waitForTimeout(300);
+  assert.ok(await banner.isHidden(), 'non lo richiede alla visita successiva');
+  assert.equal(beacons.length, 2);
+  assert.deepEqual(problems, []);
+  await ctx.close();
+});
+
+test('banner cookie: la X rifiuta e la scelta si cambia dal footer', async () => {
+  const { page, ctx, beacons } = await open('/en/', { consent: null, width: 1440 });
+  const banner = page.locator('[data-consent]');
+  await banner.waitFor();
+  await page.click('.cookie-bar__close');
+  assert.ok(await banner.isHidden());
+  assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('unfold_consent'))).a, 0);
+  await page.click('.footer__btn[data-consent-open]');
+  assert.ok(await banner.isVisible());
+  await page.click('[data-consent-accept]');
+  await page.waitForTimeout(300);
+  assert.equal(beacons.length, 1);
+  await ctx.close();
+});
+
+test('banner cookie: consenso scaduto dopo 6 mesi', async () => {
+  const { page, ctx } = await open('/privacy/', { consent: null });
+  await page.evaluate(() => { localStorage.setItem('unfold_consent', JSON.stringify({ a: 0, t: Date.now() - 200 * 864e5 })); });
+  await page.reload();
+  await page.locator('[data-consent]').waitFor();
   await ctx.close();
 });

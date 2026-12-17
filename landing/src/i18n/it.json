@@ -337,7 +337,7 @@
   },
   "terms": {
     "title": "Termini della lista d'attesa e degli inviti gratuiti",
-    "updated": "Ultimo aggiornamento: [DATA]",
+    "updated": "Ultimo aggiornamento: 17 dicembre 2026",
     "sections": [
       {
         "h": "1. Chi offre il servizio",
@@ -385,7 +385,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "Ultimo aggiornamento: [DATA]",
+    "updated": "Ultimo aggiornamento: 17 dicembre 2026",
     "intro": "Questa pagina spiega quali dati personali raccoglie il sito unfoldinvites.com, perché, per quanto tempo e quali sono i tuoi diritti (Regolamento UE 2016/679, \"GDPR\").",
     "sections": [
       {
@@ -416,6 +416,7 @@
           "Lista d'attesa e newsletter: per avvisarti dell'apertura di Unfold, mandarti la newsletter e comunicarti l'eventuale assegnazione dell'invito gratuito. Base giuridica: il tuo consenso (art. 6.1.a GDPR), che dai spuntando la casella del modulo e confermando via email. Puoi ritirarlo quando vuoi.",
           "Link per gli amici: per sapere quante coppie si sono iscritte dal tuo link e applicare i {terms}. Base giuridica: l'adesione all'iniziativa descritta nei termini (art. 6.1.b GDPR).",
           "Sicurezza: per bloccare robot, iscrizioni false e tentativi ripetuti. Base giuridica: il nostro legittimo interesse a proteggere il servizio (art. 6.1.f GDPR).",
+          "Statistiche delle visite con Cloudflare Web Analytics: per capire quante persone visitano il sito e da dove arrivano. Base giuridica: il tuo consenso, dato dal banner (art. 6.1.a GDPR e art. 122 del Codice privacy), che puoi ritirare quando vuoi da {prefs}.",
           "Risposte ai messaggi: per rispondere a chi ci scrive. Base giuridica: la tua richiesta e il nostro legittimo interesse a rispondere."
         ],
         "after": [
@@ -442,7 +443,7 @@
           "Controllo anti-robot: il modulo usa Cloudflare Turnstile, che analizza dati tecnici del browser per distinguere le persone dai programmi automatici. Maggiori dettagli nella Turnstile Privacy Addendum di Cloudflare.",
           "Limite di tentativi: l'indirizzo IP è usato per pochi secondi per limitare il numero di iscrizioni dalla stessa connessione e non viene salvato.",
           "Link personali: per collegare il tuo link alla tua iscrizione conserviamo solo un'impronta cifrata dell'email (non l'email in chiaro).",
-          "Statistiche: contiamo le visite con Cloudflare Web Analytics, senza cookie, e alcune azioni sul sito (per esempio l'apertura delle demo o del modulo) solo come totali giornalieri anonimi, senza indirizzo IP né identificativi."
+          "Statistiche: contiamo le pagine viste e alcune azioni sul sito (per esempio l'apertura delle demo o del modulo) solo come totali giornalieri anonimi, senza cookie, indirizzo IP né identificativi. Solo se lo accetti dal banner usiamo anche Cloudflare Web Analytics, senza cookie."
         ]
       },
       {
@@ -461,38 +462,40 @@
       {
         "h": "8. Cookie e modifiche",
         "p": [
-          "Il sito usa solo cookie e strumenti tecnici, descritti nella {cookie}. Se cambiamo questa informativa aggiorniamo la data in alto; se le modifiche sono importanti te lo diciamo via email."
+          "Il sito usa cookie e strumenti tecnici e, solo con il tuo consenso, Cloudflare Web Analytics: tutto è descritto nella {cookie}. Se cambiamo questa informativa aggiorniamo la data in alto; se le modifiche sono importanti te lo diciamo via email."
         ]
       }
     ]
   },
   "cookie": {
     "title": "Cookie policy",
-    "updated": "Ultimo aggiornamento: [DATA]",
-    "intro": "I cookie sono piccoli file che un sito salva nel browser. unfoldinvites.com non salva cookie propri e usa solo strumenti tecnici: nessun cookie di profilazione o pubblicità e nessun cookie di statistica.",
+    "updated": "Ultimo aggiornamento: 17 dicembre 2026",
+    "intro": "I cookie sono piccoli file che un sito salva nel browser. unfoldinvites.com non salva cookie propri e usa solo strumenti tecnici, più Cloudflare Web Analytics per le statistiche delle visite, che si attiva solo se lo accetti. Nessun cookie di profilazione o pubblicità.",
     "sections": [
       {
         "h": "1. Cookie di questo sito",
         "p": [
-          "Il sito non salva cookie propri. Se arrivi dal link di un amico, il suo codice resta solo nell'indirizzo della pagina (?ref=) e viene usato solo se ti iscrivi durante quella visita: non viene salvato nel browser."
+          "Il sito non salva cookie propri. Salva nel browser (localStorage, alla voce unfold_consent) solo la tua scelta sul banner, per 6 mesi, così non te la chiediamo a ogni pagina.",
+          "Se arrivi dal link di un amico, il suo codice resta solo nell'indirizzo della pagina (?ref=) e viene usato solo se ti iscrivi durante quella visita: non viene salvato nel browser."
         ]
       },
       {
         "h": "2. Cookie e strumenti di terze parti",
         "list": [
           "Controllo anti-robot (Cloudflare Turnstile): si carica solo vicino al modulo di iscrizione e funziona in un riquadro di Cloudflare. Per verificare che chi compila il modulo non sia un programma automatico può salvare nel browser cookie tecnici di sicurezza, come cf_clearance (prova che il controllo è stato superato) e cf_chl_rc_i, cf_chl_rc_ni, cf_chl_rc_m (diagnosi di problemi tecnici). Cloudflare li dichiara strettamente necessari e non li usa per seguirti da un sito all'altro. Dettagli nella pagina \"Cloudflare Cookies\" e nella Turnstile Privacy Addendum di Cloudflare.",
-          "Statistiche delle visite (Cloudflare Web Analytics): un piccolo script conta le pagine viste senza salvare cookie o altri dati nel browser e, secondo Cloudflare, senza seguire i visitatori nel tempo tramite l'indirizzo IP o altre caratteristiche del dispositivo.",
-          "Eventi anonimi: il sito invia al nostro server solo totali giornalieri di alcune azioni (per esempio l'apertura delle demo o del modulo), senza cookie, indirizzo IP o identificativi.",
+          "Statistiche delle visite (Cloudflare Web Analytics): si attiva solo se lo accetti dal banner. Un piccolo script conta le pagine viste in forma aggregata, senza salvare cookie o altri dati nel browser e, secondo Cloudflare, senza seguire i visitatori nel tempo tramite l'indirizzo IP o altre caratteristiche del dispositivo. Se rifiuti, o chiudi il banner con la X, lo script non viene caricato.",
+          "Contatori anonimi: il sito invia al nostro server solo totali giornalieri delle pagine viste e di alcune azioni (per esempio l'apertura delle demo o del modulo), senza cookie, indirizzo IP o identificativi. Li usiamo solo noi, in forma aggregata, e sono sempre attivi.",
           "Demo degli inviti: si aprono su pagine a parte, che possono avere informative proprie."
         ],
         "after": [
           "I caratteri tipografici e le immagini sono ospitati sul nostro sito: nessun font o contenuto viene caricato da Google o da altri servizi.",
-          "Poiché il sito usa solo cookie e strumenti tecnici, non serve il tuo consenso e non mostriamo un banner (art. 122 del Codice privacy e linee guida del Garante del 10 giugno 2021)."
+          "I cookie e gli strumenti tecnici non richiedono il tuo consenso (art. 122 del Codice privacy e linee guida del Garante del 10 giugno 2021). Per Cloudflare Web Analytics invece chiediamo il consenso con il banner: puoi accettare, rifiutare o chiudere con la X, che equivale a rifiutare."
         ]
       },
       {
-        "h": "3. Come eliminarli",
+        "h": "3. Come cambiare scelta o eliminarli",
         "p": [
+          "Puoi cambiare la tua scelta sulle statistiche in ogni momento da {prefs}: il link è anche in fondo alla pagina principale.",
           "Puoi cancellare o bloccare i cookie dalle impostazioni del tuo browser. Se blocchi i cookie di Cloudflare il controllo anti-robot potrebbe non funzionare e l'iscrizione non andare a buon fine.",
           "Per altre informazioni sui tuoi dati leggi la {privacy} o scrivi a {email}."
         ]
@@ -503,5 +506,14 @@
     "privacyLink": "privacy policy",
     "cookieLink": "cookie policy",
     "termsLink": "termini della lista d'attesa"
+  },
+  "consent": {
+    "label": "Preferenze cookie",
+    "text": "Se accetti, contiamo le visite anche con Cloudflare Web Analytics, in forma aggregata e senza cookie. Se rifiuti, il sito funziona allo stesso modo.",
+    "more": "Cookie policy",
+    "accept": "Accetta",
+    "reject": "Rifiuta",
+    "close": "Chiudi e rifiuta",
+    "prefs": "Preferenze cookie"
   }
 }

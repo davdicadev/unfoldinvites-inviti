@@ -54,7 +54,8 @@ PUBLIC_PREVIEW=1 SITE_URL=https://davdicadev.github.io BASE_PATH=/unfoldinvites-
   - Dati strutturati `Organization` e `FAQPage` (dalle domande frequenti di `it.json`/`en.json`).
   - CSP rigorosa nel `<meta>` (hash calcolati da Astro, `astro.config.mjs`), senza `style=""` nelle pagine.
     Header di sicurezza per la produzione in `public/_headers` (HSTS, nosniff, Referrer-Policy, frame-ancestors…).
-  - Analytics senza cookie: visite con Cloudflare Web Analytics (`webAnalyticsToken` in `src/config.ts`),
+  - Analytics senza cookie: pagine viste con il contatore anonimo del Worker (sempre attivo) e Cloudflare Web Analytics
+    (`webAnalyticsToken` in `src/config.ts`) solo dopo "Accetta" sul banner (`src/scripts/consent.ts`),
     eventi tramite il Worker (`/api/event`, vedi `worker/README.md`).
   - Lighthouse mobile: prestazioni 97–100, accessibilità 100, best practice 96–100, SEO 100
     (la pagina /grazie ha `noindex` di proposito).

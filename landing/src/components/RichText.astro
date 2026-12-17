@@ -1,5 +1,5 @@
 ---
-// Testo con segnaposto {email}, {privacy}, {cookie} e {terms} sostituiti da link.
+// Testo con segnaposto {email}, {privacy}, {cookie} e {terms} sostituiti da link; {prefs} apre il banner dei cookie.
 import { config } from '../config';
 import { getDict, pageUrl, type Lang } from '../i18n';
 interface Props { text: string; lang: Lang; }
@@ -10,10 +10,11 @@ const links = {
   '{cookie}': [pageUrl(lang, 'cookie'), t.legalLinks.cookieLink],
   '{terms}': [pageUrl(lang, 'terms'), t.legalLinks.termsLink],
 } as Record<string, [string, string]>;
-const parts = text.split(/(\{email\}|\{privacy\}|\{cookie\}|\{terms\})/);
+const parts = text.split(/(\{prefs\}|\{email\}|\{privacy\}|\{cookie\}|\{terms\})/);
 ---
 {parts.map((p) =>
-  p === '{email}' ? <a href={`mailto:${config.contactEmail[lang]}`}>{config.contactEmail[lang]}</a>
+  p === '{prefs}' ? <button type="button" class="link-btn" data-consent-open>{t.consent.prefs}</button>
+  : p === '{email}' ? <a href={`mailto:${config.contactEmail[lang]}`}>{config.contactEmail[lang]}</a>
   : links[p] ? <a href={links[p][0]}>{links[p][1]}</a>
   : p
 )}

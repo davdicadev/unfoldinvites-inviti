@@ -9,8 +9,9 @@ Citazioni testuali dalle fonti ufficiali, con il link.
 |---|---|---|---|
 | Codice dell'amico (`?ref=`) | Unfold (prima parte) | No: resta solo nell'indirizzo della pagina durante la visita (il cookie `unfold_ref` è stato tolto) | Collegare l'iscrizione al link dell'amico |
 | Cloudflare Turnstile | Cloudflare (terza parte, in un iframe) | Sì, cookie della "Challenge Platform" (`cf_clearance`, `cf_chl_rc_i`, `cf_chl_rc_ni`, `cf_chl_rc_m`) | Sicurezza del modulo (anti-robot) |
-| Cloudflare Web Analytics | Cloudflare (terza parte) | No: script che invia i dati della pagina vista | Statistiche aggregate delle visite |
-| Eventi anonimi | Unfold (prima parte, Worker) | No: script che invia totali per evento | Statistiche aggregate (click sulle demo, form, condivisioni) |
+| Cloudflare Web Analytics | Cloudflare (terza parte) | No: script che invia i dati della pagina vista. **Si carica solo dopo "Accetta" sul banner** | Statistiche aggregate delle visite |
+| Scelta sul banner (`unfold_consent`) | Unfold (prima parte) | Sì, in localStorage per 6 mesi | Ricordare la scelta (strumento tecnico) |
+| Eventi anonimi | Unfold (prima parte, Worker) | No: script che invia totali per evento | Statistiche aggregate (pagine viste, click sulle demo, form, condivisioni) |
 
 ## Fonti
 
@@ -52,6 +53,6 @@ https://blog.cloudflare.com/privacy-first-web-analytics/
 
 1. **`unfold_ref` (deciso: tolto)**: non era certo che il visitatore che apre il link di un amico "richieda esplicitamente" il collegamento al referral, quindi il cookie poteva non essere tecnico. Ora il codice resta solo nell'indirizzo della pagina e passa al cambio lingua; si perde solo chi torna giorni dopo da un'altra strada.
 2. **Turnstile**: i cookie della Challenge Platform si possono considerare tecnici (sicurezza del modulo richiesto dall'utente)? Cloudflare li dichiara strettamente necessari.
-3. **Web Analytics**: Cloudflare dichiara niente cookie, niente fingerprinting e niente tracciamento nel tempo, ma nelle fonti trovate non dichiara esplicitamente il mascheramento dell'IP né il divieto di combinare i dati, cioè due condizioni del par. 7.2 del Garante. Valutare se basta, oppure contare le visite solo con gli eventi di prima parte del Worker.
+3. **Web Analytics (deciso: banner di consenso)**: per cautela si carica solo dopo "Accetta". Il banner segue il par. 5 delle linee guida del Garante: X = rifiuto, nessun consenso con lo scorrimento, scelta ricordata 6 mesi, "Preferenze cookie" nel footer e nella cookie policy per cambiarla. Le pagine viste si contano comunque con gli eventi di prima parte. Motivo: Cloudflare dichiara niente cookie, niente fingerprinting e niente tracciamento nel tempo, ma nelle fonti trovate non dichiara esplicitamente il mascheramento dell'IP né il divieto di combinare i dati, cioè due condizioni del par. 7.2 del Garante. Valutare se basta, oppure contare le visite solo con gli eventi di prima parte del Worker.
 4. **Eventi di prima parte**: totali giornalieri anonimi, senza IP né identificativi, usati solo da Unfold: in linea con gli analytics di prima parte del par. 7.2?
 5. **Al lancio**: se unfoldinvites.com passa dal proxy di Cloudflare, non attivare Bot Fight Mode o funzioni simili senza aggiornare la cookie policy (impostano `__cf_bm` su tutto il sito).

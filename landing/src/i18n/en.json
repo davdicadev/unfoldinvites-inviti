@@ -337,7 +337,7 @@
   },
   "terms": {
     "title": "Waitlist and free invitation terms",
-    "updated": "Last updated: [DATA]",
+    "updated": "Last updated: 17 December 2026",
     "sections": [
       {
         "h": "1. Who provides the service",
@@ -385,7 +385,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "Last updated: [DATA]",
+    "updated": "Last updated: 17 December 2026",
     "intro": "This page explains what personal data unfoldinvites.com collects, why, for how long and what your rights are (EU Regulation 2016/679, \"GDPR\").",
     "sections": [
       {
@@ -416,6 +416,7 @@
           "Waitlist and newsletter: to tell you when Unfold opens, send you the newsletter and let you know if you are given a free invitation. Legal basis: your consent (Art. 6(1)(a) GDPR), given by ticking the box on the form and confirming by email. You can withdraw it at any time.",
           "Friend links: to know how many couples signed up through your link and to apply the {terms}. Legal basis: your participation in the initiative described in the terms (Art. 6(1)(b) GDPR).",
           "Security: to block bots, fake sign-ups and repeated attempts. Legal basis: our legitimate interest in protecting the service (Art. 6(1)(f) GDPR).",
+          "Visit statistics with Cloudflare Web Analytics: to understand how many people visit the site and where they come from. Legal basis: your consent, given on the banner (Art. 6(1)(a) GDPR and Art. 122 of the Italian Privacy Code), which you can withdraw at any time from {prefs}.",
           "Replying to messages: to answer people who write to us. Legal basis: your request and our legitimate interest in replying."
         ],
         "after": [
@@ -442,7 +443,7 @@
           "Bot check: the form uses Cloudflare Turnstile, which analyses technical browser data to tell people from automated programs. More details in Cloudflare's Turnstile Privacy Addendum.",
           "Attempt limit: your IP address is used for a few seconds to limit the number of sign-ups from the same connection, and is not stored.",
           "Personal links: to link your personal link to your sign-up we only keep an encrypted fingerprint of your email (not the email itself).",
-          "Statistics: we count visits with Cloudflare Web Analytics, without cookies, and some actions on the site (for example opening the demos or the form) only as anonymous daily totals, with no IP address or identifiers."
+          "Statistics: we count page views and some actions on the site (for example opening the demos or the form) only as anonymous daily totals, with no cookies, IP address or identifiers. Only if you accept it on the banner do we also use Cloudflare Web Analytics, without cookies."
         ]
       },
       {
@@ -461,38 +462,40 @@
       {
         "h": "8. Cookies and changes",
         "p": [
-          "The site only uses technical cookies and tools, described in the {cookie}. If we change this policy we update the date at the top; if the changes are significant we will tell you by email."
+          "The site uses technical cookies and tools and, only with your consent, Cloudflare Web Analytics: everything is described in the {cookie}. If we change this policy we update the date at the top; if the changes are significant we will tell you by email."
         ]
       }
     ]
   },
   "cookie": {
     "title": "Cookie policy",
-    "updated": "Last updated: [DATA]",
-    "intro": "Cookies are small files a website stores in your browser. unfoldinvites.com sets no cookies of its own and only uses technical tools: no profiling or advertising cookies and no statistics cookies.",
+    "updated": "Last updated: 17 December 2026",
+    "intro": "Cookies are small files a website stores in your browser. unfoldinvites.com sets no cookies of its own and only uses technical tools, plus Cloudflare Web Analytics for visit statistics, which runs only if you accept it. No profiling or advertising cookies.",
     "sections": [
       {
         "h": "1. Cookies set by this site",
         "p": [
-          "This site sets no cookies of its own. If you arrive from a friend's link, their code stays only in the page address (?ref=) and is used only if you sign up during that visit: it is not saved in your browser."
+          "This site sets no cookies of its own. It only saves your choice on the banner in your browser (localStorage, under unfold_consent) for 6 months, so we don't ask you on every page.",
+          "If you arrive from a friend's link, their code stays only in the page address (?ref=) and is used only if you sign up during that visit: it is not saved in your browser."
         ]
       },
       {
         "h": "2. Third-party cookies and tools",
         "list": [
           "Bot check (Cloudflare Turnstile): it only loads near the sign-up form and runs in a Cloudflare frame. To check that whoever fills in the form is not an automated program, it may save technical security cookies in your browser, such as cf_clearance (proof that the check was passed) and cf_chl_rc_i, cf_chl_rc_ni, cf_chl_rc_m (diagnosing technical problems). Cloudflare states that they are strictly necessary and does not use them to follow you from site to site. Details on Cloudflare's \"Cloudflare Cookies\" page and in its Turnstile Privacy Addendum.",
-          "Visit statistics (Cloudflare Web Analytics): a small script counts page views without saving cookies or other data in your browser and, according to Cloudflare, without tracking visitors over time through their IP address or other device characteristics.",
-          "Anonymous events: the site only sends our server daily totals of some actions (for example opening the demos or the form), with no cookies, IP address or identifiers.",
+          "Visit statistics (Cloudflare Web Analytics): it only runs if you accept it on the banner. A small script counts page views in aggregate, without saving cookies or other data in your browser and, according to Cloudflare, without tracking visitors over time through their IP address or other device characteristics. If you decline, or close the banner with the X, the script is not loaded.",
+          "Anonymous counters: the site only sends our server daily totals of page views and of some actions (for example opening the demos or the form), with no cookies, IP address or identifiers. Only we use them, in aggregate, and they are always on.",
           "Invitation demos: they open on separate pages, which may have their own policies."
         ],
         "after": [
           "Fonts and images are hosted on our own site: no fonts or content are loaded from Google or other services.",
-          "As the site only uses technical cookies and tools, your consent is not required and we show no cookie banner (Art. 122 of the Italian Privacy Code and the Italian data protection authority's guidelines of 10 June 2021)."
+          "Technical cookies and tools do not require your consent (Art. 122 of the Italian Privacy Code and the Italian data protection authority's guidelines of 10 June 2021). For Cloudflare Web Analytics, instead, we ask for your consent with the banner: you can accept, decline or close it with the X, which counts as declining."
         ]
       },
       {
-        "h": "3. How to delete them",
+        "h": "3. How to change your choice or delete them",
         "p": [
+          "You can change your choice on statistics at any time from {prefs}: the link is also at the bottom of the home page.",
           "You can delete or block cookies in your browser settings. If you block Cloudflare's cookies the bot check may not work and your sign-up may not go through.",
           "For more about your data, read the {privacy} or write to {email}."
         ]
@@ -503,5 +506,14 @@
     "privacyLink": "privacy policy",
     "cookieLink": "cookie policy",
     "termsLink": "waitlist terms"
+  },
+  "consent": {
+    "label": "Cookie preferences",
+    "text": "If you accept, we also count visits with Cloudflare Web Analytics, in aggregate and without cookies. If you decline, the site works just the same.",
+    "more": "Cookie policy",
+    "accept": "Accept",
+    "reject": "Decline",
+    "close": "Close and decline",
+    "prefs": "Cookie preferences"
   }
 }

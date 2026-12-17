@@ -1,13 +1,14 @@
-// Eventi anonimi della landing (click sulle demo, apertura del form, iscrizioni, condivisioni).
+// Eventi anonimi della landing (pagine viste, click sulle demo, apertura del form, iscrizioni, condivisioni).
 // Solo contatori per giorno: niente IP, niente cookie, niente identificativi.
 import type { Env } from './types';
 
 export const COLLECTIONS = ['madreperla', 'santorini', 'zagara'] as const;
 export const PRODUCTS = ['invito', 'std', 'popup'] as const;
 const LANGS = ['it', 'en'];
+export const PAGES = ['home', 'thanks', 'terms', 'privacy', 'cookie'] as const;
 
 /** Eventi che il sito può inviare; "signup" e "signup_ref" li registra solo il Worker. */
-const CLIENT_EVENTS = ['demo_open', 'form_open', 'share_whatsapp', 'share_copy'] as const;
+const CLIENT_EVENTS = ['page_view', 'demo_open', 'form_open', 'share_whatsapp', 'share_copy'] as const;
 export type EventName = (typeof CLIENT_EVENTS)[number] | 'signup' | 'signup_ref';
 
 /** Controlla un evento arrivato dal sito: nome e dettaglio solo da liste chiuse. */
@@ -22,6 +23,11 @@ export function parseClientEvent(raw: unknown): { name: EventName; label: string
     const p = String(r.p ?? '');
     if (!(COLLECTIONS as readonly string[]).includes(c) || !(PRODUCTS as readonly string[]).includes(p)) return null;
     return { name: 'demo_open', label: `${c}/${p}/${lang}` };
+  }
+  if (name === 'page_view') {
+    const pg = String(r.p ?? '');
+    if (!(PAGES as readonly string[]).includes(pg)) return null;
+    return { name: 'page_view', label: `${pg}/${lang}` };
   }
   return { name: name as EventName, label: lang };
 }
@@ -91,6 +97,7 @@ export class EventCounter {
 }
 
 const NAMES: Record<string, string> = {
+  page_view: 'Pagina vista',
   demo_open: 'Apertura demo',
   form_open: 'Apertura del form',
   signup: 'Iscrizione inviata (in attesa di conferma)',

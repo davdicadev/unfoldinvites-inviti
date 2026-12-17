@@ -410,6 +410,7 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
           <a href={termsUrl}><span class="d-only">{t.footer.terms}</span><span class="m-only">{t.footer.termsShort}</span></a>
           <a href={privacyUrl}>{t.footer.privacy}</a>
           <a href={cookieUrl}>{t.footer.cookie}</a>
+          {config.webAnalyticsToken && <button type="button" class="footer__btn" data-consent-open>{t.consent.prefs}</button>}
         </nav>
       </div>
       <p class="footer__copy">{t.footer.copyright}</p>

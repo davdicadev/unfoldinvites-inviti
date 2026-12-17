@@ -71,11 +71,25 @@ const desc = description ?? t.meta.description;
       })();
     </script>
   </head>
-  <body class={bodyClass}>
+  <body class={bodyClass} data-page={page}>
     <a class="skip" href="#contenuto">{t.common.skip}</a>
     <slot />
     {config.webAnalyticsToken && (
-      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: config.webAnalyticsToken })}></script>
+      <div class="cookie-bar" data-consent data-token={config.webAnalyticsToken} hidden role="region" aria-label={t.consent.label}>
+        <div class="cookie-bar__inner">
+          <p class="cookie-bar__text">{t.consent.text} <a href={pageUrl(lang, 'cookie')}>{t.consent.more}</a></p>
+          <div class="cookie-bar__actions">
+            <button type="button" class="btn btn--outline" data-consent-reject>{t.consent.reject}</button>
+            <button type="button" class="btn btn--outline" data-consent-accept>{t.consent.accept}</button>
+          </div>
+          <button type="button" class="cookie-bar__close" data-consent-reject aria-label={t.consent.close}>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" /></svg>
+          </button>
+        </div>
+      </div>
     )}
+    <script>
+      import '../scripts/consent';
+    </script>
   </body>
 </html>
