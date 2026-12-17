@@ -98,28 +98,31 @@ async function handleWaitlist(req: Request, env: Env, origin: string | null): Pr
   const savedCode = await env.WAITLIST_KV.get(`email:${hash}`);
   const contact = await getContact(env.BREVO_API_KEY, s.email);
 
-  // Già iscritto (confermato o in attesa di conferma): nessun dato rivelato, rimandiamo l'email.
-  if (contact || savedCode) {
+  // Già iscritto? Conta solo la lista d'attesa: un contatto Brevo qualsiasi (es. l'indirizzo
+  // dell'account) che non è nella lista si iscrive come tutti gli altri.
+  const inList = !!contact?.listIds?.includes(listId);
+  const listCode = inList ? String(contact?.attributes?.REF_CODE ?? '') || savedCode || '' : '';
+  if (listCode || savedCode) {
+    // Nessun dato rivelato: rimandiamo l'email, al massimo una volta all'ora.
     const throttled = (await env.WAITLIST_KV.get(`resend:${hash}`)) !== null;
     if (!throttled) {
       await env.WAITLIST_KV.put(`resend:${hash}`, '1', { expirationTtl: RESEND_TTL });
-      const code = String(contact?.attributes?.REF_CODE ?? savedCode ?? '');
-      if (contact) {
+      if (listCode) {
         const tpl = num(s.lingua === 'en' ? env.BREVO_REMINDER_TEMPLATE_EN || env.BREVO_REMINDER_TEMPLATE_IT : env.BREVO_REMINDER_TEMPLATE_IT);
-        if (tpl && code) {
+        if (tpl) {
           await sendTemplateEmail(env.BREVO_API_KEY, { email: s.email }, tpl, {
-            NOME: String(contact.attributes?.NOME ?? s.nome),
-            LINK: `${site}/?ref=${code}`,
+            NOME: String(contact?.attributes?.NOME || s.nome),
+            LINK: `${site}/?ref=${listCode}`,
           });
         }
-      } else if (code) {
+      } else if (savedCode) {
         // Non ha ancora confermato: rimandiamo l'email di conferma con lo stesso codice.
         await sendDoubleOptIn(env.BREVO_API_KEY, {
           email: s.email,
-          attributes: attributes(s, code, ''),
+          attributes: attributes(s, savedCode, ''),
           listId,
           templateId: doiTemplate,
-          redirectionUrl: `${site}/grazie/?code=${code}&confermato=1`,
+          redirectionUrl: `${site}/grazie/?code=${savedCode}&confermato=1`,
         });
       }
     }

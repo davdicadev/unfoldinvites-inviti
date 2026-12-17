@@ -150,7 +150,7 @@ describe('POST /api/waitlist', () => {
   });
 
   it('chi è già iscritto riceve di nuovo il link, una volta sola per ora', async () => {
-    existingContact = { attributes: { NOME: 'Giulia', REF_CODE: 'giuliaabcde' } };
+    existingContact = { listIds: [7], attributes: { NOME: 'Giulia', REF_CODE: 'giuliaabcde' } };
     const res = await worker.fetch(post(good), env());
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ status: 'exists' });
@@ -249,5 +249,21 @@ describe('diagnostica', () => {
     const res = await worker.fetch(post(good), env({ TURNSTILE_SECRET: '' }));
     expect(res.status).toBe(503);
     expect(JSON.stringify((console.error as unknown as { mock: { calls: unknown[] } }).mock.calls)).toContain('TURNSTILE_SECRET');
+  });
+});
+
+describe('contatti Brevo già esistenti', () => {
+  it('un contatto fuori dalla lista d\'attesa si iscrive normalmente', async () => {
+    existingContact = { listIds: [2], attributes: { NOME: 'Davide' } };
+    const res = await worker.fetch(post(good), env());
+    const data = (await res.json()) as { status: string; code: string };
+    expect(data.status).toBe('ok');
+    expect(brevo('/contacts/doubleOptinConfirmation')).toHaveLength(1);
+    expect(brevo('/smtp/email')).toHaveLength(0);
+  });
+  it('un contatto in lista senza codice si iscrive di nuovo e riceve un codice', async () => {
+    existingContact = { listIds: [7], attributes: { NOME: 'Davide' } };
+    const res = await worker.fetch(post(good), env());
+    expect(((await res.json()) as { status: string }).status).toBe('ok');
   });
 });
