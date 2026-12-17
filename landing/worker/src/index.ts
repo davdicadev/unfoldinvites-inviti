@@ -95,6 +95,9 @@ async function handleWaitlist(req: Request, env: Env, origin: string | null): Pr
   }
 
   const site = env.SITE_URL.replace(/\/$/, '');
+  // Pagine nella lingua di chi si iscrive (stessi percorsi del sito, vedi landing/src/i18n).
+  const home = s.lingua === 'en' ? `${site}/en/` : `${site}/`;
+  const thanks = s.lingua === 'en' ? `${site}/en/thanks/` : `${site}/grazie/`;
   const hash = await emailHash(s.email, env.HASH_SALT);
   const savedCode = await env.WAITLIST_KV.get(`email:${hash}`);
   const contact = await getContact(env.BREVO_API_KEY, s.email);
@@ -113,7 +116,7 @@ async function handleWaitlist(req: Request, env: Env, origin: string | null): Pr
         if (tpl) {
           await sendTemplateEmail(env.BREVO_API_KEY, { email: s.email }, tpl, {
             NOME: String(contact?.attributes?.NOME || s.nome),
-            LINK: `${site}/?ref=${listCode}`,
+            LINK: `${home}?ref=${listCode}`,
           });
         }
       } else if (savedCode) {
@@ -123,7 +126,7 @@ async function handleWaitlist(req: Request, env: Env, origin: string | null): Pr
           attributes: attributes(s, savedCode, ''),
           listId,
           templateId: doiTemplate,
-          redirectionUrl: `${site}/grazie/?code=${savedCode}&confermato=1`,
+          redirectionUrl: `${thanks}?code=${savedCode}&confermato=1`,
         });
       }
     }
@@ -143,7 +146,7 @@ async function handleWaitlist(req: Request, env: Env, origin: string | null): Pr
       attributes: attributes(s, code, referredBy),
       listId,
       templateId: doiTemplate,
-      redirectionUrl: `${site}/grazie/?code=${code}&confermato=1`,
+      redirectionUrl: `${thanks}?code=${code}&confermato=1`,
     });
   } catch (err) {
     // Senza email di conferma il codice non serve: lo liberiamo così si può riprovare.

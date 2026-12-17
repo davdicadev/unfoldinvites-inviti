@@ -22,10 +22,11 @@ PUBLIC_PREVIEW=1 BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
 
 | Cosa | File |
 |---|---|
-| Tutti i testi | `src/i18n/it.json` (l'inglese arriverà in `en.json`) |
+| Tutti i testi | `src/i18n/it.json` e `src/i18n/en.json` (stessa struttura) |
+| Percorsi delle pagine per lingua | `src/i18n/index.ts` (`paths`) |
 | Impostazioni (Worker, soglia del contatore, posti gratuiti, indirizzo demo) | `src/config.ts` |
 | Link alle demo di ogni collezione | `src/data/collections.ts` |
-| Pagine | `src/pages/` (`/`, `/grazie`, `/termini`, `/privacy`, `/cookie`) |
+| Pagine | `src/views/` (contenuto, uno per tipo di pagina) e `src/pages/` (una per lingua: `/`, `/grazie`, `/termini`, `/privacy`, `/cookie` e `/en/`, `/en/thanks`, `/en/terms`, `/en/privacy`, `/en/cookies`) |
 | Stili | `src/styles/global.css` |
 | Comportamenti (menu, filtri, tab, barra fissa, form) | `src/scripts/` |
 | Screenshot delle demo | `src/assets/shots/` (esportati in AVIF/WebP alla build) |
@@ -42,7 +43,10 @@ PUBLIC_PREVIEW=1 BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
 - Fase 4 (referral e contatore): fatta. Il Worker risponde a `GET /api/count` (coppie confermate,
   in cache 10 minuti, `null` sotto la soglia di 50) e `GET /api/referrals?code=` (amici confermati dal link
   personale, in cache 5 minuti). La landing mostra "Già N coppie in lista" solo dalla soglia in su.
-- Prossime fasi: versione inglese, SEO e test.
+- Fase 5 (versione inglese): pagine `/en/…`, `hreflang`, selettore IT/EN e `?lang=en` (porta alla pagina
+  nell'altra lingua mantenendo `?ref=`). Le demo puntano alle versioni `-en` dove esistono.
+  Il Worker usa i modelli Brevo `_EN` (se impostati, altrimenti quelli italiani) e rimanda a `/en/thanks/`.
+- Prossima fase: SEO e test.
 
 Note:
 - Il form valida i campi ma non invia nulla finché `apiBase` in `src/config.ts` è vuoto.

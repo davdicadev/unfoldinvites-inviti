@@ -6,18 +6,24 @@ import '@fontsource/montserrat/latin-400.css';
 import '@fontsource/montserrat/latin-500.css';
 import '@fontsource/montserrat/latin-600.css';
 import '../styles/global.css';
-import { getDict, url } from '../i18n';
+import { getDict, url, pageUrl, langs, type Lang, type PageKey } from '../i18n';
 
 interface Props {
   title: string;
+  lang: Lang;
+  page: PageKey;
   description?: string;
   bodyClass?: string;
   noindex?: boolean;
 }
-const { title, description, bodyClass, noindex = false } = Astro.props;
-const t = getDict('it');
+const { title, lang, page, description, bodyClass, noindex = false } = Astro.props;
+const t = getDict(lang);
 // Anteprime pubbliche (es. GitHub Pages): mai indicizzate.
 const isPreview = import.meta.env.PUBLIC_PREVIEW === '1';
+const site = Astro.site ?? new URL('https://unfoldinvites.com');
+const alternates = langs.map((l) => ({ lang: l, href: new URL(pageUrl(l, page), site).href }));
+// Indirizzi della stessa pagina nelle due lingue, per il vecchio link "?lang=en".
+const langPaths = Object.fromEntries(langs.map((l) => [l, pageUrl(l, page)]));
 ---
 <!doctype html>
 <html lang={t.meta.lang}>
@@ -27,8 +33,20 @@ const isPreview = import.meta.env.PUBLIC_PREVIEW === '1';
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {(noindex || isPreview) && <meta name="robots" content="noindex" />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
     <meta name="theme-color" content="#4F6B5A" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <script is:inline define:vars={{ langPaths, lang }}>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var want = q.get('lang');
+        if (!want || want === lang || !langPaths[want]) return;
+        q.delete('lang');
+        var rest = q.toString();
+        location.replace(langPaths[want] + (rest ? '?' + rest : '') + location.hash);
+      })();
+    </script>
   </head>
   <body class={bodyClass}>
     <a class="skip" href="#contenuto">{t.common.skip}</a>

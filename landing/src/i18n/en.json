@@ -1,0 +1,391 @@
+{
+  "meta": {
+    "lang": "en",
+    "title": "Unfold — Digital wedding invitations that open like a real envelope",
+    "description": "Digital wedding invitations designed in Italy: guests open the envelope on their phone and RSVP in one tap. Join the waitlist.",
+    "thanksTitle": "Unfold — You're on the waitlist",
+    "termsTitle": "Unfold — Waitlist terms",
+    "privacyTitle": "Unfold — Privacy policy",
+    "cookieTitle": "Unfold — Cookie policy"
+  },
+  "common": {
+    "homeLabel": "Unfold, home",
+    "backHome": "← Back to home",
+    "skip": "Skip to content"
+  },
+  "topbar": {
+    "desktop": "Waitlist now open · Free invitations for the first couples · ",
+    "mobile": "Waitlist now open · ",
+    "strong": "Limited places"
+  },
+  "nav": {
+    "label": "Main",
+    "collections": "Collections",
+    "guests": "For your guests",
+    "features": "Features",
+    "faq": "FAQ",
+    "cta": "Get your free invitation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "langLabel": "Language"
+  },
+  "hero": {
+    "eyebrow": "Digital wedding invitations",
+    "eyebrowDesktop": " · Made in Italy",
+    "titleA": "The digital invitation that opens like a ",
+    "titleEm": "real envelope",
+    "text": "Guests break the seal on their phone, listen to your music and RSVP in a single tap.",
+    "textDesktop": " You create it yourselves, in just a few minutes.",
+    "ctaPrimary": "Get your free invitation",
+    "ctaSecondary": "See the collections",
+    "trust1": "Opens straight from WhatsApp, no app needed",
+    "trust2": "All your guests' replies in one place",
+    "trustCount": "{n} couples already on the list",
+    "phoneCouple": "Giulia & Marco",
+    "phoneTap": "Tap the seal",
+    "phoneDate": "12 · 06 · 2027 — Bellagio",
+    "cardConfirmed": "Aunt Paola is coming",
+    "cardConfirmedDetail": "2 guests · gluten-free",
+    "cardCountdownLabel": "Only",
+    "cardCountdownValue": "178 days to go"
+  },
+  "stats": [
+    {
+      "value": "3",
+      "label": "collections designed in Italy"
+    },
+    {
+      "value": "10'",
+      "label": "to create your invitation"
+    },
+    {
+      "value": "0",
+      "label": "apps for your guests to download"
+    },
+    {
+      "value": "1",
+      "label": "link for all your guests"
+    }
+  ],
+  "collections": {
+    "eyebrow": "The collections",
+    "titleA": "Three worlds, ",
+    "titleEm": "one yes",
+    "text": "Each collection includes the invitation, the Save the Date and the 3D Pop-Up Save the Date. Open the demos on your phone: they're real invitations, with music and animations.",
+    "filterLabel": "Filter by product",
+    "filters": {
+      "invito": "Invitations",
+      "std": "Save the Date",
+      "popup": "3D Pop-Up"
+    },
+    "new": "New",
+    "open": {
+      "invito": "Open the invitation",
+      "std": "Open the Save the Date",
+      "popup": "Open the 3D Pop-Up"
+    },
+    "secondary": {
+      "std": "Save the Date",
+      "popup": "3D"
+    },
+    "dotsLabel": "Collection {i} of {n}",
+    "items": [
+      {
+        "id": "madreperla",
+        "name": "Madreperla",
+        "tags": [
+          "Classic",
+          "Lakes and villas"
+        ],
+        "text": "An ivory envelope with a wax seal that breaks at a touch.",
+        "shotAlt": "Cover of the Madreperla invitation"
+      },
+      {
+        "id": "santorini",
+        "name": "Santorini",
+        "tags": [
+          "Mediterranean",
+          "Seaside"
+        ],
+        "text": "A blue door that opens onto the sea, among white terraces and bougainvillea.",
+        "shotAlt": "Cover of the Santorini invitation"
+      },
+      {
+        "id": "zagara",
+        "name": "Zagara",
+        "tags": [
+          "Amalfi Coast",
+          "Lemons"
+        ],
+        "text": "The bay of Positano painted on the envelope, among lemons and majolica tiles.",
+        "shotAlt": "Cover of the Zagara invitation"
+      }
+    ]
+  },
+  "guests": {
+    "eyebrow": "What your guests experience",
+    "titleA": "One link, ",
+    "titleEm": "three moments",
+    "chatMessage": "Hi! Here's our invitation, we can't wait to celebrate with you.",
+    "chatCouple": "Giulia & Marco",
+    "chatLink": "unfoldinvites.com/giulia-and-marco",
+    "videoLabel": "Opening the envelope",
+    "rsvpTitle": "Will you be there?",
+    "rsvpName": "Paola Rossi",
+    "rsvpYes": "I'll be there",
+    "rsvpNo": "Can't make it",
+    "rsvpPlus": "Plus-ones: 1",
+    "rsvpAllergy": "Allergies: gluten-free",
+    "rsvpSend": "Send reply",
+    "steps": [
+      {
+        "n": "01",
+        "title": "They get it on WhatsApp",
+        "text": "A private link with an elegant preview. No app to download."
+      },
+      {
+        "n": "02",
+        "title": "They open the envelope",
+        "text": "The seal breaks, your music starts and the invitation unfolds."
+      },
+      {
+        "n": "03",
+        "title": "They reply in one tap",
+        "text": "Attendance, plus-ones and allergies all arrive on a single page for you."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Everything included",
+    "titleA": "Your wedding, ",
+    "titleEm": "in a single invitation",
+    "tabsLabel": "Invitation features",
+    "shotLabel": "Screenshot of the selected section",
+    "items": [
+      {
+        "id": "busta",
+        "label": "Animated envelope",
+        "text": "The seal breaks at a touch and the envelope opens: the first moment your guests will remember."
+      },
+      {
+        "id": "musica",
+        "label": "Music",
+        "text": "A soundtrack you choose starts as the envelope opens. Guests can pause it whenever they like."
+      },
+      {
+        "id": "rsvp",
+        "label": "RSVP",
+        "text": "Attendance, plus-ones, allergies and notes: replies arrive on a single page, ready to export."
+      },
+      {
+        "id": "mappa",
+        "label": "Map",
+        "text": "Ceremony and reception with “Open in Maps” and “Add to calendar” buttons."
+      },
+      {
+        "id": "programma",
+        "label": "Schedule",
+        "text": "The day hour by hour, from arriving at the church to cutting the cake."
+      },
+      {
+        "id": "countdown",
+        "label": "Countdown",
+        "text": "Days, hours and minutes to the big day, always up to date."
+      },
+      {
+        "id": "gratta",
+        "label": "Scratch to reveal",
+        "text": "A surprise to scratch off with a finger: the date, a message, an announcement."
+      },
+      {
+        "id": "galleria",
+        "label": "Gallery",
+        "text": "Your favourite photos, to browse like a little album."
+      },
+      {
+        "id": "regali",
+        "label": "Gifts",
+        "text": "Gift list and bank details to copy in one tap, discreetly."
+      },
+      {
+        "id": "faq",
+        "label": "FAQ",
+        "text": "Parking, dress code, children: the answers before anyone has to ask."
+      }
+    ]
+  },
+  "craft": {
+    "photoLabel": "Photo: envelope, seal and phone detail",
+    "eyebrow": "Designed in Italy",
+    "titleA": "The care of paper, ",
+    "titleEm": "the ease of digital",
+    "p1": "Each collection is inspired by an Italian place: the lakes, the sea, the coast. Hand-drawn ornaments, carefully chosen typography and animations designed to move, not to dazzle.",
+    "p2": "And no printing, no envelopes lost in the post: edit your invitation whenever you like, right up to the big day."
+  },
+  "signup": {
+    "badge": "Limited places",
+    "titleA": "Your invitation, ",
+    "titleEm": "free",
+    "titleB": " at launch",
+    "text": "Join the waitlist: when we open, we'll give the digital invitation for free to couples on the list, while places last.",
+    "seatsLabel": "Free places assigned",
+    "seatsValue": "{n} of {tot}",
+    "referralStrong": "Share it with a couple you know.",
+    "referralText": " After signing up you'll get a personal link: couples who sign up through it can also receive a free invitation.",
+    "formTitle": "Join the waitlist",
+    "name": "Name",
+    "email": "Email",
+    "when": "When is your wedding?",
+    "optional": "(optional)",
+    "month": "Month",
+    "year": "Year",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "consentA": "I'd like to receive the Unfold newsletter. I have read the ",
+    "consentPrivacy": "privacy policy",
+    "consentB": " and the ",
+    "consentTerms": "waitlist terms",
+    "consentC": ".",
+    "submit": "Get my free invitation",
+    "sending": "Sending…",
+    "note": "Free invitations are limited and assigned at Unfold's discretion, subject to availability. We'll send you an email to confirm your sign-up.",
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please check your email address.",
+      "consent": "To sign up, please agree to receive the newsletter.",
+      "generic": "Something went wrong. Please try again in a few minutes.",
+      "notOpen": "Sign-ups are not open yet on this preview page.",
+      "disposable": "Please use a personal email address: temporary ones aren't accepted.",
+      "turnstile": "We couldn't verify that you're not a robot. Please reload the page and try again.",
+      "rateLimited": "Too many attempts in a short time. Please try again in a minute."
+    },
+    "exists": "This email is already on the waitlist. We've just written to you again: check your inbox (and your spam folder).",
+    "verifying": "Verifying…"
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "titleA": "Everything ",
+    "titleEm": "you'd like to know",
+    "contactA": "Any other questions? Write to us at ",
+    "items": [
+      {
+        "q": "When does Unfold open?",
+        "a": "We're getting ready to open in early 2027. Couples on the waitlist will be the first to know."
+      },
+      {
+        "q": "Is the invitation really free?",
+        "a": "Yes, for couples on the waitlist, while places last. Invitations are assigned at Unfold's discretion, depending on the platform's availability."
+      },
+      {
+        "q": "Do guests need to download anything?",
+        "a": "No. The invitation is a private link that opens in the phone's browser, straight from WhatsApp too."
+      },
+      {
+        "q": "How does the link for friends work?",
+        "a": "After signing up you'll get a personal link. Couples who sign up through your link can also receive a free invitation."
+      },
+      {
+        "q": "Can I see an invitation before signing up?",
+        "a": "Of course: open the demos of the three collections on your phone. They're real invitations, with animations and music."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Digital wedding invitations that open like a real envelope.",
+    "collections": "Collections",
+    "follow": "Follow us",
+    "legal": "Legal",
+    "terms": "Waitlist terms",
+    "termsShort": "Terms",
+    "privacy": "Privacy policy",
+    "cookie": "Cookie policy",
+    "copyright": "© 2026 Unfold · Alchemist Lab di Davide Di Cataldo · VAT no. [P.IVA]"
+  },
+  "sticky": {
+    "cta": "Get your free invitation"
+  },
+  "thanks": {
+    "titleA": "You're on the list",
+    "titleName": ", {name}",
+    "titleEnd": ".",
+    "text": "One last step: confirm your sign-up using the link we've just emailed you. We'll write to you when we open, about your free invitation.",
+    "badge": "Limited free places",
+    "shareTitle": "Give the invitation to a couple you know",
+    "shareText": "Know someone else who's getting married? Send them your link: if they sign up through it, they can also receive a free invitation.",
+    "linkLabel": "Your personal link",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "whatsapp": "Share on WhatsApp",
+    "whatsappMessage": "Hi! I've discovered Unfold, digital wedding invitations that open like a real envelope. Join the waitlist through this link and you could get your invitation for free at launch: {link}",
+    "friendsA": "Friends who signed up through your link: ",
+    "friendsB": " · only sign-ups confirmed by email count.",
+    "noCode": "Your personal link will arrive in the confirmation email.",
+    "footnote": "Free invitations are assigned at Unfold's discretion, subject to availability. ",
+    "footnoteLink": "Waitlist terms",
+    "confirmedTitle": "Sign-up confirmed",
+    "confirmedText": "Thank you! You're now officially on the Unfold waitlist. We'll write to you when we open, about your free invitation."
+  },
+  "legalPlaceholder": {
+    "text": "The text of this page is being prepared. For any questions about how your data is processed, write to us at "
+  },
+  "terms": {
+    "title": "Waitlist and free invitation terms",
+    "updated": "Last updated: [DATA]",
+    "sections": [
+      {
+        "h": "1. Who provides the service",
+        "p": [
+          "The Unfold service is provided by Alchemist Lab di Davide Di Cataldo, VAT no. [P.IVA], [INDIRIZZO] (hereinafter \"the Controller\"). Contact: {email}."
+        ]
+      },
+      {
+        "h": "2. The waitlist",
+        "p": [
+          "By joining the waitlist on unfoldinvites.com, users ask to be notified when the service opens and to receive the Unfold newsletter. Joining is free, becomes valid only once confirmed by email and can be cancelled at any time."
+        ]
+      },
+      {
+        "h": "3. Free invitations",
+        "p": [
+          "When the service opens, the Controller may offer a free digital invitation to couples on the waitlist. Free invitations are available in limited numbers."
+        ],
+        "highlightStrong": "Free invitations are granted at the sole discretion of the Controller, depending on the platform's availability.",
+        "highlightText": " Joining the waitlist does not automatically entitle anyone to a free invitation.",
+        "after": [
+          "The free invitation is personal, non-transferable and cannot be exchanged for cash. The terms of use (product included, activation deadline) will be communicated by email when the invitation is assigned."
+        ]
+      },
+      {
+        "h": "4. Link for friends",
+        "p": [
+          "After signing up, each user receives a personal link to share. Couples who sign up through that link may in turn receive a free invitation, under the same conditions as section 3. Only sign-ups confirmed by email count. The Controller may exclude false, duplicate or improperly obtained sign-ups."
+        ]
+      },
+      {
+        "h": "5. Changes",
+        "p": [
+          "The Controller may modify, suspend or end the waitlist and the free invitation initiative at any time, giving notice on this page."
+        ]
+      },
+      {
+        "h": "6. Personal data",
+        "p": [
+          "The data provided (name, email and, if given, the month and year of the wedding) are processed as described in the {privacy}."
+        ]
+      }
+    ],
+    "privacyLink": "privacy policy"
+  }
+}

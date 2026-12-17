@@ -493,7 +493,7 @@ function initCount() {
     .then((d: { count?: number | null }) => {
       if (typeof d.count !== 'number' || d.count < threshold) return;
       const text = $('[data-count-text]', item)!;
-      text.textContent = (text.dataset.template ?? '').replace('{n}', d.count.toLocaleString('it-IT'));
+      text.textContent = (text.dataset.template ?? '').replace('{n}', d.count.toLocaleString(document.documentElement.lang || 'it'));
       item.hidden = false;
     })
     .catch(() => {});

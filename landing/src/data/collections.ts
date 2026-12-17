@@ -27,3 +27,14 @@ export const collections: Record<string, { tint: string; demos: Record<Product, 
     },
   },
 };
+
+/** Demo in inglese, dove esistono; le altre restano in italiano. */
+const demosEn: Record<string, Partial<Record<Product, string>>> = {
+  madreperla: { invito: 'invito-madreperla-en.html', std: 'save-the-date-madreperla-en.html', popup: 'pop-up-madreperla-en.html' },
+  santorini: { invito: 'invito-santorini-en.html' },
+  zagara: { invito: 'invito-zagara-en.html', std: 'save-the-date-zagara-en.html', popup: 'pop-up-zagara-en.html' },
+};
+
+export function demoPath(id: string, product: Product, lang: 'it' | 'en'): string {
+  return (lang === 'en' && demosEn[id]?.[product]) || collections[id].demos[product];
+}

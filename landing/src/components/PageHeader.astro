@@ -1,16 +1,17 @@
 ---
 import Logo from './Logo.astro';
-import { getDict, url } from '../i18n';
-interface Props { back?: boolean; }
-const { back = false } = Astro.props;
-const t = getDict('it');
+import { getDict, pageUrl, type Lang } from '../i18n';
+interface Props { lang: Lang; back?: boolean; }
+const { lang, back = false } = Astro.props;
+const t = getDict(lang);
+const home = pageUrl(lang, 'home');
 ---
 <div class="page-header-wrap">
   <header class="page-header">
-    <a class="brand" href={url()} aria-label={t.common.homeLabel}>
+    <a class="brand" href={home} aria-label={t.common.homeLabel}>
       <Logo />
       <span class="brand__name">Unfold</span>
     </a>
-    {back && <a class="page-header__back" href={url()}>{t.common.backHome}</a>}
+    {back && <a class="page-header__back" href={home}>{t.common.backHome}</a>}
   </header>
 </div>

@@ -54,9 +54,11 @@ npm run dev        # Worker in locale (serve un file .dev.vars, vedi .dev.vars.e
    `LINGUA` (testo), `REF_CODE` (testo), `REFERRED_BY` (testo), `DATA_ISCRIZIONE` (data).
 3. Modello email di **conferma** (double opt-in) in italiano, con il link `{{ doubleoptin }}` sul bottone
    e il **tag `optin`** nelle impostazioni del modello (senza, Brevo risponde "An active DOI template does not exist"):
-   numero in `BREVO_DOI_TEMPLATE_IT` (`_EN` per l'inglese, più avanti).
+   numero in `BREVO_DOI_TEMPLATE_IT`. La versione inglese (`emails/conferma-en.html`, anche lei con il tag `optin`)
+   va in `BREVO_DOI_TEMPLATE_EN`.
 4. Modello email "**sei già in lista**" con i parametri `{{ params.NOME }}` e `{{ params.LINK }}`:
-   numero in `BREVO_REMINDER_TEMPLATE_IT`.
+   numero in `BREVO_REMINDER_TEMPLATE_IT`; la versione inglese (`emails/gia-in-lista-en.html`) in `BREVO_REMINDER_TEMPLATE_EN`.
+   Finché i numeri `_EN` sono vuoti, chi si iscrive dalla pagina inglese riceve le email italiane.
 5. Una chiave API (SMTP & API → API keys).
 
 ### Cloudflare

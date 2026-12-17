@@ -1,14 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
-import { getDict } from '../i18n';
-import { config } from '../config';
-const t = getDict('it');
+import Legal from '../views/Legal.astro';
 ---
-<Base title={t.meta.cookieTitle} bodyClass="page--white" noindex>
-  <PageHeader back />
-  <main id="contenuto" class="legal">
-    <h1 class="legal__title">Cookie policy</h1>
-    <p>{t.legalPlaceholder.text}<a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.</p>
-  </main>
-</Base>
+<Legal lang="it" kind="cookie" />

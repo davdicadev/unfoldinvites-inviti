@@ -163,6 +163,23 @@ describe('POST /api/waitlist', () => {
     expect(brevo('/smtp/email')).toHaveLength(0);
   });
 
+  it('in inglese usa i template e le pagine EN', async () => {
+    const e = env({ BREVO_DOI_TEMPLATE_EN: '21', BREVO_REMINDER_TEMPLATE_EN: '22' });
+    const data = (await (await worker.fetch(post({ ...good, lingua: 'en' }), e)).json()) as { code: string };
+    const b = bodyOf(brevo('/contacts/doubleOptinConfirmation')[0]);
+    expect(b).toMatchObject({ templateId: 21, redirectionUrl: `https://unfoldinvites.com/en/thanks/?code=${data.code}&confermato=1`, attributes: { LINGUA: 'en' } });
+
+    calls = [];
+    existingContact = { listIds: [7], attributes: { NOME: 'Julia', REF_CODE: 'juliaabcde' } };
+    await worker.fetch(post({ ...good, email: 'julia@example.com', lingua: 'en' }), e);
+    expect(bodyOf(brevo('/smtp/email')[0])).toMatchObject({ templateId: 22, params: { LINK: 'https://unfoldinvites.com/en/?ref=juliaabcde' } });
+  });
+
+  it('in inglese senza template EN ripiega su quelli IT', async () => {
+    await worker.fetch(post({ ...good, lingua: 'en' }), env());
+    expect(bodyOf(brevo('/contacts/doubleOptinConfirmation')[0]).templateId).toBe(11);
+  });
+
   it('chi non ha ancora confermato riceve di nuovo la conferma con lo stesso codice', async () => {
     const { code } = (await (await worker.fetch(post(good), env())).json()) as { code: string };
     calls = [];

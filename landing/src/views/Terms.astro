@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import RichText from '../components/RichText.astro';
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<Base title={t.meta.termsTitle} lang={lang} page="terms" bodyClass="page--white">
+  <PageHeader lang={lang} back />
+  <main id="contenuto" class="legal">
+    <h1 class="legal__title">{t.terms.title}</h1>
+    <p class="legal__updated">{t.terms.updated}</p>
+    {t.terms.sections.map((s) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.p.map((p) => <p><RichText text={p} lang={lang} /></p>)}
+        {s.highlightStrong && <p class="legal__highlight"><strong>{s.highlightStrong}</strong>{s.highlightText}</p>}
+        {s.after && s.after.map((p) => <p>{p}</p>)}
+      </>
+    ))}
+  </main>
+</Base>

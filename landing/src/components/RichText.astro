@@ -1,13 +1,13 @@
 ---
 // Testo con segnaposto {email} e {privacy} sostituiti da link.
 import { config } from '../config';
-import { getDict, url } from '../i18n';
-interface Props { text: string; }
-const t = getDict('it');
+import { getDict, pageUrl, type Lang } from '../i18n';
+interface Props { text: string; lang: Lang; }
+const t = getDict(Astro.props.lang);
 const parts = Astro.props.text.split(/(\{email\}|\{privacy\})/);
 ---
 {parts.map((p) =>
   p === '{email}' ? <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
-  : p === '{privacy}' ? <a href={url('privacy')}>{t.terms.privacyLink}</a>
+  : p === '{privacy}' ? <a href={pageUrl(Astro.props.lang, 'privacy')}>{t.terms.privacyLink}</a>
   : p
 )}
