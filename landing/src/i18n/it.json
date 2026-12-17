@@ -464,7 +464,7 @@
       {
         "h": "8. Cookie e modifiche",
         "p": [
-          "Il sito usa un solo cookie tecnico, descritto nella {cookie}. Se cambiamo questa informativa aggiorniamo la data in alto; se le modifiche sono importanti te lo diciamo via email."
+          "Il sito usa solo cookie e strumenti tecnici, descritti nella {cookie}. Se cambiamo questa informativa aggiorniamo la data in alto; se le modifiche sono importanti te lo diciamo via email."
         ]
       }
     ]
@@ -472,35 +472,35 @@
   "cookie": {
     "title": "Cookie policy",
     "updated": "Ultimo aggiornamento: [DATA]",
-    "intro": "I cookie sono piccoli file che un sito salva nel browser. unfoldinvites.com usa il minimo indispensabile: nessun cookie di profilazione o pubblicità, nessun cookie di statistica.",
+    "intro": "I cookie sono piccoli file che un sito salva nel browser. unfoldinvites.com usa solo strumenti tecnici: nessun cookie di profilazione o pubblicità e nessun cookie di statistica.",
     "sections": [
       {
-        "h": "1. Cookie usati da questo sito",
+        "h": "1. Cookie di questo sito",
         "p": [
-          "Il sito usa un solo cookie, tecnico:"
+          "Il sito imposta un solo cookie proprio, tecnico:"
         ],
         "list": [
           "unfold_ref: ricorda per 30 giorni il codice del link di un amico da cui sei arrivato, così l'iscrizione viene collegata a quel link anche se ti iscrivi più tardi. Viene salvato solo se apri un link che contiene un codice (?ref=) e non contiene dati personali."
         ],
-        "after": [
-          "Essendo un cookie tecnico, necessario al funzionamento dell'iniziativa \"link per gli amici\", non richiede il tuo consenso (art. 122 del Codice privacy e linee guida del Garante del 10 giugno 2021). Per questo il sito non mostra un banner dei cookie."
-        ]
+        "after": []
       },
       {
-        "h": "2. Servizi di terze parti",
+        "h": "2. Cookie e strumenti di terze parti",
         "list": [
-          "Statistiche delle visite: Cloudflare Web Analytics, che conta le visite senza usare cookie.",
-          "Controllo anti-robot: Cloudflare Turnstile, che si carica solo vicino al modulo di iscrizione e funziona in una finestra di Cloudflare. Il suo funzionamento è descritto nella Turnstile Privacy Addendum di Cloudflare.",
+          "Controllo anti-robot (Cloudflare Turnstile): si carica solo vicino al modulo di iscrizione e funziona in un riquadro di Cloudflare. Per verificare che chi compila il modulo non sia un programma automatico può salvare nel browser cookie tecnici di sicurezza, come cf_clearance (prova che il controllo è stato superato) e cf_chl_rc_i, cf_chl_rc_ni, cf_chl_rc_m (diagnosi di problemi tecnici). Cloudflare li dichiara strettamente necessari e non li usa per seguirti da un sito all'altro. Dettagli nella pagina \"Cloudflare Cookies\" e nella Turnstile Privacy Addendum di Cloudflare.",
+          "Statistiche delle visite (Cloudflare Web Analytics): un piccolo script conta le pagine viste senza salvare cookie o altri dati nel browser e, secondo Cloudflare, senza seguire i visitatori nel tempo tramite l'indirizzo IP o altre caratteristiche del dispositivo.",
+          "Eventi anonimi: il sito invia al nostro server solo totali giornalieri di alcune azioni (per esempio l'apertura delle demo o del modulo), senza cookie, indirizzo IP o identificativi.",
           "Demo degli inviti: si aprono su pagine a parte, che possono avere informative proprie."
         ],
         "after": [
-          "I caratteri tipografici e le immagini sono ospitati sul nostro sito: nessun font o contenuto viene caricato da Google o da altri servizi."
+          "I caratteri tipografici e le immagini sono ospitati sul nostro sito: nessun font o contenuto viene caricato da Google o da altri servizi.",
+          "Poiché il sito usa solo cookie e strumenti tecnici, non serve il tuo consenso e non mostriamo un banner (art. 122 del Codice privacy e linee guida del Garante del 10 giugno 2021)."
         ]
       },
       {
         "h": "3. Come eliminarli",
         "p": [
-          "Puoi cancellare o bloccare i cookie dalle impostazioni del tuo browser. Se blocchi unfold_ref il sito funziona lo stesso, ma un'iscrizione fatta più tardi potrebbe non essere collegata al link dell'amico.",
+          "Puoi cancellare o bloccare i cookie dalle impostazioni del tuo browser. Se blocchi unfold_ref il sito funziona lo stesso, ma un'iscrizione fatta più tardi potrebbe non essere collegata al link dell'amico. Se blocchi i cookie di Cloudflare il controllo anti-robot potrebbe non funzionare e l'iscrizione non andare a buon fine.",
           "Per altre informazioni sui tuoi dati leggi la {privacy} o scrivi a {email}."
         ]
       }

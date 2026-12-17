@@ -464,7 +464,7 @@
       {
         "h": "8. Cookies and changes",
         "p": [
-          "The site uses a single technical cookie, described in the {cookie}. If we change this policy we update the date at the top; if the changes are significant we will tell you by email."
+          "The site only uses technical cookies and tools, described in the {cookie}. If we change this policy we update the date at the top; if the changes are significant we will tell you by email."
         ]
       }
     ]
@@ -472,35 +472,35 @@
   "cookie": {
     "title": "Cookie policy",
     "updated": "Last updated: [DATA]",
-    "intro": "Cookies are small files a website saves in your browser. unfoldinvites.com uses the bare minimum: no profiling or advertising cookies, no statistics cookies.",
+    "intro": "Cookies are small files a website saves in your browser. unfoldinvites.com only uses technical tools: no profiling or advertising cookies and no statistics cookies.",
     "sections": [
       {
-        "h": "1. Cookies used by this site",
+        "h": "1. Cookies set by this site",
         "p": [
-          "The site uses a single technical cookie:"
+          "The site sets a single cookie of its own, a technical one:"
         ],
         "list": [
           "unfold_ref: remembers for 30 days the code of the friend's link you arrived from, so your sign-up is linked to it even if you sign up later. It is only saved if you open a link containing a code (?ref=) and it holds no personal data."
         ],
-        "after": [
-          "As a technical cookie needed for the \"friend links\" initiative, it does not require your consent (Art. 122 of the Italian Privacy Code and the Italian data protection authority's guidelines of 10 June 2021). This is why the site shows no cookie banner."
-        ]
+        "after": []
       },
       {
-        "h": "2. Third-party services",
+        "h": "2. Third-party cookies and tools",
         "list": [
-          "Visit statistics: Cloudflare Web Analytics, which counts visits without using cookies.",
-          "Bot check: Cloudflare Turnstile, which only loads near the sign-up form and runs in a Cloudflare frame. How it works is described in Cloudflare's Turnstile Privacy Addendum.",
+          "Bot check (Cloudflare Turnstile): it only loads near the sign-up form and runs in a Cloudflare frame. To check that whoever fills in the form is not an automated program, it may save technical security cookies in your browser, such as cf_clearance (proof that the check was passed) and cf_chl_rc_i, cf_chl_rc_ni, cf_chl_rc_m (diagnosing technical problems). Cloudflare states that they are strictly necessary and does not use them to follow you from site to site. Details on Cloudflare's \"Cloudflare Cookies\" page and in its Turnstile Privacy Addendum.",
+          "Visit statistics (Cloudflare Web Analytics): a small script counts page views without saving cookies or other data in your browser and, according to Cloudflare, without tracking visitors over time through their IP address or other device characteristics.",
+          "Anonymous events: the site only sends our server daily totals of some actions (for example opening the demos or the form), with no cookies, IP address or identifiers.",
           "Invitation demos: they open on separate pages, which may have their own policies."
         ],
         "after": [
-          "Fonts and images are hosted on our own site: no fonts or content are loaded from Google or other services."
+          "Fonts and images are hosted on our own site: no fonts or content are loaded from Google or other services.",
+          "As the site only uses technical cookies and tools, your consent is not required and we show no cookie banner (Art. 122 of the Italian Privacy Code and the Italian data protection authority's guidelines of 10 June 2021)."
         ]
       },
       {
         "h": "3. How to delete them",
         "p": [
-          "You can delete or block cookies in your browser settings. If you block unfold_ref the site still works, but a later sign-up may not be linked to your friend's link.",
+          "You can delete or block cookies in your browser settings. If you block unfold_ref the site still works, but a later sign-up may not be linked to your friend's link. If you block Cloudflare's cookies the bot check may not work and your sign-up may not go through.",
           "For more about your data, read the {privacy} or write to {email}."
         ]
       }
