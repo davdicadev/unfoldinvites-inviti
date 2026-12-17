@@ -208,7 +208,9 @@ body.menu-open { overflow: hidden; }
 /* ---------- Riquadri immagine ---------- */
 .slot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 16px; font-size: 10px; color: var(--ink-2); background: var(--tint, var(--paper)); }
 .slot picture { display: contents; }
-.slot img, .slot video { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+/* Immagini e video riempiono tutto lo schermo del telefono, ignorando il margine del testo segnaposto. */
+.slot img, .slot video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; }
+.slot--photo img { object-position: center; }
 .slot--photo { position: relative; inset: auto; width: 100%; aspect-ratio: 5 / 4; border-radius: 22px; font-size: 12px; background: var(--paper); overflow: hidden; }
 @media (min-width: 768px) {
   .slot { font-size: 12px; }
@@ -575,7 +577,7 @@ body.menu-open { overflow: hidden; }
 /* Card collezioni: hover su desktop con anteprima che scorre */
 .card { transition: translate .35s var(--ease), box-shadow .35s var(--ease); }
 .card .phone--card .slot { overflow: hidden; }
-.card .long { position: absolute; left: 0; top: 0; width: 100%; height: auto !important; object-fit: initial !important; opacity: 0; transform: translateY(0); transition: opacity .4s ease, transform .8s var(--ease); pointer-events: none; }
+.card .long { position: absolute; left: 0; top: 0; right: auto; bottom: auto; width: 100%; height: auto !important; object-fit: initial !important; opacity: 0; transform: translateY(0); transition: opacity .4s ease, transform .8s var(--ease); pointer-events: none; }
 .card.is-previewing .long.is-loaded { opacity: 1; transform: translateY(var(--dist, 0px)); transition: opacity .4s ease, transform 14s linear .5s; }
 @media (hover: hover) and (pointer: fine) {
   .card:hover { translate: 0 -6px; box-shadow: 0 24px 48px rgba(42,38,34,0.12); }

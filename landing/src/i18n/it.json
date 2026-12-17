@@ -216,12 +216,12 @@
     ]
   },
   "craft": {
-    "photoLabel": "Foto: dettaglio busta, sigillo e telefono",
     "eyebrow": "Disegnati in Italia",
     "titleA": "La cura della carta, ",
     "titleEm": "la comodità del digitale",
     "p1": "Ogni collezione nasce da un luogo italiano: il lago, il mare, la costiera. Ornamenti disegnati a mano, tipografia scelta con cura e animazioni pensate per emozionare, non per stupire.",
-    "p2": "E nessuna stampa, nessuna busta persa per strada: modificate l'invito quando volete, fino al giorno del sì."
+    "p2": "E nessuna stampa, nessuna busta persa per strada: modificate l'invito quando volete, fino al giorno del sì.",
+    "photoAlt": "Busta color crema chiusa con un sigillo di ceralacca verde salvia, accanto a uno smartphone con un invito digitale, un rametto d'ulivo, un nastro di seta e una penna stilografica su un tavolo di lino"
   },
   "signup": {
     "badge": "Posti limitati",

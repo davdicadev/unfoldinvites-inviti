@@ -8,6 +8,8 @@ import TabShot from '../components/TabShot.astro';
 import { getDict, url, fmt, pageUrl, type Lang } from '../i18n';
 import { config } from '../config';
 import { demoPath, type Product } from '../data/collections';
+import { Picture } from 'astro:assets';
+import craftPhoto from '../assets/craft.webp';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -294,7 +296,10 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
 
     <section class="craft">
       <div class="container craft__inner">
-        <div class="slot slot--photo">{t.craft.photoLabel}</div>
+        <div class="slot slot--photo">
+          <Picture src={craftPhoto} alt={t.craft.photoAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 960, 1280, 1536]}
+            sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw" loading="lazy" decoding="async" />
+        </div>
         <div class="craft__copy">
           <p class="eyebrow">{t.craft.eyebrow}</p>
           <h2 class="h2 h2--sm">{t.craft.titleA}<em>{t.craft.titleEm}</em></h2>

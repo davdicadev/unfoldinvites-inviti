@@ -216,12 +216,12 @@
     ]
   },
   "craft": {
-    "photoLabel": "Photo: envelope, seal and phone detail",
     "eyebrow": "Designed in Italy",
     "titleA": "The care of paper, ",
     "titleEm": "the ease of digital",
     "p1": "Each collection is inspired by an Italian place: the lakes, the sea, the coast. Hand-drawn ornaments, carefully chosen typography and animations designed to move, not to dazzle.",
-    "p2": "And no printing, no envelopes lost in the post: edit your invitation whenever you like, right up to the big day."
+    "p2": "And no printing, no envelopes lost in the post: edit your invitation whenever you like, right up to the big day.",
+    "photoAlt": "Cream envelope closed with a sage green wax seal, next to a smartphone showing a digital invitation, an olive sprig, a silk ribbon and a fountain pen on a linen table"
   },
   "signup": {
     "badge": "Limited places",
