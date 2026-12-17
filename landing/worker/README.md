@@ -59,6 +59,8 @@ npm run dev        # Worker in locale (serve un file .dev.vars, vedi .dev.vars.e
 4. Modello email "**sei già in lista**" con i parametri `{{ params.NOME }}` e `{{ params.LINK }}`:
    numero in `BREVO_REMINDER_TEMPLATE_IT`; la versione inglese (`emails/gia-in-lista-en.html`) in `BREVO_REMINDER_TEMPLATE_EN`.
    Finché i numeri `_EN` sono vuoti, chi si iscrive dalla pagina inglese riceve le email italiane.
+   Stato attuale: IT #5 e #6 (mittente ciao@), EN #7 e #8 (mittente hello@).
+   `ciao@` e `hello@` ricevono posta tramite Cloudflare Email Routing (inoltro alla Gmail del progetto).
 5. Una chiave API (SMTP & API → API keys).
 
 ### Cloudflare

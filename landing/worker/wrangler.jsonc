@@ -28,7 +28,7 @@
     "BREVO_DOI_TEMPLATE_IT": "5",
     "BREVO_DOI_TEMPLATE_EN": "7",
     "BREVO_REMINDER_TEMPLATE_IT": "6",
-    "BREVO_REMINDER_TEMPLATE_EN": "",
+    "BREVO_REMINDER_TEMPLATE_EN": "8",
     // Il numero di coppie in lista compare solo da questa soglia in su.
     "COUNT_THRESHOLD": "50"
   },
