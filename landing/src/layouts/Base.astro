@@ -75,7 +75,7 @@ const desc = description ?? t.meta.description;
     <a class="skip" href="#contenuto">{t.common.skip}</a>
     <slot />
     {config.webAnalyticsToken && (
-      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: config.webAnalyticsToken })}></script>
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: config.webAnalyticsToken })}></script>
     )}
   </body>
 </html>

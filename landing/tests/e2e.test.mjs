@@ -47,6 +47,8 @@ async function open(path, { count = null, width = 390, waitlist, reducedMotion =
   await page.route('**/api/referrals*', (r) => r.fulfill({ json: { count: 2 }, headers: cors }));
   await page.route('**/api/event', (r) => { events.push(JSON.parse(r.request().postData())); r.fulfill({ status: 204 }); });
   await page.route('**/api/waitlist', (r) => waitlist ? waitlist(r) : r.fulfill({ json: { status: 'ok', code: 'giuliaabcde' }, headers: cors }));
+  // Cloudflare Web Analytics: nei test non serve (e non deve uscire in rete).
+  await page.route('**/static.cloudflareinsights.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
   await page.route('**/challenges.cloudflare.com/**', (r) => r.fulfill({
     contentType: 'text/javascript',
     body: 'window.turnstile={render:function(el,o){setTimeout(function(){o.callback("tok")},10);return "w"},reset:function(){},remove:function(){}};',

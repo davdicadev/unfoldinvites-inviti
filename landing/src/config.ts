@@ -13,7 +13,7 @@ export const config = {
    * Token di Cloudflare Web Analytics (visite, senza cookie). Vuoto = script non caricato.
    * Si trova in Cloudflare → Analytics & Logs → Web Analytics → sito → "Manage site".
    */
-  webAnalyticsToken: '',
+  webAnalyticsToken: '94f7d868dc2342a9adfe55a79cd6383a',
   /** Il numero di coppie in lista appare solo da questa soglia in su (fase 4). */
   countThreshold: 50,
   /**
