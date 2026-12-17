@@ -69,6 +69,11 @@ Note:
   anteprime lunghe per il passaggio del mouse e video dell'apertura della busta (`public/media/`).
 - Manca ancora la foto "Disegnati in Italia".
 
+## Da fare dopo il lancio
+
+- Profili Instagram e YouTube: quando esistono, inserire gli indirizzi in `social` (`src/config.ts`);
+  la colonna "Seguici" del piè di pagina ricompare da sola.
+
 ## Browser supportati
 
 Chrome, Edge, Firefox (ultime 3 versioni ed ESR), Safari e Safari iOS dalla 15, Chrome per Android,

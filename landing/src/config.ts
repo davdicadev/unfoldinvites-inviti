@@ -26,5 +26,7 @@ export const config = {
   /** Dove sono pubblicate oggi le demo dei template. */
   demoBase: 'https://davdicadev.github.io/unfoldinvites-inviti/',
   /** Indirizzo di contatto per lingua (anche mittente delle email Brevo in quella lingua). */
+  /** Profili social (indirizzi completi). Vuoti = colonna "Seguici" nascosta nel piè di pagina. */
+  social: { instagram: '', youtube: '' },
   contactEmail: { it: 'ciao@unfoldinvites.com', en: 'hello@unfoldinvites.com' },
 };

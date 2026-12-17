@@ -46,6 +46,8 @@ const seatsPct = seatsKnown ? Math.min(100, Math.round(((config.seats.assigned a
 const termsUrl = pageUrl(lang, 'terms');
 const privacyUrl = pageUrl(lang, 'privacy');
 const cookieUrl = pageUrl(lang, 'cookie');
+// Profili social: la colonna "Seguici" compare solo quando almeno uno è impostato in config.ts.
+const socials = Object.entries({ Instagram: config.social.instagram, YouTube: config.social.youtube }).filter(([, href]) => href);
 // Titolo diviso in parole per l'ingresso in sequenza (--i = posizione).
 const wordsA = t.hero.titleA.trim().split(/\s+/);
 const wordsEm = t.hero.titleEm.trim().split(/\s+/);
@@ -398,11 +400,12 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
           <span class="footer__heading">{t.footer.collections}</span>
           {t.collections.items.map((c) => <a href="#collezioni">{c.name}</a>)}
         </nav>
-        <nav aria-label={t.footer.follow} class="footer__nav">
-          <span class="footer__heading">{t.footer.follow}</span>
-          <a href="#">Instagram</a>
-          <a href="#">YouTube</a>
-        </nav>
+        {socials.length > 0 && (
+          <nav aria-label={t.footer.follow} class="footer__nav">
+            <span class="footer__heading">{t.footer.follow}</span>
+            {socials.map(([name, href]) => <a href={href} rel="noopener" target="_blank">{name}</a>)}
+          </nav>
+        )}
         <nav aria-label={t.footer.legal} class="footer__nav">
           <span class="footer__heading">{t.footer.legal}</span>
           <a href={termsUrl}><span class="d-only">{t.footer.terms}</span><span class="m-only">{t.footer.termsShort}</span></a>
