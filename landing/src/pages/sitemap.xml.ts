@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
 import { langs, pageUrl, type PageKey } from '../i18n';
 
-// Solo le pagine da indicizzare (grazie, privacy e cookie hanno noindex), con le versioni nelle altre lingue.
-const pages: PageKey[] = ['home', 'terms'];
+// Solo le pagine da indicizzare (la pagina di ringraziamento ha noindex), con le versioni nelle altre lingue.
+const pages: PageKey[] = ['home', 'terms', 'privacy', 'cookie'];
 
 export const GET: APIRoute = ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;

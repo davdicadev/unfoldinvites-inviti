@@ -1,13 +1,19 @@
 ---
-// Testo con segnaposto {email} e {privacy} sostituiti da link.
+// Testo con segnaposto {email}, {privacy}, {cookie} e {terms} sostituiti da link.
 import { config } from '../config';
 import { getDict, pageUrl, type Lang } from '../i18n';
 interface Props { text: string; lang: Lang; }
-const t = getDict(Astro.props.lang);
-const parts = Astro.props.text.split(/(\{email\}|\{privacy\})/);
+const { text, lang } = Astro.props;
+const t = getDict(lang);
+const links = {
+  '{privacy}': [pageUrl(lang, 'privacy'), t.legalLinks.privacyLink],
+  '{cookie}': [pageUrl(lang, 'cookie'), t.legalLinks.cookieLink],
+  '{terms}': [pageUrl(lang, 'terms'), t.legalLinks.termsLink],
+} as Record<string, [string, string]>;
+const parts = text.split(/(\{email\}|\{privacy\}|\{cookie\}|\{terms\})/);
 ---
 {parts.map((p) =>
-  p === '{email}' ? <a href={`mailto:${config.contactEmail[Astro.props.lang]}`}>{config.contactEmail[Astro.props.lang]}</a>
-  : p === '{privacy}' ? <a href={pageUrl(Astro.props.lang, 'privacy')}>{t.terms.privacyLink}</a>
+  p === '{email}' ? <a href={`mailto:${config.contactEmail[lang]}`}>{config.contactEmail[lang]}</a>
+  : links[p] ? <a href={links[p][0]}>{links[p][1]}</a>
   : p
 )}

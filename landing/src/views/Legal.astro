@@ -1,18 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import RichText from '../components/RichText.astro';
 import { getDict, type Lang } from '../i18n';
-import { config } from '../config';
 interface Props { lang: Lang; kind: 'privacy' | 'cookie'; }
 const { lang, kind } = Astro.props;
 const t = getDict(lang);
+const doc = t[kind];
 const title = kind === 'privacy' ? t.meta.privacyTitle : t.meta.cookieTitle;
-const heading = kind === 'privacy' ? t.footer.privacy : t.footer.cookie;
 ---
-<Base title={title} lang={lang} page={kind} bodyClass="page--white" noindex>
+<Base title={title} lang={lang} page={kind} bodyClass="page--white">
   <PageHeader lang={lang} back />
   <main id="contenuto" class="legal">
-    <h1 class="legal__title">{heading}</h1>
-    <p>{t.legalPlaceholder.text}<a href={`mailto:${config.contactEmail[lang]}`}>{config.contactEmail[lang]}</a>.</p>
+    <h1 class="legal__title">{doc.title}</h1>
+    <p class="legal__updated">{doc.updated}</p>
+    <p><RichText text={doc.intro} lang={lang} /></p>
+    {doc.sections.map((s) => (
+      <>
+        <h2>{s.h}</h2>
+        {'p' in s && s.p?.map((p) => <p><RichText text={p} lang={lang} /></p>)}
+        {'list' in s && s.list && <ul>{s.list.map((li) => <li><RichText text={li} lang={lang} /></li>)}</ul>}
+        {'after' in s && s.after?.map((p) => <p><RichText text={p} lang={lang} /></p>)}
+      </>
+    ))}
   </main>
 </Base>

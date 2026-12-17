@@ -497,6 +497,8 @@ body.menu-open { overflow: hidden; }
 .legal__title { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 46px); line-height: 1.15; color: var(--sage-800); }
 .legal__updated { font-size: 14px; color: var(--ink-3); }
 .legal h2 { margin-top: 12px; font-size: 18px; font-weight: 600; color: var(--ink); }
+.legal ul { margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 10px; }
+.legal li::marker { color: var(--sage); }
 .legal__highlight { padding: 20px 24px; background: var(--sand); border-radius: 16px; color: var(--ink); }
 .legal__highlight strong { font-weight: 600; }
 @media (min-width: 768px) { .legal { padding-top: 64px; gap: 28px; } }

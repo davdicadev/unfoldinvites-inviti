@@ -338,9 +338,6 @@
     "confirmedTitle": "Sign-up confirmed",
     "confirmedText": "Thank you! You're now officially on the Unfold waitlist. We'll write to you when we open, about your free invitation."
   },
-  "legalPlaceholder": {
-    "text": "The text of this page is being prepared. For any questions about how your data is processed, write to us at "
-  },
   "terms": {
     "title": "Waitlist and free invitation terms",
     "updated": "Last updated: [DATA]",
@@ -388,5 +385,130 @@
       }
     ],
     "privacyLink": "privacy policy"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: [DATA]",
+    "intro": "This page explains what personal data unfoldinvites.com collects, why, for how long and what your rights are (EU Regulation 2016/679, \"GDPR\").",
+    "sections": [
+      {
+        "h": "1. Data controller",
+        "p": [
+          "The controller is Alchemist Lab di Davide Di Cataldo, VAT no. 12018140967, registered office at Via Fedor Dostoevskij 5, 20098 San Giuliano Milanese (MI), Italy. For any request about your data, write to {email}."
+        ]
+      },
+      {
+        "h": "2. What we collect",
+        "p": [
+          "When you join the waitlist we collect:"
+        ],
+        "list": [
+          "your name and email address;",
+          "the month and year of your wedding, if you give them (optional);",
+          "the language of the site you are using;",
+          "the code of the personal link we assign to you and, if you arrive from a friend's link, that link's code;",
+          "the sign-up date and your email confirmation."
+        ],
+        "after": [
+          "To protect the form from bots and abuse, technical connection data (IP address, browser and device type) is also processed, as explained in section 5. If you email us, we process your address and the content of your message."
+        ]
+      },
+      {
+        "h": "3. Why we use it and on what basis",
+        "list": [
+          "Waitlist and newsletter: to tell you when Unfold opens, send you the newsletter and let you know if you are given a free invitation. Legal basis: your consent (Art. 6(1)(a) GDPR), given by ticking the box on the form and confirming by email. You can withdraw it at any time.",
+          "Friend links: to know how many couples signed up through your link and to apply the {terms}. Legal basis: your participation in the initiative described in the terms (Art. 6(1)(b) GDPR).",
+          "Security: to block bots, fake sign-ups and repeated attempts. Legal basis: our legitimate interest in protecting the service (Art. 6(1)(f) GDPR).",
+          "Replying to messages: to answer people who write to us. Legal basis: your request and our legitimate interest in replying."
+        ],
+        "after": [
+          "We don't sell your data, we don't use it for third-party advertising and we don't make automated decisions about you."
+        ]
+      },
+      {
+        "h": "4. Who we share it with",
+        "p": [
+          "We use providers that process data on our behalf, as data processors:"
+        ],
+        "list": [
+          "Brevo (Sendinblue SAS, France): stores the waitlist and sends the emails. It may record email opens and link clicks to measure delivery.",
+          "Cloudflare (Cloudflare, Inc., United States, and its affiliates): hosts the site and runs the sign-up form, the bot check (Turnstile), visit statistics and the forwarding of emails sent to our addresses. The store of personal link codes is kept in the European Union.",
+          "Google (Google Ireland Ltd. and Google LLC): the mailbox where we receive messages sent to our addresses."
+        ],
+        "after": [
+          "Some of these providers may process data outside the European Union, in particular in the United States. In these cases the transfer is covered by the safeguards required by the GDPR: the EU-U.S. Data Privacy Framework for participating companies, or the European Commission's standard contractual clauses."
+        ]
+      },
+      {
+        "h": "5. Security and statistics",
+        "list": [
+          "Bot check: the form uses Cloudflare Turnstile, which analyses technical browser data to tell people from automated programs. More details in Cloudflare's Turnstile Privacy Addendum.",
+          "Attempt limit: your IP address is used for a few seconds to limit the number of sign-ups from the same connection, and is not stored.",
+          "Personal links: to link your personal link to your sign-up we only keep an encrypted fingerprint of your email (not the email itself).",
+          "Statistics: we count visits with Cloudflare Web Analytics, without cookies, and some actions on the site (for example opening the demos or the form) only as anonymous daily totals, with no IP address or identifiers."
+        ]
+      },
+      {
+        "h": "6. How long we keep it",
+        "p": [
+          "We keep waitlist data until the end of the initiative and in any case for no more than 24 months from sign-up, or until you unsubscribe or withdraw your consent, if that happens first. If you receive and use the free invitation, the necessary data moves to the Unfold service and follows its privacy policy. Technical security logs are kept by our providers for a few days."
+        ]
+      },
+      {
+        "h": "7. Your rights",
+        "p": [
+          "At any time you can ask to access, correct or delete your data, restrict or object to its use, receive it in a readable format and withdraw your consent, without affecting processing already carried out. To unsubscribe from the newsletter, use the link at the bottom of every email; for anything else, write to {email}. We reply within one month.",
+          "If you believe your data is not being handled correctly, you can lodge a complaint with the Italian data protection authority, the Garante per la protezione dei dati personali (www.garanteprivacy.it), or with the authority of your country."
+        ]
+      },
+      {
+        "h": "8. Cookies and changes",
+        "p": [
+          "The site uses a single technical cookie, described in the {cookie}. If we change this policy we update the date at the top; if the changes are significant we will tell you by email."
+        ]
+      }
+    ]
+  },
+  "cookie": {
+    "title": "Cookie policy",
+    "updated": "Last updated: [DATA]",
+    "intro": "Cookies are small files a website saves in your browser. unfoldinvites.com uses the bare minimum: no profiling or advertising cookies, no statistics cookies.",
+    "sections": [
+      {
+        "h": "1. Cookies used by this site",
+        "p": [
+          "The site uses a single technical cookie:"
+        ],
+        "list": [
+          "unfold_ref: remembers for 30 days the code of the friend's link you arrived from, so your sign-up is linked to it even if you sign up later. It is only saved if you open a link containing a code (?ref=) and it holds no personal data."
+        ],
+        "after": [
+          "As a technical cookie needed for the \"friend links\" initiative, it does not require your consent (Art. 122 of the Italian Privacy Code and the Italian data protection authority's guidelines of 10 June 2021). This is why the site shows no cookie banner."
+        ]
+      },
+      {
+        "h": "2. Third-party services",
+        "list": [
+          "Visit statistics: Cloudflare Web Analytics, which counts visits without using cookies.",
+          "Bot check: Cloudflare Turnstile, which only loads near the sign-up form and runs in a Cloudflare frame. How it works is described in Cloudflare's Turnstile Privacy Addendum.",
+          "Invitation demos: they open on separate pages, which may have their own policies."
+        ],
+        "after": [
+          "Fonts and images are hosted on our own site: no fonts or content are loaded from Google or other services."
+        ]
+      },
+      {
+        "h": "3. How to delete them",
+        "p": [
+          "You can delete or block cookies in your browser settings. If you block unfold_ref the site still works, but a later sign-up may not be linked to your friend's link.",
+          "For more about your data, read the {privacy} or write to {email}."
+        ]
+      }
+    ]
+  },
+  "legalLinks": {
+    "privacyLink": "privacy policy",
+    "cookieLink": "cookie policy",
+    "termsLink": "waitlist terms"
   }
 }
