@@ -31,6 +31,12 @@ npm run typecheck
 npm run dev        # Worker in locale (serve un file .dev.vars, vedi .dev.vars.example)
 ```
 
+## Stato della configurazione
+
+- Brevo: lista #4, modello di conferma #5, modello "sei già in lista" #6, dominio autenticato.
+- Cloudflare: spazio KV `unfold-waitlist` (giurisdizione UE), Worker `unfold-waitlist` collegato a GitHub
+  (cartella `landing/worker`, deploy automatico a ogni aggiornamento del branch di produzione).
+
 ## Messa online (una volta sola)
 
 ### Brevo
