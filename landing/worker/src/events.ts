@@ -5,7 +5,7 @@ import type { Env } from './types';
 export const COLLECTIONS = ['madreperla', 'santorini', 'zagara'] as const;
 export const PRODUCTS = ['invito', 'std', 'popup'] as const;
 const LANGS = ['it', 'en'];
-export const PAGES = ['home', 'thanks', 'terms', 'privacy', 'cookie'] as const;
+export const PAGES = ['home', 'thanks', 'terms', 'privacy', 'cookie', 'notfound'] as const;
 
 /** Eventi che il sito può inviare; "signup" e "signup_ref" li registra solo il Worker. */
 const CLIENT_EVENTS = ['page_view', 'demo_open', 'form_open', 'share_whatsapp', 'share_copy'] as const;

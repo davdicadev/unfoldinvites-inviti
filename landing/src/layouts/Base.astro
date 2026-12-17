@@ -16,8 +16,10 @@ interface Props {
   description?: string;
   bodyClass?: string;
   noindex?: boolean;
+  /** Nome della pagina per il contatore delle pagine viste, se diverso da page (es. la 404). */
+  pageId?: string;
 }
-const { title, lang, page, description, bodyClass, noindex = false } = Astro.props;
+const { title, lang, page, description, bodyClass, noindex = false, pageId = page } = Astro.props;
 const t = getDict(lang);
 // Anteprime pubbliche (es. GitHub Pages): mai indicizzate.
 const isPreview = import.meta.env.PUBLIC_PREVIEW === '1';
@@ -71,7 +73,7 @@ const desc = description ?? t.meta.description;
       })();
     </script>
   </head>
-  <body class={bodyClass} data-page={page}>
+  <body class={bodyClass} data-page={pageId}>
     <a class="skip" href="#contenuto">{t.common.skip}</a>
     <slot />
     {config.webAnalyticsToken && (
