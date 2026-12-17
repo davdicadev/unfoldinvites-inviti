@@ -18,7 +18,15 @@ Riceve il form della landing (`POST /api/waitlist`) e iscrive la coppia su Brevo
 Nei log finisce solo il passaggio che è fallito, mai nomi, email o contenuto del form.
 In KV si salvano solo `codice → impronta dell'email` (SHA-256 con sale) e viceversa.
 
-Risposte: `200 {status:"ok", code}`, `200 {status:"exists"}`, `400 {error:"nome"|"email"|"email_disposable"}`,
+## Numeri (fase 4)
+
+- `GET /api/count` → `{count}`: coppie **confermate** nella lista Brevo. Sotto `COUNT_THRESHOLD` (50) risponde
+  `{count: null}`, così i numeri piccoli non compaiono da nessuna parte. In cache per 10 minuti (KV).
+- `GET /api/referrals?code=…` → `{count}`: amici che si sono iscritti **e hanno confermato** dal link personale.
+  Le auto-iscrizioni e le email usa-e-getta sono già escluse all'iscrizione. Un codice inesistente vale 0
+  senza chiamare Brevo. In cache per 5 minuti (KV).
+
+Risposte del form: `200 {status:"ok", code}`, `200 {status:"exists"}`, `400 {error:"nome"|"email"|"email_disposable"}`,
 `403 {error:"turnstile"|"origin"}`, `429` troppi tentativi, `502/503` problema con Brevo o configurazione.
 
 ## Comandi

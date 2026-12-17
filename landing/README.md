@@ -39,7 +39,10 @@ PUBLIC_PREVIEW=1 BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
 - Fase 3 (Worker + Brevo + Turnstile): fatta e online. Iscrizione, email di conferma e pagina
   "Iscrizione confermata" provate end-to-end sull'anteprima (dettagli in `worker/README.md`).
   Al lancio: `SITE_URL` del Worker torna a `https://unfoldinvites.com` e si cancellano i contatti di prova.
-- Prossime fasi: referral e contatore, versione inglese, SEO e test.
+- Fase 4 (referral e contatore): fatta. Il Worker risponde a `GET /api/count` (coppie confermate,
+  in cache 10 minuti, `null` sotto la soglia di 50) e `GET /api/referrals?code=` (amici confermati dal link
+  personale, in cache 5 minuti). La landing mostra "Già N coppie in lista" solo dalla soglia in su.
+- Prossime fasi: versione inglese, SEO e test.
 
 Note:
 - Il form valida i campi ma non invia nulla finché `apiBase` in `src/config.ts` è vuoto.

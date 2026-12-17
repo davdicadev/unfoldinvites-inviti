@@ -3,6 +3,7 @@ import { validate } from './validate';
 import { verifyTurnstile } from './turnstile';
 import { emailHash, createRefCode } from './refcode';
 import { BrevoError, getContact, sendDoubleOptIn, sendTemplateEmail } from './brevo';
+import { getCount, getReferrals } from './stats';
 
 const MAX_BODY = 4096;
 // Chi è già iscritto riceve di nuovo l'email al massimo una volta ogni ora.
@@ -179,6 +180,19 @@ export default {
       } catch (err) {
         // Solo il passaggio fallito: mai email, nomi o corpo della richiesta nei log.
         console.error('waitlist: errore', err instanceof BrevoError ? err.message : 'interno');
+        return json({ error: 'server' }, 502, origin);
+      }
+    }
+    if (url.pathname === '/api/count' || url.pathname === '/api/referrals') {
+      if (req.method !== 'GET') return json({ error: 'method' }, 405, origin, { allow: 'GET' });
+      // I numeri cambiano lentamente: il browser può tenerli qualche minuto.
+      const cache = { 'cache-control': 'public, max-age=300' };
+      try {
+        if (url.pathname === '/api/count') return json(await getCount(env), 200, origin, cache);
+        const data = await getReferrals(env, url.searchParams.get('code') ?? '');
+        return data ? json(data, 200, origin, cache) : json({ error: 'code' }, 400, origin);
+      } catch (err) {
+        console.error('stats: errore', err instanceof BrevoError ? err.message : 'interno');
         return json({ error: 'server' }, 502, origin);
       }
     }

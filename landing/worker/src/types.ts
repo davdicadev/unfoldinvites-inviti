@@ -11,6 +11,8 @@ export interface Env {
   BREVO_DOI_TEMPLATE_EN: string;
   BREVO_REMINDER_TEMPLATE_IT: string;
   BREVO_REMINDER_TEMPLATE_EN: string;
+  /** Il numero di coppie in lista si mostra solo da qui in su. */
+  COUNT_THRESHOLD?: string;
   // Binding
   WAITLIST_KV: KVNamespace;
   RATE_LIMITER?: RateLimit;

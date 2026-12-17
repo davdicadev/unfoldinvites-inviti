@@ -482,6 +482,23 @@ function initCardPreview() {
 }
 
 /* ---------- Barra dei posti: si riempie quando entra nello schermo ---------- */
+/* ---------- "Già N coppie in lista" (solo da countThreshold in su) ---------- */
+function initCount() {
+  const item = $('[data-count-item]');
+  const api = (item?.dataset.api ?? '').replace(/\/$/, '');
+  if (!item || !api) return;
+  const threshold = Number(item.dataset.threshold) || 50;
+  fetch(`${api}/api/count`)
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((d: { count?: number | null }) => {
+      if (typeof d.count !== 'number' || d.count < threshold) return;
+      const text = $('[data-count-text]', item)!;
+      text.textContent = (text.dataset.template ?? '').replace('{n}', d.count.toLocaleString('it-IT'));
+      item.hidden = false;
+    })
+    .catch(() => {});
+}
+
 function initSeats() {
   const seats = $('.seats');
   if (!seats || !('IntersectionObserver' in window) || reduceMotion()) return;
@@ -503,3 +520,4 @@ initCountUp();
 initSequence();
 initCardPreview();
 initSeats();
+initCount();

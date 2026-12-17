@@ -82,7 +82,7 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
         <ul class="hero__trust hero-in" style={`--i: ${wordsA.length + wordsEm.length + 3}`}>
           <li><Check />{t.hero.trust1}</li>
           <li><Check />{t.hero.trust2}</li>
-          <li class="d-only" data-count-item hidden><Check /><span data-count-text data-template={t.hero.trustCount}></span></li>
+          <li class="d-only" data-count-item hidden data-api={config.apiBase} data-threshold={config.countThreshold}><Check /><span data-count-text data-template={t.hero.trustCount}></span></li>
         </ul>
       </div>
 

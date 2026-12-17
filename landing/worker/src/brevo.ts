@@ -68,3 +68,20 @@ export async function sendTemplateEmail(
   });
   if (!res.ok) throw await brevoError('email', res);
 }
+
+/** Iscritti confermati nella lista (Brevo aggiunge alla lista solo dopo il double opt-in). */
+export async function countListContacts(apiKey: string, listId: number): Promise<number> {
+  const res = await fetch(`${API}/contacts/lists/${listId}`, { headers: headers(apiKey) });
+  if (!res.ok) throw await brevoError('list', res);
+  const data = (await res.json()) as { uniqueSubscribers?: number; totalSubscribers?: number };
+  return Number(data.uniqueSubscribers ?? data.totalSubscribers ?? 0);
+}
+
+/** Contatti confermati nella lista che si sono iscritti con un certo codice amico. */
+export async function countReferrals(apiKey: string, listId: number, code: string): Promise<number> {
+  const q = new URLSearchParams({ limit: '1', offset: '0', listIds: String(listId), filter: `equals(REFERRED_BY,"${code}")` });
+  const res = await fetch(`${API}/contacts?${q}`, { headers: headers(apiKey) });
+  if (!res.ok) throw await brevoError('referrals', res);
+  const data = (await res.json()) as { count?: number };
+  return Number(data.count ?? 0);
+}
