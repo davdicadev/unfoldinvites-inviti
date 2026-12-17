@@ -27,7 +27,8 @@ const alternates = langs.map((l) => ({ lang: l, href: new URL(pageUrl(l, page), 
 const langPaths = Object.fromEntries(langs.map((l) => [l, pageUrl(l, page)]));
 const canonical = new URL(pageUrl(lang, page), site).href;
 // Anteprima per WhatsApp, Instagram, Facebook, X (1200×630, generata con `npm run og`).
-const ogImage = new URL(url(`og-${lang}.jpg`), site).href;
+// ?v=: cambiarlo quando si rifà l'immagine, perché WhatsApp e Facebook tengono in memoria quella vecchia.
+const ogImage = new URL(url(`og-${lang}.jpg`) + '?v=2', site).href;
 const ogLocale: Record<Lang, string> = { it: 'it_IT', en: 'en_GB' };
 const desc = description ?? t.meta.description;
 ---

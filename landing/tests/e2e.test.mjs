@@ -75,7 +75,7 @@ test('SEO: title, description, canonical, hreflang, Open Graph e dati strutturat
   assert.ok(await page.$('link[rel=canonical]'));
   assert.equal(await page.locator('link[rel=alternate][hreflang]').count(), 3);
   const og = await page.getAttribute('meta[property="og:image"]', 'content');
-  assert.match(og, /og-it\.jpg$/);
+  assert.match(og, /og-it\.jpg(\?v=\d+)?$/);
   const img = await page.request.get(BASE + new URL(og).pathname);
   assert.equal(img.status(), 200);
   const types = JSON.parse(await page.textContent('script[type="application/ld+json"]')).map((x) => x['@type']);
