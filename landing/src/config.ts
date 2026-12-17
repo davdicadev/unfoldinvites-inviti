@@ -9,6 +9,11 @@ export const config = {
    * È pubblica per natura: la chiave segreta sta solo nel Worker.
    */
   turnstileSiteKey: '0x4AAAAAAG0NV49hnhZWdtMW',
+  /**
+   * Token di Cloudflare Web Analytics (visite, senza cookie). Vuoto = script non caricato.
+   * Si trova in Cloudflare → Analytics & Logs → Web Analytics → sito → "Manage site".
+   */
+  webAnalyticsToken: '',
   /** Il numero di coppie in lista appare solo da questa soglia in su (fase 4). */
   countThreshold: 50,
   /**

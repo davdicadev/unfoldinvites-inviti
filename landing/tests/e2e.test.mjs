@@ -1,0 +1,161 @@
+// Test di accettazione della landing (SVILUPPO-LANDING.md, punto 9), con il Worker simulato.
+// Uso: npm run build && npm run test:e2e
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const PORT = 4329;
+const BASE = `http://127.0.0.1:${PORT}`;
+let server, browser;
+
+// Server statico minimo sulla cartella dist (build con base "/").
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm', '.xml': 'application/xml', '.txt': 'text/plain' };
+async function serve(req, res) {
+  let file = join(DIST, normalize(decodeURIComponent(new URL(req.url, BASE).pathname)));
+  if (!file.startsWith(DIST)) return res.writeHead(403).end();
+  try {
+    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(await readFile(file));
+  } catch {
+    res.writeHead(404).end();
+  }
+}
+
+before(async () => {
+  server = createServer(serve);
+  await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
+  browser = await chromium.launch();
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+/** Pagina con il Worker e Turnstile simulati; raccoglie errori, violazioni CSP ed eventi. */
+async function open(path, { count = null, width = 390, waitlist, reducedMotion = 'no-preference' } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion });
+  const page = await ctx.newPage();
+  const problems = [];
+  const events = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('console', (m) => { if (/Content Security Policy|Refused to/.test(m.text())) problems.push(m.text()); });
+  const cors = { 'access-control-allow-origin': '*' };
+  await page.route('**/api/count', (r) => r.fulfill({ json: { count }, headers: cors }));
+  await page.route('**/api/referrals*', (r) => r.fulfill({ json: { count: 2 }, headers: cors }));
+  await page.route('**/api/event', (r) => { events.push(JSON.parse(r.request().postData())); r.fulfill({ status: 204 }); });
+  await page.route('**/api/waitlist', (r) => waitlist ? waitlist(r) : r.fulfill({ json: { status: 'ok', code: 'giuliaabcde' }, headers: cors }));
+  await page.route('**/challenges.cloudflare.com/**', (r) => r.fulfill({
+    contentType: 'text/javascript',
+    body: 'window.turnstile={render:function(el,o){setTimeout(function(){o.callback("tok")},10);return "w"},reset:function(){},remove:function(){}};',
+  }));
+  await page.goto(BASE + path);
+  return { page, ctx, problems, events };
+}
+
+for (const width of [320, 390, 768, 1440]) {
+  test(`nessuno scorrimento orizzontale a ${width}px`, async () => {
+    for (const path of ['/', '/en/', '/grazie/?code=giuliaabcde', '/termini/']) {
+      const { page, ctx, problems } = await open(path, { width });
+      const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+      assert.ok(sw <= width, `${path}: larghezza ${sw} > ${width}`);
+      assert.deepEqual(problems, [], `${path}: errori o violazioni CSP`);
+      await ctx.close();
+    }
+  });
+}
+
+test('SEO: title, description, canonical, hreflang, Open Graph e dati strutturati', async () => {
+  const { page, ctx } = await open('/');
+  assert.match(await page.title(), /^Unfold — Inviti di matrimonio digitali/);
+  const desc = await page.getAttribute('meta[name=description]', 'content');
+  assert.ok(desc.length >= 110 && desc.length <= 160, `description di ${desc.length} caratteri`);
+  assert.ok(await page.$('link[rel=canonical]'));
+  assert.equal(await page.locator('link[rel=alternate][hreflang]').count(), 3);
+  const og = await page.getAttribute('meta[property="og:image"]', 'content');
+  assert.match(og, /og-it\.jpg$/);
+  const img = await page.request.get(BASE + new URL(og).pathname);
+  assert.equal(img.status(), 200);
+  const types = JSON.parse(await page.textContent('script[type="application/ld+json"]')).map((x) => x['@type']);
+  assert.deepEqual(types, ['Organization', 'FAQPage']);
+  await ctx.close();
+});
+
+test('contatore nascosto sotto soglia o senza dati, visibile sopra (desktop, come nel design)', async () => {
+  for (const [count, visible] of [[null, false], [12, false], [1234, true]]) {
+    const { page, ctx } = await open('/', { count, width: 1440 });
+    await page.waitForTimeout(400);
+    const shown = await page.locator('[data-count-item]').filter({ visible: true }).count();
+    assert.equal(shown > 0, visible, `count=${count}`);
+    await ctx.close();
+  }
+});
+
+test('?lang=en porta alla versione inglese tenendo il referral; demo in inglese', async () => {
+  const { page, ctx } = await open('/?lang=en&ref=amica12345');
+  await page.waitForURL(/\/en\/\?ref=amica12345$/);
+  assert.equal(await page.getAttribute('html', 'lang'), 'en');
+  assert.match(await page.getAttribute('a[data-demo="madreperla"][data-primary]', 'href'), /-en\.html$/);
+  await ctx.close();
+});
+
+test('iscrizione: invia lingua e referral, poi apre la pagina di ringraziamento', async () => {
+  let body;
+  const { page, ctx, events } = await open('/en/?ref=amica12345', {
+    waitlist: (r) => { body = r.request().postDataJSON(); r.fulfill({ json: { status: 'ok', code: 'juliaabcde' }, headers: { 'access-control-allow-origin': '*' } }); },
+  });
+  await page.fill('input[name=nome]', 'Julia');
+  await page.fill('input[name=email]', 'julia@example.com');
+  await page.check('input[name=consenso]', { force: true });
+  await page.click('form button[type=submit]');
+  await page.waitForURL(/\/en\/thanks\/\?n=Julia&code=juliaabcde/);
+  assert.equal(body.lingua, 'en');
+  assert.equal(body.ref, 'amica12345');
+  assert.equal(body.turnstile, 'tok');
+  assert.ok(events.some((e) => e.e === 'form_open'));
+  assert.equal(await page.inputValue('#reflink'), 'unfoldinvites.com/en/?ref=juliaabcde');
+  await ctx.close();
+});
+
+test('errori del form: email già in lista e troppi tentativi', async () => {
+  for (const [res, text] of [[{ json: { status: 'exists' } }, /già in lista/], [{ status: 429, json: { error: 'rate_limited' } }, /Troppi tentativi/]]) {
+    const { page, ctx } = await open('/', { waitlist: (r) => r.fulfill({ ...res, headers: { 'access-control-allow-origin': '*' } }) });
+    await page.fill('input[name=nome]', 'Giulia');
+    await page.fill('input[name=email]', 'giulia@example.it');
+    await page.check('input[name=consenso]', { force: true });
+    await page.click('form button[type=submit]');
+    await page.getByText(text).first().waitFor();
+    await ctx.close();
+  }
+});
+
+test('eventi: apertura demo con collezione e prodotto, condivisione WhatsApp', async () => {
+  const { page, ctx, events } = await open('/', { width: 1440 });
+  await page.click('[data-product="popup"]');
+  const a = page.locator('a[data-demo="santorini"][data-primary]');
+  await a.evaluate((el) => el.addEventListener('click', (e) => e.preventDefault()));
+  await a.click();
+  await page.waitForTimeout(200);
+  assert.deepEqual(events.find((e) => e.e === 'demo_open'), { e: 'demo_open', l: 'it', c: 'santorini', p: 'popup' });
+  await ctx.close();
+
+  const t = await open('/grazie/?code=giuliaabcde');
+  const wa = t.page.locator('[data-wa-link]');
+  await wa.evaluate((el) => el.addEventListener('click', (e) => e.preventDefault()));
+  await wa.click();
+  await t.page.waitForTimeout(200);
+  assert.ok(t.events.some((e) => e.e === 'share_whatsapp'));
+  await t.ctx.close();
+});
+
+test('movimento ridotto: solo dissolvenze, senza movimento né ritardi', async () => {
+  const { page, ctx } = await open('/', { reducedMotion: 'reduce' });
+  const s = await page.$eval('.hero__title .word:nth-child(3)', (el) => {
+    const c = getComputedStyle(el);
+    return { name: c.animationName, delay: c.animationDelay };
+  });
+  assert.deepEqual(s, { name: 'fade', delay: '0s' });
+  await ctx.close();
+});

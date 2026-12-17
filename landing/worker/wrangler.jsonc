@@ -36,6 +36,9 @@
   // Codici referral: codice → iscritto (solo un'impronta dell'email, mai l'email).
   "kv_namespaces": [{ "binding": "WAITLIST_KV", "id": "392f02c2fe064d6187365b4826252501" }],
 
-  // Massimo 5 iscrizioni al minuto per indirizzo IP.
-  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
+  // Massimo 5 iscrizioni al minuto per indirizzo IP (e, a parte, 5 eventi al minuto).
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // Contatori anonimi degli eventi della landing (SQLite, incluso nel piano gratuito).
+  "durable_objects": { "bindings": [{ "name": "EVENTS", "class_name": "EventCounter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["EventCounter"] }]
 }

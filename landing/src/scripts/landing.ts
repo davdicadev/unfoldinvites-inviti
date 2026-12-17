@@ -1,6 +1,8 @@
 // Comportamenti della landing: menu mobile, filtri delle collezioni, carosello,
 // tab delle funzioni, barra fissa in basso e invio del form.
 
+import { track, trackDemoClicks } from './track';
+
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -56,6 +58,7 @@ function initProductFilter() {
         const label = a.getAttribute(`data-label-${p}`);
         if (href) a.href = href;
         if (label) a.textContent = label;
+        a.dataset.demoP = p;
       });
     });
   });
@@ -340,6 +343,7 @@ function initTurnstile(form: HTMLFormElement, sitekey: string) {
     io.observe(form);
   }
   form.addEventListener('focusin', () => load(), { once: true });
+  form.addEventListener('focusin', () => track('form_open'), { once: true });
 
   return {
     /** Il token, aspettando al massimo 15 secondi che la verifica finisca. */
@@ -521,3 +525,4 @@ initSequence();
 initCardPreview();
 initSeats();
 initCount();
+trackDemoClicks();

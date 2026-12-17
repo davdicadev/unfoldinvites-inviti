@@ -7,7 +7,7 @@ import Shot from '../components/Shot.astro';
 import TabShot from '../components/TabShot.astro';
 import { getDict, url, fmt, pageUrl, type Lang } from '../i18n';
 import { config } from '../config';
-import { collections, demoPath, type Product } from '../data/collections';
+import { demoPath, type Product } from '../data/collections';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -15,6 +15,31 @@ const t = getDict(lang);
 const demo = (id: string, p: Product) => config.demoBase + demoPath(id, p, lang);
 const home = pageUrl(lang, 'home');
 const other: Lang = lang === 'it' ? 'en' : 'it';
+// Dati strutturati per Google: chi siamo (Organization) e domande frequenti (FAQPage).
+const siteUrl = Astro.site ?? new URL('https://unfoldinvites.com');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Unfold',
+    url: new URL(pageUrl(lang, 'home'), siteUrl).href,
+    logo: new URL(url('logo-512.png'), siteUrl).href,
+    email: config.contactEmail[lang],
+    description: t.meta.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: t.faq.items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+// "<" non deve chiudere lo script per sbaglio.
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 const products: Product[] = ['invito', 'std', 'popup'];
 const seatsKnown = config.seats.assigned !== null && config.seats.total !== null && config.seats.total > 0;
 const seatsPct = seatsKnown ? Math.min(100, Math.round(((config.seats.assigned as number) / (config.seats.total as number)) * 100)) : 0;
@@ -26,6 +51,7 @@ const wordsA = t.hero.titleA.trim().split(/\s+/);
 const wordsEm = t.hero.titleEm.trim().split(/\s+/);
 ---
 <Base title={t.meta.title} description={t.meta.description} lang={lang} page="home">
+  <script slot="head" type="application/ld+json" set:html={jsonLdText} />
   <div class="topbar">
     <span class="d-only">{t.topbar.desktop}</span><span class="m-only">{t.topbar.mobile}</span><strong>{t.topbar.strong}</strong>
   </div>
@@ -48,7 +74,7 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
         <a class="btn btn--white btn--sm" href="#iscriviti">{t.nav.cta}</a>
       </nav>
       <div class="m-header-actions">
-        <a class="lang-m" href={pageUrl(other, 'home')} hreflang={other} aria-label={`${t.nav.langLabel}: ${other.toUpperCase()}`}>IT · EN</a>
+        <a class="lang-m" href={pageUrl(other, 'home')} hreflang={other} aria-label={`IT · EN — ${t.nav.langLabel}: ${other.toUpperCase()}`}>IT · EN</a>
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-m" aria-label={t.nav.openMenu} data-menu-open>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
         </button>
@@ -76,14 +102,14 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
 
     <div class="hero__body" id="contenuto">
       <div class="hero__copy">
-        <p class="eyebrow eyebrow--light hero-in" style="--i: 0"><span class="eyebrow__line" aria-hidden="true"></span><span>{t.hero.eyebrow}<span class="d-only">{t.hero.eyebrowDesktop}</span></span></p>
-        <h1 class="hero__title">{wordsA.map((w, i) => <><span class="word" style={`--i: ${i + 1}`}>{w}</span>{' '}</>)}<em>{wordsEm.map((w, i) => <><span class="word" style={`--i: ${wordsA.length + i + 1}`}>{w}</span>{i < wordsEm.length - 1 ? ' ' : ''}</>)}</em></h1>
-        <p class="hero__text hero-in" style={`--i: ${wordsA.length + wordsEm.length + 1}`}>{t.hero.text}<span class="d-only">{t.hero.textDesktop}</span></p>
-        <div class="hero__ctas hero-in" style={`--i: ${wordsA.length + wordsEm.length + 2}`}>
+        <p class="eyebrow eyebrow--light hero-in" data-i="0"><span class="eyebrow__line" aria-hidden="true"></span><span>{t.hero.eyebrow}<span class="d-only">{t.hero.eyebrowDesktop}</span></span></p>
+        <h1 class="hero__title">{wordsA.map((w, i) => <><span class="word" data-i={i + 1}>{w}</span>{' '}</>)}<em>{wordsEm.map((w, i) => <><span class="word" data-i={wordsA.length + i + 1}>{w}</span>{i < wordsEm.length - 1 ? ' ' : ''}</>)}</em></h1>
+        <p class="hero__text hero-in" data-i={wordsA.length + wordsEm.length + 1}>{t.hero.text}<span class="d-only">{t.hero.textDesktop}</span></p>
+        <div class="hero__ctas hero-in" data-i={wordsA.length + wordsEm.length + 2}>
           <a class="btn btn--white btn--lg" href="#iscriviti">{t.hero.ctaPrimary} <span aria-hidden="true">→</span></a>
           <a class="btn btn--outline-light btn--lg" href="#collezioni">{t.hero.ctaSecondary}</a>
         </div>
-        <ul class="hero__trust hero-in" style={`--i: ${wordsA.length + wordsEm.length + 3}`}>
+        <ul class="hero__trust hero-in" data-i={wordsA.length + wordsEm.length + 3}>
           <li><Check />{t.hero.trust1}</li>
           <li><Check />{t.hero.trust2}</li>
           <li class="d-only" data-count-item hidden data-api={config.apiBase} data-threshold={config.countThreshold}><Check /><span data-count-text data-template={t.hero.trustCount}></span></li>
@@ -91,10 +117,10 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
       </div>
 
       <div class="hero__phones" aria-hidden="true">
-        <div class="phone phone--side phone--left" style="--tint: #F5EDE0">
+        <div class="phone phone--side phone--left" data-tint="zagara">
           <div class="slot"><Shot id="zagara" sizes="(min-width: 768px) 212px, 136px" eager /></div>
         </div>
-        <div class="phone phone--side phone--right" style="--tint: #E3ECF4">
+        <div class="phone phone--side phone--right" data-tint="santorini">
           <div class="slot"><Shot id="santorini" sizes="(min-width: 768px) 212px, 136px" eager /></div>
         </div>
         <div class="phone phone--center">
@@ -145,10 +171,9 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
       </div>
       <div class="cards hscroll" data-carousel>
         {t.collections.items.map((c) => {
-          const col = collections[c.id];
           return (
             <article class="card" data-long={url(`media/anteprima-${c.id}.webp`)}>
-              <div class="phone phone--card" style={`--tint: ${col.tint}`}>
+              <div class="phone phone--card" data-tint={c.id}>
                 <div class="slot"><Shot id={c.id as any} alt={c.shotAlt} sizes="(min-width: 768px) 204px, 156px" /></div>
               </div>
               <div class="card__body">
@@ -166,9 +191,10 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
                     data-label-invito={t.collections.open.invito}
                     data-label-std={t.collections.open.std}
                     data-label-popup={t.collections.open.popup}
-                    data-collection={c.id}>{t.collections.open.invito}</a>
-                  <a class="btn btn--ghost btn--sm d-only" href={demo(c.id, 'std')}>{t.collections.secondary.std}</a>
-                  <a class="btn btn--ghost btn--sm d-only" href={demo(c.id, 'popup')}>{t.collections.secondary.popup}</a>
+                    data-collection={c.id}
+                    data-demo={c.id} data-demo-p="invito">{t.collections.open.invito}</a>
+                  <a class="btn btn--ghost btn--sm d-only" href={demo(c.id, 'std')} data-demo={c.id} data-demo-p="std">{t.collections.secondary.std}</a>
+                  <a class="btn btn--ghost btn--sm d-only" href={demo(c.id, 'popup')} data-demo={c.id} data-demo-p="popup">{t.collections.secondary.popup}</a>
                 </div>
               </div>
             </article>
@@ -258,7 +284,7 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
         </div>
       </div>
       <div class="features__phone">
-        <div class="phone phone--feature" style="--tint: #F3EEE7">
+        <div class="phone phone--feature" data-tint="feature">
           <div class="slot">{t.features.items.map((f, i) => <TabShot id={f.id} active={i === 0} />)}</div>
         </div>
       </div>
@@ -286,7 +312,7 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
           {seatsKnown && (
             <div class="seats">
               <div class="seats__row"><span>{t.signup.seatsLabel}</span><strong>{fmt(t.signup.seatsValue, { n: config.seats.assigned as number, tot: config.seats.total as number })}</strong></div>
-              <div class="seats__track"><div class="seats__fill" style={`width: ${seatsPct}%`}></div></div>
+              <div class="seats__track"><div class="seats__fill" data-pct={Math.round(seatsPct / 5) * 5}></div></div>
             </div>
           )}
           <div class="referral-box">

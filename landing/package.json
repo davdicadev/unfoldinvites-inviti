@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "og": "node scripts/og.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs"
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.1",

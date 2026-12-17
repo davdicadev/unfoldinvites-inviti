@@ -1,9 +1,8 @@
-/** Demo di ogni collezione, relative a config.demoBase. */
+/** Demo di ogni collezione, relative a config.demoBase. Le tinte dei telefoni sono in global.css ([data-tint]). */
 export type Product = 'invito' | 'std' | 'popup';
 
-export const collections: Record<string, { tint: string; demos: Record<Product, string> }> = {
+export const collections: Record<string, { demos: Record<Product, string> }> = {
   madreperla: {
-    tint: '#EEE6DA',
     demos: {
       invito: 'invito-madreperla.html',
       std: 'save-the-date-madreperla.html',
@@ -11,7 +10,6 @@ export const collections: Record<string, { tint: string; demos: Record<Product, 
     },
   },
   santorini: {
-    tint: '#E3ECF4',
     demos: {
       invito: 'invito-santorini.html',
       std: 'santorini/prototipo-save-the-date.html',
@@ -19,7 +17,6 @@ export const collections: Record<string, { tint: string; demos: Record<Product, 
     },
   },
   zagara: {
-    tint: '#F5EDE0',
     demos: {
       invito: 'invito-zagara.html',
       std: 'save-the-date-zagara.html',

@@ -3,6 +3,8 @@ export interface Env {
   BREVO_API_KEY: string;
   TURNSTILE_SECRET: string;
   HASH_SALT?: string;
+  /** Chiave per leggere gli eventi su /api/stats?key=… (senza: pagina disattivata). */
+  STATS_KEY?: string;
   // Variabili
   ALLOWED_ORIGINS: string;
   SITE_URL: string;
@@ -16,6 +18,8 @@ export interface Env {
   // Binding
   WAITLIST_KV: KVNamespace;
   RATE_LIMITER?: RateLimit;
+  /** Contatori anonimi degli eventi (Durable Object EventCounter). */
+  EVENTS?: DurableObjectNamespace;
 }
 
 export type Lang = 'it' | 'en';

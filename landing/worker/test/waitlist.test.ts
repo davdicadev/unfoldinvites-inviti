@@ -18,6 +18,7 @@ let existingContact: Record<string, unknown> | null;
 let doiStatus: number;
 let limiterOk: boolean;
 let kv: MemKV;
+let events: { name: string; label: string }[];
 
 function env(over: Partial<Env> = {}): Env {
   return {
@@ -33,6 +34,10 @@ function env(over: Partial<Env> = {}): Env {
     BREVO_REMINDER_TEMPLATE_EN: '',
     WAITLIST_KV: kv as unknown as KVNamespace,
     RATE_LIMITER: { limit: async () => ({ success: limiterOk }) } as unknown as RateLimit,
+    EVENTS: {
+      idFromName: () => 'id',
+      get: () => ({ fetch: async (_u: string, init?: RequestInit) => { events.push(JSON.parse(String(init!.body))); return new Response(null, { status: 204 }); } }),
+    } as unknown as DurableObjectNamespace,
     ...over,
   };
 }
@@ -57,6 +62,7 @@ beforeEach(() => {
   doiStatus = 201;
   limiterOk = true;
   kv = new MemKV();
+  events = [];
   vi.stubGlobal('fetch', async (input: RequestInfo, init?: RequestInit) => {
     const url = String(input);
     calls.push({ url, init });
@@ -128,6 +134,12 @@ describe('POST /api/waitlist', () => {
     });
     expect(b.attributes.REFERRED_BY).toBeUndefined();
     expect(b.attributes.DATA_ISCRIZIONE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it('conta le iscrizioni e quelle da referral negli eventi', async () => {
+    const first = (await (await worker.fetch(post({ ...good, email: 'amica@example.it' }), env())).json()) as { code: string };
+    await worker.fetch(post({ ...good, ref: first.code, lingua: 'en' }), env());
+    expect(events.map((e) => `${e.name}:${e.label}`)).toEqual(['signup:it', 'signup:en', 'signup_ref:en']);
   });
 
   it('il codice referral non contiene né rivela l\'email', async () => {

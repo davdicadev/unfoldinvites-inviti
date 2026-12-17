@@ -26,6 +26,15 @@ In KV si salvano solo `codice → impronta dell'email` (SHA-256 con sale) e vice
   Le auto-iscrizioni e le email usa-e-getta sono già escluse all'iscrizione. Un codice inesistente vale 0
   senza chiamare Brevo. In cache per 5 minuti (KV).
 
+## Eventi (fase 6)
+
+- `POST /api/event` (dal sito, `text/plain`): `demo_open` (collezione/prodotto/lingua), `form_open`,
+  `share_whatsapp`, `share_copy`. Il Worker aggiunge da sé `signup` e `signup_ref` quando un'iscrizione va a buon fine.
+  Solo contatori per giorno in un Durable Object con SQLite (`EventCounter`): niente IP, cookie o identificativi.
+  Nomi e dettagli arrivano da liste chiuse; origini sconosciute rifiutate; massimo 5 eventi al minuto per IP.
+- `GET /api/stats?key=…`: tabella degli eventi (7 giorni, 30 giorni, totale). Senza il segreto `STATS_KEY`
+  la pagina non esiste (404). Le iscrizioni **confermate** restano su Brevo.
+
 Risposte del form: `200 {status:"ok", code}`, `200 {status:"exists"}`, `400 {error:"nome"|"email"|"email_disposable"}`,
 `403 {error:"turnstile"|"origin"}`, `429` troppi tentativi, `502/503` problema con Brevo o configurazione.
 
@@ -45,6 +54,7 @@ npm run dev        # Worker in locale (serve un file .dev.vars, vedi .dev.vars.e
   modello "sei già in lista" #6, dominio autenticato, blocco IP disattivato per le chiavi API.
 - Cloudflare: spazio KV `unfold-waitlist` (giurisdizione UE), Worker `unfold-waitlist` collegato a GitHub
   (cartella `landing/worker`, deploy automatico a ogni aggiornamento del branch di produzione).
+  Durable Object `EventCounter` per gli eventi (creato dal deploy, migrazione `v1`).
 
 ## Messa online (una volta sola)
 
@@ -73,6 +83,7 @@ npm run dev        # Worker in locale (serve un file .dev.vars, vedi .dev.vars.e
    npx wrangler secret put BREVO_API_KEY
    npx wrangler secret put TURNSTILE_SECRET
    npx wrangler secret put HASH_SALT      # una stringa casuale lunga, da non cambiare più
+   npx wrangler secret put STATS_KEY      # password lunga per leggere /api/stats
    ```
 4. `npm run deploy`, poi l'indirizzo del Worker va in `apiBase` (`src/config.ts`).
    Quando il dominio sarà su Cloudflare si attiva la route `unfoldinvites.com/api/*` in `wrangler.jsonc`.

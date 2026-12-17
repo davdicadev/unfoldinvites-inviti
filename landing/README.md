@@ -10,12 +10,14 @@ cd landing
 npm install
 npm run dev      # anteprima locale su http://localhost:4321
 npm run build    # pagine pronte in landing/dist
+npm run test:e2e # test di accettazione sulla build (Worker simulato; serve Playwright)
+npm run og       # rigenera le anteprime social public/og-it.jpg e og-en.jpg e public/logo-512.png
 ```
 
 Per l'anteprima su GitHub Pages (sottocartella `landing/` del branch delle demo, con `noindex`):
 
 ```bash
-PUBLIC_PREVIEW=1 BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
+PUBLIC_PREVIEW=1 SITE_URL=https://davdicadev.github.io BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
 ```
 
 ## Dove sono le cose
@@ -46,12 +48,22 @@ PUBLIC_PREVIEW=1 BASE_PATH=/unfoldinvites-inviti/landing/ npm run build
 - Fase 5 (versione inglese): pagine `/en/…`, `hreflang`, selettore IT/EN e `?lang=en` (porta alla pagina
   nell'altra lingua mantenendo `?ref=`). Le demo puntano alle versioni `-en` dove esistono.
   Il Worker usa i modelli Brevo `_EN` (se impostati, altrimenti quelli italiani) e rimanda a `/en/thanks/`.
-- Prossima fase: SEO e test.
+- Fase 6 (SEO e test):
+  - Title, description, canonical, `hreflang`, Open Graph e Twitter Card con anteprima 1200×630
+    (provvisoria, composta dagli screenshot delle demo: `npm run og`), `robots.txt` e `sitemap.xml`.
+  - Dati strutturati `Organization` e `FAQPage` (dalle domande frequenti di `it.json`/`en.json`).
+  - CSP rigorosa nel `<meta>` (hash calcolati da Astro, `astro.config.mjs`), senza `style=""` nelle pagine.
+    Header di sicurezza per la produzione in `public/_headers` (HSTS, nosniff, Referrer-Policy, frame-ancestors…).
+  - Analytics senza cookie: visite con Cloudflare Web Analytics (`webAnalyticsToken` in `src/config.ts`),
+    eventi tramite il Worker (`/api/event`, vedi `worker/README.md`).
+  - Lighthouse mobile: prestazioni 97–100, accessibilità 100, best practice 96–100, SEO 100
+    (la pagina /grazie ha `noindex` di proposito).
 
 Note:
 - Il form valida i campi ma non invia nulla finché `apiBase` in `src/config.ts` è vuoto.
 - Il controllo anti-robot (Turnstile) si carica solo quando il form si avvicina, e compare solo se serve.
-  Quando si attiverà la CSP (fase 6) andrà ammesso `https://challenges.cloudflare.com` in `script-src` e `frame-src`.
+  La CSP ammette `https://challenges.cloudflare.com` in `script-src` e `frame-src`, come chiede Cloudflare.
+- Nuovi servizi esterni (script, iframe, chiamate) vanno aggiunti alla CSP in `astro.config.mjs`.
 - Il numero di coppie in lista e la barra dei posti restano nascosti finché non ci sono numeri reali.
 - Immagini ricavate dalle demo vere: copertine (`src/assets/shots/`), screenshot dei tab (`src/assets/tabs/`),
   anteprime lunghe per il passaggio del mouse e video dell'apertura della busta (`public/media/`).

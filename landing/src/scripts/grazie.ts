@@ -1,4 +1,6 @@
 // Pagina /grazie: nome, link personale, copia, WhatsApp e amici confermati.
+import { track } from './track';
+
 const root = document.querySelector<HTMLElement>('[data-thanks]');
 if (root) {
   const q = new URLSearchParams(location.search);
@@ -23,10 +25,13 @@ if (root) {
     root.querySelector<HTMLElement>('[data-nocode]')!.hidden = true;
 
     const msg = (root.dataset.wa ?? '').replace('{link}', link);
-    root.querySelector<HTMLAnchorElement>('[data-wa-link]')!.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    const wa = root.querySelector<HTMLAnchorElement>('[data-wa-link]')!;
+    wa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    wa.addEventListener('click', () => track('share_whatsapp'));
 
     const copied = root.querySelector<HTMLElement>('.share__copied')!;
     root.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      track('share_copy');
       try {
         await navigator.clipboard.writeText(link);
       } catch {

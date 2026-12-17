@@ -4,6 +4,9 @@ import { verifyTurnstile } from './turnstile';
 import { emailHash, createRefCode } from './refcode';
 import { BrevoError, getContact, sendDoubleOptIn, sendTemplateEmail } from './brevo';
 import { getCount, getReferrals } from './stats';
+import { parseClientEvent, readEvents, recordEvent, statsPage } from './events';
+
+export { EventCounter } from './events';
 
 const MAX_BODY = 4096;
 // Chi è già iscritto riceve di nuovo l'email al massimo una volta ogni ora.
@@ -154,6 +157,8 @@ async function handleWaitlist(req: Request, env: Env, origin: string | null): Pr
     await env.WAITLIST_KV.delete(`email:${hash}`);
     throw err;
   }
+  await recordEvent(env, 'signup', s.lingua);
+  if (referredBy) await recordEvent(env, 'signup_ref', s.lingua);
   return json({ status: 'ok', code }, 200, origin);
 }
 
@@ -168,6 +173,45 @@ function attributes(s: Signup, code: string, referredBy: string): Record<string,
   if (s.anno) a.ANNO_MATRIMONIO = s.anno;
   if (referredBy) a.REFERRED_BY = referredBy;
   return a;
+}
+
+async function handleEvent(req: Request, env: Env, origin: string | null): Promise<Response> {
+  // Solo dal sito: niente Origin o Origin sconosciuta = scartato.
+  if (!origin) return new Response(null, { status: 403 });
+  const done = () => new Response(null, { status: 204, headers: { 'access-control-allow-origin': origin, vary: 'Origin' } });
+  if (env.RATE_LIMITER) {
+    const { success } = await env.RATE_LIMITER.limit({ key: `event:${req.headers.get('cf-connecting-ip') ?? 'unknown'}` });
+    if (!success) return done();
+  }
+  const text = await req.text();
+  if (text.length > 512) return done();
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return done();
+  }
+  const ev = parseClientEvent(raw);
+  if (ev) await recordEvent(env, ev.name, ev.label);
+  return done();
+}
+
+/** Confronto a tempo costante (tramite hash) per la chiave delle statistiche. */
+async function sameKey(a: string, b: string): Promise<boolean> {
+  const enc = new TextEncoder();
+  const [x, y] = await Promise.all([a, b].map((v) => crypto.subtle.digest('SHA-256', enc.encode(v))));
+  const ux = new Uint8Array(x), uy = new Uint8Array(y);
+  let diff = 0;
+  for (let i = 0; i < ux.length; i++) diff |= ux[i] ^ uy[i];
+  return diff === 0;
+}
+
+async function handleStats(url: URL, env: Env): Promise<Response> {
+  const key = url.searchParams.get('key') ?? '';
+  if (!env.STATS_KEY || !(await sameKey(key, env.STATS_KEY))) return json({ error: 'not_found' }, 404, null);
+  return new Response(statsPage(await readEvents(env)), {
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'referrer-policy': 'no-referrer' },
+  });
 }
 
 export default {
@@ -185,6 +229,14 @@ export default {
         console.error('waitlist: errore', err instanceof BrevoError ? err.message : 'interno');
         return json({ error: 'server' }, 502, origin);
       }
+    }
+    if (url.pathname === '/api/event') {
+      if (req.method !== 'POST') return json({ error: 'method' }, 405, origin, { allow: 'POST' });
+      return handleEvent(req, env, origin);
+    }
+    if (url.pathname === '/api/stats') {
+      if (req.method !== 'GET') return json({ error: 'method' }, 405, null, { allow: 'GET' });
+      return handleStats(url, env);
     }
     if (url.pathname === '/api/count' || url.pathname === '/api/referrals') {
       if (req.method !== 'GET') return json({ error: 'method' }, 405, origin, { allow: 'GET' });
