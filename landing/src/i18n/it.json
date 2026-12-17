@@ -312,7 +312,7 @@
     "termsShort": "Termini",
     "privacy": "Privacy policy",
     "cookie": "Cookie policy",
-    "copyright": "© 2026 Unfold · Alchemist Lab di Davide Di Cataldo · P.IVA [P.IVA]"
+    "copyright": "© 2026 Unfold · Alchemist Lab di Davide Di Cataldo · P.IVA 12018140967"
   },
   "sticky": {
     "cta": "Richiedi l'invito gratuito"
@@ -348,7 +348,7 @@
       {
         "h": "1. Chi offre il servizio",
         "p": [
-          "Il servizio Unfold è offerto da Alchemist Lab di Davide Di Cataldo, P.IVA [P.IVA], [INDIRIZZO] (di seguito \"il Titolare\"). Contatti: {email}."
+          "Il servizio Unfold è offerto da Alchemist Lab di Davide Di Cataldo, P.IVA 12018140967, [INDIRIZZO] (di seguito \"il Titolare\"). Contatti: {email}."
         ]
       },
       {
