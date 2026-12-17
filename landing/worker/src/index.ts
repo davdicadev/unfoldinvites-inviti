@@ -76,12 +76,20 @@ async function handleWaitlist(req: Request, env: Env, origin: string | null): Pr
   if (!v.ok) return json({ error: v.error }, v.error === 'turnstile' ? 403 : 400, origin);
   const s: Signup = v.data;
 
-  if (!(await verifyTurnstile(s.turnstile, env.TURNSTILE_SECRET, ip))) return json({ error: 'turnstile' }, 403, origin);
+  if (!env.TURNSTILE_SECRET) {
+    console.error('waitlist: TURNSTILE_SECRET mancante');
+    return json({ error: 'unavailable' }, 503, origin);
+  }
+  const ts = await verifyTurnstile(s.turnstile, env.TURNSTILE_SECRET, ip);
+  if (!ts.ok) {
+    console.error('waitlist: Turnstile rifiutato', ts.codes.join(',') || 'senza codice');
+    return json({ error: 'turnstile' }, 403, origin);
+  }
 
   const listId = num(env.BREVO_LIST_ID);
   const doiTemplate = num(s.lingua === 'en' ? env.BREVO_DOI_TEMPLATE_EN || env.BREVO_DOI_TEMPLATE_IT : env.BREVO_DOI_TEMPLATE_IT);
   if (!env.BREVO_API_KEY || !listId || !doiTemplate) {
-    console.error('waitlist: configurazione Brevo incompleta');
+    console.error('waitlist: configurazione Brevo incompleta', [!env.BREVO_API_KEY && 'BREVO_API_KEY', !listId && 'BREVO_LIST_ID', !doiTemplate && 'BREVO_DOI_TEMPLATE'].filter(Boolean).join(','));
     return json({ error: 'unavailable' }, 503, origin);
   }
 

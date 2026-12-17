@@ -322,7 +322,7 @@ function initTurnstile(form: HTMLFormElement, sitekey: string) {
           size: box.clientWidth >= 300 || form.clientWidth >= 340 ? 'flexible' : 'compact',
           callback: (t: string) => settle(t),
           'expired-callback': () => { token = ''; },
-          'error-callback': () => { settle(''); return true; },
+          'error-callback': (code: string) => { console.warn('Turnstile: errore', code); settle(''); return true; },
         });
         resolve();
       };

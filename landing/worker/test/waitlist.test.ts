@@ -243,3 +243,11 @@ describe('POST /api/waitlist', () => {
     expect((await worker.fetch(new Request('https://unfoldinvites.com/api/waitlist'), env())).status).toBe(405);
   });
 });
+
+describe('diagnostica', () => {
+  it('senza TURNSTILE_SECRET risponde 503 e lo scrive nel log', async () => {
+    const res = await worker.fetch(post(good), env({ TURNSTILE_SECRET: '' }));
+    expect(res.status).toBe(503);
+    expect(JSON.stringify((console.error as unknown as { mock: { calls: unknown[] } }).mock.calls)).toContain('TURNSTILE_SECRET');
+  });
+});
