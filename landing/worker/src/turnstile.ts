@@ -14,9 +14,11 @@ export async function verifyTurnstile(token: string, secret: string, ip: string 
   if (ip) body.append('remoteip', ip);
   try {
     const res = await fetch(VERIFY_URL, { method: 'POST', body });
-    if (!res.ok) return { ok: false, codes: [`http-${res.status}`] };
-    const data = (await res.json()) as { success?: boolean; 'error-codes'?: string[] };
-    return { ok: data.success === true, codes: data['error-codes'] ?? [] };
+    // Anche le risposte 400 contengono il motivo in "error-codes" (es. invalid-input-secret).
+    const data = (await res.json().catch(() => ({}))) as { success?: boolean; 'error-codes'?: string[] };
+    const codes = data['error-codes'] ?? [];
+    if (!res.ok) return { ok: false, codes: [`http-${res.status}`, ...codes] };
+    return { ok: data.success === true, codes };
   } catch {
     return { ok: false, codes: ['network'] };
   }
