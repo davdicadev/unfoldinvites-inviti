@@ -3,12 +3,12 @@
 // (BREVO_API_KEY, TURNSTILE_SECRET, HASH_SALT). Vedi README.md.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "unfoldinvites-inviti",
+  "name": "unfold-waitlist",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
 
-  // Indirizzo pubblico https://unfoldinvites-inviti.<account>.workers.dev (usato finché il dominio non punta al Worker).
+  // Indirizzo pubblico https://unfold-waitlist.<account>.workers.dev (usato finché il dominio non punta al Worker).
   "workers_dev": true,
   // Niente indirizzi di anteprima per ogni versione: il Worker riceve dati personali.
   "preview_urls": false,

@@ -3,7 +3,7 @@
  */
 export const config = {
   /** Indirizzo del Worker (fase 3). Vuoto = iscrizioni non ancora attive. */
-  apiBase: 'https://unfoldinvites-inviti.chartaplanners-c5b.workers.dev',
+  apiBase: 'https://unfold-waitlist.chartaplanners-c5b.workers.dev',
   /**
    * Chiave pubblica (site key) di Cloudflare Turnstile, il controllo anti-robot del form.
    * È pubblica per natura: la chiave segreta sta solo nel Worker.
