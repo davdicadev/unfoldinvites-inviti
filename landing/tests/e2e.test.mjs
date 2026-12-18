@@ -215,3 +215,13 @@ test('banner cookie: consenso scaduto dopo 6 mesi', async () => {
   await page.locator('[data-consent]').waitFor();
   await ctx.close();
 });
+
+test('mobile: le file scorrevoli non bloccano lo scorrimento verticale della pagina', async () => {
+  const { page, ctx } = await open('/', { width: 390 });
+  const stuck = await page.evaluate(() => [...document.querySelectorAll('.hscroll')].filter((el) => {
+    const cs = getComputedStyle(el);
+    return (cs.overflowY === 'auto' || cs.overflowY === 'scroll') && el.scrollHeight > el.clientHeight;
+  }).map((el) => el.className));
+  assert.deepEqual(stuck, []);
+  await ctx.close();
+});
