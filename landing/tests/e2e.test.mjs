@@ -84,7 +84,7 @@ test('SEO: title, description, canonical, hreflang, Open Graph e dati strutturat
   const img = await page.request.get(BASE + new URL(og).pathname);
   assert.equal(img.status(), 200);
   const types = JSON.parse(await page.textContent('script[type="application/ld+json"]')).map((x) => x['@type']);
-  assert.deepEqual(types, ['Organization', 'FAQPage']);
+  assert.deepEqual(types, ['WebSite', 'Organization', 'FAQPage']);
   await ctx.close();
 });
 
