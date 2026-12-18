@@ -19,12 +19,27 @@ const home = pageUrl(lang, 'home');
 const other: Lang = lang === 'it' ? 'en' : 'it';
 // Dati strutturati per Google: chi siamo (Organization) e domande frequenti (FAQPage).
 const siteUrl = Astro.site ?? new URL('https://unfoldinvites.com');
+const orgId = new URL(`${pageUrl('it', 'home')}#organization`, siteUrl).href; // uguale in tutte le lingue
+const socialUrls = Object.values(config.social).filter(Boolean);
 const jsonLd = [
+  {
+    // Nome del sito nei risultati di Google (https://developers.google.com/search/docs/appearance/site-names).
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': new URL(`${pageUrl(lang, 'home')}#website`, siteUrl).href,
+    name: 'Unfold',
+    alternateName: 'unfoldinvites.com',
+    url: new URL(pageUrl(lang, 'home'), siteUrl).href,
+    inLanguage: lang,
+    publisher: { '@id': orgId },
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': orgId,
     name: 'Unfold',
     url: new URL(pageUrl(lang, 'home'), siteUrl).href,
+    ...(socialUrls.length ? { sameAs: socialUrls } : {}),
     logo: new URL(url('logo-512.png'), siteUrl).href,
     email: config.contactEmail[lang],
     description: t.meta.description,
