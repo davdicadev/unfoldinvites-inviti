@@ -9,5 +9,7 @@
     "not_found_handling": "404-page"
   },
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // Anteprime dei branch diversi da main (Workers Builds esegue `npx wrangler preview`).
+  "previews": {}
 }
