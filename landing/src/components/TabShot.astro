@@ -1,0 +1,25 @@
+---
+// Screenshot reali della demo, uno per ogni tab di "Tutto incluso".
+import { Picture } from 'astro:assets';
+import busta from '../assets/shots/madreperla-cover.webp';
+import musica from '../assets/tabs/musica.webp';
+import rsvp from '../assets/tabs/rsvp.webp';
+import mappa from '../assets/tabs/mappa.webp';
+import programma from '../assets/tabs/programma.webp';
+import countdown from '../assets/tabs/countdown.webp';
+import gratta from '../assets/tabs/gratta.webp';
+import galleria from '../assets/tabs/galleria.webp';
+import regali from '../assets/tabs/regali.webp';
+import faq from '../assets/tabs/faq.webp';
+
+const shots = { busta, musica, rsvp, mappa, programma, countdown, gratta, galleria, regali, faq } as const;
+interface Props { id: string; active?: boolean; }
+const { id, active = false } = Astro.props;
+const src = shots[id as keyof typeof shots];
+---
+{src && (
+  <div class:list={['tabshot', { 'is-active': active }]} data-tab-shot={id}>
+    <Picture src={src} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[260, 400, 560]}
+      sizes="(min-width: 768px) 260px, 214px" loading="lazy" decoding="async" />
+  </div>
+)}

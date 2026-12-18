@@ -1,0 +1,13 @@
+// Sito della landing su Cloudflare Workers (solo file statici, nessun codice lato server).
+// Build: `npm run build` → cartella dist. Header di sicurezza e cache in public/_headers.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "unfold-landing",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}

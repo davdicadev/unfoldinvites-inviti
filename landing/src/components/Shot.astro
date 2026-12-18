@@ -1,0 +1,13 @@
+---
+// Screenshot dentro un telefono: AVIF/WebP con dimensioni responsive.
+import { Picture } from 'astro:assets';
+import madreperla from '../assets/shots/madreperla-cover.webp';
+import santorini from '../assets/shots/santorini-cover.webp';
+import zagara from '../assets/shots/zagara-cover.webp';
+
+const shots = { madreperla, santorini, zagara } as const;
+interface Props { id: keyof typeof shots; alt?: string; sizes: string; eager?: boolean; }
+const { id, alt = '', sizes, eager = false } = Astro.props;
+---
+<Picture src={shots[id]} alt={alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[200, 300, 460, 780]} sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} />

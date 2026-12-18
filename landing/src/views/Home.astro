@@ -1,0 +1,427 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Check from '../components/Check.astro';
+import Ornament from '../components/Ornament.astro';
+import Shot from '../components/Shot.astro';
+import TabShot from '../components/TabShot.astro';
+import { getDict, url, fmt, pageUrl, type Lang } from '../i18n';
+import { config } from '../config';
+import { demoPath, type Product } from '../data/collections';
+import { Picture } from 'astro:assets';
+import craftPhoto from '../assets/craft.webp';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const demo = (id: string, p: Product) => config.demoBase + demoPath(id, p, lang);
+const home = pageUrl(lang, 'home');
+const other: Lang = lang === 'it' ? 'en' : 'it';
+// Dati strutturati per Google: chi siamo (Organization) e domande frequenti (FAQPage).
+const siteUrl = Astro.site ?? new URL('https://unfoldinvites.com');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Unfold',
+    url: new URL(pageUrl(lang, 'home'), siteUrl).href,
+    logo: new URL(url('logo-512.png'), siteUrl).href,
+    email: config.contactEmail[lang],
+    description: t.meta.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: t.faq.items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+// "<" non deve chiudere lo script per sbaglio.
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+const products: Product[] = ['invito', 'std', 'popup'];
+const seatsKnown = config.seats.assigned !== null && config.seats.total !== null && config.seats.total > 0;
+const seatsPct = seatsKnown ? Math.min(100, Math.round(((config.seats.assigned as number) / (config.seats.total as number)) * 100)) : 0;
+const termsUrl = pageUrl(lang, 'terms');
+const privacyUrl = pageUrl(lang, 'privacy');
+const cookieUrl = pageUrl(lang, 'cookie');
+// Profili social: la colonna "Seguici" compare solo quando almeno uno è impostato in config.ts.
+const socials = Object.entries({ Instagram: config.social.instagram, YouTube: config.social.youtube }).filter(([, href]) => href);
+// Titolo diviso in parole per l'ingresso in sequenza (--i = posizione).
+const wordsA = t.hero.titleA.trim().split(/\s+/);
+const wordsEm = t.hero.titleEm.trim().split(/\s+/);
+---
+<Base title={t.meta.title} description={t.meta.description} lang={lang} page="home">
+  <script slot="head" type="application/ld+json" set:html={jsonLdText} />
+  <div class="topbar">
+    <span class="d-only">{t.topbar.desktop}</span><span class="m-only">{t.topbar.mobile}</span><strong>{t.topbar.strong}</strong>
+  </div>
+
+  <section class="hero" id="apertura">
+    <Ornament class="hero__ornament" />
+    <header class="site-header">
+      <a class="brand brand--light" href={home} aria-label={t.common.homeLabel}>
+        <Logo flap="#DCE5DF" body="#FFFFFF" />
+        <span class="brand__name">Unfold</span>
+      </a>
+      <nav class="site-nav" aria-label={t.nav.label}>
+        <a href="#collezioni">{t.nav.collections}</a>
+        <a href="#ospiti">{t.nav.guests}</a>
+        <a href="#funzioni">{t.nav.features}</a>
+        <a href="#faq">{t.nav.faq}</a>
+        <span class="lang" role="group" aria-label={t.nav.langLabel}>
+          <a href={pageUrl('it', 'home')} aria-current={lang === 'it' ? 'true' : undefined} lang="it">IT</a><span aria-hidden="true">·</span><a href={pageUrl('en', 'home')} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
+        </span>
+        <a class="btn btn--white btn--sm" href="#iscriviti">{t.nav.cta}</a>
+      </nav>
+      <div class="m-header-actions">
+        <a class="lang-m" href={pageUrl(other, 'home')} hreflang={other} aria-label={`IT · EN — ${t.nav.langLabel}: ${other.toUpperCase()}`}>IT · EN</a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-m" aria-label={t.nav.openMenu} data-menu-open>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="menu-m" hidden>
+      <div class="mobile-menu__top">
+        <a class="brand brand--light" href={home} aria-label={t.common.homeLabel}>
+          <Logo size={26} flap="#DCE5DF" body="#FFFFFF" />
+          <span class="brand__name">Unfold</span>
+        </a>
+        <button type="button" class="menu-btn" aria-label={t.nav.closeMenu} data-menu-close>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <nav aria-label={t.nav.label} class="mobile-menu__nav">
+        <a href="#collezioni" data-menu-link>{t.nav.collections}</a>
+        <a href="#ospiti" data-menu-link>{t.nav.guests}</a>
+        <a href="#funzioni" data-menu-link>{t.nav.features}</a>
+        <a href="#faq" data-menu-link>{t.nav.faq}</a>
+      </nav>
+      <a class="btn btn--white btn--block" href="#iscriviti" data-menu-link>{t.nav.cta}</a>
+    </div>
+
+    <div class="hero__body" id="contenuto">
+      <div class="hero__copy">
+        <p class="eyebrow eyebrow--light hero-in" data-i="0"><span class="eyebrow__line" aria-hidden="true"></span><span>{t.hero.eyebrow}<span class="d-only">{t.hero.eyebrowDesktop}</span></span></p>
+        <h1 class="hero__title">{wordsA.map((w, i) => <><span class="word" data-i={i + 1}>{w}</span>{' '}</>)}<em>{wordsEm.map((w, i) => <><span class="word" data-i={wordsA.length + i + 1}>{w}</span>{i < wordsEm.length - 1 ? ' ' : ''}</>)}</em></h1>
+        <p class="hero__text hero-in" data-i={wordsA.length + wordsEm.length + 1}>{t.hero.text}<span class="d-only">{t.hero.textDesktop}</span></p>
+        <div class="hero__ctas hero-in" data-i={wordsA.length + wordsEm.length + 2}>
+          <a class="btn btn--white btn--lg" href="#iscriviti">{t.hero.ctaPrimary} <span aria-hidden="true">→</span></a>
+          <a class="btn btn--outline-light btn--lg" href="#collezioni">{t.hero.ctaSecondary}</a>
+        </div>
+        <ul class="hero__trust hero-in" data-i={wordsA.length + wordsEm.length + 3}>
+          <li><Check />{t.hero.trust1}</li>
+          <li><Check />{t.hero.trust2}</li>
+          <li class="d-only" data-count-item hidden data-api={config.apiBase} data-threshold={config.countThreshold}><Check /><span data-count-text data-template={t.hero.trustCount}></span></li>
+        </ul>
+      </div>
+
+      <div class="hero__phones" aria-hidden="true">
+        <div class="phone phone--side phone--left" data-tint="zagara">
+          <div class="slot"><Shot id="zagara" sizes="(min-width: 768px) 212px, 136px" eager /></div>
+        </div>
+        <div class="phone phone--side phone--right" data-tint="santorini">
+          <div class="slot"><Shot id="santorini" sizes="(min-width: 768px) 212px, 136px" eager /></div>
+        </div>
+        <div class="phone phone--center" data-tint="madreperla">
+          <div class="slot"><Shot id="madreperla" sizes="(min-width: 768px) 280px, 170px" eager /></div>
+        </div>
+        <div class="float-card float-card--confirm">
+          <span class="float-card__icon"><Check color="#2F4237" width={2.2} /></span>
+          <span class="float-card__text"><strong>{t.hero.cardConfirmed}</strong><span>{t.hero.cardConfirmedDetail}</span></span>
+        </div>
+        <div class="float-card float-card--countdown">
+          <span class="float-card__label">{t.hero.cardCountdownLabel}</span>
+          <span class="float-card__value">{t.hero.cardCountdownValue}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <ul class="stats__list">
+      {t.stats.map((s) => (
+        <li><span class="stats__value" data-count-up>{s.value}</span>{s.label}</li>
+      ))}
+    </ul>
+  </section>
+
+  <main>
+    <section id="collezioni" class="collections">
+      <div class="collections__head container">
+        <div class="section-head">
+          <p class="eyebrow">{t.collections.eyebrow}</p>
+          <h2 class="h2">{t.collections.titleA}<em>{t.collections.titleEm}</em></h2>
+          <p class="lead">{t.collections.text}</p>
+        </div>
+        <div class="chips hscroll" role="group" aria-label={t.collections.filterLabel}>
+          {products.map((p, i) => (
+            <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-product={p}>
+              {t.collections.filters[p]}
+              {p === 'popup' && <span class="chip__badge">{t.collections.new}</span>}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="cards hscroll" data-carousel>
+        {t.collections.items.map((c) => {
+          return (
+            <article class="card" data-long={url(`media/anteprima-${c.id}.webp`)}>
+              <div class="phone phone--card" data-tint={c.id}>
+                <div class="slot"><Shot id={c.id as any} alt={c.shotAlt} sizes="(min-width: 768px) 204px, 156px" /></div>
+              </div>
+              <div class="card__body">
+                <div class="card__tags">
+                  {c.tags.map((tag, i) => <span class={i > 0 ? 'tag d-only' : 'tag'}>{tag}</span>)}
+                </div>
+                <h3 class="card__title">{c.name}</h3>
+                <p class="card__text">{c.text}</p>
+                <div class="card__actions">
+                  <a class="btn btn--primary btn--sm" href={demo(c.id, 'invito')}
+                    data-primary
+                    data-href-invito={demo(c.id, 'invito')}
+                    data-href-std={demo(c.id, 'std')}
+                    data-href-popup={demo(c.id, 'popup')}
+                    data-label-invito={t.collections.open.invito}
+                    data-label-std={t.collections.open.std}
+                    data-label-popup={t.collections.open.popup}
+                    data-collection={c.id}
+                    data-demo={c.id} data-demo-p="invito">{t.collections.open.invito}</a>
+                  <a class="btn btn--ghost btn--sm d-only" href={demo(c.id, 'std')} data-demo={c.id} data-demo-p="std">{t.collections.secondary.std}</a>
+                  <a class="btn btn--ghost btn--sm d-only" href={demo(c.id, 'popup')} data-demo={c.id} data-demo-p="popup">{t.collections.secondary.popup}</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div class="dots m-only" aria-hidden="true" data-dots>
+        {t.collections.items.map((_, i) => <span class={i === 0 ? 'dot is-active' : 'dot'}></span>)}
+      </div>
+    </section>
+
+    <section id="ospiti" class="guests" data-seq>
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">{t.guests.eyebrow}</p>
+          <h2 class="h2">{t.guests.titleA}<em>{t.guests.titleEm}</em></h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <div class="step__phone-wrap" aria-hidden="true">
+              <div class="mock mock--chat">
+                <div class="mock__bubble seq-msg">{t.guests.chatMessage}</div>
+                <div class="mock__preview seq-msg seq-msg--2">
+                  <div class="mock__preview-img"><span class="mock__seal"></span></div>
+                  <div class="mock__preview-text"><strong>{t.guests.chatCouple}</strong><br />{t.guests.chatLink}</div>
+                </div>
+              </div>
+            </div>
+            <div class="step__copy">
+              <span class="step__n">{t.guests.steps[0].n}</span>
+              <h3 class="step__title">{t.guests.steps[0].title}</h3>
+              <p class="step__text">{t.guests.steps[0].text}</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step__phone-wrap" aria-hidden="true">
+              <div class="mock mock--video">
+                <video class="mock__video" muted loop playsinline preload="none" poster={url('media/apertura-poster.webp')} data-seq-video>
+                  <source src={url('media/apertura-busta.webm')} type="video/webm" />
+                  <source src={url('media/apertura-busta.mp4')} type="video/mp4" />
+                </video>
+              </div>
+            </div>
+            <div class="step__copy">
+              <span class="step__n">{t.guests.steps[1].n}</span>
+              <h3 class="step__title">{t.guests.steps[1].title}</h3>
+              <p class="step__text">{t.guests.steps[1].text}</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step__phone-wrap" aria-hidden="true">
+              <div class="mock mock--rsvp">
+                <p class="mock__rsvp-title">{t.guests.rsvpTitle}</p>
+                <div class="mock__field">{t.guests.rsvpName}</div>
+                <div class="mock__row"><div class="mock__yes" data-seq-yes>{t.guests.rsvpYes}</div><div class="mock__no">{t.guests.rsvpNo}</div></div>
+                <div class="mock__field">{t.guests.rsvpPlus}</div>
+                <div class="mock__field">{t.guests.rsvpAllergy}</div>
+                <div class="mock__send">{t.guests.rsvpSend}</div>
+              </div>
+            </div>
+            <div class="step__copy">
+              <span class="step__n">{t.guests.steps[2].n}</span>
+              <h3 class="step__title">{t.guests.steps[2].title}</h3>
+              <p class="step__text">{t.guests.steps[2].text}</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="funzioni" class="features container">
+      <div class="features__copy">
+        <div class="section-head">
+          <p class="eyebrow">{t.features.eyebrow}</p>
+          <h2 class="h2">{t.features.titleA}<em>{t.features.titleEm}</em></h2>
+        </div>
+        <div class="chips chips--tabs hscroll" role="tablist" aria-label={t.features.tabsLabel}>
+          {t.features.items.map((f, i) => (
+            <button type="button" class="chip" role="tab" id={`tab-${f.id}`} aria-controls="tab-panel"
+              aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+              data-tab={i} data-label={f.label} data-text={f.text}>{f.label}</button>
+          ))}
+        </div>
+        <div class="tabpanel" role="tabpanel" id="tab-panel" aria-labelledby={`tab-${t.features.items[0].id}`} tabindex="0">
+          <h3 class="tabpanel__title" data-tab-title>{t.features.items[0].label}</h3>
+          <p class="tabpanel__text" data-tab-text>{t.features.items[0].text}</p>
+        </div>
+      </div>
+      <div class="features__phone">
+        <div class="phone phone--feature" data-tint="feature">
+          <div class="slot">{t.features.items.map((f, i) => <TabShot id={f.id} active={i === 0} />)}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft">
+      <div class="container craft__inner">
+        <div class="slot slot--photo">
+          <Picture src={craftPhoto} alt={t.craft.photoAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 960, 1280, 1536]}
+            sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw" loading="lazy" decoding="async" />
+        </div>
+        <div class="craft__copy">
+          <p class="eyebrow">{t.craft.eyebrow}</p>
+          <h2 class="h2 h2--sm">{t.craft.titleA}<em>{t.craft.titleEm}</em></h2>
+          <p class="body">{t.craft.p1}</p>
+          <p class="body">{t.craft.p2}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="iscriviti" class="signup">
+      <Ornament class="signup__ornament" inner={false} />
+      <div class="container signup__inner">
+        <div class="signup__copy">
+          <span class="badge">{t.signup.badge}</span>
+          <h2 class="signup__title">{t.signup.titleA}<em>{t.signup.titleEm}</em>{t.signup.titleB}</h2>
+          <p class="signup__text">{t.signup.text}</p>
+          {seatsKnown && (
+            <div class="seats">
+              <div class="seats__row"><span>{t.signup.seatsLabel}</span><strong>{fmt(t.signup.seatsValue, { n: config.seats.assigned as number, tot: config.seats.total as number })}</strong></div>
+              <div class="seats__track"><div class="seats__fill" data-pct={Math.round(seatsPct / 5) * 5}></div></div>
+            </div>
+          )}
+          <div class="referral-box">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E7DCC6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9" /><path d="M2 7h20v5H2z" /><path d="M12 21V7" /><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" /><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" /></svg>
+            <p><strong>{t.signup.referralStrong}</strong>{t.signup.referralText}</p>
+          </div>
+        </div>
+
+        <form class="form" novalidate data-signup data-api={config.apiBase} data-thanks={pageUrl(lang, 'thanks')}
+          data-err-name={t.signup.errors.name} data-err-email={t.signup.errors.email}
+          data-err-consent={t.signup.errors.consent} data-err-generic={t.signup.errors.generic}
+          data-err-not-open={t.signup.errors.notOpen} data-sending={t.signup.sending}
+          data-err-disposable={t.signup.errors.disposable} data-err-turnstile={t.signup.errors.turnstile}
+          data-err-rate={t.signup.errors.rateLimited} data-exists={t.signup.exists} data-verifying={t.signup.verifying}
+          data-sitekey={config.turnstileSiteKey}>
+          <p class="form__title">{t.signup.formTitle}</p>
+          <div class="field">
+            <label for="nome">{t.signup.name}</label>
+            <input id="nome" name="nome" type="text" required autocomplete="given-name" maxlength="60" aria-describedby="nome-err" />
+            <p class="field__error" id="nome-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">{t.signup.email}</label>
+            <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="120" aria-describedby="email-err" />
+            <p class="field__error" id="email-err" hidden></p>
+          </div>
+          <fieldset class="field field--group">
+            <legend>{t.signup.when} <span class="muted">{t.signup.optional}</span></legend>
+            <div class="field__row">
+              <label for="mese" class="sr-only">{t.signup.month}</label>
+              <select id="mese" name="mese">
+                <option value="">{t.signup.month}</option>
+                {t.signup.months.map((m, i) => <option value={String(i + 1)}>{m}</option>)}
+              </select>
+              <label for="anno" class="sr-only">{t.signup.year}</label>
+              <select id="anno" name="anno">
+                <option value="">{t.signup.year}</option>
+                <option>2027</option><option>2028</option><option>2029</option>
+              </select>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label class="consent">
+              <input type="checkbox" name="consenso" required aria-describedby="consent-err" />
+              <span>{t.signup.consentA}<a href={privacyUrl}>{t.signup.consentPrivacy}</a>{t.signup.consentB}<a href={termsUrl}>{t.signup.consentTerms}</a>{t.signup.consentC}</span>
+            </label>
+            <p class="field__error" id="consent-err" hidden></p>
+          </div>
+          <div class="form__turnstile" data-turnstile></div>
+          <button type="submit" class="btn btn--primary btn--submit">{t.signup.submit}</button>
+          <p class="form__status" role="status" aria-live="polite" hidden></p>
+          <p class="form__note">{t.signup.note}</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="faq container">
+      <div class="faq__head">
+        <p class="eyebrow">{t.faq.eyebrow}</p>
+        <h2 class="h2 h2--sm">{t.faq.titleA}<em>{t.faq.titleEm}</em></h2>
+        <p class="body d-only">{t.faq.contactA}<a href={`mailto:${config.contactEmail[lang]}`}>{config.contactEmail[lang]}</a></p>
+      </div>
+      <div class="faq__list">
+        {t.faq.items.map((q) => (
+          <details class="faq__item">
+            <summary>{q.q}</summary>
+            <p>{q.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__cols">
+        <div class="footer__brand">
+          <span class="brand brand--light"><Logo size={30} flap="#E7DCC6" body="#FFFFFF" /><span class="brand__name">Unfold</span></span>
+          <p>{t.footer.tagline}</p>
+          <a class="footer__mail" href={`mailto:${config.contactEmail[lang]}`}>{config.contactEmail[lang]}</a>
+        </div>
+        <nav aria-label={t.footer.collections} class="footer__nav d-only">
+          <span class="footer__heading">{t.footer.collections}</span>
+          {t.collections.items.map((c) => <a href="#collezioni">{c.name}</a>)}
+        </nav>
+        {socials.length > 0 && (
+          <nav aria-label={t.footer.follow} class="footer__nav">
+            <span class="footer__heading">{t.footer.follow}</span>
+            {socials.map(([name, href]) => <a href={href} rel="noopener" target="_blank">{name}</a>)}
+          </nav>
+        )}
+        <nav aria-label={t.footer.legal} class="footer__nav">
+          <span class="footer__heading">{t.footer.legal}</span>
+          <a href={termsUrl}><span class="d-only">{t.footer.terms}</span><span class="m-only">{t.footer.termsShort}</span></a>
+          <a href={privacyUrl}>{t.footer.privacy}</a>
+          <a href={cookieUrl}>{t.footer.cookie}</a>
+          {config.webAnalyticsToken && <button type="button" class="footer__btn" data-consent-open>{t.consent.prefs}</button>}
+        </nav>
+      </div>
+      <p class="footer__copy">{t.footer.copyright}</p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" data-sticky aria-hidden="true">
+    <a class="btn btn--primary btn--block" href="#iscriviti" tabindex="-1">{t.sticky.cta}</a>
+  </div>
+
+  <script>
+    import '../scripts/landing';
+  </script>
+</Base>

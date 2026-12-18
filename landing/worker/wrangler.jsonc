@@ -1,0 +1,44 @@
+// Worker della lista d'attesa di Unfold.
+// I segreti NON stanno qui: si impostano con `npx wrangler secret put NOME`
+// (BREVO_API_KEY, TURNSTILE_SECRET, HASH_SALT). Vedi README.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "unfold-waitlist",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // Indirizzo pubblico https://unfold-waitlist.<account>.workers.dev (usato finché il dominio non punta al Worker).
+  "workers_dev": true,
+  // Niente indirizzi di anteprima per ogni versione: il Worker riceve dati personali.
+  "preview_urls": false,
+
+  // In produzione il Worker risponde su unfoldinvites.com/api/* (stessa origine del sito).
+  // Si attiva togliendo il commento quando il dominio è su Cloudflare.
+  // "routes": [{ "pattern": "unfoldinvites.com/api/*", "zone_name": "unfoldinvites.com" }],
+
+  "vars": {
+    // Siti che possono chiamare il Worker (separati da virgola).
+    "ALLOWED_ORIGINS": "https://unfoldinvites.com,https://www.unfoldinvites.com,https://davdicadev.github.io",
+    // Indirizzo pubblico del sito: link personali e pagina dopo la conferma.
+    // ANTEPRIMA: al lancio tornare a "https://unfoldinvites.com".
+    "SITE_URL": "https://davdicadev.github.io/unfoldinvites-inviti/landing",
+    // Brevo: lista e modelli email (numeri dal pannello Brevo).
+    "BREVO_LIST_ID": "4",
+    "BREVO_DOI_TEMPLATE_IT": "5",
+    "BREVO_DOI_TEMPLATE_EN": "7",
+    "BREVO_REMINDER_TEMPLATE_IT": "6",
+    "BREVO_REMINDER_TEMPLATE_EN": "8",
+    // Il numero di coppie in lista compare solo da questa soglia in su.
+    "COUNT_THRESHOLD": "50"
+  },
+
+  // Codici referral: codice → iscritto (solo un'impronta dell'email, mai l'email).
+  "kv_namespaces": [{ "binding": "WAITLIST_KV", "id": "392f02c2fe064d6187365b4826252501" }],
+
+  // Massimo 5 iscrizioni al minuto per indirizzo IP (e, a parte, 5 eventi al minuto).
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // Contatori anonimi degli eventi della landing (SQLite, incluso nel piano gratuito).
+  "durable_objects": { "bindings": [{ "name": "EVENTS", "class_name": "EventCounter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["EventCounter"] }]
+}

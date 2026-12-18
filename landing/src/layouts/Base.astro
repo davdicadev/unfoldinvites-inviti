@@ -1,0 +1,97 @@
+---
+import '@fontsource/playfair-display/latin-400.css';
+import '@fontsource/playfair-display/latin-400-italic.css';
+import '@fontsource/playfair-display/latin-500.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+import '../styles/global.css';
+import { getDict, url, pageUrl, langs, type Lang, type PageKey } from '../i18n';
+import { config } from '../config';
+
+interface Props {
+  title: string;
+  lang: Lang;
+  page: PageKey;
+  description?: string;
+  bodyClass?: string;
+  noindex?: boolean;
+  /** Nome della pagina per il contatore delle pagine viste, se diverso da page (es. la 404). */
+  pageId?: string;
+}
+const { title, lang, page, description, bodyClass, noindex = false, pageId = page } = Astro.props;
+const t = getDict(lang);
+// Anteprime pubbliche (es. GitHub Pages): mai indicizzate.
+const isPreview = import.meta.env.PUBLIC_PREVIEW === '1';
+const site = Astro.site ?? new URL('https://unfoldinvites.com');
+const alternates = langs.map((l) => ({ lang: l, href: new URL(pageUrl(l, page), site).href }));
+// Indirizzi della stessa pagina nelle due lingue, per il vecchio link "?lang=en".
+const langPaths = Object.fromEntries(langs.map((l) => [l, pageUrl(l, page)]));
+const canonical = new URL(pageUrl(lang, page), site).href;
+// Anteprima per WhatsApp, Instagram, Facebook, X (1200×630, generata con `npm run og`).
+// ?v=: cambiarlo quando si rifà l'immagine, perché WhatsApp e Facebook tengono in memoria quella vecchia.
+const ogImage = new URL(url(`og-${lang}.jpg`) + '?v=2', site).href;
+const ogLocale: Record<Lang, string> = { it: 'it_IT', en: 'en_GB' };
+const desc = description ?? t.meta.description;
+---
+<!doctype html>
+<html lang={t.meta.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || isPreview) && <meta name="robots" content="noindex" />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+    <meta name="theme-color" content="#4F6B5A" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('logo-512.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Unfold" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+    <script is:inline define:vars={{ langPaths, lang }}>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var want = q.get('lang');
+        if (!want || want === lang || !langPaths[want]) return;
+        q.delete('lang');
+        var rest = q.toString();
+        location.replace(langPaths[want] + (rest ? '?' + rest : '') + location.hash);
+      })();
+    </script>
+  </head>
+  <body class={bodyClass} data-page={pageId}>
+    <a class="skip" href="#contenuto">{t.common.skip}</a>
+    <slot />
+    {config.webAnalyticsToken && (
+      <div class="cookie-bar" data-consent data-token={config.webAnalyticsToken} hidden role="region" aria-label={t.consent.label}>
+        <div class="cookie-bar__inner">
+          <p class="cookie-bar__text">{t.consent.text} <a href={pageUrl(lang, 'cookie')}>{t.consent.more}</a></p>
+          <div class="cookie-bar__actions">
+            <button type="button" class="btn btn--outline" data-consent-reject>{t.consent.reject}</button>
+            <button type="button" class="btn btn--outline" data-consent-accept>{t.consent.accept}</button>
+          </div>
+          <button type="button" class="cookie-bar__close" data-consent-reject aria-label={t.consent.close}>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" /></svg>
+          </button>
+        </div>
+      </div>
+    )}
+    <script>
+      import '../scripts/consent';
+    </script>
+  </body>
+</html>

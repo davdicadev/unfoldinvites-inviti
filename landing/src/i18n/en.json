@@ -1,0 +1,519 @@
+{
+  "meta": {
+    "lang": "en",
+    "title": "Unfold — Digital wedding invitations that open like a real envelope",
+    "description": "Digital wedding invitations designed in Italy: guests open the envelope on their phone and RSVP in one tap. Join the waitlist.",
+    "thanksTitle": "Unfold — You're on the waitlist",
+    "termsTitle": "Unfold — Waitlist terms",
+    "privacyTitle": "Unfold — Privacy policy",
+    "cookieTitle": "Unfold — Cookie policy",
+    "ogAlt": "Unfold: three digital wedding invitations on a phone, with an envelope and a wax seal"
+  },
+  "common": {
+    "homeLabel": "Unfold, home",
+    "backHome": "← Back to home",
+    "skip": "Skip to content"
+  },
+  "topbar": {
+    "desktop": "Waitlist now open · Free invitations for the first couples · ",
+    "mobile": "Waitlist now open · ",
+    "strong": "Limited places"
+  },
+  "nav": {
+    "label": "Main",
+    "collections": "Collections",
+    "guests": "For your guests",
+    "features": "Features",
+    "faq": "FAQ",
+    "cta": "Get your free invitation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "langLabel": "Language"
+  },
+  "hero": {
+    "eyebrow": "Digital wedding invitations",
+    "eyebrowDesktop": " · Made in Italy",
+    "titleA": "The digital invitation that opens like a ",
+    "titleEm": "real envelope",
+    "text": "Guests break the seal on their phone, listen to your music and RSVP in a single tap.",
+    "textDesktop": " You create it yourselves, in just a few minutes.",
+    "ctaPrimary": "Get your free invitation",
+    "ctaSecondary": "See the collections",
+    "trust1": "Opens straight from WhatsApp, no app needed",
+    "trust2": "All your guests' replies in one place",
+    "trustCount": "{n} couples already on the list",
+    "cardConfirmed": "Aunt Paola is coming",
+    "cardConfirmedDetail": "2 guests · gluten-free",
+    "cardCountdownLabel": "Only",
+    "cardCountdownValue": "178 days to go"
+  },
+  "stats": [
+    {
+      "value": "3",
+      "label": "collections designed in Italy"
+    },
+    {
+      "value": "10'",
+      "label": "to create your invitation"
+    },
+    {
+      "value": "0",
+      "label": "apps for your guests to download"
+    },
+    {
+      "value": "1",
+      "label": "link for all your guests"
+    }
+  ],
+  "collections": {
+    "eyebrow": "The collections",
+    "titleA": "Three worlds, ",
+    "titleEm": "one yes",
+    "text": "Each collection includes the invitation, the Save the Date and the 3D Pop-Up Save the Date. Open the demos on your phone: they're real invitations, with music and animations.",
+    "filterLabel": "Filter by product",
+    "filters": {
+      "invito": "Invitations",
+      "std": "Save the Date",
+      "popup": "3D Pop-Up"
+    },
+    "new": "New",
+    "open": {
+      "invito": "Open the invitation",
+      "std": "Open the Save the Date",
+      "popup": "Open the 3D Pop-Up"
+    },
+    "secondary": {
+      "std": "Save the Date",
+      "popup": "3D"
+    },
+    "dotsLabel": "Collection {i} of {n}",
+    "items": [
+      {
+        "id": "madreperla",
+        "name": "Madreperla",
+        "tags": [
+          "Classic",
+          "Lakes and villas"
+        ],
+        "text": "An ivory envelope with a wax seal that breaks at a touch.",
+        "shotAlt": "Cover of the Madreperla invitation"
+      },
+      {
+        "id": "santorini",
+        "name": "Santorini",
+        "tags": [
+          "Mediterranean",
+          "Seaside"
+        ],
+        "text": "A blue door that opens onto the sea, among white terraces and bougainvillea.",
+        "shotAlt": "Cover of the Santorini invitation"
+      },
+      {
+        "id": "zagara",
+        "name": "Zagara",
+        "tags": [
+          "Amalfi Coast",
+          "Lemons"
+        ],
+        "text": "The bay of Positano painted on the envelope, among lemons and majolica tiles.",
+        "shotAlt": "Cover of the Zagara invitation"
+      }
+    ]
+  },
+  "guests": {
+    "eyebrow": "What your guests experience",
+    "titleA": "One link, ",
+    "titleEm": "three moments",
+    "chatMessage": "Hi! Here's our invitation, we can't wait to celebrate with you.",
+    "chatCouple": "Giulia & Marco",
+    "chatLink": "unfoldinvites.com/giulia-and-marco",
+    "videoLabel": "Opening the envelope",
+    "rsvpTitle": "Will you be there?",
+    "rsvpName": "Paola Rossi",
+    "rsvpYes": "I'll be there",
+    "rsvpNo": "Can't make it",
+    "rsvpPlus": "Plus-ones: 1",
+    "rsvpAllergy": "Allergies: gluten-free",
+    "rsvpSend": "Send reply",
+    "steps": [
+      {
+        "n": "01",
+        "title": "They get it on WhatsApp",
+        "text": "A private link with an elegant preview. No app to download."
+      },
+      {
+        "n": "02",
+        "title": "They open the envelope",
+        "text": "The seal breaks, your music starts and the invitation unfolds."
+      },
+      {
+        "n": "03",
+        "title": "They reply in one tap",
+        "text": "Attendance, plus-ones and allergies all arrive on a single page for you."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Everything included",
+    "titleA": "Your wedding, ",
+    "titleEm": "in a single invitation",
+    "tabsLabel": "Invitation features",
+    "shotLabel": "Screenshot of the selected section",
+    "items": [
+      {
+        "id": "busta",
+        "label": "Animated envelope",
+        "text": "The seal breaks at a touch and the envelope opens: the first moment your guests will remember."
+      },
+      {
+        "id": "musica",
+        "label": "Music",
+        "text": "A soundtrack you choose starts as the envelope opens. Guests can pause it whenever they like."
+      },
+      {
+        "id": "rsvp",
+        "label": "RSVP",
+        "text": "Attendance, plus-ones, allergies and notes: replies arrive on a single page, ready to export."
+      },
+      {
+        "id": "mappa",
+        "label": "Map",
+        "text": "Ceremony and reception with “Open in Maps” and “Add to calendar” buttons."
+      },
+      {
+        "id": "programma",
+        "label": "Schedule",
+        "text": "The day hour by hour, from arriving at the church to cutting the cake."
+      },
+      {
+        "id": "countdown",
+        "label": "Countdown",
+        "text": "Days, hours and minutes to the big day, always up to date."
+      },
+      {
+        "id": "gratta",
+        "label": "Scratch to reveal",
+        "text": "A surprise to scratch off with a finger: the date, a message, an announcement."
+      },
+      {
+        "id": "galleria",
+        "label": "Gallery",
+        "text": "Your favourite photos, to browse like a little album."
+      },
+      {
+        "id": "regali",
+        "label": "Gifts",
+        "text": "Gift list and bank details to copy in one tap, discreetly."
+      },
+      {
+        "id": "faq",
+        "label": "FAQ",
+        "text": "Parking, dress code, children: the answers before anyone has to ask."
+      }
+    ]
+  },
+  "craft": {
+    "eyebrow": "Designed in Italy",
+    "titleA": "The care of paper, ",
+    "titleEm": "the ease of digital",
+    "p1": "Each collection is inspired by an Italian place: the lakes, the sea, the coast. Hand-drawn ornaments, carefully chosen typography and animations designed to move, not to dazzle.",
+    "p2": "And no printing, no envelopes lost in the post: edit your invitation whenever you like, right up to the big day.",
+    "photoAlt": "Cream envelope closed with a sage green wax seal, next to a smartphone showing a digital invitation, an olive sprig, a silk ribbon and a fountain pen on a linen table"
+  },
+  "signup": {
+    "badge": "Limited places",
+    "titleA": "Your invitation, ",
+    "titleEm": "free",
+    "titleB": " at launch",
+    "text": "Join the waitlist: when we open, we'll give the digital invitation for free to couples on the list, while places last.",
+    "seatsLabel": "Free places assigned",
+    "seatsValue": "{n} of {tot}",
+    "referralStrong": "Share it with a couple you know.",
+    "referralText": " After signing up you'll get a personal link: couples who sign up through it can also receive a free invitation.",
+    "formTitle": "Join the waitlist",
+    "name": "Name",
+    "email": "Email",
+    "when": "When is your wedding?",
+    "optional": "(optional)",
+    "month": "Month",
+    "year": "Year",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "consentA": "I'd like to receive the Unfold newsletter. I have read the ",
+    "consentPrivacy": "privacy policy",
+    "consentB": " and the ",
+    "consentTerms": "waitlist terms",
+    "consentC": ".",
+    "submit": "Get my free invitation",
+    "sending": "Sending…",
+    "note": "Free invitations are limited and assigned at Unfold's discretion, subject to availability. We'll send you an email to confirm your sign-up.",
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please check your email address.",
+      "consent": "To sign up, please agree to receive the newsletter.",
+      "generic": "Something went wrong. Please try again in a few minutes.",
+      "notOpen": "Sign-ups are not open yet on this preview page.",
+      "disposable": "Please use a personal email address: temporary ones aren't accepted.",
+      "turnstile": "We couldn't verify that you're not a robot. Please reload the page and try again.",
+      "rateLimited": "Too many attempts in a short time. Please try again in a minute."
+    },
+    "exists": "This email is already on the waitlist. We've just written to you again: check your inbox (and your spam folder).",
+    "verifying": "Verifying…"
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "titleA": "Everything ",
+    "titleEm": "you'd like to know",
+    "contactA": "Any other questions? Write to us at ",
+    "items": [
+      {
+        "q": "When does Unfold open?",
+        "a": "We're getting ready to open in early 2027. Couples on the waitlist will be the first to know."
+      },
+      {
+        "q": "Is the invitation really free?",
+        "a": "Yes, for couples on the waitlist, while places last. Invitations are assigned at Unfold's discretion, depending on the platform's availability."
+      },
+      {
+        "q": "Do guests need to download anything?",
+        "a": "No. The invitation is a private link that opens in the phone's browser, straight from WhatsApp too."
+      },
+      {
+        "q": "How does the link for friends work?",
+        "a": "After signing up you'll get a personal link. Couples who sign up through your link can also receive a free invitation."
+      },
+      {
+        "q": "Can I see an invitation before signing up?",
+        "a": "Of course: open the demos of the three collections on your phone. They're real invitations, with animations and music."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Digital wedding invitations that open like a real envelope.",
+    "collections": "Collections",
+    "follow": "Follow us",
+    "legal": "Legal",
+    "terms": "Waitlist terms",
+    "termsShort": "Terms",
+    "privacy": "Privacy policy",
+    "cookie": "Cookie policy",
+    "copyright": "© 2026 Unfold · Alchemist Lab di Davide Di Cataldo · VAT no. 12018140967"
+  },
+  "sticky": {
+    "cta": "Get your free invitation"
+  },
+  "thanks": {
+    "titleA": "You're on the list",
+    "titleName": ", {name}",
+    "titleEnd": ".",
+    "text": "One last step: confirm your sign-up using the link we've just emailed you. We'll write to you when we open, about your free invitation.",
+    "badge": "Limited free places",
+    "shareTitle": "Give the invitation to a couple you know",
+    "shareText": "Know someone else who's getting married? Send them your link: if they sign up through it, they can also receive a free invitation.",
+    "linkLabel": "Your personal link",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "whatsapp": "Share on WhatsApp",
+    "whatsappMessage": "Hi! I've discovered Unfold, digital wedding invitations that open like a real envelope. Join the waitlist through this link and you could get your invitation for free at launch: {link}",
+    "friendsA": "Friends who signed up through your link: ",
+    "friendsB": " · only sign-ups confirmed by email count.",
+    "noCode": "Your personal link will arrive in the confirmation email.",
+    "footnote": "Free invitations are assigned at Unfold's discretion, subject to availability. ",
+    "footnoteLink": "Waitlist terms",
+    "confirmedTitle": "Sign-up confirmed",
+    "confirmedText": "Thank you! You're now officially on the Unfold waitlist. We'll write to you when we open, about your free invitation."
+  },
+  "terms": {
+    "title": "Waitlist and free invitation terms",
+    "updated": "Last updated: 17 December 2026",
+    "sections": [
+      {
+        "h": "1. Who provides the service",
+        "p": [
+          "The Unfold service is provided by Alchemist Lab di Davide Di Cataldo, VAT no. 12018140967, registered office at Via Fedor Dostoevskij 5, 20098 San Giuliano Milanese (MI), Italy (hereinafter \"the Controller\"). Contact: {email}."
+        ]
+      },
+      {
+        "h": "2. The waitlist",
+        "p": [
+          "By joining the waitlist on unfoldinvites.com, users ask to be notified when the service opens and to receive the Unfold newsletter. Joining is free, becomes valid only once confirmed by email and can be cancelled at any time."
+        ]
+      },
+      {
+        "h": "3. Free invitations",
+        "p": [
+          "When the service opens, the Controller may offer a free digital invitation to couples on the waitlist. Free invitations are available in limited numbers."
+        ],
+        "highlightStrong": "Free invitations are granted at the sole discretion of the Controller, depending on the platform's availability.",
+        "highlightText": " Joining the waitlist does not automatically entitle anyone to a free invitation.",
+        "after": [
+          "The free invitation is personal, non-transferable and cannot be exchanged for cash. The terms of use (product included, activation deadline) will be communicated by email when the invitation is assigned."
+        ]
+      },
+      {
+        "h": "4. Link for friends",
+        "p": [
+          "After signing up, each user receives a personal link to share. Couples who sign up through that link may in turn receive a free invitation, under the same conditions as section 3. Only sign-ups confirmed by email count. The Controller may exclude false, duplicate or improperly obtained sign-ups."
+        ]
+      },
+      {
+        "h": "5. Changes",
+        "p": [
+          "The Controller may modify, suspend or end the waitlist and the free invitation initiative at any time, giving notice on this page."
+        ]
+      },
+      {
+        "h": "6. Personal data",
+        "p": [
+          "The data provided (name, email and, if given, the month and year of the wedding) are processed as described in the {privacy}."
+        ]
+      }
+    ],
+    "privacyLink": "privacy policy"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: 17 December 2026",
+    "intro": "This page explains what personal data unfoldinvites.com collects, why, for how long and what your rights are (EU Regulation 2016/679, \"GDPR\").",
+    "sections": [
+      {
+        "h": "1. Data controller",
+        "p": [
+          "The controller is Alchemist Lab di Davide Di Cataldo, VAT no. 12018140967, registered office at Via Fedor Dostoevskij 5, 20098 San Giuliano Milanese (MI), Italy. For any request about your data, write to {email}."
+        ]
+      },
+      {
+        "h": "2. What we collect",
+        "p": [
+          "When you join the waitlist we collect:"
+        ],
+        "list": [
+          "your name and email address;",
+          "the month and year of your wedding, if you give them (optional);",
+          "the language of the site you are using;",
+          "the code of the personal link we assign to you and, if you arrive from a friend's link, that link's code;",
+          "the sign-up date and your email confirmation."
+        ],
+        "after": [
+          "To protect the form from bots and abuse, technical connection data (IP address, browser and device type) is also processed, as explained in section 5. If you email us, we process your address and the content of your message."
+        ]
+      },
+      {
+        "h": "3. Why we use it and on what basis",
+        "list": [
+          "Waitlist and newsletter: to tell you when Unfold opens, send you the newsletter and let you know if you are given a free invitation. Legal basis: your consent (Art. 6(1)(a) GDPR), given by ticking the box on the form and confirming by email. You can withdraw it at any time.",
+          "Friend links: to know how many couples signed up through your link and to apply the {terms}. Legal basis: your participation in the initiative described in the terms (Art. 6(1)(b) GDPR).",
+          "Security: to block bots, fake sign-ups and repeated attempts. Legal basis: our legitimate interest in protecting the service (Art. 6(1)(f) GDPR).",
+          "Visit statistics with Cloudflare Web Analytics: to understand how many people visit the site and where they come from. Legal basis: your consent, given on the banner (Art. 6(1)(a) GDPR and Art. 122 of the Italian Privacy Code), which you can withdraw at any time from {prefs}.",
+          "Replying to messages: to answer people who write to us. Legal basis: your request and our legitimate interest in replying."
+        ],
+        "after": [
+          "We don't sell your data, we don't use it for third-party advertising and we don't make automated decisions about you."
+        ]
+      },
+      {
+        "h": "4. Who we share it with",
+        "p": [
+          "We use providers that process data on our behalf, as data processors:"
+        ],
+        "list": [
+          "Brevo (Sendinblue SAS, France): stores the waitlist and sends the emails. It may record email opens and link clicks to measure delivery.",
+          "Cloudflare (Cloudflare, Inc., United States, and its affiliates): hosts the site and runs the sign-up form, the bot check (Turnstile), visit statistics and the forwarding of emails sent to our addresses. The store of personal link codes is kept in the European Union.",
+          "Google (Google Ireland Ltd. and Google LLC): the mailbox where we receive messages sent to our addresses."
+        ],
+        "after": [
+          "Some of these providers may process data outside the European Union, in particular in the United States. In these cases the transfer is covered by the safeguards required by the GDPR: the EU-U.S. Data Privacy Framework for participating companies, or the European Commission's standard contractual clauses."
+        ]
+      },
+      {
+        "h": "5. Security and statistics",
+        "list": [
+          "Bot check: the form uses Cloudflare Turnstile, which analyses technical browser data to tell people from automated programs. More details in Cloudflare's Turnstile Privacy Addendum.",
+          "Attempt limit: your IP address is used for a few seconds to limit the number of sign-ups from the same connection, and is not stored.",
+          "Personal links: to link your personal link to your sign-up we only keep an encrypted fingerprint of your email (not the email itself).",
+          "Statistics: we count page views and some actions on the site (for example opening the demos or the form) only as anonymous daily totals, with no cookies, IP address or identifiers. Only if you accept it on the banner do we also use Cloudflare Web Analytics, without cookies."
+        ]
+      },
+      {
+        "h": "6. How long we keep it",
+        "p": [
+          "We keep waitlist data until the end of the initiative and in any case for no more than 24 months from sign-up, or until you unsubscribe or withdraw your consent, if that happens first. If you receive and use the free invitation, the necessary data moves to the Unfold service and follows its privacy policy. Technical security logs are kept by our providers for a few days."
+        ]
+      },
+      {
+        "h": "7. Your rights",
+        "p": [
+          "At any time you can ask to access, correct or delete your data, restrict or object to its use, receive it in a readable format and withdraw your consent, without affecting processing already carried out. To unsubscribe from the newsletter, use the link at the bottom of every email; for anything else, write to {email}. We reply within one month.",
+          "If you believe your data is not being handled correctly, you can lodge a complaint with the Italian data protection authority, the Garante per la protezione dei dati personali (www.garanteprivacy.it), or with the authority of your country."
+        ]
+      },
+      {
+        "h": "8. Cookies and changes",
+        "p": [
+          "The site uses technical cookies and tools and, only with your consent, Cloudflare Web Analytics: everything is described in the {cookie}. If we change this policy we update the date at the top; if the changes are significant we will tell you by email."
+        ]
+      }
+    ]
+  },
+  "cookie": {
+    "title": "Cookie policy",
+    "updated": "Last updated: 17 December 2026",
+    "intro": "Cookies are small files a website stores in your browser. unfoldinvites.com sets no cookies of its own and only uses technical tools, plus Cloudflare Web Analytics for visit statistics, which runs only if you accept it. No profiling or advertising cookies.",
+    "sections": [
+      {
+        "h": "1. Cookies set by this site",
+        "p": [
+          "This site sets no cookies of its own. It only saves your choice on the banner in your browser (localStorage, under unfold_consent) for 6 months, so we don't ask you on every page.",
+          "If you arrive from a friend's link, their code stays only in the page address (?ref=) and is used only if you sign up during that visit: it is not saved in your browser."
+        ]
+      },
+      {
+        "h": "2. Third-party cookies and tools",
+        "list": [
+          "Bot check (Cloudflare Turnstile): it only loads near the sign-up form and runs in a Cloudflare frame. To check that whoever fills in the form is not an automated program, it may save technical security cookies in your browser, such as cf_clearance (proof that the check was passed) and cf_chl_rc_i, cf_chl_rc_ni, cf_chl_rc_m (diagnosing technical problems). Cloudflare states that they are strictly necessary and does not use them to follow you from site to site. Details on Cloudflare's \"Cloudflare Cookies\" page and in its Turnstile Privacy Addendum.",
+          "Visit statistics (Cloudflare Web Analytics): it only runs if you accept it on the banner. A small script counts page views in aggregate, without saving cookies or other data in your browser and, according to Cloudflare, without tracking visitors over time through their IP address or other device characteristics. If you decline, or close the banner with the X, the script is not loaded.",
+          "Anonymous counters: the site only sends our server daily totals of page views and of some actions (for example opening the demos or the form), with no cookies, IP address or identifiers. Only we use them, in aggregate, and they are always on.",
+          "Invitation demos: they open on separate pages, which may have their own policies."
+        ],
+        "after": [
+          "Fonts and images are hosted on our own site: no fonts or content are loaded from Google or other services.",
+          "Technical cookies and tools do not require your consent (Art. 122 of the Italian Privacy Code and the Italian data protection authority's guidelines of 10 June 2021). For Cloudflare Web Analytics, instead, we ask for your consent with the banner: you can accept, decline or close it with the X, which counts as declining."
+        ]
+      },
+      {
+        "h": "3. How to change your choice or delete them",
+        "p": [
+          "You can change your choice on statistics at any time from {prefs}: the link is also at the bottom of the home page.",
+          "You can delete or block cookies in your browser settings. If you block Cloudflare's cookies the bot check may not work and your sign-up may not go through.",
+          "For more about your data, read the {privacy} or write to {email}."
+        ]
+      }
+    ]
+  },
+  "legalLinks": {
+    "privacyLink": "privacy policy",
+    "cookieLink": "cookie policy",
+    "termsLink": "waitlist terms"
+  },
+  "consent": {
+    "label": "Cookie preferences",
+    "text": "If you accept, we also count visits with Cloudflare Web Analytics, in aggregate and without cookies. If you decline, the site works just the same.",
+    "more": "Cookie policy",
+    "accept": "Accept",
+    "reject": "Decline",
+    "close": "Close and decline",
+    "prefs": "Cookie preferences"
+  }
+}

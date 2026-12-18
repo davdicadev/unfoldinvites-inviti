@@ -1,0 +1,5 @@
+# Copia in .dev.vars (mai nel repository) per provare il Worker in locale con `npm run dev`.
+# Chiavi di prova Turnstile che passano sempre: https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+BREVO_API_KEY=
+HASH_SALT=una-stringa-casuale-lunga
