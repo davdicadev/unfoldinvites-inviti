@@ -233,7 +233,9 @@ body.menu-open { overflow: hidden; }
 /* ---------- Collezioni ---------- */
 .collections { padding: 64px 0; display: flex; flex-direction: column; gap: 24px; }
 .collections__head { width: 100%; display: flex; flex-direction: column; gap: 24px; }
-.cards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--gutter); scroll-padding: 0 var(--gutter); }
+/* overflow-y: hidden: le card che entrano con l'animazione (traslate verso il basso) non devono rendere
+   il carosello scorrevole in verticale, altrimenti su mobile "ruba" lo scorrimento della pagina. */
+.cards { display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 0 var(--gutter); scroll-padding: 0 var(--gutter); }
 .card { flex: none; width: min(280px, calc(100vw - 2 * var(--gutter) - 24px)); scroll-snap-align: start; display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: 24px; }
 .phone--card { align-self: center; width: 170px; height: 350px; }
 .card__body { display: flex; flex-direction: column; gap: 14px; }

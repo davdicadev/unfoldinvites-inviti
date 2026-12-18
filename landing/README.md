@@ -41,7 +41,7 @@ PUBLIC_PREVIEW=1 SITE_URL=https://davdicadev.github.io BASE_PATH=/unfoldinvites-
   Solo `transform` e `opacity`; con "riduci movimento" restano semplici dissolvenze.
 - Fase 3 (Worker + Brevo + Turnstile): fatta e online. Iscrizione, email di conferma e pagina
   "Iscrizione confermata" provate end-to-end sull'anteprima (dettagli in `worker/README.md`).
-  Al lancio: `SITE_URL` del Worker torna a `https://unfoldinvites.com` e si cancellano i contatti di prova.
+  Dal lancio (18/12/2026) `SITE_URL` del Worker è `https://unfoldinvites.com`.
 - Fase 4 (referral e contatore): fatta. Il Worker risponde a `GET /api/count` (coppie confermate,
   in cache 10 minuti, `null` sotto la soglia di 50) e `GET /api/referrals?code=` (amici confermati dal link
   personale, in cache 5 minuti). La landing mostra "Già N coppie in lista" solo dalla soglia in su.
