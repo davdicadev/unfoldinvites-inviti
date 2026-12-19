@@ -1,0 +1,34 @@
+/**
+ * Content Security Policy rigorosa con nonce per richiesta.
+ * Nuovi servizi esterni (Supabase, Turnstile, …) vanno aggiunti qui, con un test.
+ */
+export type CspOptions = {
+  nonce: string;
+  isDev: boolean;
+  /** Origini extra per fetch/websocket (es. Supabase). */
+  connectSrc?: string[];
+};
+
+export function buildCsp({ nonce, isDev, connectSrc = [] }: CspOptions): string {
+  const directives: Record<string, string[]> = {
+    "default-src": ["'self'"],
+    "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", ...(isDev ? ["'unsafe-eval'"] : [])],
+    "style-src": ["'self'", `'nonce-${nonce}'`],
+    "img-src": ["'self'", "blob:", "data:"],
+    "font-src": ["'self'"],
+    "connect-src": ["'self'", ...connectSrc],
+    "object-src": ["'none'"],
+    "base-uri": ["'self'"],
+    "form-action": ["'self'"],
+    "frame-ancestors": ["'none'"],
+  };
+  const policy = Object.entries(directives).map(([k, v]) => `${k} ${v.join(" ")}`);
+  if (!isDev) policy.push("upgrade-insecure-requests");
+  return policy.join("; ");
+}
+
+export function createNonce(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return btoa(String.fromCharCode(...bytes));
+}
