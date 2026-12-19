@@ -4,7 +4,12 @@ import { useRef, type KeyboardEvent } from "react";
 import { cn } from "@/lib/cn";
 import styles from "./Segmented.module.css";
 
-export type SegmentedOption<T extends string> = { value: T; label: string };
+export type SegmentedOption<T extends string> = {
+  value: T;
+  label: string;
+  /** Piccola etichetta sotto il testo (es. "Complete" per le funzioni della versione superiore). */
+  badge?: string;
+};
 
 export type SegmentedProps<T extends string> = {
   /** "tabs": cambia la vista (role=tablist). "radio": sceglie un valore (role=radiogroup). */
@@ -81,6 +86,7 @@ export function Segmented<T extends string>({
             onKeyDown={(e) => move(e, i)}
           >
             {o.label}
+            {o.badge && <span className={styles.badge}>{o.badge}</span>}
           </button>
         );
       })}

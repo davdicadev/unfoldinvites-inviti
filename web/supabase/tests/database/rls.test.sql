@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(43);
+select plan(46);
 
 -- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
@@ -37,7 +37,7 @@ select is(
 -- Anonimo
 -- ---------------------------------------------------------------------------
 select pg_temp.as_anon();
-select is((select count(*)::int from templates), 1, 'anonimo: vede solo i template pubblicati');
+select is((select count(*)::int from templates), 3, 'anonimo: vede solo i template pubblicati');
 select throws_ok('select * from invitations', '42501', null, 'anonimo: nessun accesso agli inviti');
 select throws_ok('select * from guests', '42501', null, 'anonimo: nessun accesso agli ospiti');
 select throws_ok('select * from gift_codes', '42501', null, 'anonimo: nessun accesso ai codici regalo');
@@ -61,10 +61,6 @@ select lives_ok(
 select throws_ok(
   $$update invitations set status = 'published' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
   '42501', null, 'coppia: non può pubblicare da sola (serve il server)'
-);
-select throws_ok(
-  $$update invitations set tier = 'complete' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
-  '42501', null, 'coppia: non può cambiare livello'
 );
 select throws_ok($$update profiles set role = 'admin'$$, '42501', null, 'coppia: non può darsi il ruolo admin');
 
@@ -153,6 +149,31 @@ select is((select count(*)::int from studios), 0, 'sposi in revisione: non vedon
 select pg_temp.reset();
 select isnt((select content from invitations where id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'), '{}'::jsonb,
   'sposi in revisione: non modificano l''invito');
+
+-- ---------------------------------------------------------------------------
+-- Versione dell'invito: si cambia solo in bozza
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111', 'aal1');
+select lives_ok(
+  $$update invitations set tier = 'essential' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  'sposi: cambiano versione alla loro bozza'
+);
+select lives_ok(
+  $$insert into invitations (template_id, tier, days, content) values ('madreperla', 'essential', '[]', '{}')$$,
+  'sposi: creano una bozza Essential'
+);
+select lives_ok(
+  $$insert into invitations (template_id, days, content) values ('madreperla', '[]', '{}') returning id$$,
+  'sposi: creano una bozza e ne leggono subito l''id (insert … returning)'
+);
+select pg_temp.reset();
+update invitations set status = 'published', published_at = now() where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111', 'aal1');
+select throws_ok(
+  $$update invitations set tier = 'complete' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  '42501', null, 'sposi: non cambiano versione a un invito pubblicato'
+);
+select pg_temp.reset();
 
 -- ---------------------------------------------------------------------------
 -- Admin: senza 2FA nulla, con 2FA il backoffice ma mai gli ospiti

@@ -25,3 +25,26 @@
   flex-direction: column;
   gap: 16px;
 }
+
+.heroTitle em {
+  color: var(--cream);
+}
+
+.drafts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.draftLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--touch);
+  color: var(--sage-800);
+  font-weight: 600;
+  text-decoration: none;
+}

@@ -43,3 +43,18 @@
   background: var(--sage);
   color: var(--white);
 }
+
+.badge {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber-700);
+}
+
+.option[aria-selected="true"] .badge,
+.option[aria-checked="true"] .badge {
+  color: var(--cream);
+}

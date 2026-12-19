@@ -30,8 +30,8 @@ update public.profiles set display_name = 'Admin', role = 'admin' where id = '55
 -- Template (catalogo)
 insert into public.templates (id, collection, product, name, is_published, sort_order) values
   ('madreperla', 'madreperla', 'invitation', 'Madreperla', true, 1),
-  ('santorini', 'santorini', 'invitation', 'Santorini', false, 2),
-  ('zagara', 'zagara', 'invitation', 'Zagara', false, 3),
+  ('santorini', 'santorini', 'invitation', 'Santorini', true, 2),
+  ('zagara', 'zagara', 'invitation', 'Zagara', true, 3),
   ('madreperla-std', 'madreperla', 'save_the_date', 'Madreperla · Save the Date', false, 4),
   ('madreperla-popup', 'madreperla', 'save_the_date_popup', 'Madreperla · Save the Date 3D Pop-Up', false, 5),
   ('zagara-std', 'zagara', 'save_the_date', 'Zagara · Save the Date', false, 6),

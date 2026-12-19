@@ -230,12 +230,38 @@ create policy music_admin_write on public.music_tracks for all to authenticated
 -- Dal client si creano solo bozze e si modificano solo i contenuti.
 -- Stato, livello, pubblicazione e PIN passano dal server (codice regalo, Stripe in futuro).
 grant select on public.invitations to authenticated;
-grant insert (owner_id, studio_id, product, template_id, slug, days, content, languages, event_date)
+grant insert (owner_id, studio_id, product, tier, template_id, slug, days, content, languages, event_date)
   on public.invitations to authenticated;
-grant update (template_id, slug, days, content, languages, event_date) on public.invitations to authenticated;
+grant update (tier, template_id, slug, days, content, languages, event_date) on public.invitations to authenticated;
 
+-- La versione (Essential/Complete) si sceglie alla creazione e si cambia solo in bozza:
+-- dopo la pubblicazione è quella sbloccata (codice regalo o, più avanti, pagamento).
+create function private.guard_invitation_tier() returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.tier is distinct from old.tier and old.status <> 'draft'
+     and current_user = 'authenticated' and not private.is_admin() then
+    raise exception 'La versione si cambia solo finché l''invito è in bozza'
+      using errcode = '42501';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger invitations_guard_tier before update on public.invitations
+for each row execute function private.guard_invitation_tier();
+
+-- Proprietario e studio si controllano sulla riga stessa: così anche
+-- "insert … returning" vede la riga appena creata (la funzione non la vedrebbe).
 create policy invitations_select on public.invitations for select to authenticated
-  using ((select private.can_read_invitation(id)) or (select private.is_admin()));
+  using (
+    owner_id = (select auth.uid())
+    or (studio_id is not null and (select private.is_studio_member(studio_id)))
+    or (select private.can_read_invitation(id))
+    or (select private.is_admin())
+  );
 
 create policy invitations_insert on public.invitations for insert to authenticated
   with check (

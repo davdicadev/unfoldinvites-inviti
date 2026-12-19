@@ -17,7 +17,7 @@ npm run typecheck
 npm test           # Vitest (unitari)
 npm test -w packages/templates   # dalla radice: test dei template
 npm run templates:sync   # copia gli asset dei template in public/t (parte da sé prima di dev e build)
-npm run test:e2e   # end-to-end dell'accesso: servono db:start e l'app avviata su :3000
+npm run test:e2e   # end-to-end (accesso, Si comincia): servono db:start e l'app avviata su :3000
 npm run build && npm start
 
 # Database locale (serve Docker)
@@ -39,6 +39,8 @@ npm run db:stop
 | Dati finti (utenti, studio, inviti, ospiti) | `supabase/seed.sql` (email `@unfold.test`) |
 | Test dei permessi | `supabase/tests/database/rls.test.sql` |
 | Configurazione auth (OTP 6 cifre, 10 min, rinvio 30 s, TOTP) | `supabase/config.jsonc`, email in `supabase/templates/otp.html` |
+| Si comincia (D4-Inizia) e nuova bozza | `src/app/app/inizia/`, logica in `src/lib/invitations/` (`start.ts` server, `start-rules.ts` anche nel browser) |
+| Schermata della versione Complete | `src/components/editor/UpgradeScreen.tsx` |
 | Template degli inviti (schema, HTML, effetti) | `../packages/templates/` (vedi il suo README) |
 | Asset dei template serviti al browser | `public/t/<id>/<impronta>/`, generati da `scripts/sync-templates.mjs` (non nel repository) |
 | Anteprima di un template con i dati d'esempio | `/frame/demo/<id>` (es. `/frame/demo/madreperla?open=1&lang=en`), CSP propria in `src/lib/templates/` |

@@ -1,0 +1,362 @@
+.page {
+  min-height: 100dvh;
+  background: var(--ivory);
+  padding-bottom: 150px; /* spazio per la barra fissa in basso */
+}
+
+.column {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 12px 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--sage-800);
+  box-shadow: 0 2px 10px rgba(42, 38, 34, 0.06);
+}
+.back:hover {
+  background: var(--sand);
+}
+
+.autosave {
+  flex: 1;
+  text-align: center;
+  margin-right: 60px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px 0;
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1.12;
+  color: var(--sage-800);
+}
+
+.sectionTitle,
+.cardTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.envelopes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 28px;
+}
+
+.envelopes > .sectionTitle,
+.envelopes > .demo,
+.envelopes > .error {
+  margin: 0 20px;
+}
+
+.scroller {
+  display: flex;
+  gap: 12px;
+  padding: 4px 20px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none;
+}
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.envelope {
+  flex: 0 0 auto;
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--line);
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: box-shadow 0.2s var(--ease);
+}
+.envelope[aria-checked="true"] {
+  box-shadow: 0 0 0 2px var(--sage);
+}
+.envelope:focus-visible {
+  outline-offset: 3px;
+}
+
+.swatch {
+  position: relative;
+  height: 210px;
+  border-radius: 14px;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.swatch_santorini {
+  background: #e3ecf4;
+}
+.swatch_zagara {
+  background: #f5ede0;
+}
+
+.mini {
+  position: relative;
+  width: 92px;
+  height: 62px;
+  background: #fbf8f2;
+  border: 1px solid #d9cfc0;
+}
+.mini svg {
+  position: absolute;
+  inset: 0;
+}
+
+.seal {
+  position: absolute;
+  left: 34px;
+  top: 21px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+.swatch_santorini .seal {
+  background: #2e5e9e;
+}
+.swatch_zagara .seal {
+  background: #c9a227;
+}
+
+.tick {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envName {
+  padding: 0 4px;
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--sage-800);
+}
+
+.envTag {
+  padding: 0 4px 4px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sage-800);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card {
+  margin: 20px 20px 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 340px) {
+  .names {
+    grid-template-columns: 1fr;
+  }
+}
+
+.subTitle {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hint {
+  margin-top: -6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: 4px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--pill);
+  background: var(--white);
+  color: var(--ink);
+  font: 600 13px var(--sans);
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: var(--white);
+}
+.chip[aria-disabled="true"] {
+  cursor: default;
+}
+
+.chipBadge {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber-700);
+}
+.chip[aria-pressed="true"] .chipBadge {
+  color: var(--cream);
+}
+
+.tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tier {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-row);
+  background: var(--white);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.tier[aria-checked="true"] {
+  border: 2px solid var(--sage);
+  padding: 15px;
+  background: var(--sage-100);
+}
+
+.radio {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 2px solid var(--line-2);
+  border-radius: 50%;
+  background: var(--white);
+}
+.tier[aria-checked="true"] .radio {
+  border: 7px solid var(--sage);
+}
+
+.tierBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tierTitle {
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--sage-800);
+}
+
+.tierText {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.error {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  background: var(--ivory);
+  border-top: 1px solid var(--line);
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+}
+
+.footerInner {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer .error {
+  text-align: center;
+}
+
+.payNote {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-3);
+}
