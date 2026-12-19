@@ -23,8 +23,8 @@ export async function readCode(to, { after: since = 0 } = {}) {
 }
 
 /** Pagina a 390×844 che raccoglie errori CSP ed eccezioni. */
-export async function newPage(browser) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+export async function newPage(browser, options = {}) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ...options });
   const page = await context.newPage();
   const problems = [];
   page.on("console", (m) => {

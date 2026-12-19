@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import type { InvitationContent, SectionInfo } from "@unfold/templates";
 import { initials } from "@unfold/templates/client";
@@ -9,6 +9,9 @@ import { cn } from "@/lib/cn";
 import { useEditor } from "./EditorContext";
 import { IconButton, ObjectFields, primaryText } from "./SchemaFields";
 import styles from "./Steps.module.css";
+
+const LONG_PRESS_MS = 450;
+const LONG_PRESS_SLOP = 8;
 
 const capitalize = (v: string) => v.charAt(0).toLocaleUpperCase() + v.slice(1);
 
@@ -97,13 +100,23 @@ export function StepSections() {
   const list = useRef<HTMLOListElement>(null);
   const [drag, setDrag] = useState<{ from: number; to: number } | null>(null);
   const dragStart = useRef<{ y: number; mids: number[] } | null>(null);
+  const draggingRef = useRef(false);
+  const beginDrag = (el: HTMLElement, pointerId: number, y: number, index: number) => {
+    if (!movable(rows[index])) return;
+    try {
+      el.setPointerCapture(pointerId);
+    } catch {
+      // Il puntatore potrebbe essere già stato rilasciato.
+    }
+    const items = Array.from(list.current?.children ?? []) as HTMLElement[];
+    dragStart.current = { y, mids: items.map((it) => it.getBoundingClientRect().top + it.offsetHeight / 2) };
+    draggingRef.current = true;
+    setDrag({ from: index, to: index });
+  };
   const onGripDown = (e: ReactPointerEvent, index: number) => {
     if (!movable(rows[index])) return;
     e.preventDefault();
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    const items = Array.from(list.current?.children ?? []) as HTMLElement[];
-    dragStart.current = { y: e.clientY, mids: items.map((el) => el.getBoundingClientRect().top + el.offsetHeight / 2) };
-    setDrag({ from: index, to: index });
+    beginDrag(e.currentTarget as HTMLElement, e.pointerId, e.clientY, index);
   };
   const onGripMove = (e: ReactPointerEvent) => {
     if (!drag || !dragStart.current) return;
@@ -122,7 +135,60 @@ export function StepSections() {
     if (drag) moveTo(drag.from, drag.to);
     setDrag(null);
     dragStart.current = null;
+    draggingRef.current = false;
   };
+
+  // Tenendo premuto su una riga (circa mezzo secondo, senza muovere il dito) la riga
+  // si sblocca e si trascina come con la maniglia. Se il dito si muove prima, è uno scroll.
+  const press = useRef<{ timer: number; x: number; y: number; index: number; id: number; el: HTMLElement } | null>(null);
+  const suppressClick = useRef(false);
+  const cancelPress = () => {
+    if (press.current) window.clearTimeout(press.current.timer);
+    press.current = null;
+  };
+  const onRowDown = (e: ReactPointerEvent, index: number) => {
+    if (!movable(rows[index]) || (e.pointerType === "mouse" && e.button !== 0)) return;
+    cancelPress();
+    const el = e.currentTarget as HTMLElement;
+    const { clientX: x, clientY: y, pointerId: id } = e;
+    const timer = window.setTimeout(() => {
+      press.current = null;
+      suppressClick.current = true;
+      navigator.vibrate?.(10);
+      beginDrag(el, id, y, index);
+    }, LONG_PRESS_MS);
+    press.current = { timer, x, y, index, id, el };
+  };
+  const onRowMove = (e: ReactPointerEvent) => {
+    if (draggingRef.current) return onGripMove(e);
+    const p = press.current;
+    if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) > LONG_PRESS_SLOP) cancelPress();
+  };
+  const onRowUp = () => {
+    cancelPress();
+    if (!draggingRef.current) return;
+    onGripUp();
+    // Il click che segue il rilascio non deve aprire la sezione; dopo si torna normali.
+    window.setTimeout(() => (suppressClick.current = false), 0);
+  };
+  const onRowClick = (i: number, isOpen: boolean) => {
+    if (suppressClick.current) {
+      suppressClick.current = false;
+      return;
+    }
+    setOpen(isOpen ? null : i);
+  };
+  // Durante il trascinamento la pagina non deve scorrere (serve un listener non passivo).
+  useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const block = (ev: TouchEvent) => {
+      if (draggingRef.current) ev.preventDefault();
+    };
+    el.addEventListener("touchmove", block, { passive: false });
+    return () => el.removeEventListener("touchmove", block);
+  }, []);
+  useEffect(() => cancelPress, []);
 
   // --- Riassunto di una sezione ---------------------------------------------
   const time = (iso: unknown) => (typeof iso === "string" && iso.length >= 16 ? iso.slice(11, 16) : "");
@@ -304,7 +370,18 @@ export function StepSections() {
                   ) : (
                     <span className={styles.gripSpace} aria-hidden="true" />
                   )}
-                  <button type="button" className={styles.rowMain} aria-expanded={isOpen} aria-controls={`sezione-${r.i}`} onClick={() => setOpen(isOpen ? null : r.i)}>
+                  <button
+                    type="button"
+                    className={styles.rowMain}
+                    aria-expanded={isOpen}
+                    aria-controls={`sezione-${r.i}`}
+                    onClick={() => onRowClick(r.i, isOpen)}
+                    onPointerDown={(e) => onRowDown(e, index)}
+                    onPointerMove={onRowMove}
+                    onPointerUp={onRowUp}
+                    onPointerCancel={onRowUp}
+                    onContextMenu={(e) => movable(r) && e.preventDefault()}
+                  >
                     <span className={styles.rowTitle}>
                       {name}
                       {locked(r.s.type) && <span className={styles.badgeSmall}>{tStart("completeBadge")}</span>}

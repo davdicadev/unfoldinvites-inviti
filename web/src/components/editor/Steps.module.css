@@ -161,6 +161,9 @@
   background: transparent;
   text-align: left;
   cursor: pointer;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .rowTitle {
