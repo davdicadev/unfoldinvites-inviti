@@ -28,6 +28,7 @@ export default async function EditorLayout({ children, params }: LayoutProps<"/a
       sectionDefaults={sectionDefaults(inv.template, inv.content.languages)}
       initialContent={inv.content}
       initialUpdatedAt={inv.updatedAt}
+      initialSlug={inv.slug}
     >
       <EditorShell>{children}</EditorShell>
     </EditorProvider>

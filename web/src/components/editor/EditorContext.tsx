@@ -30,6 +30,14 @@ type EditorValue = {
   resolveUpgrade: (accept: boolean) => void;
   /** Salva subito quello che manca; restituisce la versione salvata (null se non è riuscito). */
   saveNow: () => Promise<string | null>;
+  /**
+   * Per le scritture fuori dai contenuti (es. l'indirizzo): salva prima quello che manca,
+   * poi esegue op con la versione corrente; op restituisce la nuova versione o null.
+   */
+  withVersion: (op: (version: string) => Promise<string | null>) => Promise<boolean>;
+  /** Indirizzo dell'invito (unfoldinvites.com/<slug>), null finché non è scelto. */
+  slug: string | null;
+  setSlug: (slug: string | null) => void;
 };
 
 const Ctx = createContext<EditorValue | null>(null);
@@ -52,6 +60,7 @@ export function EditorProvider(props: {
   sectionDefaults: Record<string, SectionDefault>;
   initialContent: InvitationContent;
   initialUpdatedAt: string;
+  initialSlug: string | null;
   children: ReactNode;
 }) {
   const [content, setContent] = useState(props.initialContent);
@@ -59,6 +68,7 @@ export function EditorProvider(props: {
   const [savedAt, setSavedAt] = useState<Date | null>(null);
   const [invalidPaths, setInvalidPaths] = useState<string[]>([]);
   const [pendingUpgrade, setPendingUpgrade] = useState<PendingUpgrade | null>(null);
+  const [slug, setSlug] = useState(props.initialSlug);
   const updatedAt = useRef(props.initialUpdatedAt);
   const lastSaved = useRef(JSON.stringify(props.initialContent));
   const latest = useRef(props.initialContent);
@@ -106,6 +116,26 @@ export function EditorProvider(props: {
     await idle();
     return JSON.stringify(latest.current) === lastSaved.current ? updatedAt.current : null;
   }, [flush]);
+
+  const withVersion = useCallback(
+    async (op: (version: string) => Promise<string | null>) => {
+      if ((await saveNow()) === null) return false;
+      inFlight.current = true;
+      let ok = false;
+      try {
+        const next = await op(updatedAt.current);
+        if (next) {
+          updatedAt.current = next;
+          ok = true;
+        }
+      } finally {
+        inFlight.current = false;
+      }
+      if (JSON.stringify(latest.current) !== lastSaved.current) scheduleRef.current();
+      return ok;
+    },
+    [saveNow],
+  );
 
   const schedule = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
@@ -174,8 +204,11 @@ export function EditorProvider(props: {
       pendingUpgrade,
       resolveUpgrade,
       saveNow,
+      withVersion,
+      slug,
+      setSlug,
     }),
-    [props.id, props.assetBase, props.templateName, props.product, props.schema, props.catalog, props.sectionDefaults, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow],
+    [props.id, props.assetBase, props.templateName, props.product, props.schema, props.catalog, props.sectionDefaults, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow, withVersion, slug],
   );
 
   return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;

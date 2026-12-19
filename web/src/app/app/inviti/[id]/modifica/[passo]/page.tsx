@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { StepDays } from "@/components/editor/StepDays";
 import { StepLanguages } from "@/components/editor/StepLanguages";
+import { StepLink } from "@/components/editor/StepLink";
 import { StepMusic } from "@/components/editor/StepMusic";
 import { StepPhotos } from "@/components/editor/StepPhotos";
 import { StepSections } from "@/components/editor/StepSections";
@@ -28,6 +29,7 @@ export default async function EditorStep({ params }: PageProps<"/app/inviti/[id]
     ]);
     return <StepLanguages unlocked={!!inv?.unlocked_at} used={usage?.used ?? 0} wanted={usage?.wanted ?? false} />;
   }
+  if (passo === "link") return <StepLink />;
   const t = await getTranslations("editor");
   return <p className={styles.soon}>{t("soon")}</p>;
 }

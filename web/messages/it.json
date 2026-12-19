@@ -217,7 +217,7 @@
       },
       "link": {
         "nav": "Link",
-        "title": "Il vostro link",
+        "title": "Il vostro indirizzo",
         "intro": "L'indirizzo che manderete agli ospiti."
       }
     },
@@ -350,6 +350,41 @@
         "envelope": "Busta"
       },
       "manualHintAuto": "Potete lasciare vuoti i testi in inglese: li traduciamo noi dopo l'acquisto. Quelli che scrivete voi restano come sono."
+    },
+    "link": {
+      "currentTitle": "Il link per gli ospiti",
+      "held": "Tenuto per voi",
+      "notChosen": "Da scegliere",
+      "placeholder": "…",
+      "heldText": "È vostro: nessun'altra coppia può usarlo. Va online quando pubblicate l'invito.",
+      "notChosenText": "Sceglietelo qui sotto: è l'indirizzo che manderete agli ospiti.",
+      "chooseTitle": "Scegliete l'indirizzo",
+      "changeTitle": "Volete cambiarlo?",
+      "fieldLabel": "Indirizzo dell'invito, dopo unfoldinvites.com/",
+      "status": {
+        "checking": "Controlliamo…",
+        "available": "Libero: può essere vostro",
+        "current": "È il vostro indirizzo",
+        "taken": "Già scelto da un'altra coppia: provatene un altro",
+        "reserved": "Questa parola è riservata: provatene un'altra",
+        "invalid": "Solo lettere, numeri e trattini singoli",
+        "short": "Almeno {min} caratteri",
+        "unknown": "Ora non riusciamo a controllarlo: riprovate tra poco"
+      },
+      "rules": "Lettere minuscole, numeri e trattini. Spazi e accenti li sistemiamo noi.",
+      "ideas": "Idee dai vostri nomi",
+      "save": "Scegliamo questo indirizzo",
+      "saveChange": "Cambia indirizzo",
+      "saved": "Fatto: l'indirizzo è vostro.",
+      "errors": {
+        "taken": "Un'altra coppia l'ha appena scelto: provatene un altro.",
+        "reserved": "Questa parola è riservata: provatene un'altra.",
+        "invalid": "Controllate l'indirizzo: solo lettere, numeri e trattini singoli.",
+        "published": "L'invito è già online: l'indirizzo si cambia dall'area sposi.",
+        "conflict": "L'invito è aperto in un'altra scheda: ricaricate la pagina.",
+        "error": "Non siamo riusciti a salvarlo. Riprovate."
+      },
+      "privacy": "Gli inviti non compaiono su Google: li apre solo chi riceve il link. Anche dopo la pubblicazione potete cambiare indirizzo, e il vecchio porterà al nuovo."
     }
   }
 }

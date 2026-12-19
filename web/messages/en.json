@@ -217,7 +217,7 @@
       },
       "link": {
         "nav": "Link",
-        "title": "Your link",
+        "title": "Your address",
         "intro": "The address you will send to your guests."
       }
     },
@@ -350,6 +350,41 @@
         "envelope": "Envelope"
       },
       "manualHintAuto": "You can leave the English texts empty: we translate them after purchase. The ones you write stay as they are."
+    },
+    "link": {
+      "currentTitle": "The link for your guests",
+      "held": "Held for you",
+      "notChosen": "To choose",
+      "placeholder": "…",
+      "heldText": "It's yours: no other couple can use it. It goes online when you publish the invitation.",
+      "notChosenText": "Choose it below: it's the address you'll send to your guests.",
+      "chooseTitle": "Choose the address",
+      "changeTitle": "Want to change it?",
+      "fieldLabel": "Invitation address, after unfoldinvites.com/",
+      "status": {
+        "checking": "Checking…",
+        "available": "Available: it can be yours",
+        "current": "This is your address",
+        "taken": "Already chosen by another couple: try another",
+        "reserved": "This word is reserved: try another",
+        "invalid": "Only letters, numbers and single hyphens",
+        "short": "At least {min} characters",
+        "unknown": "We can't check it right now: try again shortly"
+      },
+      "rules": "Lowercase letters, numbers and hyphens. We take care of spaces and accents.",
+      "ideas": "Ideas from your names",
+      "save": "Use this address",
+      "saveChange": "Change address",
+      "saved": "Done: the address is yours.",
+      "errors": {
+        "taken": "Another couple just chose it: try another.",
+        "reserved": "This word is reserved: try another.",
+        "invalid": "Check the address: only letters, numbers and single hyphens.",
+        "published": "The invitation is already online: change the address from your couple area.",
+        "conflict": "The invitation is open in another tab: reload the page.",
+        "error": "We couldn't save it. Please try again."
+      },
+      "privacy": "Invitations don't appear on Google: only people with the link can open them. Even after publishing you can change the address, and the old one will lead to the new one."
     }
   }
 }

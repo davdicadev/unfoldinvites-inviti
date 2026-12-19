@@ -237,6 +237,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"reserved_slugs": {
+                  Row: {
+                    "created_at": string,"slug": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"slug": string
+                  }
+                  Update: {
+                    "created_at"?: string,"slug"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"review_comments": {
                   Row: {
                     "author_id": string | null,"author_name": string | null,"body": string,"created_at": string,"id": string,"invitation_id": string,"resolved_at": string | null,"resolved_by": string | null,"section_ref": string,"status": Database["public"]['Enums']["comment_status"]
@@ -351,7 +365,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "claim_auto_translation":
+            "check_slugs":
+{ Args: { "p_invitation": string,"p_slugs": (string)[] }; Returns: {
+              "slug": string,"status": string
+            }[]
+                           },
+"claim_auto_translation":
 { Args: { "p_invitation": string,"p_sources": Json }; Returns: number
                            },
 "log_admin_action":

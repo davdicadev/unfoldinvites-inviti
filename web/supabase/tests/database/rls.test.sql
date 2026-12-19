@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(62);
+select plan(69);
 
 -- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
@@ -243,6 +243,40 @@ select is((select count(*)::int from invitation_translations), 0, 'altri sposi: 
 select throws_ok(
   $$select public.set_auto_translate('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', true)$$,
   '42501', 'translation_not_allowed', 'altri sposi: non scelgono la traduzione automatica per un invito altrui'
+);
+select pg_temp.reset();
+
+-- ---------------------------------------------------------------------------
+-- Link: indirizzi unici, parole riservate, disponibilità solo per chi modifica
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select results_eq(
+  $$select status from public.check_slugs('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', array['giulia-e-marco', 'chiara-e-luca', 'admin', 'ab', 'giulia--marco', 'nuovo-indirizzo'])$$,
+  array['current', 'taken', 'reserved', 'invalid', 'invalid', 'available'],
+  'sposi: vedono se un indirizzo è libero, senza sapere di chi è'
+);
+select throws_ok(
+  $$select * from public.check_slugs('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', array['a1','a2','a3','a4','a5','a6','a7','a8','a9'])$$,
+  '22023', 'too_many_slugs', 'sposi: al massimo 8 indirizzi per volta'
+);
+select throws_ok(
+  $$update invitations set slug = 'admin' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  '23514', 'slug_reserved', 'sposi: le parole riservate non si usano'
+);
+select throws_ok(
+  $$update invitations set slug = 'chiara-e-luca' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  '23505', null, 'sposi: un indirizzo già preso non si usa'
+);
+select lives_ok(
+  $$update invitations set slug = 'giulia-e-marco-2027' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  'sposi: scelgono un indirizzo libero'
+);
+select throws_ok('select * from reserved_slugs', '42501', null, 'sposi: l''elenco delle parole riservate non si legge');
+select pg_temp.reset();
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select throws_ok(
+  $$select * from public.check_slugs('cccccccc-cccc-cccc-cccc-cccccccccccc', array['chiara-e-luca'])$$,
+  '42501', 'slug_not_allowed', 'sposi in sola revisione: non controllano indirizzi'
 );
 select pg_temp.reset();
 
