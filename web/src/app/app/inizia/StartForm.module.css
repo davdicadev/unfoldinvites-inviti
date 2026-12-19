@@ -310,6 +310,7 @@
 }
 
 .tierBody {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -359,4 +360,18 @@
   text-align: center;
   font-size: 11px;
   color: var(--ink-3);
+}
+
+.tierHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tierPrice {
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--sage-800);
+  white-space: nowrap;
 }

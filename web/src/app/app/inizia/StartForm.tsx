@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useActionState, useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { UpgradeScreen, type UpgradeReason } from "@/components/editor/UpgradeScreen";
 import { Button, Field, Icon, Segmented } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { createDraftAction, type StartState } from "@/lib/invitations/actions";
+import { formatPrice, PRICES } from "@/lib/pricing";
 import { NAME_MAX, PLACE_MAX, todayInRome, type StartField } from "@/lib/invitations/start-rules";
 import styles from "./StartForm.module.css";
 
@@ -32,6 +33,7 @@ type Pending = { reason: UpgradeReason; apply: (v: FormValues) => FormValues; re
 
 export function StartForm({ catalog }: { catalog: CatalogItem[] }) {
   const t = useTranslations("start");
+  const locale = useLocale();
   const [state, formAction, pending] = useActionState<StartState, FormData>(createDraftAction, { errors: {} });
   const [values, setValues] = useState<FormValues>(() => ({
     templateId: catalog[0]?.id ?? "",
@@ -222,8 +224,8 @@ export function StartForm({ catalog }: { catalog: CatalogItem[] }) {
               value={values.tier}
               onChange={setTier}
               options={[
-                { value: "essential", title: t("essential"), text: t("essentialText") },
-                { value: "complete", title: t("complete"), text: t("completeText") },
+                { value: "essential", title: t("essential"), text: t("essentialText"), price: formatPrice(PRICES.invitation.essential, locale) },
+                { value: "complete", title: t("complete"), text: t("completeText"), price: formatPrice(PRICES.invitation.complete, locale) },
               ]}
             />
             <p className={styles.hint}>{t("tierHint")}</p>
@@ -378,7 +380,7 @@ function TierPicker({
   label: string;
   value: Tier;
   onChange: (t: Tier) => void;
-  options: Array<{ value: Tier; title: string; text: string }>;
+  options: Array<{ value: Tier; title: string; text: string; price: string }>;
 }) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const onKey = (e: KeyboardEvent, i: number) => {
@@ -408,7 +410,10 @@ function TierPicker({
           >
             <span className={styles.radio} aria-hidden="true" />
             <span className={styles.tierBody}>
-              <span className={styles.tierTitle}>{o.title}</span>
+              <span className={styles.tierHead}>
+                <span className={styles.tierTitle}>{o.title}</span>
+                <span className={styles.tierPrice}>{o.price}</span>
+              </span>
               <span className={styles.tierText}>{o.text}</span>
             </span>
           </button>

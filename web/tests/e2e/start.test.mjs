@@ -31,6 +31,10 @@ test("Essential: due giorni aprono la schermata Complete; si può restare o pass
   assert.equal(await page.getByRole("radio", { name: /Zagara/ }).getAttribute("aria-checked"), "true");
   assert.equal(await page.getByRole("link", { name: /Apri la demo di Zagara/ }).getAttribute("href"), "/frame/demo/zagara");
 
+  // Prezzi nelle due versioni
+  assert.match(await page.getByRole("radio", { name: /^Essential/ }).innerText(), /59\s€/);
+  assert.match(await page.getByRole("radio", { name: /^Complete/ }).innerText(), /119\s€/);
+
   await page.getByRole("radio", { name: /^Essential/ }).click();
   await page.getByRole("radio", { name: /Due giorni/ }).click();
 
