@@ -1,0 +1,260 @@
+/* Base: reset, colonna mobile, tipografia condivisa, bottoni */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--color-pearl);
+  scroll-behavior: smooth;
+}
+html.is-sealed { overflow: hidden; }
+html.is-sealed body { overflow: hidden; touch-action: none; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-ink);
+  background: var(--color-pearl);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+p, h1, h2, h3 { margin: 0; }
+a { color: var(--color-slate); }
+a:hover { color: var(--color-slate-deep); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--color-slate);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+.tone-dark :focus-visible { outline-color: var(--color-on-slate); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  inset-block-start: -100px;
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-slate);
+  color: var(--color-ivory);
+  font-family: var(--font-label);
+  font-size: 13px;
+  text-decoration: none;
+}
+.skip-link:focus { inset-block-start: var(--space-4); }
+
+/* Colonna dell'invito: piena su telefono, centrata su schermi larghi */
+.invite {
+  position: relative;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  overflow-x: clip;
+  background: var(--color-pearl);
+  box-shadow: 0 0 0 1px rgba(200, 185, 160, 0.25), 0 30px 80px -40px rgba(90, 70, 40, 0.35);
+}
+
+/* Sezioni */
+.sec {
+  position: relative;
+  isolation: isolate;
+  padding: var(--space-section) var(--gutter);
+  text-align: center;
+  background-color: var(--color-pearl);
+  background-image:
+    radial-gradient(80% 30% at 20% 0%, var(--glow-white), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(60% 30% at 100% 60%, var(--glow-blue), rgba(228, 233, 242, 0) 70%);
+}
+.sec.tone-dark {
+  background-color: var(--color-slate);
+  background-image: radial-gradient(80% 40% at 50% 0%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 70%);
+  color: var(--color-on-slate);
+}
+.sec.glow-rose {
+  background-image:
+    radial-gradient(80% 30% at 20% 0%, var(--glow-white), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(60% 30% at 0% 70%, var(--glow-rose), rgba(241, 228, 234, 0) 70%);
+}
+
+/* Tipografia condivisa */
+.lbl {
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-taupe);
+}
+.tone-dark .lbl { color: var(--color-on-slate-soft); }
+
+.title-script {
+  margin-block-start: var(--space-1);
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 1.1;
+  color: var(--color-slate);
+  overflow-wrap: anywhere;
+}
+.tone-dark .title-script { color: var(--color-on-slate); }
+
+.title-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--color-slate);
+}
+
+.phrase {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--color-ink-italic);
+}
+
+.body-text {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.divider-leaves { margin: var(--space-2) auto 0; }
+.rule {
+  width: 44px;
+  height: 1px;
+  margin: 18px auto;
+  background: var(--color-ornament);
+}
+
+/* Intestazione di sezione: etichetta → titolo → ornamento */
+.sec-head { display: flex; flex-direction: column; align-items: center; }
+
+/* Bottoni */
+.btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-slate);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-slate);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { color: var(--color-slate-deep); background: rgba(62, 78, 107, 0.04); }
+.btn--soft { border-color: rgba(62, 78, 107, 0.4); }
+.btn--caps { text-transform: uppercase; letter-spacing: 0.1em; }
+.btn--solid {
+  background: var(--color-slate);
+  border-color: var(--color-slate);
+  color: var(--color-ivory);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.btn--solid:hover { background: var(--color-slate-deep); color: var(--color-ivory); }
+.tone-dark .btn {
+  border-color: rgba(244, 238, 230, 0.7);
+  color: var(--color-on-slate);
+}
+.tone-dark .btn:hover { background: rgba(244, 238, 230, 0.08); }
+.btn-row { display: flex; gap: 10px; width: 100%; }
+.btn-row > .btn { flex: 1 1 0; padding: 0 var(--space-2); }
+
+/* Card avorio con rilievo */
+.card {
+  position: relative;
+  background: rgba(251, 249, 245, 0.92);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card-relief), var(--shadow-card);
+}
+
+/* Segnaposto foto (quando mancano le foto vere) */
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #E9E1D5;
+}
+
+/* Firma Unfold */
+.signature {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-signature);
+  text-decoration: none;
+}
+.signature .icon { stroke: var(--color-wax-line); stroke-width: 1.1; }
+
+@media (min-width: 520px) {
+  body {
+    background-color: #EFE8DE;
+    background-image:
+      radial-gradient(60% 50% at 10% 10%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%),
+      radial-gradient(50% 40% at 90% 80%, rgba(228, 233, 242, 0.6), rgba(228, 233, 242, 0) 70%);
+    background-attachment: fixed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Frasi brevi: niente parole orfane a fine riga */
+.phrase, .body-text, .lbl, .title-script { text-wrap: balance; }
+
+/* Carta: grana fotografica sopra lo sfondo di ogni sezione (statica, in multiply) */
+.sec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--texture-paper) 0 0 / 512px 512px repeat;
+  mix-blend-mode: multiply;
+}
+.sec.tone-dark::before { opacity: 0.6; }
+
+/* Carta di cotone per card, biglietto e campi */
+.card,
+.welcome__body,
+.free,
+.rsvp__recap,
+.iban__box,
+.env__card {
+  background-image: var(--texture-cotton);
+  background-size: 384px 384px;
+  background-blend-mode: multiply;
+}

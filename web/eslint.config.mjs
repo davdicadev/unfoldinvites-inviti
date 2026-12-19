@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Asset dei template copiati da scripts/sync-templates.mjs.
+    "public/t/**",
   ]),
 ]);
 

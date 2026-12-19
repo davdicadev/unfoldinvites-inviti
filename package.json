@@ -1,0 +1,11 @@
+{
+  "name": "unfold",
+  "private": true,
+  "workspaces": [
+    "web",
+    "packages/templates"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

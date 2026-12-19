@@ -76,15 +76,15 @@ select isnt((select content from invitations where id = 'cccccccc-cccc-cccc-cccc
 
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select lives_ok(
-  $$insert into invitations (template_id, slug) values ('madreperla-invito', 'seconda-bozza')$$,
+  $$insert into invitations (template_id, slug) values ('madreperla', 'seconda-bozza')$$,
   'coppia: crea una nuova bozza'
 );
 select throws_ok(
-  $$insert into invitations (template_id, owner_id) values ('madreperla-invito', '22222222-2222-2222-2222-222222222222')$$,
+  $$insert into invitations (template_id, owner_id) values ('madreperla', '22222222-2222-2222-2222-222222222222')$$,
   '42501', null, 'coppia: non crea inviti a nome di altri'
 );
 select throws_ok(
-  $$insert into invitations (template_id, studio_id, owner_id) values ('madreperla-invito', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', null)$$,
+  $$insert into invitations (template_id, studio_id, owner_id) values ('madreperla', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', null)$$,
   '42501', null, 'coppia: non crea inviti per uno studio'
 );
 select lives_ok(
@@ -108,7 +108,7 @@ select lives_ok(
 select is((select resolved_by from review_comments limit 1), '22222222-2222-2222-2222-222222222222'::uuid,
   'planner: il commento risulta sistemato da lui');
 select lives_ok(
-  $$insert into invitations (template_id, studio_id, owner_id, slug) values ('madreperla-invito', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', null, 'nuova-coppia')$$,
+  $$insert into invitations (template_id, studio_id, owner_id, slug) values ('madreperla', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', null, 'nuova-coppia')$$,
   'planner partner: crea un invito per una coppia'
 );
 select throws_ok(

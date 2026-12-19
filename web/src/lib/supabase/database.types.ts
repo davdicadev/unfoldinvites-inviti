@@ -336,7 +336,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "access_mode": "review"|"edit","comment_status": "open"|"resolved","gift_code_source": "waitlist"|"referral"|"partner","invitation_status": "draft"|"in_review"|"published"|"archived","product": "invitation"|"save_the_date"|"popup","profile_role": "couple"|"planner"|"collaborator"|"admin","referral_status": "pending"|"confirmed"|"rewarded"|"rejected","review_kind": "text"|"video","review_status": "pending"|"approved"|"rejected","studio_member_role": "owner"|"editor"|"viewer","studio_status": "pending"|"partner"|"suspended","tier": "essential"|"complete"
+            "access_mode": "review"|"edit","comment_status": "open"|"resolved","gift_code_source": "waitlist"|"referral"|"partner","invitation_status": "draft"|"in_review"|"published"|"archived","product": "invitation"|"save_the_date"|"save_the_date_popup","profile_role": "couple"|"planner"|"collaborator"|"admin","referral_status": "pending"|"confirmed"|"rewarded"|"rejected","review_kind": "text"|"video","review_status": "pending"|"approved"|"rejected","studio_member_role": "owner"|"editor"|"viewer","studio_status": "pending"|"partner"|"suspended","tier": "essential"|"complete"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -456,7 +456,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "access_mode": ["review", "edit"],"comment_status": ["open", "resolved"],"gift_code_source": ["waitlist", "referral", "partner"],"invitation_status": ["draft", "in_review", "published", "archived"],"product": ["invitation", "save_the_date", "popup"],"profile_role": ["couple", "planner", "collaborator", "admin"],"referral_status": ["pending", "confirmed", "rewarded", "rejected"],"review_kind": ["text", "video"],"review_status": ["pending", "approved", "rejected"],"studio_member_role": ["owner", "editor", "viewer"],"studio_status": ["pending", "partner", "suspended"],"tier": ["essential", "complete"]
+            "access_mode": ["review", "edit"],"comment_status": ["open", "resolved"],"gift_code_source": ["waitlist", "referral", "partner"],"invitation_status": ["draft", "in_review", "published", "archived"],"product": ["invitation", "save_the_date", "save_the_date_popup"],"profile_role": ["couple", "planner", "collaborator", "admin"],"referral_status": ["pending", "confirmed", "rewarded", "rejected"],"review_kind": ["text", "video"],"review_status": ["pending", "approved", "rejected"],"studio_member_role": ["owner", "editor", "viewer"],"studio_status": ["pending", "partner", "suspended"],"tier": ["essential", "complete"]
           }
         }
 } as const

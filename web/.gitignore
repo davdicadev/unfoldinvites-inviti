@@ -45,3 +45,6 @@ next-env.d.ts
 supabase/.temp
 supabase/.branches
 supabase/signing_keys.json
+
+# asset dei template, generati da scripts/sync-templates.mjs
+/public/t

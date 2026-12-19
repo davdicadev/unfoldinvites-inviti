@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCsp, createNonce } from "./csp";
+import { buildCsp, buildFrameCsp, createNonce } from "./csp";
 
 describe("buildCsp", () => {
   it("in produzione non ammette eval né inline senza nonce", () => {
@@ -25,5 +25,16 @@ describe("buildCsp", () => {
 describe("createNonce", () => {
   it("è diverso a ogni chiamata", () => {
     expect(createNonce()).not.toBe(createNonce());
+  });
+});
+
+describe("buildFrameCsp", () => {
+  it("permette solo file propri, script esterni esclusi, e incorporamento nel sito stesso", () => {
+    const csp = buildFrameCsp({ mediaOrigins: ["http://127.0.0.1:54321/storage"] });
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).not.toContain("unsafe-eval");
+    expect(csp).toContain("img-src 'self' data: blob: http://127.0.0.1:54321");
+    expect(csp).toContain("frame-ancestors 'self'");
+    expect(csp).toContain("form-action 'none'");
   });
 });

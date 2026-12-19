@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -15,8 +16,16 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Niente prerendering parziale: la CSP con nonce richiede pagine renderizzate a ogni richiesta.
   poweredByHeader: false,
+  // I template sono nel workspace packages/templates, fuori da web/.
+  transpilePackages: ["@unfold/templates"],
+  turbopack: { root: path.resolve(import.meta.dirname, "..") },
+  outputFileTracingRoot: path.resolve(import.meta.dirname, ".."),
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      // /frame (anteprima dell'invito) si incorpora nel sito stesso: niente DENY né COOP.
+      { source: "/((?!frame/).*)", headers: securityHeaders },
+      { source: "/frame/:path*", headers: securityHeaders.filter((h) => h.key !== "X-Frame-Options" && h.key !== "Cross-Origin-Opener-Policy") },
+    ];
   },
 };
 

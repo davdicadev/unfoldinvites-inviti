@@ -58,8 +58,9 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      // Esclude asset statici e prefetch.
-      source: "/((?!api|_next/static|_next/image|favicon.ico).*)",
+      // Esclude asset statici, prefetch, file dei template (/t) e pagine
+      // dell'invito in anteprima (/frame), che hanno la loro CSP.
+      source: "/((?!api|frame/|t/|_next/static|_next/image|favicon.ico).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

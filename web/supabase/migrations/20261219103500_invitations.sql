@@ -1,6 +1,6 @@
 -- Unfold · Inviti: template, musica, inviti, accessi degli sposi (planner), commenti, approvazioni, ospiti.
 
-create type public.product as enum ('invitation', 'save_the_date', 'popup');
+create type public.product as enum ('invitation', 'save_the_date', 'save_the_date_popup');
 create type public.tier as enum ('essential', 'complete');
 create type public.invitation_status as enum ('draft', 'in_review', 'published', 'archived');
 create type public.access_mode as enum ('review', 'edit');
@@ -10,7 +10,7 @@ create type public.comment_status as enum ('open', 'resolved');
 -- templates e music_tracks: catalogo gestito dall'admin, leggibile da tutti se pubblicato.
 -- ---------------------------------------------------------------------------
 create table public.templates (
-  id text primary key check (id ~ '^[a-z0-9-]{2,60}$'), -- es. 'madreperla-invito'
+  id text primary key check (id ~ '^[a-z0-9-]{2,60}$'), -- es. 'madreperla'
   collection text not null check (collection ~ '^[a-z0-9-]{2,40}$'), -- madreperla | santorini | zagara
   product public.product not null,
   name text not null check (char_length(name) <= 80),

@@ -32,3 +32,25 @@ export function createNonce(): string {
   crypto.getRandomValues(bytes);
   return btoa(String.fromCharCode(...bytes));
 }
+
+/**
+ * CSP delle pagine dell'invito servite dalla piattaforma (/frame: anteprima e demo).
+ * L'invito carica solo file propri (/t/…) e le foto da Supabase Storage; si può
+ * incorporare solo nel sito stesso (anteprima dal vivo dell'editor desktop).
+ */
+export function buildFrameCsp({ mediaOrigins = [] }: { mediaOrigins?: string[] } = {}): string {
+  const media = mediaOrigins.map((u) => new URL(u).origin);
+  return [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    ["img-src 'self' data: blob:", ...media].join(" "),
+    ["media-src 'self'", ...media].join(" "),
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "frame-ancestors 'self'",
+  ].join("; ");
+}

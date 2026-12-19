@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "template": "zagara-popup",
+  "meta": {
+    "timeZone": "Europe/Rome",
+    "title": {
+      "it": "Giulia & Matteo — Save the Date 3D",
+      "en": "Giulia & Matteo — 3D Save the Date"
+    },
+    "description": {
+      "it": "Segnatevi la data: 12 giugno 2027, Positano.",
+      "en": "Save the date: 12 June 2027, Positano."
+    }
+  },
+  "couple": {
+    "partner1": "Giulia",
+    "partner2": "Matteo",
+    "monogram": "G M"
+  },
+  "event": {
+    "start": "2027-06-12T16:30:00+02:00",
+    "place": "Positano · Costiera Amalfitana",
+    "city": "Positano",
+    "calendarTitle": {
+      "it": "Matrimonio di Giulia e Matteo",
+      "en": "Giulia & Matteo's wedding"
+    }
+  },
+  "envelope": {
+    "eyebrow": {
+      "it": "Save the date",
+      "en": "Save the date"
+    },
+    "hint": {
+      "it": "Tocca per aprire il biglietto",
+      "en": "Tap to open the card"
+    }
+  },
+  "music": {
+    "trackId": "placeholder-piano",
+    "src": "assets/audio/placeholder-piano.mp3",
+    "title": "Brano segnaposto"
+  },
+  "languages": [
+    "it",
+    "en"
+  ],
+  "days": [
+    {
+      "id": "d1",
+      "date": "2027-06-12",
+      "main": true
+    }
+  ],
+  "sections": [
+    {
+      "type": "cover",
+      "intro": {
+        "it": "Save the date",
+        "en": "Save the date"
+      },
+      "outro": {
+        "it": "si sposano",
+        "en": "are getting married"
+      }
+    },
+    {
+      "type": "countdown",
+      "eyebrow": {
+        "it": "Mancano",
+        "en": "Only"
+      },
+      "title": {
+        "it": "Mancano",
+        "en": "Only"
+      },
+      "after": {
+        "it": "al nostro sì",
+        "en": "until we say yes"
+      },
+      "doneMessage": {
+        "it": "Ci siamo sposati!",
+        "en": "We got married!"
+      }
+    },
+    {
+      "type": "story",
+      "eyebrow": {
+        "it": "Dove · Positano",
+        "en": "Where · Positano"
+      },
+      "title": {
+        "it": "Sulla costiera",
+        "en": "On the coast"
+      },
+      "text": {
+        "it": "Ci sposeremo nella chiesa di Santa Maria Assunta, sotto la cupola di maioliche, e festeggeremo tra i limoni affacciati sulla baia.",
+        "en": "We'll marry in the church of Santa Maria Assunta, under its majolica dome, and celebrate among the lemon trees above the bay."
+      },
+      "photos": []
+    },
+    {
+      "type": "closing",
+      "message": {
+        "it": "L'invito ufficiale, con tutti i dettagli, arriverà in primavera.",
+        "en": "The formal invitation, with all the details, will follow in spring."
+      },
+      "signoff": {
+        "it": "Ci vediamo in costiera",
+        "en": "See you on the coast"
+      }
+    }
+  ]
+}

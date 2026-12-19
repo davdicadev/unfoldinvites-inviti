@@ -138,6 +138,8 @@ Le schermate della Direzione 3 (Admin-Codici, Candidature, Inviti, Template-Musi
 
 Ogni template è un componente React con uno **schema JSON** che descrive campi, sezioni supportate, giorni, lingue e vincoli. Editor, validazione, anteprima, pubblicazione statica e ZIP offline si generano dallo schema. **Aggiungere un template non deve richiedere modifiche all'editor.** Si parte da Madreperla, portando le aperture dalle demo su GitHub.
 
+> **Decisione (19/12/2026):** i template non sono componenti React. Si riusa così com'è il codice delle demo approvate, in `packages/templates` (schema JSON + HTML generato come testo + JavaScript semplice per busta ed effetti). In React c'è solo l'editor. Così l'invito resta identico alle demo e l'HTML statico è già quello da pubblicare su R2. Dettagli in `packages/templates/README.md`.
+
 ### Modello dati iniziale
 
 - `profiles` (role: couple | planner | collaborator | admin)

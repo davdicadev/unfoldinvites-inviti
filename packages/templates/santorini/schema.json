@@ -1,0 +1,1816 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unfoldinvites.com/schemas/templates/santorini/v1.json",
+  "title": "Invito Santorini",
+  "description": "Schema dei contenuti del template Santorini. Il wizard, la validazione e l'anteprima si generano da qui. Le chiavi x-* sono indicazioni per il wizard (etichetta, livello, widget, segnaposto). I testi con x-localized possono essere una stringa (lingua principale) o un oggetto {it, en, …}.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "template",
+    "meta",
+    "couple",
+    "event",
+    "sections",
+    "languages",
+    "days"
+  ],
+  "x-template": {
+    "id": "santorini",
+    "product": "invitation",
+    "tiers": [
+      "essential",
+      "complete"
+    ],
+    "fixed": "Colori, font e layout sono fissi: il cliente modifica solo contenuti e sezioni.",
+    "sectionOrder": "libero; cover è sempre la prima, closing sempre l'ultima",
+    "days": "da 1 a 3 giorni; uno è il grande giorno (porta e countdown)"
+  },
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "template": {
+      "const": "santorini"
+    },
+    "tier": {
+      "enum": [
+        "essential",
+        "complete"
+      ],
+      "default": "complete"
+    },
+    "meta": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "timeZone": {
+          "type": "string",
+          "default": "Europe/Rome",
+          "x-widget": "timezone",
+          "x-label": "Fuso orario",
+          "x-advanced": true
+        },
+        "title": {
+          "x-localized": true,
+          "x-label": "Titolo dell'anteprima (WhatsApp)",
+          "x-derived": "{partner1} & {partner2} — {data}",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 70
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 70
+              }
+            }
+          ],
+          "x-note": "Se vuoto: i nomi degli sposi"
+        },
+        "description": {
+          "x-localized": true,
+          "x-label": "Descrizione dell'anteprima",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 160
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 160
+              }
+            }
+          ]
+        }
+      }
+    },
+    "couple": {
+      "type": "object",
+      "x-label": "Gli sposi",
+      "required": [
+        "partner1",
+        "partner2"
+      ],
+      "properties": {
+        "partner1": {
+          "$ref": "#/$defs/name",
+          "x-label": "Primo nome"
+        },
+        "partner2": {
+          "$ref": "#/$defs/name",
+          "x-label": "Secondo nome"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "x-label": "Il matrimonio",
+      "required": [
+        "start",
+        "place"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "x-label": "Data e ora della cerimonia",
+          "x-widget": "datetime"
+        },
+        "place": {
+          "type": "string",
+          "maxLength": 40,
+          "x-label": "Luogo (riga sotto la data)",
+          "x-placeholder": "Oia, Santorini"
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 24,
+          "x-label": "Città (firma finale)"
+        },
+        "calendarTitle": {
+          "x-localized": true,
+          "x-derived": "Matrimonio di {partner1} e {partner2}",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 80
+              }
+            }
+          ],
+          "x-label": "Titolo nel calendario degli ospiti",
+          "x-advanced": true
+        }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "x-label": "Porta",
+      "x-tier": "essential",
+      "properties": {
+        "hint": {
+          "x-localized": true,
+          "default": "Tocca la porta per aprire",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 32
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 32
+              }
+            }
+          ],
+          "x-label": "Invito a toccare la porta"
+        }
+      }
+    },
+    "music": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "x-label": "Musica",
+      "x-note": "Solo brani della libreria Unfold: gli utenti non caricano audio. Essential: 1 brano base; Complete: tutta la libreria.",
+      "properties": {
+        "trackId": {
+          "type": "string",
+          "x-widget": "music-library",
+          "x-label": "Brano"
+        },
+        "src": {
+          "type": "string",
+          "x-derived": "dalla libreria"
+        },
+        "title": {
+          "type": "string",
+          "x-derived": "dalla libreria"
+        }
+      }
+    },
+    "rsvp": {
+      "type": "object",
+      "x-tier": "complete",
+      "properties": {
+        "deadline": {
+          "type": "string",
+          "format": "date",
+          "x-label": "Rispondere entro"
+        },
+        "maxCompanions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "default": 4,
+          "x-label": "Accompagnatori massimi per invitato"
+        },
+        "endpoint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-derived": "URL del Worker RSVP, impostato alla pubblicazione"
+        },
+        "turnstileSiteKey": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-derived": "Chiave pubblica Turnstile, impostata alla pubblicazione"
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "x-label": "Sezioni",
+      "x-widget": "section-list",
+      "minItems": 2,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/cover"
+          },
+          {
+            "$ref": "#/$defs/countdown"
+          },
+          {
+            "$ref": "#/$defs/ceremony"
+          },
+          {
+            "$ref": "#/$defs/schedule"
+          },
+          {
+            "$ref": "#/$defs/dresscode"
+          },
+          {
+            "$ref": "#/$defs/story"
+          },
+          {
+            "$ref": "#/$defs/free"
+          },
+          {
+            "$ref": "#/$defs/rsvp"
+          },
+          {
+            "$ref": "#/$defs/gallery"
+          },
+          {
+            "$ref": "#/$defs/gifts"
+          },
+          {
+            "$ref": "#/$defs/travel"
+          },
+          {
+            "$ref": "#/$defs/welcome"
+          },
+          {
+            "$ref": "#/$defs/faq"
+          },
+          {
+            "$ref": "#/$defs/scratch"
+          },
+          {
+            "$ref": "#/$defs/closing"
+          }
+        ]
+      }
+    },
+    "languages": {
+      "type": "array",
+      "x-label": "Lingue dell'invito",
+      "x-note": "La prima è la lingua principale. Essential: 1 lingua; Complete: fino a 3.",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "it",
+          "en",
+          "es",
+          "fr",
+          "de",
+          "pt",
+          "nl",
+          "ar"
+        ]
+      },
+      "default": [
+        "it"
+      ]
+    },
+    "days": {
+      "type": "array",
+      "x-label": "I giorni di festa",
+      "x-widget": "days",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "date"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^d[1-3]$"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "x-label": "Data"
+          },
+          "title": {
+            "x-localized": true,
+            "x-label": "Nome del giorno",
+            "x-placeholder": "Welcome party",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "enum": [
+                    "it",
+                    "en",
+                    "es",
+                    "fr",
+                    "de",
+                    "pt",
+                    "nl",
+                    "ar"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              }
+            ]
+          },
+          "main": {
+            "type": "boolean",
+            "default": false,
+            "x-label": "Il grande giorno"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "x-note": "Fino a 8 lettere il nome è grande; oltre le 10 si rimpicciolisce e può andare a capo"
+    },
+    "label": {
+      "x-localized": true,
+      "x-note": "Etichetta in maiuscoletto",
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 32
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "it",
+              "en",
+              "es",
+              "fr",
+              "de",
+              "pt",
+              "nl",
+              "ar"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 32
+          }
+        }
+      ]
+    },
+    "scriptTitle": {
+      "x-localized": true,
+      "x-note": "Titolo: solo testi brevi",
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 26
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "it",
+              "en",
+              "es",
+              "fr",
+              "de",
+              "pt",
+              "nl",
+              "ar"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 26
+          }
+        }
+      ],
+      "maxLength": 26
+    },
+    "phrase": {
+      "x-localized": true,
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 60
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "it",
+              "en",
+              "es",
+              "fr",
+              "de",
+              "pt",
+              "nl",
+              "ar"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 60
+          }
+        }
+      ]
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+    },
+    "photo": {
+      "type": "object",
+      "required": [
+        "src",
+        "alt"
+      ],
+      "properties": {
+        "src": {
+          "type": "string",
+          "x-widget": "photo-upload",
+          "x-note": "Ricodificata in WebP/AVIF, max 200 KB, senza EXIF/GPS",
+          "x-label": "Foto"
+        },
+        "alt": {
+          "x-localized": true,
+          "x-label": "Descrizione della foto (per chi non vede)",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 120
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 120
+              }
+            }
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "x-derived": "dalla foto caricata"
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "x-derived": "dalla foto caricata"
+        }
+      }
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,30}$"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "day": {
+          "type": "string",
+          "pattern": "^d[1-3]$",
+          "x-label": "Giorno"
+        }
+      }
+    },
+    "cover": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Copertina",
+      "x-tier": "essential",
+      "x-required-section": true,
+      "properties": {
+        "type": {
+          "const": "cover"
+        },
+        "intro": {
+          "$ref": "#/$defs/phrase",
+          "default": "Siete invitati al matrimonio di",
+          "x-label": "Frase sopra i nomi"
+        },
+        "outro": {
+          "x-localized": true,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 140
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          ],
+          "default": "Vorremmo festeggiare con voi il giorno più bello della nostra vita.",
+          "x-label": "Frase in fondo (senza foto)",
+          "x-widget": "textarea"
+        },
+        "photo": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/photo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "x-label": "Foto della coppia",
+          "x-note": "Facoltativa: con la foto la copertina mostra una cornice ad arco come la porta"
+        }
+      }
+    },
+    "countdown": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Countdown",
+      "x-tier": "essential",
+      "properties": {
+        "type": {
+          "const": "countdown"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Manca poco",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Conto alla rovescia",
+          "x-label": "Titolo"
+        },
+        "after": {
+          "$ref": "#/$defs/phrase",
+          "default": "al grande giorno",
+          "x-label": "Frase dopo il conto alla rovescia"
+        },
+        "doneMessage": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Ci siamo sposati!",
+          "x-label": "Messaggio dopo il matrimonio",
+          "x-advanced": true
+        }
+      }
+    },
+    "ceremony": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Cerimonia e ricevimento",
+      "x-tier": "essential",
+      "required": [
+        "events"
+      ],
+      "properties": {
+        "type": {
+          "const": "ceremony"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Il grande giorno",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Dove e quando",
+          "x-label": "Titolo"
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "start",
+              "venue"
+            ],
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/label",
+                "x-placeholder": "Cerimonia",
+                "x-label": "Nome del momento"
+              },
+              "start": {
+                "type": "string",
+                "format": "date-time",
+                "x-label": "Data e ora"
+              },
+              "durationMinutes": {
+                "type": "integer",
+                "minimum": 15,
+                "maximum": 720,
+                "default": 120,
+                "x-label": "Durata (minuti)",
+                "x-advanced": true
+              },
+              "venue": {
+                "type": "string",
+                "maxLength": 48,
+                "x-label": "Luogo"
+              },
+              "address": {
+                "type": "string",
+                "maxLength": 80,
+                "x-label": "Indirizzo"
+              },
+              "mapsQuery": {
+                "type": "string",
+                "maxLength": 120,
+                "x-widget": "place-search",
+                "x-label": "Ricerca su Maps (se diversa dall'indirizzo)",
+                "x-advanced": true
+              }
+            }
+          },
+          "x-label": "Momenti della giornata"
+        }
+      }
+    },
+    "schedule": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Programma della giornata",
+      "x-tier": "essential",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "schedule"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Programma",
+          "x-label": "Titolo"
+        },
+        "subtitle": {
+          "$ref": "#/$defs/phrase",
+          "default": "La giornata",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "time",
+              "title"
+            ],
+            "properties": {
+              "time": {
+                "$ref": "#/$defs/time",
+                "x-label": "Ora"
+              },
+              "title": {
+                "x-localized": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 32
+                  },
+                  {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "enum": [
+                        "it",
+                        "en",
+                        "es",
+                        "fr",
+                        "de",
+                        "pt",
+                        "nl",
+                        "ar"
+                      ]
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 32
+                    }
+                  }
+                ],
+                "x-label": "Titolo"
+              },
+              "place": {
+                "type": "string",
+                "maxLength": 40,
+                "x-label": "Luogo"
+              }
+            }
+          },
+          "x-label": "Programma"
+        }
+      }
+    },
+    "dresscode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Dress code",
+      "x-tier": "essential",
+      "properties": {
+        "type": {
+          "const": "dresscode"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Cosa indossare",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "x-localized": true,
+          "default": "Dress code",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 18
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 18
+              }
+            }
+          ],
+          "x-label": "Titolo"
+        },
+        "style": {
+          "$ref": "#/$defs/scriptTitle",
+          "x-placeholder": "Elegante estivo",
+          "x-label": "Stile"
+        },
+        "text": {
+          "x-localized": true,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 240
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 240
+              }
+            }
+          ],
+          "x-label": "Testo"
+        },
+        "palette": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "color"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 12,
+                "x-label": "Nome del colore"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "x-widget": "color",
+                "x-label": "Colore"
+              }
+            }
+          },
+          "x-label": "I colori che ci piacerebbe vedere"
+        },
+        "avoid": {
+          "type": "string",
+          "maxLength": 40,
+          "x-label": "Da evitare"
+        }
+      }
+    },
+    "story": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "La nostra storia",
+      "x-tier": "essential",
+      "properties": {
+        "type": {
+          "const": "story"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Come è cominciata",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "La nostra storia",
+          "x-label": "Titolo"
+        },
+        "text": {
+          "x-localized": true,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 280
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 280
+              }
+            }
+          ],
+          "x-label": "Testo"
+        },
+        "photos": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/photo"
+          },
+          "x-note": "Una foto ad arco; senza foto compare l'illustrazione della barca a vela",
+          "x-label": "Foto"
+        }
+      }
+    },
+    "free": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Sezione libera",
+      "x-tier": "essential",
+      "x-repeatable": true,
+      "required": [
+        "title",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "free"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "x-localized": true,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 40
+              }
+            }
+          ],
+          "x-label": "Titolo"
+        },
+        "text": {
+          "x-localized": true,
+          "x-note": "Da 1 a 8 righe; gli a capo vengono mantenuti",
+          "x-widget": "textarea",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 480
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 480
+              }
+            }
+          ],
+          "x-label": "Testo"
+        },
+        "photo": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/photo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "x-label": "Foto"
+        }
+      }
+    },
+    "rsvp": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Conferma la presenza (RSVP)",
+      "x-tier": "complete",
+      "properties": {
+        "type": {
+          "const": "rsvp"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Rispondete qui",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Conferma la tua presenza",
+          "x-label": "Titolo"
+        }
+      }
+    },
+    "gallery": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Galleria foto",
+      "x-tier": "complete",
+      "required": [
+        "photos"
+      ],
+      "properties": {
+        "type": {
+          "const": "gallery"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Ricordi",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Galleria",
+          "x-label": "Titolo"
+        },
+        "photos": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/photo"
+          },
+          "x-label": "Foto"
+        }
+      }
+    },
+    "gifts": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Regali",
+      "x-tier": "complete",
+      "properties": {
+        "type": {
+          "const": "gifts"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Lista nozze",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Regali",
+          "x-label": "Titolo"
+        },
+        "lead": {
+          "x-localized": true,
+          "default": "La vostra presenza è il regalo più bello.",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 80
+              }
+            }
+          ],
+          "x-label": "Frase d'apertura"
+        },
+        "text": {
+          "x-localized": true,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 120
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 120
+              }
+            }
+          ],
+          "x-label": "Testo"
+        },
+        "ibanHolder": {
+          "type": "string",
+          "maxLength": 48,
+          "x-label": "Intestatario del conto"
+        },
+        "iban": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9 ]{11,40}$",
+          "x-widget": "iban",
+          "x-label": "IBAN"
+        },
+        "listUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "x-label": "Link alla lista nozze"
+        },
+        "listLabel": {
+          "type": "string",
+          "maxLength": 28,
+          "default": "Vai alla lista nozze",
+          "x-label": "Testo del link alla lista nozze",
+          "x-advanced": true
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "iban"
+          ]
+        },
+        {
+          "required": [
+            "listUrl"
+          ]
+        }
+      ]
+    },
+    "travel": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Viaggio e alloggi",
+      "x-tier": "complete",
+      "properties": {
+        "type": {
+          "const": "travel"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Per organizzarvi",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Viaggio e alloggi",
+          "x-label": "Titolo"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "icon",
+              "title",
+              "text"
+            ],
+            "properties": {
+              "icon": {
+                "enum": [
+                  "bed",
+                  "car",
+                  "star",
+                  "pin",
+                  "calendar"
+                ],
+                "x-label": "Icona"
+              },
+              "title": {
+                "x-localized": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 28
+                  },
+                  {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "enum": [
+                        "it",
+                        "en",
+                        "es",
+                        "fr",
+                        "de",
+                        "pt",
+                        "nl",
+                        "ar"
+                      ]
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 28
+                    }
+                  }
+                ],
+                "x-label": "Titolo"
+              },
+              "text": {
+                "x-localized": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 220
+                  },
+                  {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "enum": [
+                        "it",
+                        "en",
+                        "es",
+                        "fr",
+                        "de",
+                        "pt",
+                        "nl",
+                        "ar"
+                      ]
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 220
+                    }
+                  }
+                ],
+                "x-label": "Testo"
+              },
+              "mapsQuery": {
+                "type": "string",
+                "maxLength": 120,
+                "x-label": "Ricerca su Maps (se diversa dall'indirizzo)",
+                "x-advanced": true
+              }
+            }
+          },
+          "x-label": "Informazioni"
+        }
+      }
+    },
+    "welcome": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Welcome party",
+      "x-tier": "complete",
+      "required": [
+        "start",
+        "venue"
+      ],
+      "properties": {
+        "type": {
+          "const": "welcome"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Il giorno prima",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Welcome party",
+          "x-label": "Titolo"
+        },
+        "lead": {
+          "x-localized": true,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 140
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 140
+              }
+            }
+          ],
+          "x-label": "Frase d'apertura"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "x-label": "Data e ora"
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "default": 180,
+          "x-label": "Durata (minuti)",
+          "x-advanced": true
+        },
+        "venue": {
+          "type": "string",
+          "maxLength": 48,
+          "x-label": "Luogo"
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 80,
+          "x-label": "Indirizzo"
+        },
+        "mapsQuery": {
+          "type": "string",
+          "maxLength": 120,
+          "x-label": "Ricerca su Maps (se diversa dall'indirizzo)",
+          "x-advanced": true
+        }
+      }
+    },
+    "faq": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Domande frequenti",
+      "x-tier": "complete",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "faq"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Tutto quello che c'è da sapere",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Domande frequenti",
+          "x-label": "Titolo"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": [
+              "q",
+              "a"
+            ],
+            "properties": {
+              "q": {
+                "x-localized": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "enum": [
+                        "it",
+                        "en",
+                        "es",
+                        "fr",
+                        "de",
+                        "pt",
+                        "nl",
+                        "ar"
+                      ]
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 80
+                    }
+                  }
+                ],
+                "x-label": "Domanda"
+              },
+              "a": {
+                "x-localized": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 400
+                  },
+                  {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "enum": [
+                        "it",
+                        "en",
+                        "es",
+                        "fr",
+                        "de",
+                        "pt",
+                        "nl",
+                        "ar"
+                      ]
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 400
+                    }
+                  }
+                ],
+                "x-label": "Risposta"
+              }
+            }
+          },
+          "x-label": "Domande"
+        }
+      }
+    },
+    "scratch": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Gratta e scopri",
+      "x-tier": "complete",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "type": {
+          "const": "scratch"
+        },
+        "eyebrow": {
+          "$ref": "#/$defs/label",
+          "default": "Una piccola sorpresa",
+          "x-label": "Piccola scritta sopra il titolo"
+        },
+        "title": {
+          "$ref": "#/$defs/scriptTitle",
+          "default": "Gratta e scopri",
+          "x-label": "Titolo"
+        },
+        "lead": {
+          "$ref": "#/$defs/phrase",
+          "default": "Sotto la maiolica c'è la data da segnare in agenda.",
+          "x-label": "Frase sotto il titolo"
+        },
+        "hint": {
+          "$ref": "#/$defs/phrase",
+          "default": "Gratta con il dito",
+          "x-label": "Suggerimento"
+        },
+        "hintHalf": {
+          "$ref": "#/$defs/phrase",
+          "default": "Ancora un po'…",
+          "x-label": "Suggerimento a metà",
+          "x-advanced": true
+        },
+        "message": {
+          "x-localized": true,
+          "x-note": "Sotto la maiolica compare la data del grande giorno",
+          "default": "Segnatevi la data!",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 26
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 26
+              }
+            }
+          ],
+          "x-label": "Titolo dopo lo svelamento"
+        },
+        "hintDone": {
+          "$ref": "#/$defs/phrase",
+          "default": "Non vediamo l'ora di vedervi.",
+          "x-label": "Frase dopo lo svelamento"
+        },
+        "cta": {
+          "x-localized": true,
+          "default": "Aggiungi al calendario",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 28
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 28
+              }
+            }
+          ],
+          "x-label": "Testo del pulsante (calendario)"
+        }
+      }
+    },
+    "closing": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        }
+      ],
+      "x-label": "Chiusura e firma",
+      "x-tier": "essential",
+      "x-required-section": true,
+      "properties": {
+        "type": {
+          "const": "closing"
+        },
+        "message": {
+          "x-localized": true,
+          "default": "Non vediamo l'ora di festeggiare con voi.",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 90
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 90
+              }
+            }
+          ],
+          "x-label": "Messaggio da scoprire"
+        },
+        "signoff": {
+          "x-localized": true,
+          "default": "Con tutto il nostro amore",
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 30
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": [
+                  "it",
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "pt",
+                  "nl",
+                  "ar"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 30
+              }
+            }
+          ],
+          "x-label": "Saluto"
+        }
+      }
+    }
+  }
+}

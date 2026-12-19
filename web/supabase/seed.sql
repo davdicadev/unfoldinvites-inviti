@@ -29,10 +29,13 @@ update public.profiles set display_name = 'Admin', role = 'admin' where id = '55
 
 -- Template (catalogo)
 insert into public.templates (id, collection, product, name, is_published, sort_order) values
-  ('madreperla-invito', 'madreperla', 'invitation', 'Madreperla', true, 1),
-  ('santorini-invito', 'santorini', 'invitation', 'Santorini', false, 2),
-  ('zagara-invito', 'zagara', 'invitation', 'Zagara', false, 3),
-  ('madreperla-std', 'madreperla', 'save_the_date', 'Madreperla · Save the Date', false, 4);
+  ('madreperla', 'madreperla', 'invitation', 'Madreperla', true, 1),
+  ('santorini', 'santorini', 'invitation', 'Santorini', false, 2),
+  ('zagara', 'zagara', 'invitation', 'Zagara', false, 3),
+  ('madreperla-std', 'madreperla', 'save_the_date', 'Madreperla · Save the Date', false, 4),
+  ('madreperla-popup', 'madreperla', 'save_the_date_popup', 'Madreperla · Save the Date 3D Pop-Up', false, 5),
+  ('zagara-std', 'zagara', 'save_the_date', 'Zagara · Save the Date', false, 6),
+  ('zagara-popup', 'zagara', 'save_the_date_popup', 'Zagara · Save the Date 3D Pop-Up', false, 7);
 
 -- Musica (finta: i file arriveranno dall'admin)
 insert into public.music_tracks (title, mood, file_path, duration_seconds, is_basic, rights_verified, is_published, sort_order) values
@@ -50,7 +53,7 @@ values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '33333333-3333-3333-3333-3333333
 -- Invito della coppia (scenario 1), tre giorni di festa
 insert into public.invitations (id, owner_id, template_id, slug, days, content, languages, event_date)
 values (
-  'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '11111111-1111-1111-1111-111111111111', 'madreperla-invito', 'giulia-e-marco',
+  'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '11111111-1111-1111-1111-111111111111', 'madreperla', 'giulia-e-marco',
   '[{"date":"2027-06-11","label":"Welcome party"},{"date":"2027-06-12","label":"Il sì"},{"date":"2027-06-13","label":"Brunch"}]',
   '{"names":{"a":"Giulia","b":"Marco"},"place":"Villa Serbelloni, Bellagio"}',
   array['it', 'en'], '2027-06-12'
@@ -59,7 +62,7 @@ values (
 -- Invito preparato dal planner (scenario 2) per Chiara & Luca, in revisione
 insert into public.invitations (id, owner_id, studio_id, template_id, slug, days, content, event_date, status)
 values (
-  'cccccccc-cccc-cccc-cccc-cccccccccccc', null, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'madreperla-invito', 'chiara-e-luca',
+  'cccccccc-cccc-cccc-cccc-cccccccccccc', null, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'madreperla', 'chiara-e-luca',
   '[{"date":"2027-09-18","label":"Il sì"}]',
   '{"names":{"a":"Chiara","b":"Luca"},"place":"Villa Erba, Cernobbio"}',
   '2027-09-18', 'in_review'

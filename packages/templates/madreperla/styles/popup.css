@@ -1,0 +1,301 @@
+/* Save the Date 3D Pop-Up (Madreperla).
+   Prima schermata della pagina: un biglietto chiuso dentro la sua busta di carta.
+   La scena è un biglietto aperto a 90°: parete di fondo in piedi, piano orizzontale verso l'ospite,
+   piega al 70% dell'altezza. La busta sta davanti alla parete e si solleva ruotando attorno al
+   bordo superiore; gli strati si alzano dal piano a profondità diverse (--z, dallo script).
+   Il movimento è tutto in transizioni: aprire e chiudere sono lo stesso percorso, avanti e indietro. */
+
+.pop {
+  --w: min(80vw, 330px);           /* larghezza del biglietto */
+  --hinge: 70%;                     /* linea della piega */
+  --wall-h: calc(var(--w) * 1.28);
+  --floor-d: calc(var(--w) * 0.62);
+  --ease-lift: cubic-bezier(.55, 0, .35, 1);
+  --ease-fall: cubic-bezier(.2, .7, .3, 1);
+  --ease-rise: cubic-bezier(.22, 1.25, .36, 1);   /* la carta si raddrizza con un piccolo rimbalzo */
+  padding: 0;
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.pop__stage {
+  position: relative;
+  height: max(100svh, 620px);
+  perspective: 1100px;
+  perspective-origin: 50% 36%;
+}
+
+/* Inclinazione col giroscopio o col mouse (--tilt-x, --tilt-y dallo script, già smorzate):
+   gli strati stanno a profondità diverse, quindi l'inclinazione li fa scorrere l'uno sull'altro. */
+.pop__tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 45%;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  will-change: transform;
+}
+
+.pop__scene {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: var(--w);
+  margin-inline-start: calc(var(--w) / -2);
+  transform-style: preserve-3d;
+  transform-origin: 50% var(--hinge);
+  transition: transform 700ms var(--ease-fall) 250ms;
+}
+.pop[data-state="open"] .pop__scene {
+  transform: translateY(-4%) rotateX(16deg) scale(.94);
+  transition: transform 850ms cubic-bezier(.22, 1, .36, 1) 250ms;
+}
+
+/* Parete di fondo (interno del biglietto) */
+.pop__wall {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--hinge) - var(--wall-h));
+  height: var(--wall-h);
+  background: var(--color-ivory);
+  background-image: var(--texture-cotton);
+  background-size: 384px 384px;
+  background-blend-mode: multiply;
+  box-shadow: inset 0 -30px 40px -30px rgba(120, 100, 70, 0.25);
+}
+.pop__wall-print { position: absolute; inset: 0; }
+.pop__wall-print svg { display: block; }
+.pop__wall-eyebrow {
+  position: absolute;
+  inset-inline: 0;
+  top: 34%;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(30px, 9.5vw, 40px);
+  line-height: 1;
+  color: var(--color-slate);
+}
+
+/* Piano orizzontale verso l'ospite */
+.pop__floor {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--hinge);
+  height: var(--floor-d);
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background: linear-gradient(to bottom, #EFE7DB, #F8F3EC);
+  opacity: 0;   /* a biglietto chiuso il piano è ripiegato dietro la busta */
+  transition: opacity 250ms linear 650ms;
+}
+.pop[data-state="open"] .pop__floor { opacity: 1; transition: opacity 250ms linear 200ms; }
+
+/* Strati: distesi sul piano a biglietto chiuso, in piedi a biglietto aperto.
+   Chiudendo si ripiegano prima quelli davanti (nomi, rose, arco). */
+.pop__layer {
+  --open-delay: 350ms;
+  --close-delay: 0ms;
+  position: absolute;
+  bottom: calc(100% - var(--hinge));
+  transform-origin: 50% 100%;
+  transform: translateZ(var(--z, 0px)) rotateX(-90deg);
+  opacity: 0;
+  backface-visibility: visible;
+  transition:
+    transform 550ms cubic-bezier(.5, 0, .75, .3) var(--close-delay),
+    opacity 150ms linear calc(var(--close-delay) + 300ms);
+}
+.pop[data-state="open"] .pop__layer {
+  transform: translateZ(var(--z, 0px)) rotateX(0deg);
+  opacity: 1;
+  transition:
+    transform 800ms var(--ease-rise) var(--open-delay),
+    opacity 120ms linear var(--open-delay);
+}
+.pop__layer--arch { --open-delay: 350ms; --close-delay: 160ms; inset-inline: 4%; height: calc(var(--wall-h) * 0.9); }
+.pop__layer--arch svg { display: block; }
+.pop__layer--roses { --open-delay: 470ms; --close-delay: 80ms; inset-inline: -12%; height: calc(var(--w) * 0.66); }
+.pop__rose { position: absolute; bottom: 0; width: 50%; height: 100%; }
+.pop__rose--l { inset-inline-start: 0; }
+.pop__rose--r { inset-inline-end: 0; }
+.pop__layer--names {
+  --open-delay: 590ms;
+  --close-delay: 0ms;
+  inset-inline: 21%;
+  height: calc(var(--w) * 0.44);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-line);
+  border-radius: 999px 999px 6px 6px;
+  box-shadow: 0 10px 18px -12px rgba(110, 90, 60, 0.45);
+  color: var(--color-slate);
+}
+.pop__name { font-family: var(--font-script); font-size: clamp(24px, 7.6vw, 32px); line-height: 1.05; }
+.pop--long .pop__layer--names { height: auto; min-height: calc(var(--w) * 0.44); padding-block: 22px 12px; }
+.pop--long .pop__name { font-size: clamp(20px, 6.2vw, 26px); }
+.pop__and { font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1; }
+.pop__date { margin-top: 6px; color: var(--color-taupe); }
+
+/* ───────── Busta: copre il biglietto chiuso e si solleva verso l'ospite ───────── */
+.pop__env {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--hinge) - var(--wall-h));
+  height: var(--wall-h);
+  overflow: hidden;
+  border-radius: 3px;
+  transform-origin: 50% 0;
+  transform: translateZ(2px) rotateX(0deg);
+  box-shadow: 0 26px 40px -26px rgba(90, 70, 40, 0.55), 0 2px 6px rgba(90, 70, 40, 0.12);
+  backface-visibility: hidden;   /* sale verso l'ospite: superata la linea dello sguardo non si vede il retro */
+  transition:
+    transform 650ms var(--ease-fall) 420ms,
+    opacity 0ms linear 420ms;
+}
+.pop[data-state="open"] .pop__env {
+  transform: translateZ(2px) rotateX(90deg);
+  opacity: 0;
+  transition:
+    transform 650ms var(--ease-lift) 0ms,
+    opacity 120ms linear 560ms;
+}
+.pop .carta { background-size: 480px 480px; }
+.pop__env-paper, .pop__env-piece, .pop__env-piece > i, .pop__env-cast > i, .pop__env-flap, .pop__env-flap > *, .pop__env-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Fianchi e fondo della busta (punta del fondo a 70/128, punta del lembo a 77/128) */
+.pop__env-piece--l { clip-path: polygon(0 0, 50% 62%, 0 100%); }
+.pop__env-piece--l > i { background: linear-gradient(90deg, rgba(110, 85, 55, 0.10), rgba(110, 85, 55, 0.02)); }
+.pop__env-piece--r { clip-path: polygon(100% 0, 100% 100%, 50% 62%); }
+.pop__env-piece--r > i { background: linear-gradient(270deg, rgba(110, 85, 55, 0.13), rgba(110, 85, 55, 0.03)); }
+.pop__env-piece--b { clip-path: polygon(0 100%, 50% 54.69%, 100% 100%); background-position: 40px 20px; }
+.pop__env-piece--b > i { background: linear-gradient(0deg, rgba(110, 85, 55, 0.07), rgba(255, 255, 255, 0.18)); }
+/* Ombre portate dal lembo: tre fasce nette */
+.pop__env-cast > i:nth-child(1) { clip-path: polygon(0 0, 100% 0, 100% 2.6%, 50% 63.4%, 0 2.6%); background: rgba(110, 85, 55, 0.07); }
+.pop__env-cast > i:nth-child(2) { clip-path: polygon(0 0, 100% 0, 100% 1.6%, 50% 62.2%, 0 1.6%); background: rgba(110, 85, 55, 0.10); }
+.pop__env-cast > i:nth-child(3) { clip-path: polygon(0 0, 100% 0, 100% 0.8%, 50% 61%, 0 0.8%); background: rgba(110, 85, 55, 0.16); }
+/* Lembo: carta capovolta e luce di piega */
+.pop__env-flap { clip-path: polygon(0 0, 100% 0, 50% 60.16%); }
+.pop__env-flap > .carta { transform: rotate(180deg); background-position: 120px 60px; background-color: #F6F0E6; }
+.pop__env-flap > i {
+  background: linear-gradient(180deg, rgba(110, 85, 55, 0.16) 0px, rgba(255, 255, 255, 0.45) 7px, rgba(255, 255, 255, 0.22) 30px, rgba(255, 255, 255, 0.06) 45%, rgba(110, 85, 55, 0.08) 100%);
+}
+.pop__env-names {
+  position: absolute;
+  inset-inline: 0;
+  top: 9%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.pop__env-names .lbl { margin-bottom: 4px; color: #5E5245; }
+.pop__env-name { font-family: var(--font-script); font-size: clamp(30px, 9.6vw, 40px); line-height: 1.02; color: var(--color-slate); }
+.pop--long .pop__env-name { font-size: clamp(26px, 8vw, 34px); }
+.pop__env-and { font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1; color: var(--color-slate); }
+.pop__env-date { position: absolute; inset-inline: 0; bottom: 8%; text-align: center; color: #5E5245; }
+/* Sigillo sulla punta del lembo */
+.pop .pop__seal {
+  position: absolute;
+  left: 50%;
+  top: 60.16%;
+  --wax-w: 76px;
+  translate: -50% -50%;
+}
+.pop[data-state="closed"] .pop__seal { animation: pop-breathe 2.4s ease-in-out infinite; }
+@keyframes pop-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+/* Area da toccare: il biglietto */
+.pop__toggle {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--hinge) - var(--wall-h));
+  width: var(--w);
+  height: calc(var(--wall-h) + 24px);
+  margin-left: calc(var(--w) / -2);
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.pop__toggle:focus-visible { outline: 2px solid var(--color-slate); outline-offset: 6px; }
+
+.pop__hint {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--hinge) + 34px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--color-ink-soft);
+  pointer-events: none;
+}
+.pop__hint .icon { stroke: var(--color-wax-line); }
+.pop[data-state="open"] .pop__hint { top: calc(var(--hinge) + var(--floor-d) * 0.2 + 34px); }
+.pop__hint-close, .pop[data-state="open"] .pop__hint-open { display: none; }
+.pop[data-state="open"] .pop__hint-close { display: inline; }
+
+/* Invito a scorrere verso le sezioni */
+.pop__scroll {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 18px;
+  width: max-content;
+  min-height: 44px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-taupe);
+  text-decoration: none;
+}
+.pop__scroll .icon { animation: pop-nudge 2.4s ease-in-out infinite; }
+@keyframes pop-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+/* Movimento ridotto: busta e biglietto aperto si scambiano con una dissolvenza */
+.pop.is-reduced .pop__scene,
+.pop.is-reduced[data-state="open"] .pop__scene { transform: translateY(-4%) rotateX(16deg) scale(.94); transition: none; }
+.pop.is-reduced .pop__env,
+.pop.is-reduced[data-state="open"] .pop__env { transform: translateZ(2px); transition: opacity 300ms ease-out; }
+.pop.is-reduced .pop__layer,
+.pop.is-reduced[data-state="open"] .pop__layer { transform: translateZ(var(--z, 0px)) rotateX(0deg); transition: opacity 300ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .pop[data-state="closed"] .pop__seal,
+  .pop__scroll .icon { animation: none; }
+}
+
+/* Pannellino di prova (?prova): dati del giroscopio */
+.pop__probe {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 64px;
+  z-index: 9;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(29, 36, 48, 0.85);
+  color: #fff;
+  font: 12px/1.45 ui-monospace, monospace;
+  white-space: pre-wrap;
+  text-align: start;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}

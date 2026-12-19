@@ -1,0 +1,35 @@
+import "server-only";
+import { getTemplate, renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
+import { buildFrameCsp } from "@/lib/security/csp";
+import { assetDir } from "./assets";
+
+export function assetBase(t: TemplateDefinition): string {
+  return `/t/${t.id}/${assetDir(t)}/`;
+}
+
+/** Testo della filigrana (D4-Anteprima): lo decide la piattaforma, non il template. */
+const WATERMARK: Record<string, string> = { it: "Anteprima · Unfold", en: "Preview · Unfold" };
+
+/** Pagina dell'invito in anteprima: la filigrana c'è sempre. */
+export function previewHtml(t: TemplateDefinition, content: InvitationContent, opts: { lang?: string | null; open?: boolean }): string {
+  const languages = content.languages?.length ? content.languages : ["it"];
+  const lang = opts.lang && (languages as string[]).includes(opts.lang) ? opts.lang : languages[0];
+  return renderDocument({ template: t, content, lang, assetBase: assetBase(t), open: opts.open, watermark: WATERMARK[lang] ?? WATERMARK.it });
+}
+
+export function frameResponse(html: string, status = 200): Response {
+  return new Response(html, {
+    status,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": buildFrameCsp({ mediaOrigins: process.env.NEXT_PUBLIC_SUPABASE_URL ? [process.env.NEXT_PUBLIC_SUPABASE_URL] : [] }),
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-Robots-Tag": "noindex, nofollow",
+      "Cache-Control": "private, no-store",
+      "Referrer-Policy": "same-origin",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+export { getTemplate };

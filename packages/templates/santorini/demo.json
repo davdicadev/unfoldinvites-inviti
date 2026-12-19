@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 2,
+  "template": "santorini",
+  "tier": "complete",
+  "meta": {
+    "timeZone": "Europe/Athens",
+    "title": "Sofia & Andrea — 18 settembre 2027",
+    "description": "Siete invitati al nostro matrimonio a Oia, Santorini."
+  },
+  "couple": { "partner1": "Sofia", "partner2": "Andrea" },
+  "event": {
+    "start": "2027-09-18T17:00:00+03:00",
+    "place": "Oia, Santorini",
+    "city": "Oia",
+    "calendarTitle": { "it": "Matrimonio di Sofia e Andrea", "en": "Sofia & Andrea's wedding" }
+  },
+  "envelope": { "hint": { "it": "Tocca la porta per aprire", "en": "Tap the door to open" } },
+  "music": { "trackId": "placeholder-piano", "src": "assets/audio/placeholder-piano.mp3", "title": "Brano segnaposto" },
+  "rsvp": { "deadline": "2027-06-30", "maxCompanions": 2, "endpoint": null },
+  "languages": ["it", "en"],
+  "days": [
+    { "id": "d1", "date": "2027-09-17", "title": { "it": "Welcome party", "en": "Welcome party" } },
+    { "id": "d2", "date": "2027-09-18", "title": { "it": "Il grande giorno", "en": "The big day" }, "main": true }
+  ],
+  "sections": [
+    {
+      "type": "cover",
+      "intro": { "it": "Siete invitati al matrimonio di", "en": "You are invited to the wedding of" },
+      "outro": {
+        "it": "Vorremmo festeggiare con voi il giorno più bello della nostra vita, davanti al mare dell'Egeo.",
+        "en": "We would love to celebrate the happiest day of our lives with you, by the Aegean sea."
+      },
+      "photo": null
+    },
+    {
+      "type": "countdown",
+      "eyebrow": { "it": "Manca poco", "en": "Almost there" },
+      "title": { "it": "Conto alla rovescia", "en": "Countdown" },
+      "after": { "it": "al grande giorno", "en": "to the big day" },
+      "doneMessage": { "it": "Ci siamo sposati!", "en": "We got married!" }
+    },
+    {
+      "type": "welcome",
+      "eyebrow": { "it": "Il giorno prima", "en": "The day before" },
+      "title": { "it": "Welcome party", "en": "Welcome party" },
+      "lead": {
+        "it": "Per chi arriva prima: una cena informale in taverna, piedi nella sabbia e piatti da dividere.",
+        "en": "For early arrivals: a relaxed dinner at a taverna, feet in the sand and plates to share."
+      },
+      "start": "2027-09-17T20:00:00+03:00",
+      "durationMinutes": 180,
+      "venue": "Taverna sul porto di Ammoudi",
+      "address": "Baia di Ammoudi, 300 gradini sotto Oia, 847 02 Santorini",
+      "mapsQuery": "Ammoudi Bay, Oia, Santorini",
+      "day": "d1"
+    },
+    {
+      "type": "ceremony",
+      "eyebrow": { "it": "Il grande giorno", "en": "The big day" },
+      "title": { "it": "Dove e quando", "en": "Where and when" },
+      "events": [
+        {
+          "label": { "it": "La cerimonia", "en": "The ceremony" },
+          "start": "2027-09-18T17:00:00+03:00",
+          "durationMinutes": 75,
+          "venue": "Chiesa di Agios Nikolaos",
+          "address": "Odos Nikolaou Nomikou, 847 02 Oia, Santorini",
+          "mapsQuery": "Agios Nikolaos, Oia, Santorini"
+        },
+        {
+          "label": { "it": "Il ricevimento", "en": "The reception" },
+          "start": "2027-09-18T19:30:00+03:00",
+          "durationMinutes": 330,
+          "venue": "Villa Aegeo",
+          "address": "Strada per Ammoudi, 847 02 Oia, Santorini",
+          "mapsQuery": "Oia, Santorini"
+        }
+      ],
+      "day": "d2"
+    },
+    {
+      "type": "schedule",
+      "title": { "it": "Programma", "en": "Programme" },
+      "subtitle": { "it": "La giornata", "en": "The day" },
+      "items": [
+        { "time": "17:00", "title": { "it": "Cerimonia", "en": "Ceremony" }, "place": "Chiesa di Agios Nikolaos" },
+        { "time": "18:30", "title": { "it": "Aperitivo al tramonto", "en": "Sunset drinks" }, "place": "Terrazza di Villa Aegeo" },
+        { "time": "20:00", "title": { "it": "Cena", "en": "Dinner" }, "place": "Villa Aegeo" },
+        { "time": "22:30", "title": { "it": "Taglio della torta", "en": "Cutting the cake" }, "place": "Giardino degli ulivi" },
+        { "time": "23:00", "title": { "it": "Si balla fino a tardi", "en": "Dancing until late" }, "place": "Villa Aegeo" }
+      ],
+      "day": "d2"
+    },
+    {
+      "type": "dresscode",
+      "eyebrow": { "it": "Cosa indossare", "en": "What to wear" },
+      "title": "Dress code",
+      "style": { "it": "Elegante estivo", "en": "Summer elegant" },
+      "text": {
+        "it": "Tessuti leggeri e colori del Mediterraneo. La chiesa è in cima a una scalinata in pietra: meglio tacchi larghi o scarpe basse. Vi chiediamo solo di lasciare il bianco alla sposa.",
+        "en": "Light fabrics and Mediterranean colours. The church sits at the top of stone steps: block heels or flat shoes are best. We only ask you to leave white to the bride."
+      },
+      "palette": [
+        { "name": "Azzurro", "color": "#8FB3D9" },
+        { "name": "Fucsia", "color": "#C2477E" },
+        { "name": "Salvia", "color": "#9CAF88" },
+        { "name": "Cotto", "color": "#C98258" }
+      ]
+    },
+    {
+      "type": "story",
+      "eyebrow": { "it": "Come è cominciata", "en": "How it began" },
+      "title": { "it": "La nostra storia", "en": "Our story" },
+      "text": {
+        "it": "Ci siamo conosciuti su un traghetto per le Cicladi rimasto fermo in porto per il vento: sei ore di ritardo, un mazzo di carte e una bottiglia d'acqua da dividere. Da allora torniamo in Grecia ogni anno, e su una terrazza di Oia, al tramonto, Andrea l'ha chiesto.",
+        "en": "We met on a ferry to the Cyclades stuck in port by the wind: six hours' delay, a deck of cards and one bottle of water to share. We have come back to Greece every year since, and on a terrace in Oia, at sunset, Andrea popped the question."
+      },
+      "photos": [
+        { "src": "assets/photos/foto-01-v.webp", "alt": { "it": "Una terrazza bianca con le bouganville affacciata sul mare", "en": "A white terrace with bougainvillea overlooking the sea" } }
+      ]
+    },
+    {
+      "type": "gallery",
+      "eyebrow": { "it": "Ricordi", "en": "Memories" },
+      "title": { "it": "Galleria", "en": "Gallery" },
+      "photos": [
+        { "src": "assets/photos/foto-01-v.webp", "alt": "Una terrazza bianca con le bouganville affacciata sul mare", "width": 576, "height": 768 },
+        { "src": "assets/photos/foto-03-v.webp", "alt": "Una porta blu ad arco tra le bouganville", "width": 576, "height": 768 },
+        { "src": "assets/photos/foto-02-o.webp", "alt": "La scogliera e il villaggio bianco sopra il mare", "width": 768, "height": 512 },
+        { "src": "assets/photos/foto-04-o.webp", "alt": "Vasi di gerani davanti a una casa bianca", "width": 768, "height": 512 },
+        { "src": "assets/photos/foto-06-o.webp", "alt": "Nuvole leggere sul mare d'estate", "width": 768, "height": 512 },
+        { "src": "assets/photos/foto-05-v.webp", "alt": "Il mare blu visto dal muretto di una terrazza", "width": 576, "height": 768 },
+        { "src": "assets/photos/foto-02-o.webp", "alt": "La scogliera e il villaggio bianco sopra il mare", "width": 768, "height": 512 },
+        { "src": "assets/photos/foto-03-v.webp", "alt": "Una porta blu ad arco tra le bouganville", "width": 576, "height": 768 },
+        { "src": "assets/photos/foto-06-o.webp", "alt": "Nuvole leggere sul mare d'estate", "width": 768, "height": 512 },
+        { "src": "assets/photos/foto-05-v.webp", "alt": "Il mare blu visto dal muretto di una terrazza", "width": 576, "height": 768 },
+        { "src": "assets/photos/foto-04-o.webp", "alt": "Vasi di gerani davanti a una casa bianca", "width": 768, "height": 512 },
+        { "src": "assets/photos/foto-01-v.webp", "alt": "Una terrazza bianca con le bouganville affacciata sul mare", "width": 576, "height": 768 }
+      ]
+    },
+    {
+      "type": "scratch",
+      "eyebrow": { "it": "Una piccola sorpresa", "en": "A little surprise" },
+      "title": { "it": "Gratta e scopri", "en": "Scratch to reveal" },
+      "lead": { "it": "Sotto la maiolica c'è la data da segnare in agenda.", "en": "Under the tile is the date to save." },
+      "hint": { "it": "Gratta con il dito", "en": "Scratch with your finger" },
+      "hintHalf": { "it": "Ancora un po'…", "en": "A little more…" },
+      "message": { "it": "Segnatevi la data!", "en": "Save the date!" },
+      "hintDone": { "it": "Vi aspettiamo a Santorini.", "en": "See you in Santorini." },
+      "cta": { "it": "Aggiungi al calendario", "en": "Add to calendar" }
+    },
+    {
+      "type": "travel",
+      "eyebrow": { "it": "Per organizzarvi", "en": "Plan your trip" },
+      "title": { "it": "Viaggio e alloggi", "en": "Travel and stay" },
+      "items": [
+        { "icon": "car", "title": "In volo o in traghetto", "text": "Voli diretti per Thira da Roma e Milano in estate, oppure traghetto dal Pireo (5–8 ore)." },
+        { "icon": "pin", "title": "Navetta per gli ospiti", "text": "Il 18 settembre una navetta parte da Fira alle 16:00 e riporta tutti a fine serata.", "mapsQuery": "Fira, Santorini" },
+        { "icon": "bed", "title": "Oia e Imerovigli", "text": "Abbiamo bloccato alcune camere in un hotel convenzionato fino al 30 giugno: citate i nostri nomi.", "mapsQuery": "Imerovigli, Santorini" }
+      ]
+    },
+    {
+      "type": "gifts",
+      "eyebrow": { "it": "Lista nozze", "en": "Gift list" },
+      "title": { "it": "Regali", "en": "Gifts" },
+      "lead": { "it": "La vostra presenza è il regalo più bello.", "en": "Your presence is the greatest gift." },
+      "text": { "it": "Se desiderate contribuire alla nostra nuova vita insieme, potete farlo con un bonifico.", "en": "If you wish to contribute to our new life together, you can do so by bank transfer." },
+      "ibanHolder": "Sofia Marini e Andrea Conti",
+      "iban": "IT60 X054 2811 1010 0000 0123 456"
+    },
+    {
+      "type": "faq",
+      "eyebrow": { "it": "Tutto quello che c'è da sapere", "en": "Everything you need to know" },
+      "title": { "it": "Domande frequenti", "en": "FAQ" },
+      "items": [
+        { "q": "Serve il passaporto?", "a": "Per i cittadini dell'Unione Europea basta la carta d'identità valida per l'espatrio." },
+        { "q": "Che tempo farà a settembre?", "a": "Di giorno 25–27 °C; la sera in terrazza c'è vento: portate uno scialle o una giacca leggera." },
+        { "q": "Posso portare un accompagnatore?", "a": "Il vostro invito indica quante persone sono invitate. Per qualsiasi dubbio scriveteci." },
+        { "q": "Ci sono gradini da fare?", "a": "Sì, la chiesa si raggiunge con una breve scalinata. Se vi serve aiuto, ditecelo nella risposta." },
+        { "q": "Entro quando rispondere?", "a": "Vi chiediamo di confermare entro il 30 giugno 2027, dal modulo qui sotto." }
+      ]
+    },
+    {
+      "type": "rsvp",
+      "eyebrow": { "it": "Rispondete qui", "en": "Reply here" },
+      "title": { "it": "Conferma la tua presenza", "en": "Will you join us?" }
+    },
+    {
+      "type": "free",
+      "eyebrow": { "it": "Un pensiero per le famiglie", "en": "For families" },
+      "title": { "it": "I più piccoli", "en": "Little ones" },
+      "text": {
+        "it": "I bambini sono i benvenuti. Durante la cena avranno un loro tavolo in giardino con due animatrici, giochi e un menù pensato per loro. Se vi serve un lettino o un seggiolone, scrivetecelo nel messaggio della risposta.",
+        "en": "Children are welcome. During dinner they will have their own table in the garden with two entertainers, games and their own menu. If you need a cot or a high chair, tell us in your reply."
+      },
+      "photo": null
+    },
+    {
+      "type": "closing",
+      "message": { "it": "Non vediamo l'ora di festeggiare con voi, sotto il sole di Santorini.", "en": "We can't wait to celebrate with you under the Santorini sun." },
+      "signoff": { "it": "Con tutto il nostro amore", "en": "With all our love" }
+    }
+  ]
+}
