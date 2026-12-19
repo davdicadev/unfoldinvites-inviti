@@ -212,8 +212,8 @@
       },
       "lingue": {
         "nav": "Languages",
-        "title": "Languages",
-        "intro": "We suggest the English translation, you review it."
+        "title": "Italian and English",
+        "intro": "You write the English; after purchase we can translate it for you, and you review it."
       },
       "link": {
         "nav": "Link",
@@ -298,6 +298,54 @@
       "templateHint": "Temporary: choose one from the library.",
       "listen": "Listen to “{title}”",
       "pause": "Pause “{title}”"
+    },
+    "languages": {
+      "choose": "Invitation languages",
+      "italian": "Italian",
+      "primary": "main",
+      "english": "English",
+      "onlyItalian": "Guests will see the invitation in Italian. With English, each guest picks their language in the invitation.",
+      "removeConfirm": "Removing English deletes the English texts already written. Remove it?",
+      "keep": "Keep it",
+      "remove": "Remove English",
+      "auto": {
+        "title": "Automatic translation",
+        "afterPurchase": "After purchase",
+        "left": "{n} of {max}",
+        "lockedText": "Once you buy the invitation you can have it translated automatically up to {max} times, then review every text. Until then, write the English yourself below: everything stays saved.",
+        "unlockedText": "We translate the texts without English and those changed in Italian since last time. Each automatic translation uses one of the {max} included; then you review the result.",
+        "button": "Translate automatically",
+        "running": "Translating…",
+        "done": "{count, plural, one {We translated one text: review it below.} other {We translated # texts: review them below.}}",
+        "errors": {
+          "locked": "Automatic translation is included once the invitation is purchased.",
+          "limit": "You have used all the included automatic translations. You can always edit the English by hand.",
+          "nothing": "Everything is already translated: no translation was used.",
+          "unavailable": "Automatic translation is not available right now. Try again later: no translation was used.",
+          "refused": "We couldn't translate these texts: no translation was used. You can write them by hand.",
+          "failed": "The translation didn't work: no translation was used. Please try again shortly.",
+          "conflict": "We're saving your changes first: try again in a moment.",
+          "notFound": "Invitation not found."
+        }
+      },
+      "texts": "English texts",
+      "missing": "{count, plural, one {1 to translate} other {# to translate}}",
+      "allDone": "All translated",
+      "manualHint": "The Italian is shown above; write the English below. It saves automatically.",
+      "filter": "Which texts to show",
+      "filterTodo": "To translate",
+      "filterAll": "All ({count})",
+      "nothingTodo": "Nothing to translate: every text has its English.",
+      "englishOf": "In English: {label}",
+      "review": "Translated automatically: read it through.",
+      "groups": {
+        "days": "Celebration days",
+        "event": "Event",
+        "rsvp": "RSVP",
+        "couple": "Couple",
+        "meta": "Information",
+        "envelope": "Envelope"
+      }
     }
   }
 }

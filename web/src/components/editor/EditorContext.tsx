@@ -28,6 +28,8 @@ type EditorValue = {
   requireComplete: (reason: UpgradeReason, apply: (c: InvitationContent) => InvitationContent) => void;
   pendingUpgrade: PendingUpgrade | null;
   resolveUpgrade: (accept: boolean) => void;
+  /** Salva subito quello che manca; restituisce la versione salvata (null se non è riuscito). */
+  saveNow: () => Promise<string | null>;
 };
 
 const Ctx = createContext<EditorValue | null>(null);
@@ -93,6 +95,17 @@ export function EditorProvider(props: {
     // Modifiche arrivate durante il salvataggio: si salvano subito dopo.
     if (JSON.stringify(latest.current) !== lastSaved.current) scheduleRef.current();
   }, [props.id]);
+
+  const saveNow = useCallback(async () => {
+    if (timer.current) clearTimeout(timer.current);
+    const idle = async () => {
+      for (let i = 0; i < 100 && inFlight.current; i++) await new Promise((r) => setTimeout(r, 100));
+    };
+    await idle();
+    await flush();
+    await idle();
+    return JSON.stringify(latest.current) === lastSaved.current ? updatedAt.current : null;
+  }, [flush]);
 
   const schedule = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
@@ -160,8 +173,9 @@ export function EditorProvider(props: {
       requireComplete,
       pendingUpgrade,
       resolveUpgrade,
+      saveNow,
     }),
-    [props.id, props.assetBase, props.templateName, props.product, props.schema, props.catalog, props.sectionDefaults, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade],
+    [props.id, props.assetBase, props.templateName, props.product, props.schema, props.catalog, props.sectionDefaults, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow],
   );
 
   return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;

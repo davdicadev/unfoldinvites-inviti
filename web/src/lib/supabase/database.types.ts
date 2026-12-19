@@ -143,16 +143,36 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"invitations": {
+                },"invitation_translations": {
                   Row: {
-                    "content": NonNullable<Json>,"created_at": string,"days": NonNullable<Json>,"event_date": string | null,"expires_at": string | null,"id": string,"languages": (string)[],"owner_id": string | null,"pin_hash": string | null,"product": Database["public"]['Enums']["product"],"published_at": string | null,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"studio_id": string | null,"template_id": string,"tier": Database["public"]['Enums']["tier"],"updated_at": string
+                    "invitation_id": string,"sources": NonNullable<Json>,"updated_at": string,"used": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"owner_id"?: string | null,"pin_hash"?: string | null,"product"?: Database["public"]['Enums']["product"],"published_at"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id": string,"tier"?: Database["public"]['Enums']["tier"],"updated_at"?: string
+                    "invitation_id": string,"sources"?: NonNullable<Json>,"updated_at"?: string,"used"?: number
                   }
                   Update: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"owner_id"?: string | null,"pin_hash"?: string | null,"product"?: Database["public"]['Enums']["product"],"published_at"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id"?: string,"tier"?: Database["public"]['Enums']["tier"],"updated_at"?: string
+                    "invitation_id"?: string,"sources"?: NonNullable<Json>,"updated_at"?: string,"used"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invitation_translations_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: true
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"invitations": {
+                  Row: {
+                    "content": NonNullable<Json>,"created_at": string,"days": NonNullable<Json>,"event_date": string | null,"expires_at": string | null,"id": string,"languages": (string)[],"owner_id": string | null,"pin_hash": string | null,"product": Database["public"]['Enums']["product"],"published_at": string | null,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"studio_id": string | null,"template_id": string,"tier": Database["public"]['Enums']["tier"],"unlocked_at": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"owner_id"?: string | null,"pin_hash"?: string | null,"product"?: Database["public"]['Enums']["product"],"published_at"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id": string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"owner_id"?: string | null,"pin_hash"?: string | null,"product"?: Database["public"]['Enums']["product"],"published_at"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id"?: string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -331,7 +351,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "log_admin_action":
+            "claim_auto_translation":
+{ Args: { "p_invitation": string,"p_sources": Json }; Returns: number
+                           },
+"log_admin_action":
 { Args: { "p_action": string,"p_details"?: Json,"p_target_id": string,"p_target_table": string }; Returns: undefined
                            }
           }

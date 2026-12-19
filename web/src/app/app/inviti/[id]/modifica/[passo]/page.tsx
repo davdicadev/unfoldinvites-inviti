@@ -1,15 +1,17 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { StepDays } from "@/components/editor/StepDays";
+import { StepLanguages } from "@/components/editor/StepLanguages";
 import { StepMusic } from "@/components/editor/StepMusic";
 import { StepPhotos } from "@/components/editor/StepPhotos";
 import { StepSections } from "@/components/editor/StepSections";
 import styles from "@/components/editor/Steps.module.css";
 import { musicLibrary } from "@/lib/editor/music";
 import { isStep } from "@/lib/editor/steps";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function EditorStep({ params }: PageProps<"/app/inviti/[id]/modifica/[passo]">) {
-  const { passo } = await params;
+  const { id, passo } = await params;
   if (!isStep(passo)) notFound();
   if (passo === "giorni") return <StepDays />;
   if (passo === "sezioni") return <StepSections />;
@@ -17,6 +19,14 @@ export default async function EditorStep({ params }: PageProps<"/app/inviti/[id]
   if (passo === "musica") {
     const tracks = (await musicLibrary()).map(({ id, title, mood, duration, isBasic, filePath, url }) => ({ id, title, mood, duration, isBasic, filePath, url }));
     return <StepMusic tracks={tracks} />;
+  }
+  if (passo === "lingue") {
+    const supabase = await createClient();
+    const [{ data: inv }, { data: usage }] = await Promise.all([
+      supabase.from("invitations").select("unlocked_at").eq("id", id).maybeSingle(),
+      supabase.from("invitation_translations").select("used").eq("invitation_id", id).maybeSingle(),
+    ]);
+    return <StepLanguages unlocked={!!inv?.unlocked_at} used={usage?.used ?? 0} />;
   }
   const t = await getTranslations("editor");
   return <p className={styles.soon}>{t("soon")}</p>;

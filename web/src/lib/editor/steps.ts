@@ -7,3 +7,6 @@ export function isStep(value: string): value is Step {
 }
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** Traduzioni automatiche incluse dopo l'acquisto (decisione del 19/12/2026). */
+export const AUTO_TRANSLATION_LIMIT = 10;

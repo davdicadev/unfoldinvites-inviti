@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(53);
+select plan(59);
 
 -- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
@@ -207,6 +207,38 @@ select is((select count(*)::int from storage.objects where bucket_id = 'invitati
 select pg_temp.reset();
 
 -- La cancellazione passa solo dalla Storage API (protetta dal trigger di Supabase): si prova nei test e2e.
+
+-- ---------------------------------------------------------------------------
+-- Traduzione automatica: solo dopo l'acquisto, al massimo 10 volte
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select throws_ok(
+  $$select public.claim_auto_translation('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '{}')$$,
+  'P0001', 'translation_locked', 'sposi: prima dell''acquisto niente traduzione automatica'
+);
+select throws_ok(
+  $$update invitations set unlocked_at = now() where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  '42501', null, 'sposi: non possono segnare da soli l''invito come acquistato'
+);
+select pg_temp.reset();
+update invitations set unlocked_at = now() where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select is(public.claim_auto_translation('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '{"/a":"Ciao"}'), 9, 'sposi: dopo l''acquisto la prima traduzione lascia 9');
+select pg_temp.reset();
+update invitation_translations set used = 10 where invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select throws_ok(
+  $$select public.claim_auto_translation('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '{}')$$,
+  'P0001', 'translation_limit', 'sposi: dopo 10 traduzioni basta'
+);
+select pg_temp.reset();
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select throws_ok(
+  $$select public.claim_auto_translation('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '{}')$$,
+  '42501', 'translation_not_allowed', 'altri sposi: non usano le traduzioni di un invito altrui'
+);
+select is((select count(*)::int from invitation_translations), 0, 'altri sposi: non vedono le traduzioni altrui');
+select pg_temp.reset();
 
 -- ---------------------------------------------------------------------------
 -- Admin: senza 2FA nulla, con 2FA il backoffice ma mai gli ospiti

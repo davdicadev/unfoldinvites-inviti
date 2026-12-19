@@ -44,3 +44,10 @@ export async function signIn(page, email, next = "/app") {
   await page.getByLabel("Cifra 1 di 6").fill(await readCode(email, { after: sentAt }));
   await page.waitForURL(`${BASE}${next}`);
 }
+
+/** SQL sul database locale (solo per preparare i casi di test, es. un invito acquistato). */
+export function sql(query) {
+  const { execFileSync } = createRequire(import.meta.url)("node:child_process");
+  const container = process.env.E2E_DB_CONTAINER ?? "supabase_db_unfold";
+  return execFileSync("docker", ["exec", container, "psql", "-U", "postgres", "-tAc", query], { encoding: "utf8" }).trim();
+}

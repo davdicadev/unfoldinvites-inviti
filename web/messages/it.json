@@ -212,8 +212,8 @@
       },
       "lingue": {
         "nav": "Lingue",
-        "title": "Le lingue",
-        "intro": "La traduzione inglese ve la proponiamo noi, voi la rivedete."
+        "title": "Italiano e inglese",
+        "intro": "L'inglese lo scrivete voi; dopo l'acquisto possiamo tradurlo noi, e voi lo rivedete."
       },
       "link": {
         "nav": "Link",
@@ -298,6 +298,54 @@
       "templateHint": "Provvisorio: sceglietene uno dalla libreria.",
       "listen": "Ascolta «{title}»",
       "pause": "Metti in pausa «{title}»"
+    },
+    "languages": {
+      "choose": "Le lingue dell'invito",
+      "italian": "Italiano",
+      "primary": "principale",
+      "english": "Inglese",
+      "onlyItalian": "Gli ospiti vedranno l'invito in italiano. Con l'inglese, ognuno sceglie la sua lingua dall'invito.",
+      "removeConfirm": "Togliendo l'inglese si cancellano i testi inglesi già scritti. Volete toglierlo?",
+      "keep": "Lo tengo",
+      "remove": "Togli l'inglese",
+      "auto": {
+        "title": "Traduzione automatica",
+        "afterPurchase": "Dopo l'acquisto",
+        "left": "{n} di {max}",
+        "lockedText": "Quando acquistate l'invito potete farlo tradurre in automatico fino a {max} volte, poi rivedete ogni testo. Fino ad allora scrivete voi l'inglese qui sotto: resta tutto salvato.",
+        "unlockedText": "Traduciamo noi i testi senza inglese e quelli cambiati in italiano dall'ultima volta. Ogni traduzione automatica ne usa una delle {max} incluse; poi rivedete il risultato.",
+        "button": "Traduci in automatico",
+        "running": "Stiamo traducendo…",
+        "done": "{count, plural, one {Abbiamo tradotto un testo: rivedetelo qui sotto.} other {Abbiamo tradotto # testi: rivedeteli qui sotto.}}",
+        "errors": {
+          "locked": "La traduzione automatica è inclusa dopo l'acquisto dell'invito.",
+          "limit": "Avete usato tutte le traduzioni automatiche incluse. Potete sempre correggere l'inglese a mano.",
+          "nothing": "È già tutto tradotto: non abbiamo usato traduzioni.",
+          "unavailable": "La traduzione automatica non è disponibile in questo momento. Riprovate più tardi: non abbiamo usato traduzioni.",
+          "refused": "Non siamo riusciti a tradurre questi testi: non abbiamo usato traduzioni. Potete scriverli a mano.",
+          "failed": "La traduzione non è riuscita: non abbiamo usato traduzioni. Riprovate tra poco.",
+          "conflict": "Prima salviamo le vostre modifiche: riprovate tra un attimo.",
+          "notFound": "Invito non trovato."
+        }
+      },
+      "texts": "I testi in inglese",
+      "missing": "{count, plural, one {1 da tradurre} other {# da tradurre}}",
+      "allDone": "Tutto tradotto",
+      "manualHint": "Sopra l'italiano, sotto scrivete l'inglese. Si salva da solo.",
+      "filter": "Quali testi mostrare",
+      "filterTodo": "Da tradurre",
+      "filterAll": "Tutti ({count})",
+      "nothingTodo": "Niente da tradurre: ogni testo ha il suo inglese.",
+      "englishOf": "In inglese: {label}",
+      "review": "Tradotto in automatico: rileggetelo.",
+      "groups": {
+        "days": "Giorni di festa",
+        "event": "Evento",
+        "rsvp": "Conferma presenza",
+        "couple": "Coppia",
+        "meta": "Informazioni",
+        "envelope": "Busta"
+      }
     }
   }
 }

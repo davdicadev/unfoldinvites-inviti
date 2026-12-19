@@ -151,7 +151,7 @@ export function SchemaField(props: { name: string; raw: Node; value: unknown; on
 
 type Common = { label: string; path: string; error?: string; hint?: string };
 
-function TextInput(p: Common & { value: string; onChange: (v: string) => void; multiline?: boolean; maxLength?: number; placeholder?: string; lang?: string }) {
+export function TextInput(p: Common & { value: string; onChange: (v: string) => void; multiline?: boolean; maxLength?: number; placeholder?: string; lang?: string }) {
   const id = useId();
   if (!p.multiline) {
     return <TextField label={p.label} hint={p.hint} error={p.error} data-path={p.path} value={p.value} maxLength={p.maxLength} placeholder={p.placeholder} lang={p.lang} onChange={(e) => p.onChange(e.target.value)} />;

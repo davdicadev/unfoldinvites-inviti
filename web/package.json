@@ -21,6 +21,7 @@
     "prebuild": "npm run templates:sync"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@fontsource/montserrat": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
     "@supabase/ssr": "^0.12.7",
