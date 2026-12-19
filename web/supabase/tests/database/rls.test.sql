@@ -1,0 +1,176 @@
+-- Test dei permessi (RLS) sui dati finti di seed.sql. Si lanciano con: npm run db:test
+begin;
+create extension if not exists pgtap with schema extensions;
+set search_path = public, extensions;
+
+select plan(43);
+
+-- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
+create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
+begin
+  perform set_config('role', 'authenticated', true);
+  perform set_config('request.jwt.claims', json_build_object('sub', p_id, 'role', 'authenticated', 'aal', p_aal)::text, true);
+end;
+$$;
+
+create function pg_temp.as_anon() returns void language plpgsql as $$
+begin
+  perform set_config('role', 'anon', true);
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+end;
+$$;
+
+create function pg_temp.reset() returns void language plpgsql as $$
+begin
+  perform set_config('role', 'postgres', true);
+  perform set_config('request.jwt.claims', '', true);
+end;
+$$;
+
+-- Ogni tabella pubblica ha la RLS attiva
+select is(
+  (select count(*)::int from pg_tables where schemaname = 'public' and not rowsecurity),
+  0, 'RLS attiva su tutte le tabelle di public'
+);
+
+-- ---------------------------------------------------------------------------
+-- Anonimo
+-- ---------------------------------------------------------------------------
+select pg_temp.as_anon();
+select is((select count(*)::int from templates), 1, 'anonimo: vede solo i template pubblicati');
+select throws_ok('select * from invitations', '42501', null, 'anonimo: nessun accesso agli inviti');
+select throws_ok('select * from guests', '42501', null, 'anonimo: nessun accesso agli ospiti');
+select throws_ok('select * from gift_codes', '42501', null, 'anonimo: nessun accesso ai codici regalo');
+select pg_temp.reset();
+
+-- ---------------------------------------------------------------------------
+-- Coppia (Giulia & Marco)
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select results_eq('select slug from invitations', array['giulia-e-marco'], 'coppia: vede solo il proprio invito');
+select is((select count(*)::int from guests), 2, 'coppia: vede solo i propri ospiti');
+select is((select count(*)::int from profiles), 1, 'coppia: vede solo il proprio profilo');
+select is((select count(*)::int from studios), 0, 'coppia: non vede gli studi');
+select is((select count(*)::int from gift_codes), 0, 'coppia: non vede i codici regalo');
+select is((select count(*)::int from waitlist_entries), 0, 'coppia: non vede la lista d''attesa');
+
+select lives_ok(
+  $$update invitations set content = '{"names":{"a":"Giulia","b":"Marco"},"place":"Bellagio"}' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  'coppia: modifica i contenuti della propria bozza'
+);
+select throws_ok(
+  $$update invitations set status = 'published' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  '42501', null, 'coppia: non può pubblicare da sola (serve il server)'
+);
+select throws_ok(
+  $$update invitations set tier = 'complete' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  '42501', null, 'coppia: non può cambiare livello'
+);
+select throws_ok($$update profiles set role = 'admin'$$, '42501', null, 'coppia: non può darsi il ruolo admin');
+
+-- Modificare l'invito del planner non ha effetto (0 righe)
+update invitations set content = '{}' where id = 'cccccccc-cccc-cccc-cccc-cccccccccccc';
+select pg_temp.reset();
+select isnt((select content from invitations where id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'), '{}'::jsonb,
+  'coppia: non può toccare l''invito di un altro');
+
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select lives_ok(
+  $$insert into invitations (template_id, slug) values ('madreperla-invito', 'seconda-bozza')$$,
+  'coppia: crea una nuova bozza'
+);
+select throws_ok(
+  $$insert into invitations (template_id, owner_id) values ('madreperla-invito', '22222222-2222-2222-2222-222222222222')$$,
+  '42501', null, 'coppia: non crea inviti a nome di altri'
+);
+select throws_ok(
+  $$insert into invitations (template_id, studio_id, owner_id) values ('madreperla-invito', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', null)$$,
+  '42501', null, 'coppia: non crea inviti per uno studio'
+);
+select lives_ok(
+  $$insert into funnel_events (event, props) values ('editor.step', '{"step":2}')$$,
+  'coppia: registra eventi del funnel'
+);
+select is((select count(*)::int from funnel_events), 0, 'coppia: non legge il funnel');
+select pg_temp.reset();
+
+-- ---------------------------------------------------------------------------
+-- Planner owner (Atelier del Lago)
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('22222222-2222-2222-2222-222222222222');
+select results_eq('select slug from invitations', array['chiara-e-luca'], 'planner: vede solo gli inviti del suo studio');
+select is((select count(*)::int from guests), 1, 'planner: vede solo gli ospiti del suo studio');
+select is((select count(*)::int from review_comments), 1, 'planner: vede i commenti degli sposi');
+select lives_ok(
+  $$update review_comments set status = 'resolved' where invitation_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'$$,
+  'planner: segna un commento come sistemato'
+);
+select is((select resolved_by from review_comments limit 1), '22222222-2222-2222-2222-222222222222'::uuid,
+  'planner: il commento risulta sistemato da lui');
+select lives_ok(
+  $$insert into invitations (template_id, studio_id, owner_id, slug) values ('madreperla-invito', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', null, 'nuova-coppia')$$,
+  'planner partner: crea un invito per una coppia'
+);
+select throws_ok(
+  $$update studios set partner_credits = 999 where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'$$,
+  '42501', null, 'planner: non può aumentarsi i crediti partner'
+);
+select lives_ok(
+  $$update studios set signature = 'Curato da Atelier del Lago · Como' where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'$$,
+  'planner owner: modifica la firma dello studio'
+);
+select pg_temp.reset();
+
+-- ---------------------------------------------------------------------------
+-- Collaboratrice in sola lettura (viewer)
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('33333333-3333-3333-3333-333333333333');
+select is((select count(*)::int from invitations), 2, 'viewer: vede gli inviti dello studio');
+update invitations set content = '{}' where studio_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+select throws_ok(
+  $$insert into guests (invitation_id, household_name) values ('cccccccc-cccc-cccc-cccc-cccccccccccc', 'Intruso')$$,
+  '42501', null, 'viewer: non aggiunge ospiti'
+);
+select throws_ok(
+  $$insert into studio_members (studio_id, user_id, role) values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '11111111-1111-1111-1111-111111111111', 'editor')$$,
+  '42501', null, 'viewer: non aggiunge membri allo studio'
+);
+select pg_temp.reset();
+select is((select count(*)::int from invitations where slug = 'chiara-e-luca' and content = '{}'), 0,
+  'viewer: le sue modifiche agli inviti non hanno effetto');
+
+-- ---------------------------------------------------------------------------
+-- Sposi collegati all'invito del planner (modalità review)
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select results_eq('select slug from invitations', array['chiara-e-luca'], 'sposi in revisione: vedono l''invito del planner');
+select lives_ok(
+  $$insert into review_comments (invitation_id, section_ref, body) values ('cccccccc-cccc-cccc-cccc-cccccccccccc', 'copertina', 'Bellissimo!')$$,
+  'sposi in revisione: commentano'
+);
+update invitations set content = '{}' where id = 'cccccccc-cccc-cccc-cccc-cccccccccccc';
+select is((select count(*)::int from studios), 0, 'sposi in revisione: non vedono lo studio');
+select pg_temp.reset();
+select isnt((select content from invitations where id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'), '{}'::jsonb,
+  'sposi in revisione: non modificano l''invito');
+
+-- ---------------------------------------------------------------------------
+-- Admin: senza 2FA nulla, con 2FA il backoffice ma mai gli ospiti
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('55555555-5555-5555-5555-555555555555', 'aal1');
+select is((select count(*)::int from gift_codes), 0, 'admin senza 2FA: non vede i codici regalo');
+select is((select count(*)::int from invitations), 0, 'admin senza 2FA: non vede gli inviti');
+select pg_temp.reset();
+
+select pg_temp.as_user('55555555-5555-5555-5555-555555555555', 'aal2');
+select is((select count(*)::int from gift_codes), 1, 'admin con 2FA: vede i codici regalo');
+select is((select count(*)::int from waitlist_entries), 1, 'admin con 2FA: vede la lista d''attesa');
+select is((select count(*)::int from guests), 0, 'admin con 2FA: NON vede gli ospiti');
+select lives_ok(
+  $$update studios set partner_credits = 12 where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'$$,
+  'admin con 2FA: assegna crediti partner'
+);
+select pg_temp.reset();
+
+select * from finish();
+rollback;

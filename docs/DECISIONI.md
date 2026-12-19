@@ -6,3 +6,4 @@ Decisioni non coperte da CLAUDE.md o dal documento di progetto, approvate dal ti
 |---|---|---|
 | 19/12/2026 | Lingua nella piattaforma | Niente `/en/` negli indirizzi di `/app`, `/pro`, `/admin`: la lingua si sceglie con `?lang=en` o con il selettore IT/EN e resta memorizzata (cookie, poi profilo). Dalla landing inglese i link puntano a `/app?lang=en`. Motivo: Cloudflare manda alla piattaforma solo i percorsi che iniziano con `/app`, `/pro`, `/admin`, `/api`, e le pagine della piattaforma non sono indicizzate. |
 | 19/12/2026 | CSP | CSP con nonce per richiesta: tutte le pagine della piattaforma sono renderizzate a ogni richiesta (niente prerendering parziale). |
+| 19/12/2026 | Colore di errore | Rosso mattone `#A3402F` (sfondo tenue `#F6E4DF`) per errori di campo e messaggi: il design non prevedeva un colore di errore. |

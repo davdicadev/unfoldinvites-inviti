@@ -1,0 +1,462 @@
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
+          Tables: {
+            "approvals": {
+                  Row: {
+                    "access_id": string | null,"approved_at": string,"approved_by_email": string,"id": string,"invitation_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "access_id"?: string | null,"approved_at"?: string,"approved_by_email": string,"id"?: string,"invitation_id": string
+                  }
+                  Update: {
+                    "access_id"?: string | null,"approved_at"?: string,"approved_by_email"?: string,"id"?: string,"invitation_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "approvals_access_id_fkey"
+      columns: ["access_id"]
+isOneToOne: false
+      referencedRelation: "invitation_access"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "approvals_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: false
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"audit_log": {
+                  Row: {
+                    "action": string,"actor_id": string | null,"created_at": string,"details": NonNullable<Json>,"id": number,"target_id": string | null,"target_table": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"actor_id"?: string | null,"created_at"?: string,"details"?: NonNullable<Json>,"id"?: never,"target_id"?: string | null,"target_table"?: string | null
+                  }
+                  Update: {
+                    "action"?: string,"actor_id"?: string | null,"created_at"?: string,"details"?: NonNullable<Json>,"id"?: never,"target_id"?: string | null,"target_table"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"funnel_events": {
+                  Row: {
+                    "created_at": string,"event": string,"id": number,"invitation_id": string | null,"props": NonNullable<Json>,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"event": string,"id"?: never,"invitation_id"?: string | null,"props"?: NonNullable<Json>,"user_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"event"?: string,"id"?: never,"invitation_id"?: string | null,"props"?: NonNullable<Json>,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "funnel_events_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: false
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"gift_codes": {
+                  Row: {
+                    "code": string,"created_at": string,"created_by": string | null,"expires_at": string,"id": string,"invitation_id": string | null,"note": string | null,"product": Database["public"]['Enums']["product"],"revoked_at": string | null,"source": Database["public"]['Enums']["gift_code_source"],"tier": Database["public"]['Enums']["tier"],"used_at": string | null,"used_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"created_by"?: string | null,"expires_at": string,"id"?: string,"invitation_id"?: string | null,"note"?: string | null,"product"?: Database["public"]['Enums']["product"],"revoked_at"?: string | null,"source": Database["public"]['Enums']["gift_code_source"],"tier"?: Database["public"]['Enums']["tier"],"used_at"?: string | null,"used_by"?: string | null
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"id"?: string,"invitation_id"?: string | null,"note"?: string | null,"product"?: Database["public"]['Enums']["product"],"revoked_at"?: string | null,"source"?: Database["public"]['Enums']["gift_code_source"],"tier"?: Database["public"]['Enums']["tier"],"used_at"?: string | null,"used_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gift_codes_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: false
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"guests": {
+                  Row: {
+                    "created_at": string,"household_name": string,"id": string,"invitation_id": string,"invited_days": (number)[],"people_count": number,"pin_hash": string | null,"table_label": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"household_name": string,"id"?: string,"invitation_id": string,"invited_days"?: (number)[],"people_count"?: number,"pin_hash"?: string | null,"table_label"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"household_name"?: string,"id"?: string,"invitation_id"?: string,"invited_days"?: (number)[],"people_count"?: number,"pin_hash"?: string | null,"table_label"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "guests_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: false
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"invitation_access": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"email": string,"id": string,"invitation_id": string,"mode": Database["public"]['Enums']["access_mode"],"token_expires_at": string | null,"token_hash": string | null,"token_used_at": string | null,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"email": string,"id"?: string,"invitation_id": string,"mode"?: Database["public"]['Enums']["access_mode"],"token_expires_at"?: string | null,"token_hash"?: string | null,"token_used_at"?: string | null,"user_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"email"?: string,"id"?: string,"invitation_id"?: string,"mode"?: Database["public"]['Enums']["access_mode"],"token_expires_at"?: string | null,"token_hash"?: string | null,"token_used_at"?: string | null,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invitation_access_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: false
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"invitations": {
+                  Row: {
+                    "content": NonNullable<Json>,"created_at": string,"days": NonNullable<Json>,"event_date": string | null,"expires_at": string | null,"id": string,"languages": (string)[],"owner_id": string | null,"pin_hash": string | null,"product": Database["public"]['Enums']["product"],"published_at": string | null,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"studio_id": string | null,"template_id": string,"tier": Database["public"]['Enums']["tier"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"owner_id"?: string | null,"pin_hash"?: string | null,"product"?: Database["public"]['Enums']["product"],"published_at"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id": string,"tier"?: Database["public"]['Enums']["tier"],"updated_at"?: string
+                  }
+                  Update: {
+                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"owner_id"?: string | null,"pin_hash"?: string | null,"product"?: Database["public"]['Enums']["product"],"published_at"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id"?: string,"tier"?: Database["public"]['Enums']["tier"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invitations_studio_id_fkey"
+      columns: ["studio_id"]
+isOneToOne: false
+      referencedRelation: "studios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invitations_template_id_fkey"
+      columns: ["template_id"]
+isOneToOne: false
+      referencedRelation: "templates"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"music_tracks": {
+                  Row: {
+                    "created_at": string,"duration_seconds": number | null,"file_path": string,"id": string,"is_basic": boolean,"is_published": boolean,"mood": string | null,"rights_verified": boolean,"sort_order": number,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"duration_seconds"?: number | null,"file_path": string,"id"?: string,"is_basic"?: boolean,"is_published"?: boolean,"mood"?: string | null,"rights_verified"?: boolean,"sort_order"?: number,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"duration_seconds"?: number | null,"file_path"?: string,"id"?: string,"is_basic"?: boolean,"is_published"?: boolean,"mood"?: string | null,"rights_verified"?: boolean,"sort_order"?: number,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"profiles": {
+                  Row: {
+                    "created_at": string,"display_name": string | null,"id": string,"locale": string,"role": Database["public"]['Enums']["profile_role"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"display_name"?: string | null,"id": string,"locale"?: string,"role"?: Database["public"]['Enums']["profile_role"],"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"display_name"?: string | null,"id"?: string,"locale"?: string,"role"?: Database["public"]['Enums']["profile_role"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"referrals": {
+                  Row: {
+                    "code": string,"created_at": string,"id": string,"referred_email": string,"referred_user_id": string | null,"referrer_studio_id": string | null,"referrer_user_id": string | null,"status": Database["public"]['Enums']["referral_status"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"id"?: string,"referred_email": string,"referred_user_id"?: string | null,"referrer_studio_id"?: string | null,"referrer_user_id"?: string | null,"status"?: Database["public"]['Enums']["referral_status"],"updated_at"?: string
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"id"?: string,"referred_email"?: string,"referred_user_id"?: string | null,"referrer_studio_id"?: string | null,"referrer_user_id"?: string | null,"status"?: Database["public"]['Enums']["referral_status"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "referrals_referrer_studio_id_fkey"
+      columns: ["referrer_studio_id"]
+isOneToOne: false
+      referencedRelation: "studios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"review_comments": {
+                  Row: {
+                    "author_id": string | null,"author_name": string | null,"body": string,"created_at": string,"id": string,"invitation_id": string,"resolved_at": string | null,"resolved_by": string | null,"section_ref": string,"status": Database["public"]['Enums']["comment_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"author_name"?: string | null,"body": string,"created_at"?: string,"id"?: string,"invitation_id": string,"resolved_at"?: string | null,"resolved_by"?: string | null,"section_ref": string,"status"?: Database["public"]['Enums']["comment_status"]
+                  }
+                  Update: {
+                    "author_id"?: string | null,"author_name"?: string | null,"body"?: string,"created_at"?: string,"id"?: string,"invitation_id"?: string,"resolved_at"?: string | null,"resolved_by"?: string | null,"section_ref"?: string,"status"?: Database["public"]['Enums']["comment_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "review_comments_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: false
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"reviews": {
+                  Row: {
+                    "body": string | null,"consent_at": string,"consent_publish": boolean,"created_at": string,"gifted_disclosure": boolean,"id": string,"invitation_id": string | null,"kind": Database["public"]['Enums']["review_kind"],"media_path": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"status": Database["public"]['Enums']["review_status"],"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"consent_at"?: string,"consent_publish": boolean,"created_at"?: string,"gifted_disclosure"?: boolean,"id"?: string,"invitation_id"?: string | null,"kind": Database["public"]['Enums']["review_kind"],"media_path"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"status"?: Database["public"]['Enums']["review_status"],"user_id"?: string | null
+                  }
+                  Update: {
+                    "body"?: string | null,"consent_at"?: string,"consent_publish"?: boolean,"created_at"?: string,"gifted_disclosure"?: boolean,"id"?: string,"invitation_id"?: string | null,"kind"?: Database["public"]['Enums']["review_kind"],"media_path"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"status"?: Database["public"]['Enums']["review_status"],"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reviews_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: false
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"studio_members": {
+                  Row: {
+                    "created_at": string,"role": Database["public"]['Enums']["studio_member_role"],"studio_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"role": Database["public"]['Enums']["studio_member_role"],"studio_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"role"?: Database["public"]['Enums']["studio_member_role"],"studio_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "studio_members_studio_id_fkey"
+      columns: ["studio_id"]
+isOneToOne: false
+      referencedRelation: "studios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"studios": {
+                  Row: {
+                    "contact_email": string,"created_at": string,"created_by": string | null,"id": string,"logo_path": string | null,"name": string,"partner_code": string | null,"partner_credits": number,"signature": string | null,"status": Database["public"]['Enums']["studio_status"],"updated_at": string,"weddings_per_year": string | null,"zone": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "contact_email": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"logo_path"?: string | null,"name": string,"partner_code"?: string | null,"partner_credits"?: number,"signature"?: string | null,"status"?: Database["public"]['Enums']["studio_status"],"updated_at"?: string,"weddings_per_year"?: string | null,"zone"?: string | null
+                  }
+                  Update: {
+                    "contact_email"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"logo_path"?: string | null,"name"?: string,"partner_code"?: string | null,"partner_credits"?: number,"signature"?: string | null,"status"?: Database["public"]['Enums']["studio_status"],"updated_at"?: string,"weddings_per_year"?: string | null,"zone"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"templates": {
+                  Row: {
+                    "collection": string,"created_at": string,"id": string,"is_featured": boolean,"is_published": boolean,"name": string,"product": Database["public"]['Enums']["product"],"schema_version": number,"sort_order": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "collection": string,"created_at"?: string,"id": string,"is_featured"?: boolean,"is_published"?: boolean,"name": string,"product": Database["public"]['Enums']["product"],"schema_version"?: number,"sort_order"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "collection"?: string,"created_at"?: string,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"name"?: string,"product"?: Database["public"]['Enums']["product"],"schema_version"?: number,"sort_order"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"waitlist_entries": {
+                  Row: {
+                    "confirmed_at": string | null,"email": string,"gift_code_id": string | null,"id": string,"locale": string,"name": string | null,"ref_code": string | null,"referred_by": string | null,"source": string | null,"subscribed_at": string,"synced_at": string,"wedding_month": number | null,"wedding_year": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "confirmed_at"?: string | null,"email": string,"gift_code_id"?: string | null,"id"?: string,"locale"?: string,"name"?: string | null,"ref_code"?: string | null,"referred_by"?: string | null,"source"?: string | null,"subscribed_at"?: string,"synced_at"?: string,"wedding_month"?: number | null,"wedding_year"?: number | null
+                  }
+                  Update: {
+                    "confirmed_at"?: string | null,"email"?: string,"gift_code_id"?: string | null,"id"?: string,"locale"?: string,"name"?: string | null,"ref_code"?: string | null,"referred_by"?: string | null,"source"?: string | null,"subscribed_at"?: string,"synced_at"?: string,"wedding_month"?: number | null,"wedding_year"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "waitlist_entries_gift_code_id_fkey"
+      columns: ["gift_code_id"]
+isOneToOne: false
+      referencedRelation: "gift_codes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "log_admin_action":
+{ Args: { "p_action": string,"p_details"?: Json,"p_target_id": string,"p_target_table": string }; Returns: undefined
+                           }
+          }
+          Enums: {
+            "access_mode": "review"|"edit","comment_status": "open"|"resolved","gift_code_source": "waitlist"|"referral"|"partner","invitation_status": "draft"|"in_review"|"published"|"archived","product": "invitation"|"save_the_date"|"popup","profile_role": "couple"|"planner"|"collaborator"|"admin","referral_status": "pending"|"confirmed"|"rewarded"|"rejected","review_kind": "text"|"video","review_status": "pending"|"approved"|"rejected","studio_member_role": "owner"|"editor"|"viewer","studio_status": "pending"|"partner"|"suspended","tier": "essential"|"complete"
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        }
+}
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
+
+export const Constants = {
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
+          Enums: {
+            "access_mode": ["review", "edit"],"comment_status": ["open", "resolved"],"gift_code_source": ["waitlist", "referral", "partner"],"invitation_status": ["draft", "in_review", "published", "archived"],"product": ["invitation", "save_the_date", "popup"],"profile_role": ["couple", "planner", "collaborator", "admin"],"referral_status": ["pending", "confirmed", "rewarded", "rejected"],"review_kind": ["text", "video"],"review_status": ["pending", "approved", "rejected"],"studio_member_role": ["owner", "editor", "viewer"],"studio_status": ["pending", "partner", "suspended"],"tier": ["essential", "complete"]
+          }
+        }
+} as const
