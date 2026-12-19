@@ -59,7 +59,7 @@ Accesso in locale: chiedere il codice con un'email di `supabase/seed.sql` (o una
 http://127.0.0.1:54324. Le chiamate di invio e verifica del codice partono dal browser, così i limiti di frequenza di
 Supabase valgono per l'IP di chi prova.
 
-Da fare prima dello staging: Turnstile sull'invio del codice (captcha di Supabase), fornitore email (domanda aperta),
+Da fare prima dello staging: Turnstile sull'invio del codice (captcha di Supabase), SMTP di Brevo per le email (deciso),
 uscita dell'admin dopo 8 ore (con il backoffice).
 
 Note:
