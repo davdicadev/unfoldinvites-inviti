@@ -3,7 +3,7 @@
 import { mainDay, type InvitationContent } from "@unfold/templates";
 import type { Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
-import { mediaProblems } from "./media-check";
+import { mediaProblems, PHOTO_BUCKET, uploadRefs } from "./media-check";
 import { loadInvitation, validatorFor } from "./server";
 import { UUID } from "./steps";
 
@@ -41,7 +41,7 @@ export async function saveContent(id: string, content: InvitationContent, expect
   const { errors } = validatorFor(inv.template)(content);
   if (errors.length) return { ok: false, reason: "invalid", errors: errors.map(({ path, message }) => ({ path, message })) };
 
-  const badSrc = mediaProblems(content, `${userId}/${inv.id}/`);
+  const badSrc = mediaProblems(content, inv.id);
   if (badSrc.length) return { ok: false, reason: "invalid", errors: badSrc.map((path) => ({ path, message: "Foto non valida" })) };
 
   const { data, error } = await supabase
@@ -63,5 +63,14 @@ export async function saveContent(id: string, content: InvitationContent, expect
     return { ok: false, reason: "error" };
   }
   if (!data) return { ok: false, reason: "conflict" };
+
+  // Le foto tolte dall'invito si cancellano davvero (sono dati personali). Solo dopo un
+  // salvataggio riuscito, e solo quelle che c'erano prima e ora non ci sono più.
+  const now = uploadRefs(content, inv.id);
+  const removed = [...uploadRefs(inv.content, inv.id)].filter((p) => !now.has(p));
+  if (removed.length) {
+    const { error: rmError } = await supabase.storage.from(PHOTO_BUCKET).remove(removed);
+    if (rmError) console.error("[editor] foto non cancellate", rmError.message);
+  }
   return { ok: true, updatedAt: data.updated_at };
 }

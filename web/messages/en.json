@@ -202,7 +202,7 @@
       "foto": {
         "nav": "Photos",
         "title": "Your photos",
-        "intro": "Photos for the cover, your story and the gallery."
+        "intro": "Choose your photos: we crop them to fit each section."
       },
       "musica": {
         "nav": "Music",
@@ -252,6 +252,38 @@
       "emptyDay": "There are no sections for this day yet.",
       "daysLeft": "{n} days to go",
       "deadline": "Replies by {date}"
+    },
+    "photos": {
+      "privacy": "Your photos stay private until you publish the invitation. Before saving them we remove location and camera data.",
+      "none": "None of your sections has photos.",
+      "moreSections": "Story, gallery and free section can be added in the <link>Sections step</link>.",
+      "off": "This section is off: the photos will appear once you turn it on.",
+      "turnOn": "Turn the section on",
+      "locked": "This section is included in Complete.",
+      "unlock": "Discover Complete",
+      "count": "{count} of {max}",
+      "number": "Photo {n}",
+      "example": "Sample",
+      "examplesHint": "“Sample” photos keep the place for yours: the ones you upload replace them.",
+      "add": "Add photos",
+      "addOne": "Choose a photo",
+      "replace": "Replace",
+      "replaceLabel": "Replace photo {n}",
+      "removeLabel": "Remove photo {n}",
+      "up": "Move photo {n} earlier",
+      "down": "Move photo {n} later",
+      "min": "This needs at least {min} photos.",
+      "tooMany": "{n, plural, =0 {There is no room for more photos.} one {There was room for one more photo: we didn't upload the others.} other {There was room for # more photos: we didn't upload the others.}}",
+      "uploading": "{count, plural, one {Uploading the photo…} other {Uploading # photos…}}",
+      "defaultAlt": "Photo of {a} and {b}",
+      "errors": {
+        "format": "This file can't be opened: choose a JPG, PNG or WebP photo.",
+        "too_big": "The photo is too heavy: try a lighter one.",
+        "damaged": "The photo looks damaged: try another one.",
+        "limit": "You have uploaded too many photos for this invitation.",
+        "auth": "Your session has expired: sign in again to continue.",
+        "generic": "The photo didn't upload. Please try again shortly."
+      }
     }
   }
 }

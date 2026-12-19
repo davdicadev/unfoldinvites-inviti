@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(46);
+select plan(53);
 
 -- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
@@ -174,6 +174,39 @@ select throws_ok(
   '42501', null, 'sposi: non cambiano versione a un invito pubblicato'
 );
 select pg_temp.reset();
+
+-- ---------------------------------------------------------------------------
+-- Foto degli inviti (storage privato)
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select lives_ok(
+  $$insert into storage.objects (bucket_id, name) values ('invitation-photos', '11111111-1111-1111-1111-111111111111/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb/0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e0e.webp')$$,
+  'sposi: caricano una foto nel proprio invito'
+);
+select throws_ok(
+  $$insert into storage.objects (bucket_id, name) values ('invitation-photos', '44444444-4444-4444-4444-444444444444/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb/0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f.webp')$$,
+  '42501', null, 'sposi: non caricano nella cartella di un altro utente'
+);
+select throws_ok(
+  $$insert into storage.objects (bucket_id, name) values ('invitation-photos', '11111111-1111-1111-1111-111111111111/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb/foto.jpg')$$,
+  '42501', null, 'sposi: solo percorsi <utente>/<invito>/<uuid>.webp'
+);
+select is((select count(*)::int from storage.objects where bucket_id = 'invitation-photos'), 1, 'sposi: vedono le foto del proprio invito');
+select pg_temp.reset();
+
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select is((select count(*)::int from storage.objects where bucket_id = 'invitation-photos'), 0, 'altri sposi: non vedono le foto altrui');
+select throws_ok(
+  $$insert into storage.objects (bucket_id, name) values ('invitation-photos', '44444444-4444-4444-4444-444444444444/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb/0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f.webp')$$,
+  '42501', null, 'altri sposi: non caricano foto in un invito altrui'
+);
+select pg_temp.reset();
+
+select pg_temp.as_user('55555555-5555-5555-5555-555555555555', 'aal2');
+select is((select count(*)::int from storage.objects where bucket_id = 'invitation-photos'), 0, 'admin con 2FA: NON vede le foto degli sposi');
+select pg_temp.reset();
+
+-- La cancellazione passa solo dalla Storage API (protetta dal trigger di Supabase): si prova nei test e2e.
 
 -- ---------------------------------------------------------------------------
 -- Admin: senza 2FA nulla, con 2FA il backoffice ma mai gli ospiti

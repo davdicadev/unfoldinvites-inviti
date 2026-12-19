@@ -10,11 +10,14 @@ export function assetBase(t: TemplateDefinition): string {
 /** Testo della filigrana (D4-Anteprima): lo decide la piattaforma, non il template. */
 const WATERMARK: Record<string, string> = { it: "Anteprima · Unfold", en: "Preview · Unfold" };
 
+/** Da dove l'editor e l'anteprima leggono le foto caricate (vedi app/frame/media). */
+export const MEDIA_BASE = "/frame/media/";
+
 /** Pagina dell'invito in anteprima: la filigrana c'è sempre. */
 export function previewHtml(t: TemplateDefinition, content: InvitationContent, opts: { lang?: string | null; open?: boolean }): string {
   const languages = content.languages?.length ? content.languages : ["it"];
   const lang = opts.lang && (languages as string[]).includes(opts.lang) ? opts.lang : languages[0];
-  return renderDocument({ template: t, content, lang, assetBase: assetBase(t), open: opts.open, watermark: WATERMARK[lang] ?? WATERMARK.it });
+  return renderDocument({ template: t, content, lang, assetBase: assetBase(t), mediaBase: MEDIA_BASE, open: opts.open, watermark: WATERMARK[lang] ?? WATERMARK.it });
 }
 
 export function frameResponse(html: string, status = 200): Response {

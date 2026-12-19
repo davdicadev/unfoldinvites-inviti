@@ -12,6 +12,8 @@ type PendingUpgrade = { reason: UpgradeReason; apply: (c: InvitationContent) => 
 
 type EditorValue = {
   id: string;
+  /** URL della cartella del template (foto di esempio, font…). */
+  assetBase: string;
   templateName: string;
   product: string;
   schema: JsonSchema;
@@ -40,6 +42,7 @@ const DEBOUNCE_MS = 800;
 
 export function EditorProvider(props: {
   id: string;
+  assetBase: string;
   templateName: string;
   product: string;
   schema: JsonSchema;
@@ -143,6 +146,7 @@ export function EditorProvider(props: {
   const value = useMemo<EditorValue>(
     () => ({
       id: props.id,
+      assetBase: props.assetBase,
       templateName: props.templateName,
       product: props.product,
       schema: props.schema,
@@ -157,7 +161,7 @@ export function EditorProvider(props: {
       pendingUpgrade,
       resolveUpgrade,
     }),
-    [props.id, props.templateName, props.product, props.schema, props.catalog, props.sectionDefaults, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade],
+    [props.id, props.assetBase, props.templateName, props.product, props.schema, props.catalog, props.sectionDefaults, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade],
   );
 
   return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;

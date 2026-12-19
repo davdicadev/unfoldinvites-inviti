@@ -5,6 +5,7 @@ import { EditorProvider } from "@/components/editor/EditorContext";
 import { EditorShell } from "@/components/editor/EditorShell";
 import { catalogFor, loadInvitation, sectionDefaults } from "@/lib/editor/server";
 import { getCurrentUser } from "@/lib/supabase/server";
+import { assetBase } from "@/lib/templates";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("editor");
@@ -19,6 +20,7 @@ export default async function EditorLayout({ children, params }: LayoutProps<"/a
   return (
     <EditorProvider
       id={inv.id}
+      assetBase={assetBase(inv.template)}
       templateName={inv.template.name}
       product={inv.template.product}
       schema={inv.template.schema}

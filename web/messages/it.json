@@ -202,7 +202,7 @@
       "foto": {
         "nav": "Foto",
         "title": "Le vostre foto",
-        "intro": "Le foto della copertina, della storia e della galleria."
+        "intro": "Scegliete le vostre foto: le ritagliamo noi, nel formato giusto per ogni sezione."
       },
       "musica": {
         "nav": "Musica",
@@ -252,6 +252,38 @@
       "emptyDay": "Per questo giorno non c'è ancora nessuna sezione.",
       "daysLeft": "Mancano {n} giorni",
       "deadline": "Risposte entro il {date}"
+    },
+    "photos": {
+      "privacy": "Le foto restano private finché non pubblicate l'invito. Prima di salvarle togliamo posizione e dati della fotocamera.",
+      "none": "Nessuna delle vostre sezioni ha foto.",
+      "moreSections": "La storia, la galleria e la sezione libera si aggiungono nel <link>passo Sezioni</link>.",
+      "off": "La sezione è spenta: le foto compariranno quando la accendete.",
+      "turnOn": "Accendi la sezione",
+      "locked": "Questa sezione è inclusa in Complete.",
+      "unlock": "Scopri Complete",
+      "count": "{count} di {max}",
+      "number": "Foto {n}",
+      "example": "Esempio",
+      "examplesHint": "Le foto «Esempio» tengono il posto alle vostre: quelle che caricate le sostituiscono.",
+      "add": "Aggiungi foto",
+      "addOne": "Scegli una foto",
+      "replace": "Sostituisci",
+      "replaceLabel": "Sostituisci la foto {n}",
+      "removeLabel": "Togli la foto {n}",
+      "up": "Sposta prima la foto {n}",
+      "down": "Sposta dopo la foto {n}",
+      "min": "Qui servono almeno {min} foto.",
+      "tooMany": "{n, plural, =0 {Non c'è più posto per altre foto.} one {C'era posto ancora per una foto: le altre non le abbiamo caricate.} other {C'era posto ancora per # foto: le altre non le abbiamo caricate.}}",
+      "uploading": "{count, plural, one {Carichiamo la foto…} other {Carichiamo # foto…}}",
+      "defaultAlt": "Foto di {a} e {b}",
+      "errors": {
+        "format": "Questo file non si apre: scegliete una foto JPG, PNG o WebP.",
+        "too_big": "La foto è troppo pesante: provatene una più leggera.",
+        "damaged": "La foto sembra danneggiata: provatene un'altra.",
+        "limit": "Avete caricato troppe foto per questo invito.",
+        "auth": "La sessione è scaduta: rientrate per continuare.",
+        "generic": "La foto non si è caricata. Riprovate tra poco."
+      }
     }
   }
 }
