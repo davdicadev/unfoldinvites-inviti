@@ -111,7 +111,8 @@
     "lead": {
       "days": "Più giorni di festa sono inclusi nella versione Complete: welcome party, matrimonio e brunch, ognuno con il suo programma e le sue risposte.",
       "languages": "L'invito in italiano e in inglese è incluso nella versione Complete. La traduzione ve la proponiamo noi, voi la rivedete.",
-      "section": "La sezione «{name}» è inclusa nella versione Complete."
+      "section": "La sezione «{name}» è inclusa nella versione Complete.",
+      "music": "Tutta la libreria musicale è inclusa nella versione Complete. Con Essential scegliete tra i brani base."
     },
     "upgrade": "Passa a Complete · {price}",
     "stay": "Resto su Essential · {price}",
@@ -206,8 +207,8 @@
       },
       "musica": {
         "nav": "Musica",
-        "title": "La musica",
-        "intro": "Il brano che parte quando gli ospiti aprono la busta."
+        "title": "La colonna sonora",
+        "intro": "Parte quando l'ospite apre la busta."
       },
       "lingue": {
         "nav": "Lingue",
@@ -284,6 +285,19 @@
         "auth": "La sessione è scaduta: rientrate per continuare.",
         "generic": "La foto non si è caricata. Riprovate tra poco."
       }
+    },
+    "music": {
+      "note": "Gli ospiti possono spegnere la musica con un tocco. Tutti i brani sono della libreria Unfold, con i diritti per l'uso negli inviti.",
+      "library": "Libreria Unfold",
+      "essentialHint": "Con Essential scegliete tra i brani base; gli altri sono inclusi in Complete.",
+      "empty": "La libreria è ancora vuota.",
+      "basic": "Base",
+      "none": "Senza musica",
+      "noneHint": "L'invito si apre in silenzio.",
+      "templateTrack": "Brano del modello",
+      "templateHint": "Provvisorio: sceglietene uno dalla libreria.",
+      "listen": "Ascolta «{title}»",
+      "pause": "Metti in pausa «{title}»"
     }
   }
 }

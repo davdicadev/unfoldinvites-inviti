@@ -111,7 +111,8 @@
     "lead": {
       "days": "Several celebration days are included in the Complete version: welcome party, wedding and brunch, each with its own schedule and replies.",
       "languages": "An invitation in Italian and English is included in the Complete version. We suggest the translation, you review it.",
-      "section": "The “{name}” section is included in the Complete version."
+      "section": "The “{name}” section is included in the Complete version.",
+      "music": "The whole music library is included in the Complete version. With Essential you choose among the basic tracks."
     },
     "upgrade": "Switch to Complete · {price}",
     "stay": "Stay on Essential · {price}",
@@ -206,8 +207,8 @@
       },
       "musica": {
         "nav": "Music",
-        "title": "The music",
-        "intro": "The track that plays when guests open the envelope."
+        "title": "The soundtrack",
+        "intro": "It starts when the guest opens the envelope."
       },
       "lingue": {
         "nav": "Languages",
@@ -284,6 +285,19 @@
         "auth": "Your session has expired: sign in again to continue.",
         "generic": "The photo didn't upload. Please try again shortly."
       }
+    },
+    "music": {
+      "note": "Guests can turn the music off with a tap. Every track comes from the Unfold library, licensed for use in invitations.",
+      "library": "Unfold library",
+      "essentialHint": "With Essential you choose among the basic tracks; the others are included in Complete.",
+      "empty": "The library is still empty.",
+      "basic": "Basic",
+      "none": "No music",
+      "noneHint": "The invitation opens in silence.",
+      "templateTrack": "Template track",
+      "templateHint": "Temporary: choose one from the library.",
+      "listen": "Listen to “{title}”",
+      "pause": "Pause “{title}”"
     }
   }
 }

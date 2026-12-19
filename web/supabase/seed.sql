@@ -37,10 +37,16 @@ insert into public.templates (id, collection, product, name, is_published, sort_
   ('zagara-std', 'zagara', 'save_the_date', 'Zagara · Save the Date', false, 6),
   ('zagara-popup', 'zagara', 'save_the_date_popup', 'Zagara · Save the Date 3D Pop-Up', false, 7);
 
--- Musica (finta: i file arriveranno dall'admin)
+-- Musica DI PROVA (file in supabase/storage/music, generati da scripts/make-test-music.py).
+-- I brani veri, con diritti verificati, li caricherà l'admin dal backoffice.
 insert into public.music_tracks (title, mood, file_path, duration_seconds, is_basic, rights_verified, is_published, sort_order) values
-  ('Valzer sul lago', 'romantico', 'music/valzer-sul-lago.mp3', 142, true, true, true, 1),
-  ('Mattino a Bellagio', 'luminoso', 'music/mattino-a-bellagio.mp3', 128, false, true, true, 2);
+  ('Valzer sul lago', 'romantico', 'valzer-sul-lago.mp3', 24, true, true, true, 1),
+  ('Mattino a Bellagio', 'luminoso', 'mattino-a-bellagio.mp3', 24, true, true, true, 2),
+  ('Promessa', 'emozionante', 'promessa.mp3', 24, false, true, true, 3),
+  ('Luce di giugno', 'allegro', 'luce-di-giugno.mp3', 24, false, true, true, 4),
+  ('Giardino di aranci', 'mediterraneo', 'giardino-di-aranci.mp3', 24, false, true, true, 5),
+  ('Ultimo ballo', 'elegante', 'ultimo-ballo.mp3', 24, false, true, true, 6),
+  ('Brano nascosto', 'prova', 'promessa.mp3', 24, false, false, false, 7);
 
 -- Studio del planner (il trigger aggiunge l'owner), poi approvato come partner
 insert into public.studios (id, name, contact_email, zone, weddings_per_year, signature, created_by)

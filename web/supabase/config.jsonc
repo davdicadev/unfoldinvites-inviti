@@ -135,7 +135,16 @@
     // The maximum file size allowed (e.g. "5MB", "500KB").
     "file_size_limit": "50MiB",
 
-    // Uncomment to configure local storage buckets
+    // Brani di prova della libreria (generati da scripts/make-test-music.py). Si caricano con:
+    // npx supabase seed buckets
+    "buckets": {
+      "music": {
+        "public": true,
+        "file_size_limit": "15MiB",
+        "allowed_mime_types": ["audio/mpeg"],
+        "objects_path": "./storage/music"
+      }
+    },
     // "buckets": {
     //   "images": {
     //     "public": false,

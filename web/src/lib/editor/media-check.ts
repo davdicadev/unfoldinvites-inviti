@@ -17,7 +17,8 @@ export function mediaProblems(value: unknown, invitationId: string, path = ""): 
   return Object.entries(value).flatMap(([k, v]) => {
     if (k === "src" && typeof v === "string") {
       const templateAsset = /^assets\/[a-z0-9/_.-]+$/i.test(v) && !v.includes("..");
-      return templateAsset || uploadPath(v, invitationId) ? [] : [`${path}/src`];
+      const libraryTrack = path === "/music" && /^library:\/\/[a-z0-9][a-z0-9-]{0,80}\.mp3$/.test(v);
+      return templateAsset || libraryTrack || uploadPath(v, invitationId) ? [] : [`${path}/src`];
     }
     return mediaProblems(v, invitationId, `${path}/${k}`);
   });

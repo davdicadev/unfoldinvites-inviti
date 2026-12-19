@@ -6,7 +6,7 @@ import { Button, Icon } from "@/components/ui";
 import { formatPrice, PRICES } from "@/lib/pricing";
 import styles from "./UpgradeScreen.module.css";
 
-export type UpgradeReason = { kind: "days" } | { kind: "languages" } | { kind: "section"; name: string };
+export type UpgradeReason = { kind: "days" } | { kind: "languages" } | { kind: "music" } | { kind: "section"; name: string };
 
 type Props = {
   reason: UpgradeReason;

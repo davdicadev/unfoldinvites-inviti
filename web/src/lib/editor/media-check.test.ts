@@ -10,6 +10,11 @@ describe("mediaProblems", () => {
   it("accetta asset del template e foto di questo invito", () => {
     expect(mediaProblems({ sections: [{ photos: [{ src: "assets/photos/foto-01.svg" }, { src: own }] }] }, INV)).toEqual([]);
   });
+  it("accetta i brani della libreria solo come musica", () => {
+    expect(mediaProblems({ music: { src: "library://promessa.mp3" } }, INV)).toEqual([]);
+    expect(mediaProblems({ music: { src: "library://../x.mp3" } }, INV)).toEqual(["/music/src"]);
+    expect(mediaProblems({ sections: [{ src: "library://promessa.mp3" }] }, INV)).toEqual(["/sections/0/src"]);
+  });
   it("rifiuta indirizzi esterni, percorsi strani e foto di altri inviti", () => {
     const content = {
       a: { src: "https://evil.example/x.jpg" },

@@ -4,6 +4,7 @@ import { mainDay, type InvitationContent } from "@unfold/templates";
 import type { Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
 import { mediaProblems, PHOTO_BUCKET, uploadRefs } from "./media-check";
+import { LIBRARY } from "./music";
 import { loadInvitation, validatorFor } from "./server";
 import { UUID } from "./steps";
 
@@ -36,6 +37,18 @@ export async function saveContent(id: string, content: InvitationContent, expect
   // Dopo la pubblicazione la versione resta quella sbloccata.
   if (isInvitation && inv.status !== "draft" && tier !== inv.tier) {
     return { ok: false, reason: "invalid", errors: [{ path: "/tier", message: "Versione non modificabile" }] };
+  }
+
+  // Musica: titolo e file si prendono dalla libreria, mai dal browser. Essential: solo brani base.
+  const music = content.music as { trackId?: string } | null | undefined;
+  if (music && typeof music.trackId === "string" && UUID.test(music.trackId)) {
+    const { data: track } = await supabase.from("music_tracks").select("title, file_path, is_basic").eq("id", music.trackId).eq("is_published", true).maybeSingle();
+    if (!track) return { ok: false, reason: "invalid", errors: [{ path: "/music", message: "Brano non disponibile" }] };
+    if (tier === "essential" && !track.is_basic) return { ok: false, reason: "invalid", errors: [{ path: "/music", message: "Brano incluso in Complete" }] };
+    content = { ...content, music: { trackId: music.trackId, src: `${LIBRARY}${track.file_path}`, title: track.title } } as InvitationContent;
+  } else if (music && !(typeof (music as { src?: unknown }).src === "string" && String((music as { src: string }).src).startsWith("assets/"))) {
+    // Altrimenti solo il brano di prova del template (o nessuna musica).
+    return { ok: false, reason: "invalid", errors: [{ path: "/music", message: "Brano non disponibile" }] };
   }
 
   const { errors } = validatorFor(inv.template)(content);

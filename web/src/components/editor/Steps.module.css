@@ -526,3 +526,98 @@
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* --- Passo Musica ---------------------------------------------------- */
+
+.tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline-end: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-row);
+  background: var(--ivory);
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.trackOn {
+  border-color: var(--sage);
+  background: var(--sage-100);
+}
+
+.trackMain {
+  flex: 1;
+  min-width: 0;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px 10px 16px;
+  border: 0;
+  border-radius: var(--radius-row);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.radioDot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 50%;
+  background: var(--white);
+}
+.trackOn .radioDot {
+  border: 6px solid var(--sage);
+}
+
+.trackText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trackTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.trackMeta {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.playButton {
+  flex: none;
+  width: var(--touch);
+  height: var(--touch);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--sage);
+  cursor: pointer;
+}
+.playButton:hover {
+  border-color: var(--sage);
+}
+.playButton[aria-pressed="true"] {
+  border-color: var(--sage);
+  background: var(--sage);
+  color: var(--white);
+}
+
+.badgeBasic {
+  color: var(--sage);
+}

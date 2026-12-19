@@ -2,6 +2,7 @@ import "server-only";
 import { getTemplate, renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
 import { buildFrameCsp } from "@/lib/security/csp";
 import { assetDir } from "./assets";
+import { resolveLibraryMusic } from "@/lib/editor/music";
 
 export function assetBase(t: TemplateDefinition): string {
   return `/t/${t.id}/${assetDir(t)}/`;
@@ -17,7 +18,7 @@ export const MEDIA_BASE = "/frame/media/";
 export function previewHtml(t: TemplateDefinition, content: InvitationContent, opts: { lang?: string | null; open?: boolean }): string {
   const languages = content.languages?.length ? content.languages : ["it"];
   const lang = opts.lang && (languages as string[]).includes(opts.lang) ? opts.lang : languages[0];
-  return renderDocument({ template: t, content, lang, assetBase: assetBase(t), mediaBase: MEDIA_BASE, open: opts.open, watermark: WATERMARK[lang] ?? WATERMARK.it });
+  return renderDocument({ template: t, content: resolveLibraryMusic(content), lang, assetBase: assetBase(t), mediaBase: MEDIA_BASE, open: opts.open, watermark: WATERMARK[lang] ?? WATERMARK.it });
 }
 
 export function frameResponse(html: string, status = 200): Response {

@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { buildCsp, buildFrameCsp, createNonce } from "./csp";
 
 describe("buildCsp", () => {
+  it("audio solo dal sito e dalle origini indicate", () => {
+    expect(buildCsp({ nonce: "n", isDev: false })).toContain("media-src 'self';");
+    expect(buildCsp({ nonce: "n", isDev: false, mediaSrc: ["https://x.supabase.co"] })).toContain("media-src 'self' https://x.supabase.co");
+  });
   it("in produzione non ammette eval né inline senza nonce", () => {
     const csp = buildCsp({ nonce: "abc", isDev: false });
     expect(csp).toContain("script-src 'self' 'nonce-abc' 'strict-dynamic'");
