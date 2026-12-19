@@ -312,7 +312,7 @@
         "title": "Automatic translation",
         "afterPurchase": "After purchase",
         "left": "{n} of {max}",
-        "lockedText": "After purchase you can translate the invitation automatically up to {max} times. If you turn this on, we translate it as soon as you buy it, then you review it before publishing. Meanwhile you can write the English yourself below.",
+        "lockedText": "After purchase you can translate the invitation automatically up to {max} times. If you turn this on, the first translation is free: we translate it as soon as you buy it and you review it before publishing. Meanwhile you can write the English yourself below.",
         "unlockedText": "We translate the texts without English and those changed in Italian since last time. Each automatic translation uses one of the {max} included; then you review the result.",
         "button": "Translate automatically",
         "running": "Translating…",
@@ -329,7 +329,7 @@
           "choice": "We couldn't save your choice. Please try again."
         },
         "choice": "Translate the invitation for us after purchase",
-        "chosenText": "Done: as soon as you buy the invitation we translate it into English (the first of the {max} included translations), then we suggest reviewing it before publishing."
+        "chosenText": "Done: as soon as you buy the invitation we translate it into English, free of charge, and suggest reviewing it before publishing. You then still have all {max} included automatic translations."
       },
       "texts": "English texts",
       "missing": "{count, plural, one {1 to translate} other {# to translate}}",
