@@ -113,19 +113,64 @@
       "languages": "An invitation in Italian and English is included in the Complete version. We suggest the translation, you review it.",
       "section": "The “{name}” section is included in the Complete version."
     },
-    "includesTitle": "With Complete you also get",
-    "features": [
-      "Up to 3 celebration days",
-      "Italian and English",
-      "RSVP for each day, with plus-ones, children and dietary needs",
-      "Gallery, gift list and bank transfer details",
-      "Travel and accommodation, FAQ",
-      "Scratch-to-reveal and a PIN for each household",
-      "The whole music library"
+    "upgrade": "Switch to Complete · {price}",
+    "stay": "Stay on Essential · {price}",
+    "note": "You can change version until you publish. You pay, or use a gift code, only when you publish.",
+    "compareTitle": "The two versions compared",
+    "compareCaption": "Features and price of Essential and Complete",
+    "feature": "Feature",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "rows": [
+      {
+        "label": "Animated envelope, cover, countdown",
+        "essential": "yes",
+        "complete": "yes"
+      },
+      {
+        "label": "Schedule, venues, dress code, story, free section",
+        "essential": "yes",
+        "complete": "yes"
+      },
+      {
+        "label": "Celebration days",
+        "essential": "1",
+        "complete": "Up to 3"
+      },
+      {
+        "label": "Languages",
+        "essential": "Italian",
+        "complete": "Italian and English"
+      },
+      {
+        "label": "Music",
+        "essential": "Basic tracks",
+        "complete": "The whole library"
+      },
+      {
+        "label": "RSVP for each day, with plus-ones, children and dietary needs",
+        "essential": "no",
+        "complete": "yes"
+      },
+      {
+        "label": "Gallery, gift list and bank transfer details",
+        "essential": "no",
+        "complete": "yes"
+      },
+      {
+        "label": "Travel and accommodation, FAQ",
+        "essential": "no",
+        "complete": "yes"
+      },
+      {
+        "label": "Scratch-to-reveal, PIN for each household",
+        "essential": "no",
+        "complete": "yes"
+      }
     ],
-    "upgrade": "Switch to Complete",
-    "stay": "Stay on Essential",
-    "note": "You can change version until you publish. You pay, or use a gift code, only when you publish."
+    "price": "Price",
+    "priceNote": "one-off, for the whole invitation",
+    "backLabel": "Stay on Essential"
   },
   "draft": {
     "metaTitle": "Draft",

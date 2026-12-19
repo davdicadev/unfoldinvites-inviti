@@ -113,19 +113,64 @@
       "languages": "L'invito in italiano e in inglese è incluso nella versione Complete. La traduzione ve la proponiamo noi, voi la rivedete.",
       "section": "La sezione «{name}» è inclusa nella versione Complete."
     },
-    "includesTitle": "Con Complete avete anche",
-    "features": [
-      "Fino a 3 giorni di festa",
-      "Italiano e inglese",
-      "RSVP per ogni giorno, con +1, bambini ed esigenze alimentari",
-      "Galleria, lista nozze e IBAN",
-      "Viaggio e alloggi, FAQ",
-      "Gratta e scopri e PIN per nucleo",
-      "Tutta la libreria musicale"
+    "upgrade": "Passa a Complete · {price}",
+    "stay": "Resto su Essential · {price}",
+    "note": "Potete cambiare versione finché non pubblicate. Si paga, o si usa il codice regalo, solo quando pubblicate.",
+    "compareTitle": "Le due versioni a confronto",
+    "compareCaption": "Funzioni e prezzo di Essential e Complete",
+    "feature": "Funzione",
+    "included": "Inclusa",
+    "notIncluded": "Non inclusa",
+    "rows": [
+      {
+        "label": "Busta animata, copertina, countdown",
+        "essential": "yes",
+        "complete": "yes"
+      },
+      {
+        "label": "Programma, luoghi, dress code, storia, sezione libera",
+        "essential": "yes",
+        "complete": "yes"
+      },
+      {
+        "label": "Giorni di festa",
+        "essential": "1",
+        "complete": "Fino a 3"
+      },
+      {
+        "label": "Lingue",
+        "essential": "Italiano",
+        "complete": "Italiano e inglese"
+      },
+      {
+        "label": "Musica",
+        "essential": "Brani base",
+        "complete": "Tutta la libreria"
+      },
+      {
+        "label": "RSVP per giorno, con +1, bambini ed esigenze alimentari",
+        "essential": "no",
+        "complete": "yes"
+      },
+      {
+        "label": "Galleria, lista nozze e IBAN",
+        "essential": "no",
+        "complete": "yes"
+      },
+      {
+        "label": "Viaggio e alloggi, FAQ",
+        "essential": "no",
+        "complete": "yes"
+      },
+      {
+        "label": "Gratta e scopri, PIN per nucleo",
+        "essential": "no",
+        "complete": "yes"
+      }
     ],
-    "upgrade": "Passa a Complete",
-    "stay": "Resto su Essential",
-    "note": "Potete cambiare versione finché non pubblicate. Si paga, o si usa il codice regalo, solo quando pubblicate."
+    "price": "Prezzo",
+    "priceNote": "una volta, per tutto l'invito",
+    "backLabel": "Resto su Essential"
   },
   "draft": {
     "metaTitle": "Bozza",

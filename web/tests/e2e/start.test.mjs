@@ -40,6 +40,12 @@ test("Essential: due giorni aprono la schermata Complete; si può restare o pass
   assert.ok(await heading.evaluate((el) => el === document.activeElement), "il titolo riceve il focus");
   assert.equal(await page.locator("form").isVisible(), false);
 
+  // Confronto con i prezzi delle due versioni
+  const table = page.getByRole("table", { name: "Funzioni e prezzo di Essential e Complete" });
+  assert.match(await table.locator("tfoot").innerText(), /59\s€[\s\S]*119\s€/);
+  await page.getByRole("button", { name: /Passa a Complete · 119\s€/ }).waitFor();
+  await page.getByRole("button", { name: /Resto su Essential · 59\s€/ }).waitFor();
+
   // "Resto su Essential": la scelta non passa
   await page.getByRole("button", { name: "Resto su Essential" }).last().click();
   assert.equal(await page.getByRole("radio", { name: "Un giorno", exact: true }).getAttribute("aria-checked"), "true");
