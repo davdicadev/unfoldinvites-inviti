@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import "@fontsource/playfair-display/latin-400.css";
+import "@fontsource/playfair-display/latin-400-italic.css";
+import "@fontsource/montserrat/latin-400.css";
+import "@fontsource/montserrat/latin-500.css";
+import "@fontsource/montserrat/latin-600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

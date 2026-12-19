@@ -1,0 +1,115 @@
+.list {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0 4px;
+  list-style: none;
+}
+
+.horizontal {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.horizontal::-webkit-scrollbar {
+  display: none;
+}
+
+.vertical {
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--pill);
+  font: 600 12px var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Area di tocco di almeno 44 px */
+.horizontal .step {
+  position: relative;
+}
+.horizontal .step::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 10px;
+}
+
+/* --- Su fascia verde (editor mobile) --- */
+.dark .step {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+.dark .mark {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+}
+.dark .done .mark {
+  background: var(--cream);
+  color: var(--sage-800);
+}
+.dark .step[aria-current="step"] {
+  background: var(--white);
+  color: var(--sage-800);
+}
+.dark .step[aria-current="step"] .mark {
+  background: var(--sage);
+  color: var(--white);
+}
+
+/* --- Su fondo chiaro (editor desktop) --- */
+.light .step {
+  width: 100%;
+  min-height: 48px;
+  gap: 12px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+.light .mark {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--sand);
+  color: var(--ink-3);
+}
+.light .done .mark {
+  background: var(--cream);
+  color: var(--sage-800);
+}
+.light .step:hover {
+  background: var(--sand);
+}
+.light .step[aria-current="step"] {
+  background: var(--sage);
+  color: var(--white);
+  font-weight: 600;
+}
+.light .step[aria-current="step"] .mark {
+  background: var(--white);
+  color: var(--sage-800);
+}

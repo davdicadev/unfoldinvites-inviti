@@ -1,0 +1,43 @@
+/*
+ * Design token di Unfold: stessi nomi e valori della landing (landing/src/styles/global.css).
+ * Se cambia un valore, va cambiato in entrambi i posti.
+ */
+:root {
+  --ivory: #faf7f2;
+  --sand: #f3eee7;
+  --paper: #eee6da;
+  --white: #ffffff;
+  --ink: #2a2622;
+  --ink-2: #4a443e;
+  --ink-3: #7a7068;
+  --line: #ede8e1;
+  --line-2: #d8d0c5;
+  --sage: #4f6b5a;
+  --sage-700: #3e5547;
+  --sage-800: #2f4237;
+  --sage-900: #26362d;
+  --sage-100: #e4ebe6;
+  --sage-200: #dce5df;
+  --sage-300: #c9d6cd;
+  --sage-400: #9db3a5;
+  --cream: #e7dcc6;
+  --frame: #1e2a23;
+  /* Stati (dalle schermate D4-RSVP e WP-Matrimonio) */
+  --amber-100: #fbf3e2;
+  --amber-700: #8a6a1f;
+  --taupe-700: #7a6a55;
+  /* Errore: PROVVISORIO, il design non lo prevede (da confermare) */
+  --danger: #a3402f;
+  --danger-100: #f6e4df;
+
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --pill: 999px;
+  --radius-card: 22px;
+  --radius-row: 18px;
+  --radius-sheet: 28px;
+  --touch: 44px;
+  --shadow-card: 0 18px 40px rgba(42, 38, 34, 0.08);
+}

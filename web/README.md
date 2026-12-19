@@ -21,6 +21,9 @@ npm run build && npm start
 
 | Cosa | File |
 |---|---|
+| Design token (stessi nomi della landing) | `src/styles/tokens.css`; classi globali `title`, `eyebrow`, `eyebrow-light`, `text` in `src/app/globals.css` |
+| Componenti base | `src/components/ui/` (Button, Field, OtpInput, Segmented, Switch, Card, Stepper, BottomNav, Toast, Icon, Logo) |
+| Vetrina dei componenti | `/dev/componenti` (locale e anteprime, non in produzione) |
 | Aree | `src/app/app/` (sposi), `src/app/pro/` (planner), `src/app/admin/` |
 | API | `src/app/api/` (`/api/health` per i controlli) |
 | CSP con nonce per richiesta | `src/proxy.ts`, regole in `src/lib/security/csp.ts` |
@@ -29,5 +32,8 @@ npm run build && npm start
 
 Note:
 - Nuovi servizi esterni (script, chiamate, immagini) vanno aggiunti alla CSP in `src/lib/security/csp.ts`.
+- Niente attributi `style=""` né prop `style` in JSX: la CSP li blocca. Gli stili vanno nei CSS Modules.
+- Font self-hosted con `@fontsource` (Playfair Display, Montserrat), come la landing: nessuna chiamata a Google.
+- Il colore di errore (`--danger`) è provvisorio: il design non lo prevede.
 - Le pagine sono renderizzate a ogni richiesta (serve al nonce): niente prerendering parziale.
 - `AGENTS.md` è generato da Next.js: la documentazione della versione installata è in `node_modules/next/dist/docs/`.

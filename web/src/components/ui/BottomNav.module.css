@@ -1,0 +1,41 @@
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  height: calc(72px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: var(--touch);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.item:hover {
+  color: var(--sage-800);
+}
+
+.item[aria-current="page"] {
+  color: var(--sage-800);
+  font-weight: 600;
+}
+
+.item[aria-current="page"] svg {
+  color: var(--sage);
+  fill: var(--sage);
+  stroke: var(--sage);
+}

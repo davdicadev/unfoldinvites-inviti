@@ -1,0 +1,38 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sage-800);
+  text-decoration: none;
+}
+
+.onDark {
+  color: var(--white);
+}
+
+.flap {
+  stroke: var(--sage);
+}
+
+.onDark .flap {
+  stroke: var(--cream);
+}
+
+.word {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.pro {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 8px;
+  border-radius: var(--pill);
+  background: var(--cream);
+  color: var(--sage-800);
+  font: 600 10px var(--sans);
+  letter-spacing: 0.12em;
+}

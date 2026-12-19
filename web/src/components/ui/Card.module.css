@@ -1,0 +1,25 @@
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.padded {
+  padding: 24px;
+}
+
+.raised {
+  box-shadow: var(--shadow-card);
+  border-color: transparent;
+  border-radius: var(--radius-sheet);
+}
+
+/* Riga come quelle delle sezioni nell'editor */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border-radius: var(--radius-row);
+}

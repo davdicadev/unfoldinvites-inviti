@@ -1,0 +1,34 @@
+.group {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.digit {
+  flex: 1 1 0;
+  min-width: 36px;
+  max-width: 52px;
+  width: 44px;
+  height: 56px;
+  padding: 0;
+  text-align: center;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--sage-800);
+  font: 600 22px var(--sans);
+  caret-color: var(--sage);
+}
+
+.digit:focus-visible {
+  outline: none;
+  border: 2px solid var(--sage);
+}
+
+.invalid .digit {
+  border-color: var(--danger);
+}

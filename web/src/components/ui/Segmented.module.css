@@ -1,0 +1,45 @@
+/* Gruppo a pillole su fondo crema: tab (es. giorni) o scelta singola (es. 1/2/3 giorni). */
+.group {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  background: var(--sand);
+  border-radius: var(--pill);
+}
+
+.fit {
+  width: fit-content;
+}
+
+.option {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--ink);
+  font: 600 13px var(--sans);
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.fit .option {
+  flex: none;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
+.option:hover {
+  background: rgba(79, 107, 90, 0.08);
+}
+
+.option[aria-selected="true"],
+.option[aria-checked="true"] {
+  background: var(--sage);
+  color: var(--white);
+}

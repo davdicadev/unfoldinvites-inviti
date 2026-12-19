@@ -1,0 +1,80 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 0 140px;
+}
+
+.band {
+  padding: 16px 20px 24px;
+  background: var(--sage);
+  color: var(--white);
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bandTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bandTitle {
+  color: var(--white);
+  font-size: 34px;
+}
+
+.bandTitle em {
+  color: var(--cream);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 20px;
+  padding: 24px 20px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.darkBox {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--sage-800);
+}
+
+.rowTitle {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowName {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rowSub {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grip {
+  color: var(--ink-3);
+}
