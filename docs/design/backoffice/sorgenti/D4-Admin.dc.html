@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Unfold · Backoffice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#2F4237}a:hover{color:#4F6B5A}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400;margin:0;color:#2F4237}
+.nv{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;border-radius:999px;color:#D4DDD7;font-size:14px;font-weight:500;text-decoration:none}
+.card{background:#FFFFFF;border:1px solid #EDE8E1;border-radius:22px;padding:24px}
+th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7A7068;font-weight:600;padding:0 12px 12px}
+td{padding:14px 12px;border-top:1px solid #F3EEE7;font-size:14px}
+</style>
+</helmet>
+<div style="width: 100%; min-width: 1200px; height: 100%; min-height: 1100px; display: grid; grid-template-columns: 260px minmax(0, 1fr); background: #FAF7F2; color: #2A2622; font-family: Montserrat, system-ui, sans-serif">
+  <nav aria-label="Backoffice" style="background: #26362D; padding: 28px 18px; display: flex; flex-direction: column; gap: 4px">
+    <span style="display: flex; align-items: center; gap: 10px; padding: 0 12px 24px"><svg width="26" height="26" viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M8 26 L30 8 L52 26" stroke="#E7DCC6" stroke-width="2.4" stroke-linejoin="round"/><rect x="8" y="26" width="44" height="28" stroke="#FFFFFF" stroke-width="2.4"/><path d="M8 26 L30 42 L52 26" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/></svg><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: #FFFFFF">Unfold</span><span style="font-size: 10px; color: #9FB3A6; font-weight: 600; letter-spacing: 0.1em">ADMIN</span></span>
+    <a href="#" class="nv" aria-current="page" style="background: #4F6B5A; color: #FFFFFF; font-weight: 600">Panoramica di lancio</a>
+    <a href="#" class="nv">Lista d'attesa</a>
+    <a href="#" class="nv">Codici regalo</a>
+    <a href="#" class="nv">Referral</a>
+    <a href="#" class="nv">Inviti pubblicati</a>
+    <a href="#" class="nv">Pareri e foto</a>
+    <a href="#" class="nv">Template e musica</a>
+    <div style="margin-top: auto; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.06); font-size: 12px; line-height: 1.5; color: #9FB3A6">Accesso con passkey · sessione 2FA attiva</div>
+  </nav>
+
+  <main style="padding: 40px 48px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end">
+      <div><p style="margin: 0; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #7A7068; font-weight: 600">Fase 1 · settimana 2 di 6</p><h1 class="pf" style="margin-top: 8px; font-size: 38px">Come va il lancio</h1></div>
+      <button type="button" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font: 600 14px Montserrat, sans-serif; cursor: pointer">Assegna 10 posti gratuiti</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div class="card" style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 12px; color: #7A7068; font-weight: 500">{{ k.label }}</p><p class="pf" style="font-size: 36px">{{ k.value }}</p><p style="margin: 0; font-size: 12px; color: #4F6B5A; font-weight: 600">{{ k.note }}</p></div>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px">
+      <section class="card" style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Iscritti in lista, per settimana</h2>
+        <div role="img" aria-label="Iscritti per settimana: 42, 61, 0 previsti per le settimane successive" style="height: 220px; display: flex; align-items: flex-end; gap: 18px; padding: 0 8px; border-bottom: 1px solid #EDE8E1">
+          <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="6">
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: #2F4237">{{ w.v }}</span><div style="width: 100%; height: {{ w.h }}; border-radius: 10px 10px 0 0; background: {{ w.c }}"></div></div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 18px; padding: 0 8px"><sc-for list="{{ weeks }}" as="w" hint-placeholder-count="6"><span style="flex: 1; text-align: center; font-size: 11px; color: #7A7068">{{ w.l }}</span></sc-for></div>
+      </section>
+      <section class="card" style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Da dove arrivano</h2>
+        <sc-for list="{{ sources }}" as="s" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>{{ s.name }}</span><span style="font-weight: 600">{{ s.v }}</span></div><div style="height: 8px; border-radius: 999px; background: #F3EEE7"><div style="width: {{ s.w }}; height: 100%; border-radius: 999px; background: #4F6B5A"></div></div></div>
+        </sc-for>
+      </section>
+    </div>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">In attesa di un posto</h2><span style="font-size: 12px; color: #7A7068">ordinati per data del matrimonio</span></div>
+      <table style="width: 100%; border-collapse: collapse">
+        <thead><tr><th>Coppia</th><th>Matrimonio</th><th>Arrivo</th><th>Amici portati</th><th>Bozza</th><th></th></tr></thead>
+        <tbody>
+          <sc-for list="{{ queue }}" as="q" hint-placeholder-count="4">
+            <tr><td style="font-weight: 600">{{ q.name }}</td><td>{{ q.date }}</td><td>{{ q.src }}</td><td>{{ q.refs }}</td><td>{{ q.draft }}</td><td style="text-align: right"><button type="button" style="min-height: 38px; padding: 0 16px; border: 1px solid #4F6B5A; border-radius: 999px; background: #FFFFFF; color: #2F4237; font: 600 12px Montserrat, sans-serif; cursor: pointer">Invia codice</button></td></tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const W = [42, 61, 0, 0, 0, 0];
+    return {
+      kpis: [
+        { label: 'Iscritti in lista', value: '103', note: '+61 questa settimana' },
+        { label: 'Codici assegnati', value: '18', note: 'su 50 posti di lancio' },
+        { label: 'Inviti pubblicati', value: '11', note: '61% dei codici usati' },
+        { label: 'Arrivati da referral', value: '24%', note: 'obiettivo 30%' }
+      ],
+      weeks: W.map((v, i) => ({ v: v || '', h: v ? (v / 61 * 180) + 'px' : '6px', c: v ? '#4F6B5A' : '#EDE8E1', l: 'Sett. ' + (i + 1) })),
+      sources: [['Reels e TikTok', 38], ['Referral', 25], ['Fiere sposi (QR)', 17], ['Amici e conoscenti', 14], ['Altro', 9]].map(s => ({ name: s[0], v: s[1], w: (s[1] / 38 * 100) + '%' })),
+      queue: [
+        { name: 'Elena & Davide', date: '15 mag 2027', src: 'Treviglio Sposi', refs: '2', draft: 'Pronta' },
+        { name: 'Sofia & Matteo', date: '29 mag 2027', src: 'Referral', refs: '0', draft: 'In corso' },
+        { name: 'Anna & Luca', date: '5 giu 2027', src: 'TikTok', refs: '1', draft: 'Pronta' },
+        { name: 'Marta & Pietro', date: '18 set 2027', src: 'Instagram', refs: '0', draft: 'Non iniziata' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

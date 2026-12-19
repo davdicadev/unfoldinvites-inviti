@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Unfold · Editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#2F4237}a:hover{color:#4F6B5A}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400;margin:0;color:#2F4237}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+.row{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;background:#FFFFFF;border:1px solid #EDE8E1;border-radius:18px}
+.sw{position:relative;width:46px;height:28px;border-radius:999px;flex:none;border:0;cursor:pointer}
+.sw span{position:absolute;top:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+</style>
+</helmet>
+<div style="width: 390px; position: relative; background: #FAF7F2; color: #2A2622; font-family: Montserrat, system-ui, sans-serif">
+  <div style="background: #4F6B5A; color: #FFFFFF; padding: 12px 12px 20px; border-radius: 0 0 28px 28px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button type="button" aria-label="Chiudi editor" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div style="text-align: center"><p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 19px">Giulia &amp; Marco</p><p style="margin: 2px 0 0; font-size: 11px; color: #DCE5DF">Madreperla · bozza salvata</p></div>
+      <button type="button" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #FFFFFF; color: #2F4237; font: 600 13px Montserrat, sans-serif; cursor: pointer">Anteprima</button>
+    </div>
+    <nav class="hs" aria-label="Passi" style="margin-top: 18px; display: flex; gap: 6px; overflow-x: auto; padding: 0 4px">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+        <button type="button" aria-current="{{ s.cur }}" onClick="{{ s.pick }}" style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: {{ s.bg }}; color: {{ s.fg }}; font: 600 12px Montserrat, sans-serif; cursor: pointer"><span style="display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: {{ s.dotBg }}; color: {{ s.dotFg }}; font-size: 10px">{{ s.mark }}</span>{{ s.label }}</button>
+      </sc-for>
+    </nav>
+  </div>
+
+  <div style="padding: 24px 20px 0; display: flex; flex-direction: column; gap: 8px">
+    <p style="margin: 0; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #7A7068; font-weight: 600">Passo {{ n }} di 6</p>
+    <h1 class="pf" style="font-size: 28px; line-height: 1.15">{{ title }}</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A443E">{{ sub }}</p>
+  </div>
+
+  <sc-if value="{{ isSez }}" hint-placeholder-val="{{ true }}">
+    <div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 22px">
+      <div style="display: flex; gap: 6px; padding: 5px; background: #F3EEE7; border-radius: 999px" role="tablist" aria-label="Giorno">
+        <button type="button" role="tab" aria-selected="false" style="flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; font: 600 12px Montserrat, sans-serif; color: #2A2622">Ven 11</button>
+        <button type="button" role="tab" aria-selected="true" style="flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: #4F6B5A; font: 600 12px Montserrat, sans-serif; color: #FFFFFF">Sab 12 · il sì</button>
+        <button type="button" role="tab" aria-selected="false" style="flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; font: 600 12px Montserrat, sans-serif; color: #2A2622">Dom 13</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ sections }}" as="r" hint-placeholder-count="7">
+          <div class="row">
+            <span aria-hidden="true" style="display: flex; flex-direction: column; gap: 3px; padding: 4px; opacity: 0.5"><i style="display: block; width: 14px; height: 2px; background: #7A7068"></i><i style="display: block; width: 14px; height: 2px; background: #7A7068"></i><i style="display: block; width: 14px; height: 2px; background: #7A7068"></i></span>
+            <div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 14px; font-weight: 600">{{ r.name }}</p><p style="margin: 2px 0 0; font-size: 12px; color: #7A7068; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.hint }}</p></div>
+            <button type="button" class="sw" role="switch" aria-checked="{{ r.checked }}" aria-label="Mostra {{ r.name }}" onClick="{{ r.toggle }}" style="background: {{ r.track }}"><span style="left: {{ r.knob }}"></span></button>
+          </div>
+        </sc-for>
+      </div>
+      <button type="button" style="min-height: 52px; border: 1.5px dashed #B9C7BE; border-radius: 18px; background: transparent; color: #2F4237; font: 600 13px Montserrat, sans-serif; cursor: pointer">+ Aggiungi una sezione</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
+    <div style="margin: 18px 20px 0; padding: 28px 22px; background: #FFFFFF; border: 1px solid #EDE8E1; border-radius: 24px; text-align: center; font-size: 13px; color: #7A7068">Contenuto del passo "{{ title }}" · vedi le schede dedicate della Direzione 3, con lo stesso stile di questa pagina.</div>
+  </sc-if>
+
+  <div style="margin: 24px 20px 0; padding: 16px 18px; background: #F3EEE7; border-radius: 20px; display: flex; gap: 12px; align-items: flex-start">
+    <span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #4F6B5A; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+    <div style="font-size: 13px; line-height: 1.55; color: #4A443E"><strong style="font-weight: 600; color: #2A2622">Dubbi su cosa scrivere?</strong> L'assistente vi propone il testo del programma partendo dagli orari. <a href="#" style="font-weight: 600">Chiedi aiuto</a></div>
+  </div>
+
+  <div style="position: sticky; bottom: 0; margin-top: 28px; padding: 14px 20px 18px; background: #FAF7F2; border-top: 1px solid #EDE8E1; display: flex; gap: 10px">
+    <button type="button" onClick="{{ prev }}" style="min-height: 54px; padding: 0 22px; border: 1px solid #D8D0C5; border-radius: 999px; background: #FFFFFF; color: #2A2622; font: 600 14px Montserrat, sans-serif; cursor: pointer">Indietro</button>
+    <button type="button" onClick="{{ next }}" style="flex: 1; min-height: 54px; border: 0; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font: 600 15px Montserrat, sans-serif; cursor: pointer">Avanti: {{ nextLabel }} →</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1290}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { step: 1, on: [true, true, true, true, true, false, true] };
+  }
+  renderVals() {
+    const L = ['Giorni', 'Sezioni', 'Foto', 'Musica', 'Lingue', 'Link'];
+    const T = [
+      ['I giorni della festa', 'Orari e luoghi di ogni giorno.'],
+      ['Cosa raccontare', 'Accendete le sezioni che servono e trascinatele nell\'ordine giusto. Ogni giorno ha le sue.'],
+      ['Le vostre foto', 'Fino a 12 foto: le ritagliamo noi per la busta.'],
+      ['La colonna sonora', 'Parte quando l\'ospite apre la busta.'],
+      ['Italiano e inglese', 'Rivedete la traduzione proposta.'],
+      ['Il vostro indirizzo', 'unfoldinvites.com/giulia-e-marco']
+    ];
+    const S = [
+      ['Copertina e busta', 'Apertura con sigillo verde salvia'],
+      ['Il programma', 'Cerimonia 16:00 · Aperitivo 18:00 · Cena 20:00'],
+      ['Come arrivare', 'Mappa di Villa Serbelloni e parcheggi'],
+      ['Conferma presenza', 'Scadenza 30 aprile 2027, PIN per famiglia'],
+      ['Conto alla rovescia', 'Mancano 176 giorni'],
+      ['Lista nozze', 'IBAN o link al vostro negozio'],
+      ['Dress code', 'Elegante, toni chiari']
+    ];
+    const s = this.state.step;
+    return {
+      n: s + 1,
+      title: T[s][0],
+      sub: T[s][1],
+      isSez: s === 1,
+      isOther: s !== 1,
+      nextLabel: s < 5 ? L[s + 1] : 'anteprima',
+      prev: () => this.setState({ step: Math.max(0, s - 1) }),
+      next: () => this.setState({ step: Math.min(5, s + 1) }),
+      steps: L.map((l, i) => ({
+        label: l,
+        mark: i < s ? '✓' : String(i + 1),
+        cur: i === s ? 'step' : 'false',
+        bg: i === s ? '#FFFFFF' : 'rgba(255,255,255,0.12)',
+        fg: i === s ? '#2F4237' : '#FFFFFF',
+        dotBg: i === s ? '#4F6B5A' : (i < s ? '#E7DCC6' : 'rgba(255,255,255,0.2)'),
+        dotFg: i === s ? '#FFFFFF' : (i < s ? '#2F4237' : '#FFFFFF'),
+        pick: () => this.setState({ step: i })
+      })),
+      sections: S.map((r, i) => {
+        const on = this.state.on[i];
+        return {
+          name: r[0], hint: r[1],
+          checked: on ? 'true' : 'false',
+          track: on ? '#4F6B5A' : '#D8D0C5',
+          knob: on ? '21px' : '3px',
+          toggle: () => { const a = this.state.on.slice(); a[i] = !a[i]; this.setState({ on: a }); }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

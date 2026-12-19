@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Unfold · Backoffice inviti, direzione 3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;family=Pinyon+Script&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#3E5547}
+.s{font-family:'Cormorant Garamond',Georgia,serif;margin:0}
+.sc{font-family:'Pinyon Script',cursive;font-weight:400}
+.cap{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:13px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#5E6B5F}
+.t{margin:0;font-size:15px;line-height:1.6;color:#55554F}
+.sm{margin:0;font-size:13px;line-height:1.5;color:#55554F}
+.lab{font-size:14px;font-weight:500;color:#1F2A22;display:flex;flex-direction:column;gap:6px}
+.in{min-height:48px;box-sizing:border-box;width:100%;padding:0 14px;border:1px solid #D8D0C2;border-radius:10px;font:400 16px Inter,sans-serif;color:#1F2A22;background:#FFFFFF}
+.pill{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 26px;border:0;border-radius:999px;background:#4F6B5A;color:#FFFFFF;font:500 14px Inter,sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.pill:hover{background:#3E5547;color:#FFFFFF}
+.pill-o{background:transparent;color:#3E5547;box-shadow:inset 0 0 0 1px #4F6B5A}
+.pill-o:hover{background:#EEF1EC;color:#3E5547}
+.pill-d{background:#1F2A22}.pill-d:hover{background:#2E3B31}
+.pill-sm{min-height:36px;padding:0 14px;font-size:13px;letter-spacing:.02em}
+.link{min-height:44px;display:inline-flex;align-items:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;color:#3E5547}
+.card{border-radius:14px;background:#FFFFFF;box-shadow:0 1px 0 #EAE4D9,0 18px 40px -30px rgba(60,55,40,.35)}
+.sage{border-radius:14px;background:#E9EDE6}
+.tag{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:999px;background:#E9EDE6;font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;color:#3E5547;white-space:nowrap}
+.tag-w{background:#F3EBDD;color:#6E5530}
+.tag-g{background:#EFEBE3;color:#55554F}
+.tag-r{background:#F4E4E1;color:#8A3B32}
+.seg{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;font:500 14px Inter,sans-serif;color:#55554F;cursor:pointer}
+.seg[aria-checked="true"],.seg[aria-selected="true"],.seg[aria-current="true"]{background:#FFFFFF;color:#1F2A22;box-shadow:0 1px 2px rgba(40,40,30,.12)}
+.segs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#EFEBE3}
+.lang{min-width:30px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:.06em}
+.num{width:40px;height:40px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px #4F6B5A;background:#FBF8F2;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:#3E5547}
+.ic{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#1F2A22;cursor:pointer;border-radius:50%}
+.sw{width:46px;height:28px;flex:none;border-radius:999px;border:0;background:#D8D0C2;position:relative;cursor:pointer}
+.sw::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw[aria-checked="true"]{background:#4F6B5A}.sw[aria-checked="true"]::after{left:21px}
+.row{display:flex;align-items:center;gap:12px}
+.div{height:1px;background:#E8E1D4;border:0;margin:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th{text-align:left;font-family:'Cormorant Garamond',Georgia,serif;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#5E6B5F;padding:12px 14px;border-bottom:1px solid #E2D9C9}
+.tb td{padding:14px;border-bottom:1px solid #EEE8DC;color:#1F2A22;vertical-align:middle}
+.tb th,.tb td.mono{white-space:nowrap}
+.tb tr:last-child td{border-bottom:0}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:13px;letter-spacing:.04em}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 900px; background: #FBF8F2; color: #1F2A22; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden; padding-bottom: 0px; box-sizing: border-box">
+
+<div style="display: grid; grid-template-columns: 252px 1fr; min-height: 900px">
+<aside style="margin: 14px 0 14px 14px; padding: 22px 14px; border-radius: 18px; background: #1F2A22; color: #F1EEE6; display: flex; flex-direction: column">
+<div style="padding: 0 10px"><a href="D3-Admin-Panoramica.dc.html" aria-label="Unfold, home" style="display: flex; align-items: center; gap: 9px; text-decoration: none; color: #F1EEE6"><svg width="24" height="24" viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M8 26 L30 8 L52 26" stroke="#4F6B5A" stroke-width="2.4" stroke-linejoin="round"/><rect x="8" y="26" width="44" height="28" stroke="#F1EEE6" stroke-width="2.4"/><path d="M8 26 L30 42 L52 26" stroke="#F1EEE6" stroke-width="2.4" stroke-linejoin="round"/></svg><span class="s" style="font-size: 24px; font-weight: 500">Unfold</span></a><p class="cap" style="margin-top: 6px; color: #8E9A8F; font-size: 11px">Backoffice</p></div>
+<nav aria-label="Backoffice" style="margin-top: 28px"><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px"><li><a href="D3-Admin-Panoramica.dc.html" class="row" style="min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: #C9CFC6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg>Panoramica</a></li><li><a href="D3-Admin-Codici.dc.html" class="row" style="min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: #C9CFC6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>Codici regalo</a></li><li><a href="D3-Admin-Candidature.dc.html" class="row" style="min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: #C9CFC6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg>Candidature<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">6</span></a></li><li><a href="D3-Admin-Inviti.dc.html" aria-current="page" class="row" style="min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; background: #F1EEE6; color: #1F2A22"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 7l9 7 9-7"/></svg>Inviti</a></li><li><a href="D3-Admin-Template-Musica.dc.html" class="row" style="min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: #C9CFC6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 8h16M9 8v13"/></svg>Template e musica</a></li><li><a href="D3-Admin-Recensioni.dc.html" class="row" style="min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: #C9CFC6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/></svg>Recensioni<span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">3</span></a></li></ul></nav>
+<div style="margin-top: auto; padding: 14px 12px; border-radius: 12px; background: rgba(255,255,255,.06)">
+<p class="row" style="margin: 0; gap: 8px; font-size: 13px; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A9C2AF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Davide · admin</p>
+<p style="margin: 4px 0 0; font-size: 12px; color: #AEB6AC">Passkey · sessione fino alle 19:40</p></div>
+</aside>
+<main style="padding: 30px 36px">
+<div class="row" style="justify-content: space-between; align-items: end">
+<div><p class="cap">251 inviti in totale</p><h1 class="s" style="margin-top: 8px; font-size: 40px; font-weight: 300; line-height: 1.05">Inviti</h1></div>
+<div class="row" style="gap: 10px"><button type="button" class="pill pill-o pill-sm" style="min-height: 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Slug riservati</button></div></div>
+
+<div style="margin-top: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div class="card" style="padding: 20px 22px"><p class="cap" style="font-size: 11px">Pubblicati</p><p class="s" style="margin-top: 10px; font-size: 44px; font-weight: 400; line-height: 1">37</p><p class="sm" style="margin-top: 8px; color: #3E5547">12 su più giorni</p></div><div class="card" style="padding: 20px 22px"><p class="cap" style="font-size: 11px">Bozze</p><p class="s" style="margin-top: 10px; font-size: 44px; font-weight: 400; line-height: 1">214</p><p class="sm" style="margin-top: 8px; color: #3E5547">41 con l'inglese</p></div><div class="card" style="padding: 20px 22px"><p class="cap" style="font-size: 11px">In scadenza</p><p class="s" style="margin-top: 10px; font-size: 44px; font-weight: 400; line-height: 1">2</p><p class="sm" style="margin-top: 8px; color: #55554F">promemoria inviato</p></div><div class="card" style="padding: 20px 22px"><p class="cap" style="font-size: 11px">Slug riservati</p><p class="s" style="margin-top: 10px; font-size: 44px; font-weight: 400; line-height: 1">48</p><p class="sm" style="margin-top: 8px; color: #55554F">admin, login, prezzi…</p></div>
+</div>
+<section class="card" style="margin-top: 16px; padding: 6px 8px">
+<div class="row" style="padding: 12px 14px; justify-content: space-between"><label style="position: relative; width: 260px"><span class="vh">Cerca coppia o link</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55554F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 14px; top: 13px"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input class="in" placeholder="Cerca coppia o link" style="min-height: 44px; padding-left: 40px; border-radius: 999px"></label>
+<div class="segs" style="width: 420px"><button type="button" class="seg" aria-pressed="true" aria-current="true">Tutti</button><button type="button" class="seg" aria-pressed="false">Pubblicati</button><button type="button" class="seg" aria-pressed="false">Bozze</button><button type="button" class="seg" aria-pressed="false">Archiviati</button></div></div>
+<table class="tb"><thead><tr><th>Coppia</th><th>Busta</th><th>Prodotto</th><th>Link</th><th>Stato</th><th>Festa</th><th>Online fino al</th><th><span class="vh">Azioni</span></th></tr></thead><tbody><tr><td style="font-weight: 500">Giulia e Marco</td><td>Madreperla</td><td>Complete</td><td class="mono">/giulia-e-marco</td><td><span class="tag ">Pubblicato</span></td><td>11–13 giu 2027</td><td>13 giu 2028</td><td style="text-align: right"><button type="button" class="ic" aria-label="Azioni per Giulia e Marco"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button></td></tr><tr><td style="font-weight: 500">Anna e Luca</td><td>Madreperla</td><td>Essential</td><td class="mono">/anna-luca-2027</td><td><span class="tag ">Pubblicato</span></td><td>3 lug 2027</td><td>3 lug 2028</td><td style="text-align: right"><button type="button" class="ic" aria-label="Azioni per Anna e Luca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button></td></tr><tr><td style="font-weight: 500">Sofia e James</td><td>Inchiostro di lago</td><td>Complete</td><td class="mono">/sofia-james</td><td><span class="tag tag-w">Bozza</span></td><td>20–21 ago 2027</td><td>—</td><td style="text-align: right"><button type="button" class="ic" aria-label="Azioni per Sofia e James"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button></td></tr><tr><td style="font-weight: 500">Irene e Matteo</td><td>Giardino d'ulivi</td><td>Save the Date</td><td class="mono">/irene-matteo-std</td><td><span class="tag ">Pubblicato</span></td><td>12 set 2027</td><td>12 set 2028</td><td style="text-align: right"><button type="button" class="ic" aria-label="Azioni per Irene e Matteo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button></td></tr><tr><td style="font-weight: 500">Laura e Pietro</td><td>Madreperla</td><td>Complete</td><td class="mono">/laura-e-pietro</td><td><span class="tag tag-g">Archiviato</span></td><td>6 giu 2025</td><td>scaduto</td><td style="text-align: right"><button type="button" class="ic" aria-label="Azioni per Laura e Pietro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button></td></tr><tr><td style="font-weight: 500">Bea e Nico</td><td>Inchiostro di lago</td><td>Essential</td><td class="mono">/bea-nico</td><td><span class="tag tag-w">Bozza</span></td><td>15 mag 2027</td><td>—</td><td style="text-align: right"><button type="button" class="ic" aria-label="Azioni per Bea e Nico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button></td></tr></tbody></table></section>
+</main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

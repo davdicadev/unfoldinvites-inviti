@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Unfold Pro · Scheda matrimonio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#2F4237}a:hover{color:#4F6B5A}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400;margin:0;color:#2F4237}
+.card{background:#FFFFFF;border:1px solid #EDE8E1;border-radius:22px;padding:24px}
+.tl{display:flex;gap:14px;align-items:flex-start}
+.tl i{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7A7068;font-weight:600;padding:0 12px 12px}
+td{padding:13px 12px;border-top:1px solid #F3EEE7;font-size:14px}
+</style>
+</helmet>
+<div style="width: 100%; min-width: 1200px; height: 100%; min-height: 800px; background: #FAF7F2; color: #2A2622; font-family: Montserrat, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="background: #4F6B5A; color: #FFFFFF; padding: 22px 48px 30px; display: flex; flex-direction: column; gap: 18px">
+    <a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: #DCE5DF; font-size: 13px; font-weight: 600; text-decoration: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DCE5DF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>I miei matrimoni</a>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="display: inline-flex; align-items: center; gap: 6px; width: fit-content; min-height: 26px; padding: 0 12px; border-radius: 999px; background: #FBF3E2; color: #8A6A1F; font-size: 11px; font-weight: 600">In attesa di approvazione</span>
+        <h1 class="pf" style="font-size: 40px; color: #FFFFFF">Sofia <em style="color: #E7DCC6">&amp;</em> Matteo</h1>
+        <p style="margin: 0; font-size: 14px; color: #E4EBE6">29 maggio 2027 · Villa Pizzo, Cernobbio · Santorini · italiano</p>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button type="button" style="min-height: 48px; padding: 0 22px; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; background: transparent; color: #FFFFFF; font: 600 13px Montserrat, sans-serif; cursor: pointer">Modifica</button>
+        <button type="button" style="min-height: 48px; padding: 0 22px; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; background: transparent; color: #FFFFFF; font: 600 13px Montserrat, sans-serif; cursor: pointer">Anteprima</button>
+        <button type="button" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: #FFFFFF; color: #2F4237; font: 600 14px Montserrat, sans-serif; cursor: pointer">Ricorda agli sposi</button>
+      </div>
+    </div>
+  </header>
+
+  <div style="flex: 1; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 20px; padding: 32px 48px">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <section class="card" style="display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">A che punto siamo</h2>
+        <div class="tl"><i style="background: #4F6B5A"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i><div><p style="margin: 0; font-size: 14px; font-weight: 600">Invito preparato</p><p style="margin: 2px 0 0; font-size: 12px; color: #7A7068">da Chiara · 16 dicembre</p></div></div>
+        <div class="tl"><i style="background: #4F6B5A"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i><div><p style="margin: 0; font-size: 14px; font-weight: 600">Inviato agli sposi</p><p style="margin: 2px 0 0; font-size: 12px; color: #7A7068">aperto 3 volte · ieri 21:40</p></div></div>
+        <div class="tl"><i style="background: #FBF3E2; border: 2px solid #C9A227"></i><div><p style="margin: 0; font-size: 14px; font-weight: 600">Approvazione</p><p style="margin: 2px 0 0; font-size: 12px; color: #7A7068">2 commenti da sistemare</p></div></div>
+        <div class="tl"><i style="background: #F3EEE7"></i><div><p style="margin: 0; font-size: 14px; font-weight: 600; color: #7A7068">Online e condiviso</p></div></div>
+      </section>
+      <section class="card" style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Accessi</h2>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Chiara · Atelier Lago</span><span style="color: #7A7068">modifica</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Sofia e Matteo</span><span style="color: #7A7068">rivedono e approvano</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Risposte degli ospiti</span><span style="color: #7A7068">a voi e agli sposi</span></div>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <section class="card" style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Commenti degli sposi</h2><span style="font-size: 12px; color: #7A7068">2 aperti</span></div>
+        <sc-for list="{{ comments }}" as="c" hint-placeholder-count="2">
+          <div style="display: flex; gap: 14px; padding: 16px; background: #FAF7F2; border-radius: 18px">
+            <span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #E7DCC6; color: #2F4237; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">{{ c.ini }}</span>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 12px; color: #7A7068"><strong style="font-weight: 600; color: #2A2622">{{ c.who }}</strong> su "{{ c.where }}" · {{ c.when }}</p><p style="margin: 0; font-size: 14px; line-height: 1.5">{{ c.text }}</p></div>
+            <button type="button" style="align-self: center; min-height: 40px; padding: 0 16px; border: 1px solid #4F6B5A; border-radius: 999px; background: #FFFFFF; color: #2F4237; font: 600 12px Montserrat, sans-serif; cursor: pointer">Sistemato</button>
+          </div>
+        </sc-for>
+      </section>
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Elenco ospiti</h2><div style="display: flex; gap: 8px"><button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #D8D0C5; border-radius: 999px; background: #FFFFFF; color: #2F4237; font: 600 12px Montserrat, sans-serif">Importa da Excel</button><button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #D8D0C5; border-radius: 999px; background: #FFFFFF; color: #2F4237; font: 600 12px Montserrat, sans-serif">Esporta per catering e tavoli</button></div></div>
+        <table style="width: 100%; border-collapse: collapse">
+          <thead><tr><th>Nucleo</th><th>Persone</th><th>Tavolo</th><th>PIN</th><th>Stato</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight: 600">Famiglia Ferri</td><td>4</td><td>3</td><td>2241</td><td style="color: #7A7068">non ancora inviato</td></tr>
+            <tr><td style="font-weight: 600">Zii di Sofia</td><td>2</td><td>1</td><td>7810</td><td style="color: #7A7068">non ancora inviato</td></tr>
+            <tr><td style="font-weight: 600">Colleghi di Matteo</td><td>6</td><td>8</td><td>5532</td><td style="color: #7A7068">non ancora inviato</td></tr>
+          </tbody>
+        </table>
+        <p style="margin: 12px 0 0; font-size: 12px; color: #7A7068">Ogni nucleo riceve il suo link con PIN: le risposte si abbinano da sole.</p>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { comments: [
+      { ini: 'S', who: 'Sofia', where: 'Il programma', when: 'ieri', text: 'L\'aperitivo inizia alle 18:30, non alle 18. Possiamo aggiungere che c\'è la navetta da Como?' },
+      { ini: 'M', who: 'Matteo', where: 'Musica', when: 'ieri', text: 'Ci piace di più il brano con la chitarra che ci avevi fatto sentire.' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

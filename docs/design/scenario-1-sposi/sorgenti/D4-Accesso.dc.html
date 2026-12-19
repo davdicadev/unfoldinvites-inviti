@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Unfold · Accesso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#2F4237}a:hover{color:#4F6B5A}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400;margin:0}
+.tx{margin:0;font-size:14px;line-height:1.6;color:#4A443E}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:999px;background:#4F6B5A;color:#FFFFFF;font:600 15px Montserrat,sans-serif;cursor:pointer}
+.in{width:100%;box-sizing:border-box;min-height:52px;padding:0 20px;border:1px solid #D8D0C5;border-radius:999px;font:400 16px Montserrat,sans-serif;color:#2A2622;background:#FFFFFF}
+.otp{width:44px;height:56px;box-sizing:border-box;text-align:center;border:1px solid #D8D0C5;border-radius:14px;font:600 22px Montserrat,sans-serif;color:#2F4237;background:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FAF7F2; color: #2A2622; font-family: Montserrat, system-ui, sans-serif">
+  <div style="position: relative; height: 370px; background: #4F6B5A; color: #FFFFFF; overflow: hidden">
+    <svg width="300" height="300" viewBox="0 0 200 200" fill="none" aria-hidden="true" style="position: absolute; right: -110px; top: -80px; opacity: 0.14"><circle cx="100" cy="100" r="98" stroke="#FFFFFF" stroke-width="0.6"/><path d="M100 2 C 130 60, 170 70, 198 100 C 170 130, 130 140, 100 198 C 70 140, 30 130, 2 100 C 30 70, 70 60, 100 2 Z" stroke="#FFFFFF" stroke-width="0.6"/></svg>
+    <header style="position: relative; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center">
+      <span style="display: flex; align-items: center; gap: 8px"><svg width="26" height="26" viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M8 26 L30 8 L52 26" stroke="#E7DCC6" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="26" width="44" height="28" stroke="#FFFFFF" stroke-width="2"/><path d="M8 26 L30 42 L52 26" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg><span class="pf" style="font-size: 23px">Unfold</span></span>
+      <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-size: 12px; font-weight: 600; text-decoration: none">IT · EN</a>
+    </header>
+    <div style="position: relative; padding: 18px 24px 0; display: flex; flex-direction: column; gap: 12px">
+      <p style="margin: 0; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #DCE5DF; font-weight: 600">Area sposi</p>
+      <h1 class="pf" style="font-size: 36px; line-height: 1.1">Il vostro invito <em style="color: #E7DCC6">vi aspetta</em></h1>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #E4EBE6; max-width: 300px">Entrate con la vostra email: la bozza si salva da sola e la ritrovate da qualsiasi telefono.</p>
+    </div>
+  </div>
+
+  <div style="position: relative; margin: -56px 16px 0; padding: 28px 24px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 24px 48px rgba(42,38,34,0.12); display: flex; flex-direction: column; gap: 18px">
+    <sc-if value="{{ isEmail }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <h2 class="pf" style="font-size: 24px; color: #2F4237">Accedi o crea la bozza</h2>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label for="em" style="font-size: 13px; font-weight: 600">La vostra email</label><input id="em" class="in" type="email" value="giulia.rossi@email.it" autocomplete="email"></div>
+        <button type="button" class="btn" onClick="{{ next }}">Ricevi il codice <span aria-hidden="true">→</span></button>
+        <p class="tx" style="font-size: 12px; text-align: center">Niente password: vi mandiamo un codice di 6 cifre.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isCode }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <h2 class="pf" style="font-size: 24px; color: #2F4237">Controllate la posta</h2>
+        <p class="tx">Abbiamo scritto a <strong style="font-weight: 600; color: #2A2622">giulia.rossi@email.it</strong>. Il codice vale 10 minuti.</p>
+        <div role="group" aria-label="Codice di 6 cifre" style="display: flex; justify-content: space-between">
+          <input class="otp" aria-label="Cifra 1" value="4" maxlength="1"><input class="otp" aria-label="Cifra 2" value="8" maxlength="1"><input class="otp" aria-label="Cifra 3" value="1" maxlength="1"><input class="otp" aria-label="Cifra 4" value="" maxlength="1" style="border: 2px solid #4F6B5A"><input class="otp" aria-label="Cifra 5" value="" maxlength="1"><input class="otp" aria-label="Cifra 6" value="" maxlength="1">
+        </div>
+        <button type="button" class="btn" onClick="{{ back }}">Entra</button>
+        <div style="display: flex; justify-content: space-between; font-size: 12px"><span style="color: #7A7068">Rimanda tra 0:24</span><button type="button" onClick="{{ back }}" style="border: 0; background: none; padding: 0; min-height: 32px; font: 600 12px Montserrat, sans-serif; color: #2F4237; text-decoration: underline; cursor: pointer">Cambia email</button></div>
+      </div>
+    </sc-if>
+  </div>
+
+  <ul style="margin: 28px 24px 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 13px; color: #4A443E">
+    <li style="display: flex; gap: 10px; align-items: center"><span style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #E4EBE6; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F4237" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>Create e provate gratis, pubblicate quando siete pronti</li>
+    <li style="display: flex; gap: 10px; align-items: center"><span style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #E4EBE6; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F4237" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>Avete un codice regalo? Lo inserite alla pubblicazione</li>
+  </ul>
+  <p style="position: absolute; left: 0; right: 0; bottom: 24px; margin: 0; text-align: center; font-size: 11px; color: #7A7068">Continuando accettate i <a href="#">termini</a> e la <a href="#">privacy policy</a></p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 'email' }; }
+  renderVals() {
+    return {
+      isEmail: this.state.step === 'email',
+      isCode: this.state.step === 'code',
+      next: () => this.setState({ step: 'code' }),
+      back: () => this.setState({ step: 'email' })
+    };
+  }
+}
+</script>
+</body>
+</html>

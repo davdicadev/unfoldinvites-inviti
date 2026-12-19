@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Unfold · Approvate il vostro invito</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#FAF7F2}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400;margin:0}
+</style>
+</helmet>
+<div style="width: 390px; position: relative; background: #FAF7F2; color: #2A2622; font-family: Montserrat, system-ui, sans-serif; padding-bottom: 150px; min-height: 1150px; box-sizing: border-box">
+  <div style="background: #4F6B5A; color: #FFFFFF; padding: 22px 24px 30px; border-radius: 0 0 28px 28px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #E7DCC6; color: #2F4237; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', Georgia, serif; font-size: 16px">AL</span>
+      <div><p style="margin: 0; font-size: 13px; font-weight: 600">Chiara · Atelier Lago Eventi</p><p style="margin: 2px 0 0; font-size: 12px; color: #DCE5DF">vi ha preparato l'invito</p></div>
+    </div>
+    <h1 class="pf" style="font-size: 30px; line-height: 1.15">Sofia e Matteo, <em style="color: #E7DCC6">eccolo</em></h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #E4EBE6">Apritelo come lo apriranno i vostri ospiti. Se qualcosa non va, toccate il punto e scrivete a Chiara.</p>
+  </div>
+
+  <div style="position: relative; margin: 24px auto 0; width: 250px; height: 500px; border-radius: 38px; background: #1E2A23; padding: 9px; box-shadow: 0 26px 50px rgba(42,38,34,0.22)">
+    <div style="width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: linear-gradient(180deg, #E3ECF4, #F6F8FA); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #1F3A5F; position: relative">
+      <p style="margin: 0; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #5B6B7D; font-weight: 600">Siete invitati</p>
+      <div style="position: relative; width: 170px; height: 114px; background: #FBFCFD; border: 1px solid #C9D6E3"><svg width="170" height="114" viewBox="0 0 170 114" fill="none" aria-hidden="true" style="position: absolute; inset: 0"><path d="M0 0 L85 62 L170 0" stroke="#C9D6E3"/></svg><span style="position: absolute; left: 68px; top: 45px; width: 34px; height: 34px; border-radius: 50%; background: #2E5E9E"></span></div>
+      <p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 24px">Sofia <em>&amp;</em> Matteo</p>
+      <p style="margin: 0; font-size: 11px; color: #5B6B7D">29 · 05 · 2027 · Cernobbio</p>
+      <span style="position: absolute; right: 14px; top: 196px; width: 28px; height: 28px; border-radius: 50%; background: #C9A227; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; box-shadow: 0 0 0 4px rgba(201,162,39,0.25)">1</span>
+      <p style="position: absolute; bottom: 16px; margin: 0; font-size: 9px; color: #5B6B7D"><em style="font-family: 'Playfair Display', Georgia, serif">Curato da</em> Atelier Lago Eventi</p>
+    </div>
+  </div>
+
+  <section style="margin: 24px 16px 0; padding: 18px; background: #FFFFFF; border: 1px solid #EDE8E1; border-radius: 22px; display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 14px; font-weight: 600">I vostri commenti · {{ count }}</h2>
+    <div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #C9A227; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">1</span><p style="margin: 0; font-size: 13px; line-height: 1.5">L'aperitivo inizia alle 18:30, non alle 18. Aggiungiamo la navetta da Como?</p></div>
+    <sc-if value="{{ writing }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 8px"><input aria-label="Nuovo commento" placeholder="Cosa vorreste cambiare?" style="flex: 1; min-height: 46px; padding: 0 18px; border: 1px solid #D8D0C5; border-radius: 999px; font: 400 14px Montserrat, sans-serif"><button type="button" onClick="{{ send }}" style="min-height: 46px; padding: 0 16px; border: 0; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font: 600 13px Montserrat, sans-serif; cursor: pointer">Invia</button></div>
+    </sc-if>
+  </section>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px 22px; background: #FAF7F2; border-top: 1px solid #EDE8E1; display: flex; flex-direction: column; gap: 10px">
+    <sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="min-height: 54px; border-radius: 999px; background: #E4EBE6; color: #2F4237; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4237" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Approvato: Chiara lo mette online</div>
+    </sc-if>
+    <sc-if value="{{ notApproved }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; gap: 10px">
+        <button type="button" onClick="{{ write }}" style="min-height: 54px; padding: 0 20px; border: 1px solid #D8D0C5; border-radius: 999px; background: #FFFFFF; color: #2A2622; font: 600 14px Montserrat, sans-serif; cursor: pointer">Commenta</button>
+        <button type="button" onClick="{{ approve }}" style="flex: 1; min-height: 54px; border: 0; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font: 600 15px Montserrat, sans-serif; cursor: pointer">È perfetto, approviamo</button>
+      </div>
+    </sc-if>
+    <p style="margin: 0; text-align: center; font-size: 11px; color: #7A7068">Nessun account da creare. Il link è solo vostro.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ok: false, w: false, n: 1 }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      approved: s.ok, notApproved: !s.ok, writing: s.w && !s.ok, count: s.n,
+      approve: () => this.setState({ ok: true }),
+      write: () => this.setState({ w: true }),
+      send: () => this.setState({ w: false, n: s.n + 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

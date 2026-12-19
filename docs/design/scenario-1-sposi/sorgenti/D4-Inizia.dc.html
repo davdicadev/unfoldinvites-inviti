@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Unfold · Si comincia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#2F4237}a:hover{color:#4F6B5A}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400;margin:0;color:#2F4237}
+.ey{margin:0;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7A7068;font-weight:600}
+.lb{font-size:13px;font-weight:600;color:#2A2622}
+.in{width:100%;box-sizing:border-box;min-height:52px;padding:0 20px;border:1px solid #D8D0C5;border-radius:999px;font:400 16px Montserrat,sans-serif;color:#2A2622;background:#FFFFFF}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; position: relative; background: #FAF7F2; color: #2A2622; font-family: Montserrat, system-ui, sans-serif">
+  <header style="padding: 12px 12px 0; display: flex; align-items: center; justify-content: space-between">
+    <button type="button" aria-label="Indietro" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4237" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span style="font-size: 12px; color: #7A7068; font-weight: 500">Bozza salvata automaticamente</span>
+    <span style="width: 44px"></span>
+  </header>
+
+  <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 10px">
+    <p class="ey">Si comincia</p>
+    <h1 class="pf" style="font-size: 32px; line-height: 1.12">Prima la busta, <em>poi la vostra storia</em></h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A443E">Tre scelte e la bozza è pronta. Potrete cambiare tutto dopo.</p>
+  </div>
+
+  <section style="padding: 28px 0 0; display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0 20px; font-size: 15px; font-weight: 600">1. Scegliete la busta</h2>
+    <div class="hs" role="radiogroup" aria-label="Collezione" style="display: flex; gap: 12px; padding: 4px 20px 8px; overflow-x: auto">
+      <sc-for list="{{ envelopes }}" as="e" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{ e.checked }}" onClick="{{ e.pick }}" style="flex: none; width: 150px; display: flex; flex-direction: column; gap: 10px; padding: 10px; border: 0; border-radius: 22px; background: #FFFFFF; box-shadow: {{ e.ring }}; text-align: left; cursor: pointer">
+          <div style="position: relative; height: 210px; border-radius: 14px; background: {{ e.tint }}; display: flex; align-items: center; justify-content: center">
+            <div style="width: 92px; height: 62px; background: #FBF8F2; border: 1px solid #D9CFC0; position: relative"><svg width="92" height="62" viewBox="0 0 92 62" fill="none" aria-hidden="true" style="position: absolute; inset: 0"><path d="M0 0 L46 34 L92 0" stroke="#D9CFC0"/></svg><div style="position: absolute; left: 35px; top: 22px; width: 22px; height: 22px; border-radius: 50%; background: {{ e.seal }}"></div></div>
+            <sc-if value="{{ e.isOn }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: #4F6B5A; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span></sc-if>
+          </div>
+          <span style="padding: 0 4px; font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: #2F4237">{{ e.name }}</span>
+          <span style="padding: 0 4px 4px; font-size: 11px; color: #7A7068">{{ e.tag }}</span>
+        </button>
+      </sc-for>
+    </div>
+    <a href="#" style="margin: 0 20px; font-size: 13px; font-weight: 600">Apri la demo di {{ currentName }} →</a>
+  </section>
+
+  <section style="margin: 28px 20px 0; padding: 22px; background: #FFFFFF; border: 1px solid #EDE8E1; border-radius: 24px; display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-size: 15px; font-weight: 600">2. Chi si sposa, e quando</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 6px"><label for="n1" class="lb">Primo nome</label><input id="n1" class="in" value="Giulia"></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><label for="n2" class="lb">Secondo nome</label><input id="n2" class="in" value="Marco"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><label for="dt" class="lb">Il giorno del sì</label><input id="dt" class="in" value="Sabato 12 giugno 2027"></div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><label for="lu" class="lb">Dove</label><input id="lu" class="in" value="Bellagio, Lago di Como"></div>
+  </section>
+
+  <section style="margin: 16px 20px 0; padding: 22px; background: #FFFFFF; border: 1px solid #EDE8E1; border-radius: 24px; display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-size: 15px; font-weight: 600">3. Quanto dura la festa</h2>
+    <div role="radiogroup" aria-label="Giorni di festa" style="display: flex; gap: 6px; padding: 5px; background: #F3EEE7; border-radius: 999px">
+      <sc-for list="{{ days }}" as="d" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{ d.checked }}" onClick="{{ d.pick }}" style="flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: {{ d.bg }}; color: {{ d.fg }}; font: 600 13px Montserrat, sans-serif; cursor: pointer">{{ d.label }}</button>
+      </sc-for>
+    </div>
+    <p style="margin: 0; font-size: 12px; line-height: 1.55; color: #7A7068">Welcome party il venerdì, brunch la domenica: ogni giorno ha le sue pagine e le sue risposte.</p>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span class="lb">Lingue dell'invito</span>
+      <div style="display: flex; gap: 8px">
+        <button type="button" aria-pressed="true" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font: 600 13px Montserrat, sans-serif">Italiano</button>
+        <button type="button" aria-pressed="true" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font: 600 13px Montserrat, sans-serif">English</button>
+      </div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.55; color: #7A7068">Scrivete in italiano: la traduzione inglese ve la proponiamo noi, voi la rivedete.</p>
+    </div>
+  </section>
+
+  <div style="position: sticky; bottom: 0; margin-top: 28px; padding: 14px 20px 18px; background: #FAF7F2; border-top: 1px solid #EDE8E1; display: flex; flex-direction: column; gap: 8px">
+    <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border: 0; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font: 600 15px Montserrat, sans-serif; cursor: pointer">Crea la bozza, gratis <span aria-hidden="true">→</span></button>
+    <p style="margin: 0; text-align: center; font-size: 11px; color: #7A7068">Si paga, o si usa il codice regalo, solo quando pubblicate.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1520}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { env: 0, days: 2 }; }
+  renderVals() {
+    const envs = [
+      { name: 'Madreperla', tag: 'Classico · lago', tint: '#EEE6DA', seal: '#4F6B5A' },
+      { name: 'Santorini', tag: 'Mediterraneo · mare', tint: '#E3ECF4', seal: '#2E5E9E' },
+      { name: 'Zagara', tag: 'Costiera · limoni', tint: '#F5EDE0', seal: '#C9A227' }
+    ];
+    const s = this.state;
+    return {
+      currentName: envs[s.env].name,
+      envelopes: envs.map((e, i) => ({ ...e, isOn: i === s.env, checked: i === s.env ? 'true' : 'false', ring: i === s.env ? '0 0 0 2px #4F6B5A' : '0 0 0 1px #EDE8E1', pick: () => this.setState({ env: i }) })),
+      days: ['Un giorno', 'Due giorni', 'Tre giorni'].map((l, i) => ({ label: l, checked: i === s.days - 1 ? 'true' : 'false', bg: i === s.days - 1 ? '#4F6B5A' : 'transparent', fg: i === s.days - 1 ? '#FFFFFF' : '#2A2622', pick: () => this.setState({ days: i + 1 }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

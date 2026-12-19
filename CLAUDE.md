@@ -1,55 +1,121 @@
 # CLAUDE.md — Unfold (unfoldinvites.com)
 
-Unfold: inviti digitali di matrimonio venduti come mini-siti privati, che gli sposi personalizzano da soli con un wizard. Niente designer, consegna istantanea.
-Promessa del brand: **l'emozione**, cioè un invito che gli ospiti aprono come una busta vera.
+Unfold vende inviti digitali di matrimonio come mini-siti privati che gli ospiti aprono **come una busta vera**.
+Due clienti, una sola piattaforma:
+- **Scenario 1 · Sposi**: creano e pubblicano il loro invito da soli, dal telefono.
+- **Scenario 2 · Wedding planner** (area "Unfold Pro"): creano gli inviti per i loro clienti; gli sposi li approvano.
 
-Documenti di riferimento (sono la fonte di verità: in caso di dubbio prevalgono loro):
-- Documento di progetto: https://claude.ai/artifact/8mpYTERevDFuQvaQFG1yWy
-- Brand e design system (canvas): https://claude.ai/artifact/Q1YbZv8k6bUNDoiWhMn6oy
+Titolare: Alchemist Lab di Davide Di Cataldo · contatto ciao@unfoldinvites.com.
+La landing con lista d'attesa è già online su https://unfoldinvites.com/. Questo repository costruisce la **piattaforma** (MVP).
+
+## Fonti di verità (in ordine)
+
+1. `docs/PROGETTO.md`: documento di progetto (copia di https://claude.ai/artifact/8mpYTERevDFuQvaQFG1yWy)
+2. `docs/design/`: schermate approvate, file HTML aperti nel browser
+   - `scenario-1-sposi/`
+   - `scenario-2-planner/`
+   - `backoffice/`
+3. Questo file
+4. Demo funzionanti degli inviti (aperture, animazioni): https://davdicadev.github.io/unfoldinvites-inviti/
+5. Guide già esistenti: `SVILUPPO-INVITO-VETRINA.md` (come sono fatti gli inviti), `SVILUPPO-LANDING.md` (landing, form Brevo, referral)
+
+Se una decisione non è coperta da queste fonti, **chiedi**: non inventare.
 
 ---
 
 ## 1. Decisioni di prodotto
 
-- **Solo matrimoni.** Prodotti:
-  1. Invito di matrimonio, a due livelli: **Essential** (~€59) e **Complete** (~€119)
-  2. Save the Date (~€39, scontato con Complete)
-  3. Save the Date 3D Pop-Up (~€59)
-  4. Proposal per testimoni e damigelle (~€29), **dopo l'MVP**
-- **Mercato di partenza:** Italia, interfaccia in italiano. Il sito è predisposto per 8 lingue (it, en, es, fr, de, pt, nl, ar con RTL) e 6 valute (EUR, USD, GBP, AUD, CHF, AED), da attivare in seguito.
-- **Personalizzazione:** solo contenuti e sezioni. Il cliente modifica testi, data, luoghi, foto e musica, e aggiunge, toglie o riordina le sezioni. Colori, font e layout del template restano **fissi**.
-- **Modello:** crea gratis, paga per pubblicare. L'anteprima completa è visibile con la filigrana "Preview".
-- **MVP senza pagamenti:** la pubblicazione avviene con un **codice regalo** monouso. Il prezzo pieno resta visibile, e il pulsante "Acquista" porta a una lista d'attesa e registra il click come metrica.
-- **Link:** `unfoldinvites.com/<slug>`, con lo slug scelto dal cliente. Esiste una lista di slug riservati.
-- **Modifiche:** illimitate fino all'evento. "Ripubblica" aggiorna la pagina mantenendo lo stesso link; se cambia lo slug, il vecchio link fa redirect al nuovo. Il cambio template è gratis nei primi 7 giorni dopo la pubblicazione.
-- **Durata:** online fino a 12 mesi dopo l'evento. La versione offline (ZIP che si apre nel browser) è sempre scaricabile. Un mese prima della scadenza parte un'email di promemoria.
-- **Musica:** solo una libreria di brani propri, caricati dall'admin. **Gli utenti non possono caricare audio.**
-- **Assistenza:** assistente AI nel sito, con passaggio all'email per i casi che non risolve.
+- **Solo matrimoni.** Prodotti dell'MVP:
+  - Invito di matrimonio, livelli **Essential** e **Complete**
+  - **Save the Date**
+  - **Save the Date 3D Pop-Up** (ultimo)
+  - La proposal per testimoni arriva dopo l'MVP.
+- **Collezioni:** Madreperla, Santorini, Zagara. Ogni collezione ha invito, Save the Date e Pop-Up.
+- **Lingue:**
+  - Interfaccia in italiano; inglese con `?lang=en` e `/en/`.
+  - Ogni invito ha l'italiano come lingua principale e l'inglese opzionale, con traduzione proposta in automatico e rivista dagli sposi.
+  - Predisposizione per 8 lingue (it, en, es, fr, de, pt, nl, ar con RTL) e 6 valute, non attive.
+- **Personalizzazione:** solo contenuti e sezioni. Colori, font e layout del template restano fissi.
+- **Più giorni:** fino a 3 giorni di festa (es. welcome party, matrimonio, brunch). Ogni giorno ha il suo programma, le sue sezioni e il suo RSVP; un ospite può essere invitato solo ad alcuni giorni.
+- **Modello di pubblicazione:**
+  - Crea gratis, pubblica con un **codice regalo** (MVP).
+  - Stripe arriva dopo, **nello stesso passo "Pubblica"**: progettalo come un metodo di sblocco intercambiabile.
+- **Prezzi:** non mostrati al pubblico durante il lancio, nessuno sconto visibile. Indicativi: Essential €59, Complete €119, Save the Date €39, Pop-Up €59.
+- **Codici regalo:** di norma Invito Complete, monouso, con scadenza. Origine: lista d'attesa, referral o partner.
+- **Referral:** ogni coppia ha un link regalo; la coppia invitata riceve un invito gratuito finché ci sono posti. I posti gratuiti sono limitati e assegnati **a discrezione del titolare**.
+- **Link:** `unfoldinvites.com/<slug>`, con lista di slug riservati. "Ripubblica" mantiene il link; un cambio di slug fa redirect dal vecchio. Il cambio busta è gratis per 7 giorni dalla pubblicazione.
+- **Durata:** online fino a 12 mesi dopo l'evento. ZIP offline sempre scaricabile; promemoria un mese prima della scadenza. Video MP4 dopo l'MVP.
+- **Musica:** solo libreria propria caricata dall'admin. Gli utenti non caricano audio.
+- **Assistenza:** assistente AI (anche per scrivere i testi delle sezioni) e passaggio all'email.
 
 ### Livelli dell'invito
 
 | Funzione | Essential | Complete |
 |---|---|---|
-| Busta animata + copertina, countdown | ✓ | ✓ |
-| Cerimonia e ricevimento (Apri in Maps, Aggiungi al calendario) | ✓ | ✓ |
-| Programma, dress code, la nostra storia, sezione libera | ✓ | ✓ |
-| Musica | 1 brano base | tutta la libreria |
-| Lingue per invito | 1 | fino a 3 |
-| RSVP con portale (+1, allergie, note, export, notifiche) | — | ✓ |
-| Galleria foto, regali/IBAN, viaggio e alloggi, welcome party, FAQ | — | ✓ |
-| Gratta e scopri | — | ✓ |
+| Busta animata, copertina, countdown | ✓ | ✓ |
+| Programma, luoghi (Maps, calendario), dress code, storia, sezione libera | ✓ | ✓ |
+| Giorni di festa / lingue | 1 / 1 | fino a 3 / fino a 3 |
+| Musica | brani base | tutta la libreria |
+| RSVP per giorno (+1, bambini, esigenze alimentari, note, export, promemoria) | — | ✓ |
+| Galleria, lista nozze/IBAN, viaggio e alloggi, FAQ, gratta e scopri, PIN per nucleo | — | ✓ |
 
 ---
 
-## 2. Flusso cliente (mobile-first)
+## 2. Flussi e schermate
 
-1. Catalogo → scelta del template (anteprima demo)
-2. Email → codice OTP a 6 cifre → bozza salvata (nessuna password)
-3. Wizard a step: Dati → Sezioni → Foto → Musica → Lingue → Link. L'anteprima è sempre raggiungibile.
-4. Anteprima a schermo intero con filigrana
-5. Pubblica: codice regalo (MVP) oppure "Acquista" (lista d'attesa)
-6. Conferma: link, QR code, condivisione WhatsApp, email
-7. Area cliente: i miei inviti, stato, risposte RSVP, export, download offline, modifica e ripubblica
+### Scenario 1 · Sposi (mobile-first) — `docs/design/scenario-1-sposi/`
+
+1. `D4-Accesso`: email → OTP a 6 cifre (scade in 10 min, rinvio dopo 30 s). Nessuna password.
+2. `D4-Inizia`: scelta della busta, nomi, data, luogo, numero di giorni (1–3), lingue → "Crea la bozza, gratis".
+3. `D4-Editor`: 6 passi (Giorni · Sezioni · Foto · Musica · Lingue · Link).
+   - Le sezioni si gestiscono per giorno, con interruttori e riordino (trascina + frecce).
+   - Aiuto AI per i testi; bozza salvata in automatico.
+4. `D4-Anteprima`: schermo intero, filigrana "Anteprima · Unfold", selettore IT/EN, "Invia a me".
+5. `D4-Pubblica`:
+   - "Ho un codice regalo": validazione immediata.
+   - "Non ce l'ho": iscrizione alla lista d'attesa; la bozza resta salvata.
+6. `D4-Pubblicato`: link, WhatsApp, email, QR, PIN; blocco referral "Regalate un invito"; proposta Save the Date e Pop-Up.
+7. `D4-Dashboard`: area sposi con le sezioni Home, Ospiti, Inviti, Aiuto.
+   - Aperture e risposte; modifica e ripubblica; cambio busta.
+   - PIN; download offline; richiesta di parere e referral.
+8. `D4-RSVP`: risposte per giorno, totali (vegetariani, bambini, note cucina), ricerca, "Ricorda", export per il catering.
+9. `D4-Desktop-Editor`: passi a sinistra, campi al centro, anteprima dal vivo a destra.
+
+### Scenario 2 · Wedding planner — `docs/design/scenario-2-planner/`
+
+1. `WP-Benvenuto`: profilo studio (nome, email, zona, matrimoni all'anno), logo, firma "Curato da …". Lo stato resta `pending` finché l'admin non lo approva come partner.
+2. `WP-Studio` (desktop): contatori, filtri e una scheda per coppia (Bozza / Dagli sposi / Online / Concluso), più gli inviti partner rimasti.
+3. `WP-Nuovo`: dati della coppia ed email degli sposi, busta, marchio sì/no.
+   - Modalità "Lo preparo io" (gli sposi rivedono) o "Lo prepariamo insieme" (gli sposi modificano).
+   - Risposte a planner e sposi, oppure solo al planner.
+   - Poi si apre **lo stesso editor** dello scenario 1.
+4. `WP-Matrimonio`: avanzamento (preparato → inviato → approvazione → online), commenti degli sposi da segnare "Sistemato", accessi, ospiti per nucleo (persone, tavolo, PIN), import Excel, export.
+5. `WP-Approva`: gli sposi aprono un **link magico senza account** (monouso, con scadenza), vedono l'invito come gli ospiti, commentano un punto o approvano. Dopo l'approvazione il planner pubblica.
+6. `WP-Mobile`: "Oggi" (cose da fare), prossimi matrimoni, ultime risposte, codice partner, pulsante +.
+
+Regole del planner:
+- Un invito partner si scala solo quando l'invito va online.
+- I collaboratori dello studio hanno ruoli: `editor` o `viewer`.
+- Il codice partner (es. `ATELIERLAGO`) aggiunge inviti partner per ogni coppia iscritta.
+
+### Backoffice `/admin` — `docs/design/backoffice/`
+
+`D4-Admin` mostra la panoramica di lancio:
+- KPI;
+- iscritti per settimana;
+- sorgenti (`?ref=`);
+- coda per data del matrimonio con "Invia codice" e "Assegna N posti".
+
+Il backoffice comprende anche:
+- lista d'attesa e referral;
+- codici regalo (genera, revoca, CSV);
+- richieste dei planner e crediti partner;
+- inviti (anteprima, ripubblica; **mai** le risposte degli ospiti);
+- pareri (con verifica del consenso);
+- template e musica;
+- funnel dell'editor.
+
+Le schermate della Direzione 3 (Admin-Codici, Candidature, Inviti, Template-Musica, Recensioni) sono la base funzionale, da rifare nello stile D4.
 
 ---
 
@@ -57,87 +123,140 @@ Documenti di riferimento (sono la fonte di verità: in caso di dubbio prevalgono
 
 | Parte | Servizio | Note |
 |---|---|---|
-| Sito, wizard, area cliente, /admin | Next.js (App Router, TypeScript) su Vercel | i18n con next-intl |
-| DB, auth, storage foto | Supabase | Postgres + RLS, Auth OTP via email, Storage |
-| Inviti pubblicati | Cloudflare R2 (+ Pages/Worker per servirli) | HTML statico generato alla pubblicazione |
-| RSVP | Cloudflare Workers + D1 | **Indipendente dalla piattaforma**: deve funzionare anche se Vercel e Supabase sono spenti |
-| DNS, SSL, WAF, routing | Cloudflare davanti a tutto il dominio | `/<slug>` → inviti; il resto → Vercel |
-| Email | Resend (o equivalente) | OTP, conferme, notifiche RSVP, promemoria |
-| Automazioni | n8n sul VPS esistente | Richiesta recensioni, report (fuori da questo repo) |
-| Pagamenti | Stripe, **solo dopo l'MVP** | Progettare il codice in modo che si possa aggiungere senza riscrivere il flusso |
+| Landing | già online | Non riscriverla. La piattaforma vive su `/app` (sposi), `/pro` (planner), `/admin`; condivide header, footer e token |
+| Piattaforma | Next.js (App Router, TypeScript) su Vercel | i18n con next-intl |
+| DB, auth, storage | Supabase | Postgres + RLS, Auth OTP via email, Storage per le foto |
+| Inviti pubblicati | Cloudflare R2 + Worker/Pages | HTML statico generato alla pubblicazione, servito su `/<slug>`, `noindex` |
+| RSVP | Cloudflare Workers + D1 | **Indipendente**: deve funzionare anche con Vercel e Supabase spenti |
+| Lista d'attesa | Brevo + Worker esistente (doppio opt-in, Turnstile) | Sincronizzare gli iscritti verso Supabase (`waitlist_entries`) |
+| Routing | Cloudflare davanti a tutto il dominio | `/<slug>` → inviti; `/app`, `/pro`, `/admin`, `/api` → Vercel; il resto → landing |
+| Email | Resend o Brevo transazionale (da decidere) | OTP, conferme, notifiche RSVP, approvazioni, promemoria |
+| Automazioni | n8n sul VPS (fuori da questo repo) | Pareri, video MP4, report |
+| Pagamenti | Stripe dopo l'MVP | Metodo di sblocco alternativo al codice regalo |
 
-**Principio chiave: template guidati da schema.** Ogni template è un componente React accompagnato da uno **schema JSON** che descrive campi, sezioni supportate e vincoli. Il wizard, la validazione, l'anteprima e la pubblicazione statica si generano dallo schema. Aggiungere un template **non deve richiedere modifiche al wizard**.
+### Template guidati da schema
 
-**Pubblicazione:** il componente viene renderizzato in HTML/CSS/JS statico (asset con hash), caricato su R2 sotto lo slug e servito con `noindex`. Il modulo RSVP nella pagina chiama il Worker. Contestualmente si genera anche lo ZIP offline.
+Ogni template è un componente React con uno **schema JSON** che descrive campi, sezioni supportate, giorni, lingue e vincoli. Editor, validazione, anteprima, pubblicazione statica e ZIP offline si generano dallo schema. **Aggiungere un template non deve richiedere modifiche all'editor.** Si parte da Madreperla, portando le aperture dalle demo su GitHub.
 
-### Modello dati iniziale (da affinare)
+### Modello dati iniziale
 
-- `profiles` (utente, ruolo: customer | collaborator | admin)
-- `invitations` (owner, product, tier, template_id, slug, status: draft | published | archived, event_date, content jsonb, languages, published_at, expires_at)
-- `templates` (id, product, schema_version, visibilità, ordine)
-- `gift_codes` (code, product, tier, expires_at, used_by, used_at)
-- `applications` (candidature MVP delle coppie)
-- `music_tracks` (titolo, mood, file, durata)
-- `reviews` (testo o video, stato di approvazione)
-- `waitlist_events` (click su "Acquista": prodotto, tier, template)
-- `audit_log` (azioni admin)
-- D1 (Cloudflare): `rsvp_responses` (invitation_id, nome, presenza, +1, allergie, note, created_at)
-
----
-
-## 4. Ambienti
-
-- **Locale:** Supabase CLI in locale, dati finti generati da uno script di seed.
-- **Staging:** anteprima Vercel per ogni branch/PR, progetto Supabase separato, bucket R2 e database D1 separati, protetto da password su sottodominio. Email intercettate (mai inviate a persone reali).
-- **Produzione:** si aggiorna solo dopo il collaudo in staging.
-- Segreti diversi per ambiente, mai nel repository. Mai dati reali in staging.
-- CI: lint, typecheck, test, `npm audit`, scansione del codice. Dependabot attivo.
+- `profiles` (role: couple | planner | collaborator | admin)
+- `studios` (nome, logo, firma, zona, status: pending | partner | suspended, partner_credits, partner_code) e `studio_members` (role: owner | editor | viewer)
+- `invitations`:
+  - riferimenti: owner_id, studio_id facoltativo, product, tier, template_id
+  - indirizzo e stato: slug, status (draft | in_review | published | archived), pin
+  - contenuti: days jsonb, content jsonb, languages
+  - date: event_date, published_at, expires_at
+- `invitation_access` (sposi collegati a un invito del planner: mode review | edit, token monouso hashato, expires_at)
+- `review_comments` (section_ref, testo, autore, status open | resolved) e `approvals`
+- `guests` (nucleo, persone, giorni invitati, tavolo, PIN hashato)
+- `templates`, `music_tracks`
+- `gift_codes` (code, product, tier, expires_at, source: waitlist | referral | partner, used_by, used_at)
+- `waitlist_entries`, `referrals` (referrer, referred, codice, stato)
+- `reviews` (testo o video, consenso, stato), `funnel_events`, `audit_log`
+- D1 `rsvp_responses` (invitation_id, guest_id, giorno, presenza, accompagnatori, bambini, esigenze alimentari, note, lingua, created_at)
 
 ---
 
-## 5. Sicurezza (requisito, non opzione)
+## 4. Design (stile della landing, non del vecchio canvas brand)
 
-- RLS su **ogni** tabella; ogni cliente vede solo i suoi dati.
-- Clienti: login con OTP via email, sessioni brevi, rate limiting sull'invio e sulla verifica del codice.
-- Admin e collaboratori: **2FA obbligatoria** (passkey o TOTP), permessi minimi per ruolo, audit log.
-- Cloudflare WAF + Turnstile su OTP, candidature e RSVP; rate limiting sul Worker RSVP.
-- Header di sicurezza: CSP rigorosa, HSTS, X-Content-Type-Options, Referrer-Policy.
-- Upload: whitelist dei tipi, limiti di dimensione, ricodifica delle immagini e rimozione dei metadati EXIF/GPS.
-- Inviti `noindex`, con PIN opzionale.
-- GDPR: allergie trattate come dati sanitari, dati degli ospiti minimizzati e cancellati dopo l'evento. Privacy policy e cookie banner prima dell'MVP.
-- Revisione di sicurezza completa prima del lancio dell'MVP; penetration test prima di attivare Stripe.
+Riferimento visivo: le schermate in `docs/design/` e la landing online.
 
----
-
-## 6. Design
-
-- Sito **elegante, classico e neutro**: fa da cornice ai template, senza competere con loro.
-- Colori: bianco `#FFFFFF`, nero `#141414`, testo secondario `#4A4A4A` e `#6B6B6B`, bordi `#E6E4E0`, accento **verde salvia `#4F6B5A`** (hover `#3E5547`), usato solo per azioni e dettagli.
-- Font: titoli **Cormorant Garamond** (500/600), testi **Inter** (400/500/600); per l'arabo Amiri (titoli) e Noto Sans Arabic (testi).
-- Logo: simbolo della **busta che si apre**, a linea sottile con il lembo in verde salvia, e logotipo **Unfold** con la sola iniziale maiuscola (Cormorant Garamond 500).
-- Raggi di bordo minimi (2–4 px), touch target ≥ 44 px, testo ≥ 16 px su mobile, contrasto AA.
-- Componenti già disegnati nel canvas: bottoni, campo email, campo OTP a 6 cifre, stepper del wizard, card template, toast, modale di pubblicazione con codice regalo.
+- **Colori:**
+  - Accento verde salvia `#4F6B5A`, hover `#3E5547`.
+  - Verdi scuri `#2F4237` (area planner, blocco referral) e `#26362D` (anteprima, admin).
+  - Avorio `#FAF7F2`, crema `#F3EEE7`, bordi `#EDE8E1`, bordi dei campi `#D8D0C5`.
+  - Champagne `#E7DCC6`, verde chiaro `#E4EBE6` (stati positivi).
+  - Testo `#2A2622` / `#4A443E` / `#7A7068`; cornice del telefono `#1E2A23`.
+- **Font:**
+  - Titoli **Playfair Display** 400, con la parola emotiva in corsivo.
+  - Testi **Montserrat** 400/500/600.
+  - Etichette maiuscole da 10 px con spaziatura 0,18 em.
+- **Forme:** bottoni, campi, tab e chip a **pillola** (`border-radius: 999px`); card con raggio 18–28 px; header di pagina su fascia verde piena con angoli inferiori arrotondati.
+- **Logo:** busta con lembo champagne o salvia, wordmark "Unfold" con la sola iniziale maiuscola; badge "PRO" champagne per l'area planner.
+- **Accessibilità:** touch target ≥ 44 px, testo nei campi ≥ 16 px, contrasto AA, ruoli ARIA su tab, switch e radio.
+- **Niente emoji nell'interfaccia.** Le icone sono SVG a linea.
+- **Tono:** caldo, frasi brevi, si danno del "voi" agli sposi.
+- **Microcopy chiave** (dalle schermate): "Crea la bozza, gratis", "Mi piace, pubblica", "La busta è partita", "Regalate un invito", "È perfetto, approviamo", "Curato da".
 
 ---
 
-## 7. Scope MVP (in ordine)
+## 5. Sicurezza (requisito di ogni fase)
 
-1. Fondamenta: repo, ambienti, CI, auth OTP, ruoli, RLS, i18n (contenuti IT)
-2. Sistema di template a schema + wizard + anteprima con filigrana
-3. Pubblicazione statica su R2 + routing Cloudflare + slug riservati + redirect
-4. RSVP su Workers + D1 + dashboard RSVP nell'area cliente + export
-5. 3 template di invito di matrimonio + 3 Save the Date
-6. Backoffice /admin: codici regalo, candidature, inviti, template, musica, recensioni, statistiche (funnel del wizard, click su "Acquista")
-7. Hardening di sicurezza, test su telefoni economici, privacy
-8. 3 Save the Date 3D Pop-Up (ultimo: se serve più tempo, slitta dopo il lancio)
+- RLS su **ogni** tabella. Gli sposi vedono solo i loro inviti; un planner solo quelli del suo studio; l'admin non vede le risposte degli ospiti.
+- OTP con sessioni brevi e rate limiting su invio e verifica.
+- Link di approvazione e PIN salvati solo come hash, monouso o con scadenza.
+- Admin con 2FA obbligatoria (passkey o TOTP) e audit log.
+- Cloudflare WAF; Turnstile su OTP, lista d'attesa, approvazioni e RSVP; rate limiting sul Worker RSVP.
+- CSP rigorosa, HSTS, X-Content-Type-Options, Referrer-Policy.
+- Upload: whitelist dei tipi, limiti di dimensione, ricodifica delle immagini, rimozione EXIF/GPS. L'import Excel degli ospiti va validato e sanificato.
+- GDPR:
+  - Le esigenze alimentari sono dati sanitari: minimizzate e cancellate dopo l'evento.
+  - Per il planner: solo totali per il catering, salvo decisione diversa (domanda aperta).
+- Inviti `noindex`, PIN opzionale, slug riservati.
+- Revisione di sicurezza completa prima del lancio; penetration test prima di Stripe.
 
-**Fuori dall'MVP:** Stripe, valute, lingue diverse dall'italiano attive al pubblico, proposal per testimoni e damigelle, video MP4 ricordo, funzioni B2B per wedding planner.
+---
+
+## 6. Ambienti
+
+- **Locale:** Supabase CLI, seed con sposi, planner, studio, ospiti e risposte finti.
+- **Staging:**
+  - Anteprima Vercel per ogni PR.
+  - Supabase, R2, D1 e lista Brevo separati.
+  - Sottodominio protetto da password; email intercettate.
+- **Produzione:** solo dopo il collaudo in staging.
+- Segreti per ambiente, mai nel repo; mai dati reali in staging.
+- CI: lint, typecheck, test, `npm audit`, scansione del codice; Dependabot attivo.
+
+---
+
+## 7. Fasi (in ordine, fermati per una revisione alla fine di ognuna)
+
+0. **Fondamenta:**
+   - repo, ambienti, CI;
+   - auth OTP, ruoli, RLS, i18n;
+   - design token e componenti base (bottone pillola, campo, OTP, tab, switch, card, stepper, bottom nav, toast).
+1. **Template ed editor:**
+   - sistema a schema e template Madreperla;
+   - "Si comincia" ed editor a 6 passi;
+   - più giorni, IT/EN con traduzione proposta;
+   - anteprima con filigrana; editor desktop.
+2. **Pubblicazione e RSVP:**
+   - HTML statico su R2 e routing `/<slug>`;
+   - slug riservati, redirect, PIN;
+   - Worker + D1 per l'RSVP per giorno; ZIP offline.
+3. **Area sposi e lancio:**
+   - codici regalo e sincronizzazione della lista d'attesa;
+   - referral, pagina Pubblicato, area sposi;
+   - risposte, export, promemoria.
+4. **Backoffice:** panoramica di lancio, coda e codici, inviti, pareri, template e musica, funnel.
+5. **Collezioni e hardening:**
+   - Santorini e Zagara, 3 Save the Date;
+   - revisione di sicurezza, test su telefoni economici;
+   - privacy e cookie.
+6. **Unfold Pro:**
+   - studio e approvazione partner;
+   - nuovo invito per una coppia, link di approvazione e commenti;
+   - scheda matrimonio, ospiti con import, codice partner;
+   - vista mobile.
+7. **Pop-Up 3D:** 3 Save the Date 3D Pop-Up. Se serve tempo, slitta dopo il lancio.
+
+L'obiettivo è avere le fasi 0–5 online tra fine gennaio e il 7 febbraio 2027. Le fasi 6 e 7 possono seguire senza bloccare il lancio.
+
+**Fuori dall'MVP:** Stripe, valute, lingue diverse da IT/EN, proposal per testimoni, video MP4, prezzi per i planner.
 
 ---
 
 ## 8. Modo di lavorare
 
-- Lavora **per fasi**, nell'ordine dello scope MVP. Alla fine di ogni fase fermati per una revisione.
-- Scrivi test per i flussi chiave: login OTP, wizard, pubblicazione, RSVP, uso dei codici regalo.
+- Una fase alla volta, nell'ordine sopra. Alla fine di ogni fase: riepilogo, cosa provare in staging, domande.
+- Prima di costruire una schermata, apri il suo file in `docs/design/` e rispettane struttura, testi e stati. Se qualcosa non torna, chiedi.
+- Test per i flussi chiave: login OTP, editor, pubblicazione, codice regalo, referral, RSVP per giorno, approvazione degli sposi, permessi del planner (RLS).
 - Commit piccoli e descrittivi; niente push su `main` senza passare dallo staging.
-- Se una decisione di prodotto non è coperta qui o nel documento di progetto, **chiedi** invece di inventare.
+- Domande aperte da non risolvere da solo:
+  - prezzo per i planner;
+  - numero di inviti partner per studio;
+  - visibilità delle esigenze alimentari al planner;
+  - soglia del contatore pubblico;
+  - fornitore delle email.

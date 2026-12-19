@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Unfold · Anteprima</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<style>body{margin:0;background:#26362D}</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #26362D; color: #FFFFFF; font-family: Montserrat, system-ui, sans-serif">
+  <header style="padding: 12px; display: flex; align-items: center; justify-content: space-between">
+    <button type="button" aria-label="Torna all'editor" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: rgba(255,255,255,0.12); color: #FFFFFF; font: 600 13px Montserrat, sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Modifica</button>
+    <div role="group" aria-label="Lingua anteprima" style="display: flex; padding: 4px; background: rgba(255,255,255,0.1); border-radius: 999px">
+      <button type="button" aria-pressed="true" style="min-width: 44px; min-height: 36px; border: 0; border-radius: 999px; background: #FFFFFF; color: #2F4237; font: 600 12px Montserrat, sans-serif">IT</button>
+      <button type="button" aria-pressed="false" style="min-width: 44px; min-height: 36px; border: 0; border-radius: 999px; background: transparent; color: #FFFFFF; font: 600 12px Montserrat, sans-serif">EN</button>
+    </div>
+  </header>
+
+  <div style="position: relative; margin: 8px auto 0; width: 268px; height: 540px; border-radius: 40px; background: #1E2A23; padding: 9px; box-shadow: 0 30px 60px rgba(0,0,0,0.35)">
+    <div style="position: relative; width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: linear-gradient(180deg, #F3EEE7, #EDE8E1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #2F4237">
+      <p style="margin: 0; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #7A7068; font-weight: 600">Siete invitati</p>
+      <div style="position: relative; width: 190px; height: 128px; background: #FBF8F2; border: 1px solid #D9CFC0; box-shadow: 0 14px 30px rgba(42,38,34,0.14)">
+        <svg width="190" height="128" viewBox="0 0 190 128" fill="none" aria-hidden="true" style="position: absolute; inset: 0"><path d="M0 0 L95 70 L190 0" stroke="#D9CFC0"/></svg>
+        <div style="position: absolute; left: 76px; top: 50px; width: 38px; height: 38px; border-radius: 50%; background: #4F6B5A; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', Georgia, serif; font-size: 14px; color: #E7DCC6">G·M</div>
+      </div>
+      <p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 26px">Giulia <em>&amp;</em> Marco</p>
+      <p style="margin: 0; font-size: 11px; color: #4A443E">12 · 06 · 2027 · Bellagio</p>
+      <span style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font-size: 11px; font-weight: 600">Tocca per aprire</span>
+      <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"><span style="transform: rotate(-28deg); font-family: 'Playfair Display', Georgia, serif; font-size: 34px; color: rgba(79,107,90,0.16); white-space: nowrap">Anteprima · Unfold</span></div>
+    </div>
+  </div>
+
+  <p style="margin: 18px 32px 0; text-align: center; font-size: 12px; line-height: 1.55; color: #C9D5CD">Così la vedranno i vostri ospiti. La scritta "Anteprima" sparisce quando pubblicate.</p>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px 22px; display: flex; gap: 10px">
+    <button type="button" style="min-height: 54px; padding: 0 20px; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; background: transparent; color: #FFFFFF; font: 600 14px Montserrat, sans-serif; cursor: pointer">Invia a me</button>
+    <button type="button" style="flex: 1; min-height: 54px; border: 0; border-radius: 999px; background: #FFFFFF; color: #2F4237; font: 600 15px Montserrat, sans-serif; cursor: pointer">Mi piace, pubblica →</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

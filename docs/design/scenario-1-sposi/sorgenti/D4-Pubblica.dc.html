@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Unfold · Pubblica</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#2F4237}a:hover{color:#4F6B5A}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400;margin:0;color:#2F4237}
+.in{width:100%;box-sizing:border-box;min-height:52px;padding:0 20px;border:1px solid #D8D0C5;border-radius:999px;font:600 16px Montserrat,sans-serif;letter-spacing:.12em;color:#2A2622;background:#FFFFFF;text-transform:uppercase}
+.ck{display:flex;gap:10px;align-items:center;font-size:13px;color:#4A443E}
+.ck i{flex:none;width:22px;height:22px;border-radius:50%;background:#E4EBE6;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="width: 390px; position: relative; background: #FAF7F2; color: #2A2622; font-family: Montserrat, system-ui, sans-serif; padding-bottom: 28px">
+  <header style="padding: 12px; display: flex; align-items: center">
+    <button type="button" aria-label="Indietro" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4237" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  </header>
+  <div style="padding: 8px 20px 0; display: flex; flex-direction: column; gap: 10px">
+    <p style="margin: 0; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #7A7068; font-weight: 600">Ultimo passo</p>
+    <h1 class="pf" style="font-size: 32px; line-height: 1.12">Mettete il <em>sigillo</em></h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A443E">Pubblicando, l'invito va online su unfoldinvites.com/giulia-e-marco e potete mandarlo a tutti.</p>
+  </div>
+
+  <div role="tablist" aria-label="Come pubblicare" style="margin: 22px 20px 0; display: flex; gap: 6px; padding: 5px; background: #F3EEE7; border-radius: 999px">
+    <button type="button" role="tab" aria-selected="{{ giftSel }}" onClick="{{ toGift }}" style="flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: {{ giftBg }}; color: {{ giftFg }}; font: 600 13px Montserrat, sans-serif; cursor: pointer">Ho un codice regalo</button>
+    <button type="button" role="tab" aria-selected="{{ waitSel }}" onClick="{{ toWait }}" style="flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: {{ waitBg }}; color: {{ waitFg }}; font: 600 13px Montserrat, sans-serif; cursor: pointer">Non ce l'ho</button>
+  </div>
+
+  <sc-if value="{{ isGift }}" hint-placeholder-val="{{ true }}">
+    <div style="margin: 16px 20px 0; padding: 24px 22px; background: #FFFFFF; border: 1px solid #EDE8E1; border-radius: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 8px"><label for="gc" style="font-size: 13px; font-weight: 600">Codice regalo</label><input id="gc" class="in" value="UNFOLD-7KQ2"></div>
+      <div role="status" style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; background: #E4EBE6; border-radius: 16px; font-size: 13px; color: #2F4237"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4237" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong style="font-weight: 600">Valido.</strong> Invito Completo, in regalo dalla lista d'attesa.</span></div>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+        <li class="ck"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F4237" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>Online fino a 12 mesi dopo il matrimonio</li>
+        <li class="ck"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F4237" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>Risposte illimitate, per ogni giorno di festa</li>
+        <li class="ck"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F4237" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i>Ricordo offline e video da tenere per sempre</li>
+      </ul>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isWait }}" hint-placeholder-val="{{ false }}">
+    <div style="margin: 16px 20px 0; padding: 24px 22px; background: #4F6B5A; color: #FFFFFF; border-radius: 24px; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; line-height: 1.25">Siamo in lancio: gli inviti sono <em style="color: #E7DCC6">in regalo</em>, a posti limitati</p>
+      <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #E4EBE6">Mettetevi in lista: la vostra bozza resta salvata e vi scriviamo appena si libera un posto. Se due amici si iscrivono col vostro link, salite in cima.</p>
+      <div style="height: 8px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden"><div style="width: 72%; height: 100%; background: #E7DCC6"></div></div>
+      <p style="margin: 0; font-size: 12px; color: #DCE5DF">[N] posti su [TOT] già assegnati</p>
+    </div>
+  </sc-if>
+
+  <div style="margin: 16px 20px 0; padding: 14px 18px; border: 1px solid #EDE8E1; border-radius: 18px; display: flex; gap: 12px; align-items: center; font-size: 12px; line-height: 1.5; color: #4A443E">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F6B5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    Invito protetto da PIN, fuori da Google. Potete modificarlo e ripubblicarlo quando volete.
+  </div>
+
+  <div style="margin: 24px 20px 0; display: flex; flex-direction: column; gap: 10px">
+    <button type="button" style="min-height: 56px; border: 0; border-radius: 999px; background: #4F6B5A; color: #FFFFFF; font: 600 15px Montserrat, sans-serif; cursor: pointer">{{ cta }}</button>
+    <p style="margin: 0; text-align: center; font-size: 11px; color: #7A7068">Pagamento con carta in arrivo dopo il lancio. Posti gratuiti assegnati secondo disponibilità, vedi <a href="#">termini</a>.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":890}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { m: 'gift' }; }
+  renderVals() {
+    const g = this.state.m === 'gift';
+    return {
+      isGift: g, isWait: !g,
+      giftSel: g ? 'true' : 'false', waitSel: g ? 'false' : 'true',
+      giftBg: g ? '#4F6B5A' : 'transparent', giftFg: g ? '#FFFFFF' : '#2A2622',
+      waitBg: g ? 'transparent' : '#4F6B5A', waitFg: g ? '#2A2622' : '#FFFFFF',
+      cta: g ? 'Pubblica il nostro invito' : 'Mettetemi in lista',
+      toGift: () => this.setState({ m: 'gift' }),
+      toWait: () => this.setState({ m: 'wait' })
+    };
+  }
+}
+</script>
+</body>
+</html>
