@@ -91,10 +91,11 @@ test("crea la bozza Complete di tre giorni e la mostra in anteprima con filigran
   assert.equal(await page.getByRole("radio", { name: /Tre giorni/ }).getAttribute("aria-checked"), "true");
 
   await page.getByRole("button", { name: /Crea la bozza, gratis/ }).click();
-  await page.waitForURL(/\/app\/inviti\/[0-9a-f-]{36}$/);
-  await page.getByText("Versione Complete").waitFor();
+  await page.waitForURL(/\/app\/inviti\/[0-9a-f-]{36}\/modifica\/giorni$/);
+  await page.getByRole("heading", { name: "I giorni di festa" }).waitFor();
+  assert.equal(await page.getByRole("radio", { name: /Tre giorni/ }).getAttribute("aria-checked"), "true");
 
-  const href = await page.getByRole("link", { name: "Guarda l'anteprima" }).getAttribute("href");
+  const href = await page.getByRole("link", { name: "Anteprima" }).getAttribute("href");
   const preview = await context.newPage();
   await preview.goto(`${BASE}${href}?open=1`);
   assert.match(await preview.locator(".cover__place").first().innerText(), /Ravello · Costiera Amalfitana/i);
@@ -106,6 +107,7 @@ test("crea la bozza Complete di tre giorni e la mostra in anteprima con filigran
   // In area sposi compare la bozza
   await page.goto(`${BASE}/app`);
   await page.getByRole("link", { name: /Sara & Davide/ }).waitFor();
+  assert.match(await page.getByRole("link", { name: /Sara & Davide/ }).getAttribute("href"), /\/modifica\/giorni$/);
   assert.deepEqual(problems, []);
   await context.close();
 });

@@ -52,5 +52,5 @@ export async function createDraftAction(_prev: StartState, form: FormData): Prom
     props: { template: template.id, tier: input.tier, days: input.dayCount, languages: input.languages.length },
   });
 
-  redirect(`/app/inviti/${data.id}`);
+  redirect(`/app/inviti/${data.id}/modifica/giorni`);
 }

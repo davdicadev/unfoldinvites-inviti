@@ -172,14 +172,86 @@
     "priceNote": "one-off, for the whole invitation",
     "backLabel": "Stay on Essential"
   },
-  "draft": {
-    "metaTitle": "Draft",
-    "eyebrow": "Draft created",
-    "titleStart": "Your draft is",
-    "titleEmphasis": "ready",
-    "text": "We prepared the invitation with your details and sample texts. The editor to personalise it comes next.",
-    "preview": "See the preview",
-    "back": "Back to your area",
-    "tier": "{tier} version"
+  "editor": {
+    "metaTitle": "Editor",
+    "exit": "Close the editor",
+    "preview": "Preview",
+    "seePreview": "See the preview",
+    "stepsLabel": "Steps",
+    "doneSuffix": ", completed",
+    "stepOf": "Step {n} of {total}",
+    "back": "Back",
+    "next": "Next: {step}",
+    "status": {
+      "saving": "saving…",
+      "saved": "draft saved",
+      "error": "not saved, check the fields",
+      "conflict": "open in another tab: reload"
+    },
+    "steps": {
+      "giorni": {
+        "nav": "Days",
+        "title": "The celebration days",
+        "intro": "How many days the celebration lasts and what each one is called. Each day's sections follow its date."
+      },
+      "sezioni": {
+        "nav": "Sections",
+        "title": "What to tell",
+        "intro": "Turn on the sections you need and drag them into the right order. Each day has its own."
+      },
+      "foto": {
+        "nav": "Photos",
+        "title": "Your photos",
+        "intro": "Photos for the cover, your story and the gallery."
+      },
+      "musica": {
+        "nav": "Music",
+        "title": "The music",
+        "intro": "The track that plays when guests open the envelope."
+      },
+      "lingue": {
+        "nav": "Languages",
+        "title": "Languages",
+        "intro": "We suggest the English translation, you review it."
+      },
+      "link": {
+        "nav": "Link",
+        "title": "Your link",
+        "intro": "The address you will send to your guests."
+      }
+    },
+    "soon": "This step is coming soon. Your draft stays saved.",
+    "moreOptions": "More options",
+    "invalidField": "Please check this field.",
+    "itemN": "Item {n}",
+    "moveUp": "Move up: {name}",
+    "moveDown": "Move down: {name}",
+    "removeItem": "Remove {name}",
+    "addItem": "Add",
+    "photosInStep": "The photo is chosen in the Photos step.",
+    "days": {
+      "countHint": "Several days: welcome party, wedding and brunch, each with its own pages and replies.",
+      "dayN": "Day {n}",
+      "main": "The big day",
+      "date": "Date",
+      "dateError": "Two days cannot have the same date.",
+      "name": "Name of the day",
+      "namePlaceholder": "Welcome party",
+      "countTitle": "How long is the celebration"
+    },
+    "sections": {
+      "daysTabs": "Celebration days",
+      "theYes": "the big day",
+      "show": "Show the {name} section",
+      "always": "Always shown",
+      "dayOf": "Day of the section",
+      "moveUp": "Move up: {name}",
+      "moveDown": "Move down: {name}",
+      "remove": "Remove the section",
+      "add": "Add a section",
+      "emptyDay": "There are no sections for this day yet.",
+      "daysLeft": "{n} days to go",
+      "deadline": "Replies by {date}"
+    }
   }
 }

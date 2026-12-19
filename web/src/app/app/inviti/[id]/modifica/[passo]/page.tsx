@@ -1,0 +1,15 @@
+import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { StepDays } from "@/components/editor/StepDays";
+import { StepSections } from "@/components/editor/StepSections";
+import styles from "@/components/editor/Steps.module.css";
+import { isStep } from "@/lib/editor/steps";
+
+export default async function EditorStep({ params }: PageProps<"/app/inviti/[id]/modifica/[passo]">) {
+  const { passo } = await params;
+  if (!isStep(passo)) notFound();
+  if (passo === "giorni") return <StepDays />;
+  if (passo === "sezioni") return <StepSections />;
+  const t = await getTranslations("editor");
+  return <p className={styles.soon}>{t("soon")}</p>;
+}

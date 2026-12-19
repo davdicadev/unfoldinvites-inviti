@@ -40,6 +40,7 @@ npm run db:stop
 | Test dei permessi | `supabase/tests/database/rls.test.sql` |
 | Configurazione auth (OTP 6 cifre, 10 min, rinvio 30 s, TOTP) | `supabase/config.jsonc`, email in `supabase/templates/otp.html` |
 | Si comincia (D4-Inizia) e nuova bozza | `src/app/app/inizia/`, logica in `src/lib/invitations/` (`start.ts` server, `start-rules.ts` anche nel browser) |
+| Editor a 6 passi (D4-Editor) | `src/app/app/inviti/[id]/modifica/`, componenti in `src/components/editor/` (EditorContext: salvataggio automatico; SchemaFields: campi dallo schema; StepDays, StepSections), server in `src/lib/editor/` |
 | Schermata della versione Complete | `src/components/editor/UpgradeScreen.tsx` |
 | Template degli inviti (schema, HTML, effetti) | `../packages/templates/` (vedi il suo README) |
 | Asset dei template serviti al browser | `public/t/<id>/<impronta>/`, generati da `scripts/sync-templates.mjs` (non nel repository) |

@@ -1,0 +1,344 @@
+"use client";
+
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useFormatter, useNow, useTranslations } from "next-intl";
+import type { InvitationContent, SectionInfo } from "@unfold/templates";
+import { initials } from "@unfold/templates/client";
+import { Icon, Segmented, Switch } from "@/components/ui";
+import { cn } from "@/lib/cn";
+import { useEditor } from "./EditorContext";
+import { IconButton, ObjectFields, primaryText } from "./SchemaFields";
+import styles from "./Steps.module.css";
+
+const capitalize = (v: string) => v.charAt(0).toLocaleUpperCase() + v.slice(1);
+
+type Section = { type: string; enabled?: boolean; day?: string; [k: string]: unknown };
+type Row = { s: Section; i: number };
+
+/** Passo 2 (D4-Editor): sezioni per giorno, con interruttori, riordino e campi. */
+export function StepSections() {
+  const t = useTranslations("editor.sections");
+  const tStart = useTranslations("start");
+  const format = useFormatter();
+  const now = useNow();
+  const { content, update, schema, catalog, sectionDefaults, requireComplete } = useEditor();
+  const primary = content.languages[0];
+  const info: Record<string, SectionInfo> = Object.fromEntries(catalog.map((c) => [c.type, c]));
+  const sections = content.sections as Section[];
+  const days = content.days;
+  const mainId = (days.find((d) => d.main) ?? days[0])?.id;
+  const [dayTab, setDayTab] = useState<string>(mainId ?? "d1");
+  const activeDay = days.some((d) => d.id === dayTab) ? dayTab : mainId;
+  const [open, setOpen] = useState<number | null>(null);
+  const [adding, setAdding] = useState(false);
+  const essential = content.tier === "essential";
+
+  const setSections = (fn: (s: Section[]) => Section[]) => update((c) => ({ ...c, sections: fn(c.sections as Section[]) as InvitationContent["sections"] }));
+  const patch = (i: number, v: Partial<Section>) => setSections((all) => all.map((x, j) => (j === i ? { ...x, ...v } : x)));
+  const nameOf = (type: string) => info[type]?.label ?? type;
+  const locked = (type: string) => essential && info[type]?.tier === "complete";
+
+  // Le sezioni del giorno scelto: quelle legate a quel giorno; le generali stanno nel grande giorno.
+  const rows: Row[] = sections
+    .map((s, i) => ({ s, i }))
+    .filter(({ s }) => info[s.type] && (days.length < 2 || (info[s.type].dayBound ? s.day === activeDay : activeDay === mainId)));
+
+  const movable = (r: Row) => !info[r.s.type]?.fixed;
+  /** Sposta la sezione r al posto della riga `to` (indici nella lista visibile). */
+  const moveTo = (from: number, to: number) => {
+    const a = rows[from];
+    const b = rows[to];
+    if (!a || !b || from === to || !movable(a) || !movable(b)) return;
+    setSections((all) => {
+      const next = [...all];
+      const [item] = next.splice(a.i, 1);
+      const target = next.indexOf(all[b.i]);
+      next.splice(from < to ? target + 1 : target, 0, item);
+      return next;
+    });
+    setOpen(null);
+  };
+
+  const toggle = (r: Row, on: boolean) => {
+    if (on && locked(r.s.type)) {
+      requireComplete({ kind: "section", name: nameOf(r.s.type) }, (c) => ({
+        ...c,
+        sections: c.sections.map((x, j) => (j === r.i ? { ...x, enabled: true } : x)),
+      }));
+      return;
+    }
+    patch(r.i, { enabled: on });
+  };
+
+  // --- Aggiungi una sezione -------------------------------------------------
+  const onDay = (type: string) => sections.some((s) => s.type === type && (!info[type]?.dayBound || s.day === activeDay));
+  const addable = catalog.filter(
+    (c) =>
+      !c.fixed &&
+      sectionDefaults[c.type] &&
+      (days.length < 2 || c.dayBound || activeDay === mainId) &&
+      (c.repeatable || !onDay(c.type)),
+  );
+  const add = (type: string) => {
+    const base: Section = { ...structuredClone(sectionDefaults[type]), enabled: true };
+    if (info[type]?.dayBound) base.day = activeDay;
+    const insert = (c: InvitationContent) => {
+      const all = c.sections as Section[];
+      const closing = all.findIndex((s) => s.type === "closing");
+      const at = closing === -1 ? all.length : closing;
+      return { ...c, sections: [...all.slice(0, at), base, ...all.slice(at)] as InvitationContent["sections"] };
+    };
+    setAdding(false);
+    if (locked(type)) requireComplete({ kind: "section", name: nameOf(type) }, insert);
+    else update(insert);
+  };
+
+  // --- Trascina per riordinare ---------------------------------------------
+  const list = useRef<HTMLOListElement>(null);
+  const [drag, setDrag] = useState<{ from: number; to: number } | null>(null);
+  const dragStart = useRef<{ y: number; mids: number[] } | null>(null);
+  const onGripDown = (e: ReactPointerEvent, index: number) => {
+    if (!movable(rows[index])) return;
+    e.preventDefault();
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    const items = Array.from(list.current?.children ?? []) as HTMLElement[];
+    dragStart.current = { y: e.clientY, mids: items.map((el) => el.getBoundingClientRect().top + el.offsetHeight / 2) };
+    setDrag({ from: index, to: index });
+  };
+  const onGripMove = (e: ReactPointerEvent) => {
+    if (!drag || !dragStart.current) return;
+    const dy = e.clientY - dragStart.current.y;
+    const y = dragStart.current.mids[drag.from] + dy;
+    let to = drag.from;
+    dragStart.current.mids.forEach((m, j) => {
+      if (j < drag.from && y < m) to = Math.min(to, j);
+      if (j > drag.from && y > m) to = Math.max(to, j);
+    });
+    // Mai sopra la copertina né sotto la chiusura.
+    while (to !== drag.from && !movable(rows[to])) to += to < drag.from ? 1 : -1;
+    setDrag({ ...drag, to });
+  };
+  const onGripUp = () => {
+    if (drag) moveTo(drag.from, drag.to);
+    setDrag(null);
+    dragStart.current = null;
+  };
+
+  // --- Riassunto di una sezione ---------------------------------------------
+  const time = (iso: unknown) => (typeof iso === "string" && iso.length >= 16 ? iso.slice(11, 16) : "");
+  const summary = (s: Section): string => {
+    const txt = (v: unknown) => primaryText(v, primary);
+    const join = (parts: string[]) => parts.filter(Boolean).join(" · ");
+    switch (s.type) {
+      case "cover":
+        return join([txt((content.event as Record<string, unknown> | undefined)?.place)]);
+      case "schedule":
+        return join(((s.items as Array<Record<string, unknown>>) ?? []).map((it) => `${txt(it.title)} ${it.time ?? ""}`.trim()));
+      case "ceremony":
+        return join(((s.events as Array<Record<string, unknown>>) ?? []).map((ev) => `${txt(ev.label)} ${time(ev.start)}`.trim()));
+      case "welcome":
+        return join([txt(s.venue), time(s.start)]);
+      case "countdown": {
+        const start = (content.event as Record<string, unknown> | undefined)?.start;
+        const ms = typeof start === "string" ? Date.parse(start) - now.getTime() : NaN;
+        return Number.isFinite(ms) && ms > 0 ? t("daysLeft", { n: Math.ceil(ms / 86400000) }) : "";
+      }
+      case "rsvp": {
+        const deadline = (content.rsvp as Record<string, unknown> | undefined)?.deadline;
+        return typeof deadline === "string" ? t("deadline", { date: format.dateTime(new Date(`${deadline}T12:00:00`), { day: "numeric", month: "long", year: "numeric" }) }) : "";
+      }
+      case "dresscode":
+        return join([txt(s.style), txt(s.title)].slice(0, 1));
+      default:
+        return txt(s.title) || txt(s.eyebrow) || txt(s.message) || txt(s.text).slice(0, 80);
+    }
+  };
+
+  /** Il riassunto non ripete il nome della sezione. */
+  const rowSummary = (s: Section, name: string) => {
+    const text = summary(s);
+    return text.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase() ? "" : text;
+  };
+
+  // --- Campi della sezione aperta -------------------------------------------
+  const fieldsFor = (r: Row) => {
+    const s = r.s;
+    const meta = info[s.type];
+    const visibleIndex = rows.indexOf(r);
+    const prevMovable = visibleIndex > 0 && movable(rows[visibleIndex - 1]);
+    const nextMovable = visibleIndex < rows.length - 1 && movable(rows[visibleIndex + 1]);
+    return (
+      <div id={`sezione-${r.i}`} className={styles.panel}>
+        {s.type === "cover" && (
+          <>
+            <ObjectFields
+              node={schema.properties.couple}
+              value={content.couple as unknown as Record<string, unknown>}
+              path="/couple"
+              onChange={(v) =>
+                update((c) => ({
+                  ...c,
+                  couple: { ...(v as InvitationContent["couple"]), monogram: initials(String(v.partner1 ?? ""), String(v.partner2 ?? "")) },
+                }))
+              }
+            />
+            <ObjectFields
+              node={schema.properties.event}
+              value={content.event as Record<string, unknown>}
+              path="/event"
+              skip={["start"]}
+              onChange={(v) => update((c) => ({ ...c, event: { ...(c.event as object), ...v } }))}
+            />
+            {schema.properties.envelope && (
+              <ObjectFields
+                node={schema.properties.envelope}
+                value={content.envelope as Record<string, unknown>}
+                path="/envelope"
+                onChange={(v) => update((c) => ({ ...c, envelope: v }))}
+              />
+            )}
+          </>
+        )}
+        {s.type === "rsvp" && schema.properties.rsvp && (
+          // Impostazioni delle risposte: valgono per tutto l'invito.
+          <ObjectFields
+            node={schema.properties.rsvp}
+            value={content.rsvp as Record<string, unknown>}
+            path="/rsvp"
+            skip={["endpoint"]}
+            onChange={(v) => update((c) => ({ ...c, rsvp: { ...v, endpoint: null } }))}
+          />
+        )}
+        {meta?.dayBound && days.length > 1 && (
+          <Segmented
+            mode="radio"
+            label={t("dayOf")}
+            value={s.day ?? mainId ?? "d1"}
+            onChange={(day) => {
+              patch(r.i, { day });
+              setDayTab(day);
+              setOpen(null);
+            }}
+            options={days.map((d) => ({ value: d.id, label: capitalize(format.dateTime(new Date(`${d.date}T12:00:00`), { weekday: "short", day: "numeric" })) }))}
+          />
+        )}
+        <ObjectFields
+          node={schema.$defs[s.type]}
+          value={s}
+          path={`/sections/${r.i}`}
+          onChange={(v) => setSections((all) => all.map((x, j) => (j === r.i ? ({ ...x, ...v, type: x.type, enabled: x.enabled, day: x.day } as Section) : x)))}
+        />
+        <div className={styles.panelTools}>
+          {movable(r) && (
+            <>
+              <IconButton label={t("moveUp", { name: nameOf(s.type) })} icon="chevronUp" disabled={!prevMovable} onClick={() => moveTo(visibleIndex, visibleIndex - 1)} />
+              <IconButton label={t("moveDown", { name: nameOf(s.type) })} icon="chevronDown" disabled={!nextMovable} onClick={() => moveTo(visibleIndex, visibleIndex + 1)} />
+            </>
+          )}
+          {meta?.repeatable && (
+            <button
+              type="button"
+              className={styles.textButton}
+              onClick={() => {
+                setSections((all) => all.filter((_, j) => j !== r.i));
+                setOpen(null);
+              }}
+            >
+              {t("remove")}
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  const dayLabel = (d: (typeof days)[number]) => {
+    const short = capitalize(format.dateTime(new Date(`${d.date}T12:00:00`), { weekday: "short", day: "numeric" }));
+    return d.main ? `${short} · ${t("theYes")}` : short;
+  };
+
+  return (
+    <div className={styles.stack}>
+      {days.length > 1 && (
+        <Segmented
+          mode="tabs"
+          label={t("daysTabs")}
+          idPrefix="giorno"
+          value={activeDay ?? "d1"}
+          onChange={(v) => {
+            setDayTab(v);
+            setOpen(null);
+            setAdding(false);
+          }}
+          options={days.map((d) => ({ value: d.id, label: dayLabel(d) }))}
+        />
+      )}
+
+      <div role={days.length > 1 ? "tabpanel" : undefined} id={days.length > 1 ? `giorno-${activeDay}` : undefined} aria-labelledby={days.length > 1 ? `giorno-tab-${activeDay}` : undefined}>
+        {rows.length === 0 && <p className={styles.empty}>{t("emptyDay")}</p>}
+        <ol className={styles.sections} ref={list}>
+          {rows.map((r, index) => {
+            const meta = info[r.s.type];
+            const name = nameOf(r.s.type);
+            const on = r.s.enabled !== false;
+            const isOpen = open === r.i;
+            const isDragged = drag?.from === index;
+            const dropHere = drag && drag.to === index && drag.from !== index;
+            return (
+              <li
+                key={r.i}
+                className={cn(styles.section, isOpen && styles.sectionOpen, !on && styles.sectionOff, isDragged && styles.dragging, dropHere && (drag.from < index ? styles.dropBelow : styles.dropAbove))}
+              >
+                <div className={styles.row}>
+                  {movable(r) ? (
+                    <span
+                      className={styles.grip}
+                      aria-hidden="true"
+                      onPointerDown={(e) => onGripDown(e, index)}
+                      onPointerMove={onGripMove}
+                      onPointerUp={onGripUp}
+                      onPointerCancel={onGripUp}
+                    >
+                      <Icon name="grip" size={18} />
+                    </span>
+                  ) : (
+                    <span className={styles.gripSpace} aria-hidden="true" />
+                  )}
+                  <button type="button" className={styles.rowMain} aria-expanded={isOpen} aria-controls={`sezione-${r.i}`} onClick={() => setOpen(isOpen ? null : r.i)}>
+                    <span className={styles.rowTitle}>
+                      {name}
+                      {locked(r.s.type) && <span className={styles.badgeSmall}>{tStart("completeBadge")}</span>}
+                    </span>
+                    <span className={styles.rowSummary}>{rowSummary(r.s, name) || (meta?.fixed ? t("always") : "")}</span>
+                  </button>
+                  <Switch label={t("show", { name })} checked={on} disabled={!!meta?.fixed} onChange={(v) => toggle(r, v)} />
+                </div>
+                {isOpen && fieldsFor(r)}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      {addable.length > 0 && (
+        <div className={styles.addWrap}>
+          <button type="button" className={styles.addButton} aria-expanded={adding} aria-controls="aggiungi-sezione" onClick={() => setAdding((v) => !v)}>
+            <Icon name="plus" size={16} /> {t("add")}
+          </button>
+          {adding && (
+            <ul id="aggiungi-sezione" className={styles.addList}>
+              {addable.map((c) => (
+                <li key={c.type}>
+                  <button type="button" className={styles.addItem} onClick={() => add(c.type)}>
+                    {c.label}
+                    {locked(c.type) && <span className={styles.badgeSmall}>{tStart("completeBadge")}</span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

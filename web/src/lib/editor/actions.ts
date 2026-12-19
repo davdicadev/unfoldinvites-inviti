@@ -1,0 +1,67 @@
+"use server";
+
+import { mainDay, type InvitationContent } from "@unfold/templates";
+import type { Json } from "@/lib/supabase/database.types";
+import { createClient } from "@/lib/supabase/server";
+import { mediaProblems } from "./media-check";
+import { loadInvitation, validatorFor } from "./server";
+import { UUID } from "./steps";
+
+export type SaveResult =
+  | { ok: true; updatedAt: string }
+  | { ok: false; reason: "invalid"; errors: { path: string; message: string }[] }
+  | { ok: false; reason: "notFound" | "conflict" | "error" };
+
+const MAX_CONTENT_BYTES = 200_000;
+
+/** Salvataggio automatico della bozza. Controlla tutto: la richiesta arriva dal browser. */
+export async function saveContent(id: string, content: InvitationContent, expectedUpdatedAt: string): Promise<SaveResult> {
+  if (!UUID.test(id) || !content || typeof content !== "object") return { ok: false, reason: "notFound" };
+  if (JSON.stringify(content).length > MAX_CONTENT_BYTES) {
+    return { ok: false, reason: "invalid", errors: [{ path: "", message: "Contenuti troppo grandi" }] };
+  }
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  const userId = claims?.claims?.sub;
+  if (!userId) return { ok: false, reason: "notFound" };
+
+  const inv = await loadInvitation(id);
+  if (!inv) return { ok: false, reason: "notFound" };
+  // Template e versione dello schema non si cambiano da qui.
+  if (content.template !== inv.content.template || content.schemaVersion !== inv.content.schemaVersion) {
+    return { ok: false, reason: "invalid", errors: [{ path: "/template", message: "Template non modificabile" }] };
+  }
+  const isInvitation = inv.template.product === "invitation";
+  const tier = isInvitation ? (content.tier === "essential" ? "essential" : "complete") : undefined;
+  // Dopo la pubblicazione la versione resta quella sbloccata.
+  if (isInvitation && inv.status !== "draft" && tier !== inv.tier) {
+    return { ok: false, reason: "invalid", errors: [{ path: "/tier", message: "Versione non modificabile" }] };
+  }
+
+  const { errors } = validatorFor(inv.template)(content);
+  if (errors.length) return { ok: false, reason: "invalid", errors: errors.map(({ path, message }) => ({ path, message })) };
+
+  const badSrc = mediaProblems(content, `${userId}/${inv.id}/`);
+  if (badSrc.length) return { ok: false, reason: "invalid", errors: badSrc.map((path) => ({ path, message: "Foto non valida" })) };
+
+  const { data, error } = await supabase
+    .from("invitations")
+    .update({
+      content: content as unknown as NonNullable<Json>,
+      days: content.days as unknown as NonNullable<Json>,
+      tier,
+      languages: content.languages,
+      event_date: mainDay(content)?.date ?? null,
+    })
+    .eq("id", id)
+    // Se nel frattempo ha salvato qualcun altro (un'altra scheda), non sovrascriviamo.
+    .eq("updated_at", expectedUpdatedAt)
+    .select("updated_at")
+    .maybeSingle();
+  if (error) {
+    console.error("[editor] salvataggio non riuscito", error.code);
+    return { ok: false, reason: "error" };
+  }
+  if (!data) return { ok: false, reason: "conflict" };
+  return { ok: true, updatedAt: data.updated_at };
+}

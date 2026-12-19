@@ -1,0 +1,164 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import type { InvitationContent, JsonSchema, SectionInfo } from "@unfold/templates";
+import { saveContent } from "@/lib/editor/actions";
+import type { UpgradeReason } from "./UpgradeScreen";
+
+export type SaveStatus = "idle" | "saving" | "saved" | "error" | "conflict";
+export type SectionDefault = { type: string; [key: string]: unknown };
+
+type PendingUpgrade = { reason: UpgradeReason; apply: (c: InvitationContent) => InvitationContent };
+
+type EditorValue = {
+  id: string;
+  templateName: string;
+  product: string;
+  schema: JsonSchema;
+  catalog: SectionInfo[];
+  sectionDefaults: Record<string, SectionDefault>;
+  content: InvitationContent;
+  update: (fn: (c: InvitationContent) => InvitationContent) => void;
+  status: SaveStatus;
+  savedAt: Date | null;
+  invalidPaths: string[];
+  /** Con l'Essential, una funzione Complete passa prima dalla schermata che la spiega. */
+  requireComplete: (reason: UpgradeReason, apply: (c: InvitationContent) => InvitationContent) => void;
+  pendingUpgrade: PendingUpgrade | null;
+  resolveUpgrade: (accept: boolean) => void;
+};
+
+const Ctx = createContext<EditorValue | null>(null);
+
+export function useEditor(): EditorValue {
+  const v = useContext(Ctx);
+  if (!v) throw new Error("useEditor fuori da EditorProvider");
+  return v;
+}
+
+const DEBOUNCE_MS = 800;
+
+export function EditorProvider(props: {
+  id: string;
+  templateName: string;
+  product: string;
+  schema: JsonSchema;
+  catalog: SectionInfo[];
+  sectionDefaults: Record<string, SectionDefault>;
+  initialContent: InvitationContent;
+  initialUpdatedAt: string;
+  children: ReactNode;
+}) {
+  const [content, setContent] = useState(props.initialContent);
+  const [status, setStatus] = useState<SaveStatus>("idle");
+  const [savedAt, setSavedAt] = useState<Date | null>(null);
+  const [invalidPaths, setInvalidPaths] = useState<string[]>([]);
+  const [pendingUpgrade, setPendingUpgrade] = useState<PendingUpgrade | null>(null);
+  const updatedAt = useRef(props.initialUpdatedAt);
+  const lastSaved = useRef(JSON.stringify(props.initialContent));
+  const latest = useRef(props.initialContent);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inFlight = useRef(false);
+  const scheduleRef = useRef<() => void>(() => {});
+
+  const flush = useCallback(async () => {
+    if (inFlight.current) return;
+    const snapshot = latest.current;
+    const json = JSON.stringify(snapshot);
+    if (json === lastSaved.current) return;
+    inFlight.current = true;
+    setStatus("saving");
+    try {
+      const res = await saveContent(props.id, snapshot, updatedAt.current);
+      if (res.ok) {
+        updatedAt.current = res.updatedAt;
+        lastSaved.current = json;
+        setInvalidPaths([]);
+        setStatus("saved");
+        setSavedAt(new Date());
+      } else if (res.reason === "invalid") {
+        setInvalidPaths(res.errors.map((e) => e.path));
+        setStatus("error");
+      } else {
+        setStatus(res.reason === "conflict" ? "conflict" : "error");
+      }
+    } catch {
+      setStatus("error");
+    } finally {
+      inFlight.current = false;
+    }
+    // Modifiche arrivate durante il salvataggio: si salvano subito dopo.
+    if (JSON.stringify(latest.current) !== lastSaved.current) scheduleRef.current();
+  }, [props.id]);
+
+  const schedule = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => void flush(), DEBOUNCE_MS);
+  }, [flush]);
+
+  useEffect(() => {
+    scheduleRef.current = schedule;
+  }, [schedule]);
+
+  const update = useCallback(
+    (fn: (c: InvitationContent) => InvitationContent) => {
+      const next = fn(latest.current);
+      latest.current = next;
+      setContent(next);
+      // Dal primo tasto premuto la bozza è "in salvataggio", finché il server non conferma.
+      setStatus("saving");
+      schedule();
+    },
+    [schedule],
+  );
+
+  // Prima di lasciare la pagina (o passare a un'altra app) si salva quello che manca.
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === "hidden") void flush();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => document.removeEventListener("visibilitychange", onHide);
+  }, [flush]);
+
+  const requireComplete = useCallback(
+    (reason: UpgradeReason, apply: (c: InvitationContent) => InvitationContent) => {
+      if ((latest.current.tier ?? "complete") === "complete") update(apply);
+      else setPendingUpgrade({ reason, apply });
+    },
+    [update],
+  );
+
+  const resolveUpgrade = useCallback(
+    (accept: boolean) => {
+      if (accept && pendingUpgrade) {
+        const apply = pendingUpgrade.apply;
+        update((c) => apply({ ...c, tier: "complete" }));
+      }
+      setPendingUpgrade(null);
+    },
+    [pendingUpgrade, update],
+  );
+
+  const value = useMemo<EditorValue>(
+    () => ({
+      id: props.id,
+      templateName: props.templateName,
+      product: props.product,
+      schema: props.schema,
+      catalog: props.catalog,
+      sectionDefaults: props.sectionDefaults,
+      content,
+      update,
+      status,
+      savedAt,
+      invalidPaths,
+      requireComplete,
+      pendingUpgrade,
+      resolveUpgrade,
+    }),
+    [props.id, props.templateName, props.product, props.schema, props.catalog, props.sectionDefaults, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade],
+  );
+
+  return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;
+}

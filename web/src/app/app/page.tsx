@@ -44,7 +44,7 @@ export default async function CoupleHome() {
                 const c = d.content as { couple?: { partner1?: string; partner2?: string } };
                 return (
                   <li key={d.id}>
-                    <Link className={styles.draftLink} href={`/app/inviti/${d.id}`}>
+                    <Link className={styles.draftLink} href={`/app/inviti/${d.id}/modifica/giorni`}>
                       {c.couple?.partner1} &amp; {c.couple?.partner2}
                       <Icon name="arrowRight" size={16} />
                     </Link>

@@ -172,14 +172,86 @@
     "priceNote": "una volta, per tutto l'invito",
     "backLabel": "Resto su Essential"
   },
-  "draft": {
-    "metaTitle": "Bozza",
-    "eyebrow": "Bozza creata",
-    "titleStart": "La bozza è",
-    "titleEmphasis": "pronta",
-    "text": "Abbiamo preparato l'invito con i vostri dati e dei testi d'esempio. Nel prossimo passo arriva l'editor per personalizzarlo.",
-    "preview": "Guarda l'anteprima",
-    "back": "Torna all'area sposi",
-    "tier": "Versione {tier}"
+  "editor": {
+    "metaTitle": "Editor",
+    "exit": "Chiudi l'editor",
+    "preview": "Anteprima",
+    "seePreview": "Guarda l'anteprima",
+    "stepsLabel": "Passi",
+    "doneSuffix": ", completato",
+    "stepOf": "Passo {n} di {total}",
+    "back": "Indietro",
+    "next": "Avanti: {step}",
+    "status": {
+      "saving": "salvataggio…",
+      "saved": "bozza salvata",
+      "error": "non salvata, controllate i campi",
+      "conflict": "aperta in un'altra scheda: ricaricate"
+    },
+    "steps": {
+      "giorni": {
+        "nav": "Giorni",
+        "title": "I giorni di festa",
+        "intro": "Quanti giorni dura la festa e come si chiama ciascuno. Le sezioni di ogni giorno seguono la sua data."
+      },
+      "sezioni": {
+        "nav": "Sezioni",
+        "title": "Cosa raccontare",
+        "intro": "Accendete le sezioni che servono e trascinatele nell'ordine giusto. Ogni giorno ha le sue."
+      },
+      "foto": {
+        "nav": "Foto",
+        "title": "Le vostre foto",
+        "intro": "Le foto della copertina, della storia e della galleria."
+      },
+      "musica": {
+        "nav": "Musica",
+        "title": "La musica",
+        "intro": "Il brano che parte quando gli ospiti aprono la busta."
+      },
+      "lingue": {
+        "nav": "Lingue",
+        "title": "Le lingue",
+        "intro": "La traduzione inglese ve la proponiamo noi, voi la rivedete."
+      },
+      "link": {
+        "nav": "Link",
+        "title": "Il vostro link",
+        "intro": "L'indirizzo che manderete agli ospiti."
+      }
+    },
+    "soon": "Questo passo arriva a breve. Intanto la bozza resta salvata.",
+    "moreOptions": "Altre opzioni",
+    "invalidField": "Controllate questo campo.",
+    "itemN": "Voce {n}",
+    "moveUp": "Sposta su: {name}",
+    "moveDown": "Sposta giù: {name}",
+    "removeItem": "Togli {name}",
+    "addItem": "Aggiungi",
+    "photosInStep": "La foto si sceglie nel passo Foto.",
+    "days": {
+      "countHint": "Più giorni: welcome party, matrimonio e brunch, ognuno con le sue pagine e le sue risposte.",
+      "dayN": "Giorno {n}",
+      "main": "Il sì",
+      "date": "Data",
+      "dateError": "Due giorni non possono avere la stessa data.",
+      "name": "Nome del giorno",
+      "namePlaceholder": "Welcome party",
+      "countTitle": "Quanto dura la festa"
+    },
+    "sections": {
+      "daysTabs": "Giorni di festa",
+      "theYes": "il sì",
+      "show": "Mostra la sezione {name}",
+      "always": "Sempre presente",
+      "dayOf": "Giorno della sezione",
+      "moveUp": "Sposta su: {name}",
+      "moveDown": "Sposta giù: {name}",
+      "remove": "Togli la sezione",
+      "add": "Aggiungi una sezione",
+      "emptyDay": "Per questo giorno non c'è ancora nessuna sezione.",
+      "daysLeft": "Mancano {n} giorni",
+      "deadline": "Risposte entro il {date}"
+    }
   }
 }
