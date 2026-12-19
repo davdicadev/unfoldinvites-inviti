@@ -1,0 +1,47 @@
+{
+  "common": {
+    "languageSwitch": "IT · EN",
+    "languageSwitchLabel": "Switch to English",
+    "close": "Chiudi messaggio"
+  },
+  "login": {
+    "metaTitle": "Accesso",
+    "eyebrow": "Area sposi",
+    "titleStart": "Il vostro invito",
+    "titleEmphasis": "vi aspetta",
+    "intro": "Entrate con la vostra email: la bozza si salva da sola e la ritrovate da qualsiasi telefono.",
+    "emailTitle": "Accedi o crea la bozza",
+    "emailLabel": "La vostra email",
+    "emailPlaceholder": "nome@email.it",
+    "sendCode": "Ricevi il codice",
+    "noPassword": "Niente password: vi mandiamo un codice di 6 cifre.",
+    "codeTitle": "Controllate la posta",
+    "codeSent": "Abbiamo scritto a <strong>{email}</strong>. Il codice vale 10 minuti.",
+    "codeLabel": "Codice di 6 cifre",
+    "enter": "Entra",
+    "resendIn": "Rimanda tra {time}",
+    "resend": "Rimanda il codice",
+    "resent": "Vi abbiamo mandato un nuovo codice",
+    "changeEmail": "Cambia email",
+    "benefitFree": "Create e provate gratis, pubblicate quando siete pronti",
+    "benefitGift": "Avete un codice regalo? Lo inserite alla pubblicazione",
+    "legal": "Continuando accettate i <terms>termini</terms> e la <privacy>privacy policy</privacy>",
+    "errors": {
+      "emailInvalid": "Controllate l'email: sembra incompleta.",
+      "codeIncomplete": "Inserite tutte e 6 le cifre.",
+      "codeInvalid": "Il codice non è corretto o è scaduto. Controllate l'ultima email o chiedetene uno nuovo.",
+      "tooMany": "Troppi tentativi. Aspettate qualche minuto e riprovate.",
+      "wait": "Vi abbiamo appena scritto: aspettate qualche secondo prima di chiedere un altro codice.",
+      "network": "Connessione assente. Controllate la rete e riprovate.",
+      "generic": "Qualcosa non ha funzionato. Riprovate tra poco."
+    }
+  },
+  "home": {
+    "metaTitle": "Area sposi",
+    "eyebrow": "Area sposi",
+    "title": "Benvenuti",
+    "signedInAs": "Siete entrati come {email}.",
+    "soon": "Qui arriveranno il vostro invito, gli ospiti e le risposte.",
+    "signOut": "Esci"
+  }
+}

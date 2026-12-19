@@ -10,10 +10,12 @@ Specifiche: `../CLAUDE.md`, `../docs/PROGETTO.md`, schermate in `../docs/design/
 ```bash
 cd web
 npm install
+cp .env.example .env.local   # valori per Supabase in locale
 npm run dev        # http://localhost:3000 (porta a /app)
 npm run lint
 npm run typecheck
-npm test           # Vitest
+npm test           # Vitest (unitari)
+npm run test:e2e   # end-to-end dell'accesso: servono db:start e l'app avviata su :3000
 npm run build && npm start
 
 # Database locale (serve Docker)
@@ -36,6 +38,10 @@ npm run db:stop
 | Test dei permessi | `supabase/tests/database/rls.test.sql` |
 | Configurazione auth (OTP 6 cifre, 10 min, rinvio 30 s, TOTP) | `supabase/config.jsonc`, email in `supabase/templates/otp.html` |
 | Tipi del database | `src/lib/supabase/database.types.ts` (generato) |
+| Lingue (IT/EN, `?lang=en` memorizzato nel cookie, niente `/en/`) | `src/i18n/`, testi in `messages/it.json` e `messages/en.json` |
+| Accesso con codice OTP (D4-Accesso) | `src/app/app/accesso/`, `src/components/auth/` |
+| Sessione e protezione di `/app`, `/pro`, `/admin` | `src/proxy.ts`, `src/lib/supabase/` |
+| Test end-to-end | `tests/e2e/` (codice letto da Mailpit) |
 | Aree | `src/app/app/` (sposi), `src/app/pro/` (planner), `src/app/admin/` |
 | API | `src/app/api/` (`/api/health` per i controlli) |
 | CSP con nonce per richiesta | `src/proxy.ts`, regole in `src/lib/security/csp.ts` |
@@ -48,6 +54,13 @@ Regole dei permessi (RLS):
 - Dal client si creano solo bozze e si modificano solo i contenuti: stato, livello, pubblicazione e PIN passano dal server.
 - L'admin vede i dati solo con sessione a due fattori (aal2) e non vede mai gli ospiti. Le risposte RSVP non sono in Supabase (D1).
 - Stato, crediti e codice partner degli studi li cambia solo l'admin. `audit_log` è solo in aggiunta.
+
+Accesso in locale: chiedere il codice con un'email di `supabase/seed.sql` (o una qualsiasi) e leggerlo in Mailpit,
+http://127.0.0.1:54324. Le chiamate di invio e verifica del codice partono dal browser, così i limiti di frequenza di
+Supabase valgono per l'IP di chi prova.
+
+Da fare prima dello staging: Turnstile sull'invio del codice (captcha di Supabase), fornitore email (domanda aperta),
+uscita dell'admin dopo 8 ore (con il backoffice).
 
 Note:
 - Nuovi servizi esterni (script, chiamate, immagini) vanno aggiunti alla CSP in `src/lib/security/csp.ts`.

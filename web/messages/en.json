@@ -1,0 +1,47 @@
+{
+  "common": {
+    "languageSwitch": "IT · EN",
+    "languageSwitchLabel": "Passa all'italiano",
+    "close": "Close message"
+  },
+  "login": {
+    "metaTitle": "Sign in",
+    "eyebrow": "Couples' area",
+    "titleStart": "Your invitation",
+    "titleEmphasis": "is waiting",
+    "intro": "Sign in with your email: your draft saves itself and you'll find it on any phone.",
+    "emailTitle": "Sign in or start your draft",
+    "emailLabel": "Your email",
+    "emailPlaceholder": "name@email.com",
+    "sendCode": "Get the code",
+    "noPassword": "No password: we'll send you a 6-digit code.",
+    "codeTitle": "Check your inbox",
+    "codeSent": "We wrote to <strong>{email}</strong>. The code is valid for 10 minutes.",
+    "codeLabel": "6-digit code",
+    "enter": "Sign in",
+    "resendIn": "Resend in {time}",
+    "resend": "Resend the code",
+    "resent": "We've sent you a new code",
+    "changeEmail": "Change email",
+    "benefitFree": "Create and try it for free, publish when you're ready",
+    "benefitGift": "Have a gift code? You'll enter it when you publish",
+    "legal": "By continuing you accept the <terms>terms</terms> and the <privacy>privacy policy</privacy>",
+    "errors": {
+      "emailInvalid": "Please check your email: it looks incomplete.",
+      "codeIncomplete": "Please enter all 6 digits.",
+      "codeInvalid": "The code is wrong or has expired. Check the latest email or ask for a new one.",
+      "tooMany": "Too many attempts. Please wait a few minutes and try again.",
+      "wait": "We've just written to you: please wait a few seconds before asking for another code.",
+      "network": "You're offline. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again shortly."
+    }
+  },
+  "home": {
+    "metaTitle": "Couples' area",
+    "eyebrow": "Couples' area",
+    "title": "Welcome",
+    "signedInAs": "You're signed in as {email}.",
+    "soon": "Your invitation, guests and replies will appear here.",
+    "signOut": "Sign out"
+  }
+}

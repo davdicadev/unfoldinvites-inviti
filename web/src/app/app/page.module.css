@@ -1,0 +1,27 @@
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+}
+
+.band {
+  padding: 16px 20px 32px;
+  background: var(--sage);
+  color: var(--white);
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.heroTitle {
+  color: var(--white);
+  font-size: 32px;
+}
+
+.body {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

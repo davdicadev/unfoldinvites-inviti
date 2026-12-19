@@ -1,23 +1,64 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isLocale, LOCALE_COOKIE, LOCALE_HEADER } from "@/i18n/config";
 import { buildCsp, createNonce } from "@/lib/security/csp";
+import { readSession } from "@/lib/supabase/proxy";
 
-export function proxy(request: NextRequest) {
+// Pagine accessibili senza login, per area.
+const PUBLIC_PATHS = ["/app/accesso", "/pro/accesso", "/admin/accesso"];
+const PROTECTED_AREAS = ["/app", "/pro", "/admin"] as const;
+
+function areaOf(pathname: string) {
+  return PROTECTED_AREAS.find((a) => pathname === a || pathname.startsWith(`${a}/`));
+}
+
+export async function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
   const nonce = createNonce();
-  const csp = buildCsp({ nonce, isDev: process.env.NODE_ENV === "development" });
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const csp = buildCsp({
+    nonce,
+    isDev: process.env.NODE_ENV === "development",
+    connectSrc: supabaseUrl ? [supabaseUrl] : [],
+  });
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);
 
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  // Lingua da ?lang= (docs/DECISIONI.md): vale per questa richiesta e resta nel cookie.
+  const lang = request.nextUrl.searchParams.get("lang");
+  if (isLocale(lang)) requestHeaders.set(LOCALE_HEADER, lang);
+
+  const session = await readSession(request);
+  const area = areaOf(pathname);
+  const isPublic = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
+  let response: NextResponse;
+  if (area && !isPublic && !session.userId) {
+    // Non ha fatto l'accesso: alla pagina di accesso dell'area, ricordando dove voleva andare.
+    const target = request.nextUrl.clone();
+    target.pathname = `${area}/accesso`;
+    target.search = "";
+    target.searchParams.set("next", pathname + search);
+    if (isLocale(lang)) target.searchParams.set("lang", lang);
+    response = NextResponse.redirect(target);
+  } else {
+    response = NextResponse.next({ request: { headers: requestHeaders } });
+  }
+
   response.headers.set("Content-Security-Policy", csp);
-  return response;
+  if (isLocale(lang)) {
+    response.cookies.set(LOCALE_COOKIE, lang, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+  }
+  // Le pagine con dati personali non vanno in cache condivise.
+  if (area) response.headers.set("Cache-Control", "private, no-store");
+  return session.applyTo(response);
 }
 
 export const config = {
   matcher: [
     {
-      // Esclude asset statici e prefetch, che non hanno bisogno della CSP.
+      // Esclude asset statici e prefetch.
       source: "/((?!api|_next/static|_next/image|favicon.ico).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },

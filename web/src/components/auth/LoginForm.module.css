@@ -1,0 +1,56 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-size: 24px;
+}
+
+.small {
+  font-size: 12px;
+  text-align: center;
+}
+
+.sentTo strong {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.countdown {
+  color: var(--ink-3);
+}
+
+.link {
+  min-height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 12px var(--sans);
+  color: var(--sage-800);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
