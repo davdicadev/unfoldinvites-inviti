@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(59);
+select plan(62);
 
 -- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
@@ -212,6 +212,8 @@ select pg_temp.reset();
 -- Traduzione automatica: solo dopo l'acquisto, al massimo 10 volte
 -- ---------------------------------------------------------------------------
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select is(public.set_auto_translate('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', true), true, 'sposi: scelgono la traduzione automatica prima dell''acquisto');
+select is((select used from invitation_translations where invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'), 0, 'sposi: scegliere non consuma traduzioni');
 select throws_ok(
   $$select public.claim_auto_translation('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '{}')$$,
   'P0001', 'translation_locked', 'sposi: prima dell''acquisto niente traduzione automatica'
@@ -238,6 +240,10 @@ select throws_ok(
   '42501', 'translation_not_allowed', 'altri sposi: non usano le traduzioni di un invito altrui'
 );
 select is((select count(*)::int from invitation_translations), 0, 'altri sposi: non vedono le traduzioni altrui');
+select throws_ok(
+  $$select public.set_auto_translate('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', true)$$,
+  '42501', 'translation_not_allowed', 'altri sposi: non scelgono la traduzione automatica per un invito altrui'
+);
 select pg_temp.reset();
 
 -- ---------------------------------------------------------------------------

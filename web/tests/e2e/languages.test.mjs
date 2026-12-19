@@ -63,9 +63,24 @@ test("bozza: l'inglese si scrive a mano; la traduzione automatica arriva dopo l'
 
   // Comunicazione chiara: dopo l'acquisto, fino a 10 volte; nessun pulsante per ora
   const auto = page.locator("section", { has: page.getByRole("heading", { name: "Traduzione automatica" }) });
-  await auto.getByText("Dopo l'acquisto").waitFor();
+  await auto.getByText("Dopo l'acquisto", { exact: true }).waitFor();
   assert.match(await auto.innerText(), /fino a 10 volte/);
   assert.equal(await page.getByRole("button", { name: "Traduci in automatico" }).count(), 0);
+
+  // Scelta ben visibile prima dell'acquisto: si salva e non consuma traduzioni
+  const choice = page.getByRole("switch", { name: "Traducete voi l'invito dopo l'acquisto" });
+  assert.equal(await choice.getAttribute("aria-checked"), "false");
+  await choice.click();
+  await auto.getByText(/^Fatto: appena acquistate l'invito lo traduciamo/).waitFor();
+  await page.getByText("Potete lasciare vuoti i testi in inglese").waitFor();
+  for (let i = 0; i < 50; i++) {
+    const saved = sql(`select (languages @> '{en}')::text || '/' || coalesce((select wanted::text from invitation_translations where invitation_id = '${id}'), 'none') from invitations where id = '${id}'`);
+    if (saved === "true/true") break;
+    await page.waitForTimeout(200);
+  }
+  await page.reload();
+  assert.equal(await page.getByRole("switch", { name: "Traducete voi l'invito dopo l'acquisto" }).getAttribute("aria-checked"), "true");
+  assert.equal(sql(`select wanted::text || '/' || used from invitation_translations where invitation_id = '${id}'`), "true/0");
 
   // A mano: il primo testo da tradurre
   const first = page.getByLabel(/^In inglese:/).first();

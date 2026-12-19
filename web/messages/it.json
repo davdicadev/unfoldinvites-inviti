@@ -312,7 +312,7 @@
         "title": "Traduzione automatica",
         "afterPurchase": "Dopo l'acquisto",
         "left": "{n} di {max}",
-        "lockedText": "Quando acquistate l'invito potete farlo tradurre in automatico fino a {max} volte, poi rivedete ogni testo. Fino ad allora scrivete voi l'inglese qui sotto: resta tutto salvato.",
+        "lockedText": "Dopo l'acquisto potete tradurre l'invito in automatico fino a {max} volte. Se attivate l'opzione, lo traduciamo appena acquistato e poi lo rivedete prima di pubblicarlo. Intanto potete scrivere voi l'inglese qui sotto.",
         "unlockedText": "Traduciamo noi i testi senza inglese e quelli cambiati in italiano dall'ultima volta. Ogni traduzione automatica ne usa una delle {max} incluse; poi rivedete il risultato.",
         "button": "Traduci in automatico",
         "running": "Stiamo traducendo…",
@@ -325,8 +325,11 @@
           "refused": "Non siamo riusciti a tradurre questi testi: non abbiamo usato traduzioni. Potete scriverli a mano.",
           "failed": "La traduzione non è riuscita: non abbiamo usato traduzioni. Riprovate tra poco.",
           "conflict": "Prima salviamo le vostre modifiche: riprovate tra un attimo.",
-          "notFound": "Invito non trovato."
-        }
+          "notFound": "Invito non trovato.",
+          "choice": "Non siamo riusciti a salvare la scelta. Riprovate."
+        },
+        "choice": "Traducete voi l'invito dopo l'acquisto",
+        "chosenText": "Fatto: appena acquistate l'invito lo traduciamo in inglese (la prima delle {max} traduzioni incluse), poi vi proponiamo di rivederlo prima di pubblicarlo."
       },
       "texts": "I testi in inglese",
       "missing": "{count, plural, one {1 da tradurre} other {# da tradurre}}",
@@ -345,7 +348,8 @@
         "couple": "Coppia",
         "meta": "Informazioni",
         "envelope": "Busta"
-      }
+      },
+      "manualHintAuto": "Potete lasciare vuoti i testi in inglese: li traduciamo noi dopo l'acquisto. Quelli che scrivete voi restano come sono."
     }
   }
 }

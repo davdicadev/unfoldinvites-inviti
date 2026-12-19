@@ -24,9 +24,9 @@ export default async function EditorStep({ params }: PageProps<"/app/inviti/[id]
     const supabase = await createClient();
     const [{ data: inv }, { data: usage }] = await Promise.all([
       supabase.from("invitations").select("unlocked_at").eq("id", id).maybeSingle(),
-      supabase.from("invitation_translations").select("used").eq("invitation_id", id).maybeSingle(),
+      supabase.from("invitation_translations").select("used, wanted").eq("invitation_id", id).maybeSingle(),
     ]);
-    return <StepLanguages unlocked={!!inv?.unlocked_at} used={usage?.used ?? 0} />;
+    return <StepLanguages unlocked={!!inv?.unlocked_at} used={usage?.used ?? 0} wanted={usage?.wanted ?? false} />;
   }
   const t = await getTranslations("editor");
   return <p className={styles.soon}>{t("soon")}</p>;

@@ -4,11 +4,11 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { InvitationContent, Locale, SectionInfo } from "@unfold/templates";
 import { setLanguages } from "@unfold/templates/client";
-import { Icon, Segmented } from "@/components/ui";
+import { Icon, Segmented, Switch } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { localizedFields, setTranslation, type LocalizedField } from "@/lib/editor/localized";
 import { AUTO_TRANSLATION_LIMIT } from "@/lib/editor/steps";
-import { autoTranslate } from "@/lib/editor/translate-actions";
+import { autoTranslate, setAutoTranslateChoice } from "@/lib/editor/translate-actions";
 import { useEditor } from "./EditorContext";
 import { TextInput } from "./SchemaFields";
 import styles from "./Steps.module.css";
@@ -20,7 +20,7 @@ type AutoState = { kind: "idle" } | { kind: "running" } | { kind: "done"; count:
  * Passo 5 (D4-Editor): italiano e inglese. L'inglese si scrive a mano; dopo l'acquisto
  * dell'invito c'è anche la traduzione automatica, fino a 10 volte (decisione del 19/12/2026).
  */
-export function StepLanguages({ unlocked, used }: { unlocked: boolean; used: number }) {
+export function StepLanguages({ unlocked, used, wanted: initialWanted }: { unlocked: boolean; used: number; wanted: boolean }) {
   const t = useTranslations("editor.languages");
   const tStart = useTranslations("start");
   const { id, content, update, schema, catalog, requireComplete, saveNow } = useEditor();
@@ -30,6 +30,17 @@ export function StepLanguages({ unlocked, used }: { unlocked: boolean; used: num
   const [remaining, setRemaining] = useState(Math.max(0, AUTO_TRANSLATION_LIMIT - used));
   const [auto, setAuto] = useState<AutoState>({ kind: "idle" });
   const [fresh, setFresh] = useState<Set<string>>(new Set());
+  const [wanted, setWanted] = useState(initialWanted);
+  const [choiceError, setChoiceError] = useState(false);
+  const choose = async (on: boolean) => {
+    setWanted(on);
+    setChoiceError(false);
+    const res = await setAutoTranslateChoice(id, on).catch(() => ({ ok: false }));
+    if (!res.ok) {
+      setWanted(!on);
+      setChoiceError(true);
+    }
+  };
   const info: Record<string, SectionInfo> = Object.fromEntries(catalog.map((c) => [c.type, c]));
 
   const fields = useMemo(() => (hasEnglish ? localizedFields(content, schema, "en") : []), [content, schema, hasEnglish]);
@@ -98,7 +109,7 @@ export function StepLanguages({ unlocked, used }: { unlocked: boolean; used: num
 
       {hasEnglish && (
         <>
-          <section className={cn(styles.card, styles.autoCard, !unlocked && styles.autoLocked)} aria-labelledby="lingue-auto">
+          <section className={cn(styles.card, styles.autoCard)} aria-labelledby="lingue-auto">
             <div className={styles.cardHead}>
               <h2 id="lingue-auto" className={styles.cardTitle}>
                 {t("auto.title")}
@@ -114,7 +125,20 @@ export function StepLanguages({ unlocked, used }: { unlocked: boolean; used: num
                 </button>
               </>
             ) : (
-              <p className={styles.autoText}>{t("auto.lockedText", { max: AUTO_TRANSLATION_LIMIT })}</p>
+              <>
+                <div className={styles.autoChoice}>
+                  <span id="lingue-auto-scelta" className={styles.autoChoiceLabel}>
+                    {t("auto.choice")}
+                  </span>
+                  <Switch label={t("auto.choice")} checked={wanted} onChange={(on) => void choose(on)} />
+                </div>
+                <p className={styles.autoText}>{wanted ? t("auto.chosenText", { max: AUTO_TRANSLATION_LIMIT }) : t("auto.lockedText", { max: AUTO_TRANSLATION_LIMIT })}</p>
+                {choiceError && (
+                  <p role="alert" className={styles.photoError}>
+                    {t("auto.errors.choice")}
+                  </p>
+                )}
+              </>
             )}
             <div role="status" className={styles.autoStatus}>
               {auto.kind === "done" && t("auto.done", { count: auto.count })}
@@ -133,7 +157,7 @@ export function StepLanguages({ unlocked, used }: { unlocked: boolean; used: num
               </h2>
               <span className={styles.slotCount}>{missing === 0 ? t("allDone") : t("missing", { count: missing })}</span>
             </div>
-            <p className={styles.hint}>{t("manualHint")}</p>
+            <p className={styles.hint}>{!unlocked && wanted ? t("manualHintAuto") : t("manualHint")}</p>
             <Segmented
               mode="tabs"
               label={t("filter")}

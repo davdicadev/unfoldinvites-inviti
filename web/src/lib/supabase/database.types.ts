@@ -145,14 +145,14 @@ isOneToOne: false
                   ]
                 },"invitation_translations": {
                   Row: {
-                    "invitation_id": string,"sources": NonNullable<Json>,"updated_at": string,"used": number
+                    "invitation_id": string,"sources": NonNullable<Json>,"updated_at": string,"used": number,"wanted": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "invitation_id": string,"sources"?: NonNullable<Json>,"updated_at"?: string,"used"?: number
+                    "invitation_id": string,"sources"?: NonNullable<Json>,"updated_at"?: string,"used"?: number,"wanted"?: boolean
                   }
                   Update: {
-                    "invitation_id"?: string,"sources"?: NonNullable<Json>,"updated_at"?: string,"used"?: number
+                    "invitation_id"?: string,"sources"?: NonNullable<Json>,"updated_at"?: string,"used"?: number,"wanted"?: boolean
                   }
                   Relationships: [
                     {
@@ -356,6 +356,9 @@ isOneToOne: false
                            },
 "log_admin_action":
 { Args: { "p_action": string,"p_details"?: Json,"p_target_id": string,"p_target_table": string }; Returns: undefined
+                           },
+"set_auto_translate":
+{ Args: { "p_invitation": string,"p_wanted": boolean }; Returns: boolean
                            }
           }
           Enums: {

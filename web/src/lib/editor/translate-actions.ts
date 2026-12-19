@@ -55,3 +55,11 @@ export async function autoTranslate(id: string, expectedUpdatedAt: string): Prom
   if (error) return { ok: false, reason: error.message.includes("translation_limit") ? "limit" : "failed", remaining: 0 };
   return { ok: true, translations, remaining: left ?? 0 };
 }
+
+/** Scelta fatta prima dell'acquisto: tradurre in automatico l'invito appena acquistato. */
+export async function setAutoTranslateChoice(id: string, wanted: boolean): Promise<{ ok: boolean }> {
+  if (!UUID.test(id) || typeof wanted !== "boolean") return { ok: false };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_auto_translate", { p_invitation: id, p_wanted: wanted });
+  return { ok: !error };
+}
