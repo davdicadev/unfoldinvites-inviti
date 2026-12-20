@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(76);
+select plan(81);
 
 -- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
@@ -315,6 +315,29 @@ select throws_ok(
   '42501', 'writing_not_allowed', 'altri sposi: non usano l''aiuto di un invito altrui'
 );
 select is((select count(*)::int from invitation_writing_help), 0, 'altri sposi: non vedono i contatori altrui');
+select pg_temp.reset();
+
+-- ---------------------------------------------------------------------------
+-- "Invia a me" dall'anteprima: solo per chi vede l'invito, al massimo 5 l'ora
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select is(public.claim_preview_email('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'), true, 'sposi: mandano a sé l''anteprima');
+select public.claim_preview_email('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb') from generate_series(1, 4);
+select throws_ok(
+  $$select public.claim_preview_email('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')$$,
+  'P0001', 'email_limit', 'sposi: al massimo 5 anteprime l''ora'
+);
+select throws_ok('select * from email_log', '42501', null, 'sposi: il registro delle email non si legge');
+select pg_temp.reset();
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select throws_ok(
+  $$select public.claim_preview_email('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')$$,
+  '42501', 'email_not_allowed', 'altri sposi: non mandano l''anteprima di un invito altrui'
+);
+select lives_ok(
+  $$select public.claim_preview_email('cccccccc-cccc-cccc-cccc-cccccccccccc')$$,
+  'sposi del planner: mandano a sé l''anteprima del loro invito'
+);
 select pg_temp.reset();
 
 -- ---------------------------------------------------------------------------

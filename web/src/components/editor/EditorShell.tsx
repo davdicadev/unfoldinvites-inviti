@@ -57,9 +57,9 @@ export function EditorShell({ children }: { children: ReactNode }) {
                 {templateName} · {statusText}
               </p>
             </div>
-            <a href={`/frame/invito/${id}`} target="_blank" rel="noopener" className={styles.preview}>
+            <Link href={`/app/inviti/${id}/anteprima?da=${step}`} className={styles.preview}>
               {t("preview")}
-            </a>
+            </Link>
           </div>
           <nav aria-label={t("stepsLabel")}>
             <ol className={styles.steps}>
@@ -113,9 +113,9 @@ export function EditorShell({ children }: { children: ReactNode }) {
               {t("next", { step: t(`steps.${STEPS[n + 1]}.nav`) })} <Icon name="arrowRight" size={16} />
             </Link>
           ) : (
-            <a href={`/frame/invito/${id}`} target="_blank" rel="noopener" className={styles.next}>
+            <Link href={`/app/inviti/${id}/anteprima?da=${step}`} className={styles.next}>
               {t("seePreview")} <Icon name="arrowRight" size={16} />
-            </a>
+            </Link>
           )}
         </div>
       </footer>

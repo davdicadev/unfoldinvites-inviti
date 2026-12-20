@@ -420,5 +420,35 @@
         "same": "The assistant found nothing to change: try giving it a few notes."
       }
     }
+  },
+  "preview": {
+    "metaTitle": "Preview",
+    "edit": "Edit",
+    "language": "Preview language",
+    "frameTitle": "Invitation preview",
+    "caption": "This is how your guests will see it. The \"Preview\" label disappears when you publish.",
+    "sendToMe": "Send to me",
+    "publish": "Looks good, publish",
+    "sent": "Done: we sent it to {email}. Open it on your phone.",
+    "errors": {
+      "limit": "We've already sent it several times: try again in an hour.",
+      "unavailable": "We can't send emails right now. Please try again later.",
+      "failed": "We couldn't send it. Please try again."
+    },
+    "email": {
+      "subject": "Your invitation preview · {names}",
+      "hello": "Hi,",
+      "body": "here is the preview of {names}'s invitation. Open it on your phone to see it the way your guests will.",
+      "button": "Open the preview",
+      "login": "To open it, sign in with this email: we'll send you a code. If you didn't ask for it, ignore this message.",
+      "signoff": "See you soon, Unfold"
+    }
+  },
+  "publish": {
+    "metaTitle": "Publish",
+    "eyebrow": "Publish",
+    "title": "Almost there",
+    "soon": "The step to publish your invitation is coming soon. Meanwhile your draft stays saved and you can keep editing it.",
+    "back": "Back to the preview"
   }
 }

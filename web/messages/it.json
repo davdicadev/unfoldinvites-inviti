@@ -420,5 +420,35 @@
         "same": "L'assistente non ha trovato niente da cambiare: provate a dargli qualche indicazione."
       }
     }
+  },
+  "preview": {
+    "metaTitle": "Anteprima",
+    "edit": "Modifica",
+    "language": "Lingua dell'anteprima",
+    "frameTitle": "Anteprima dell'invito",
+    "caption": "Così la vedranno i vostri ospiti. La scritta \"Anteprima\" sparisce quando pubblicate.",
+    "sendToMe": "Invia a me",
+    "publish": "Mi piace, pubblica",
+    "sent": "Fatto: l'abbiamo mandata a {email}. Apritela dal telefono.",
+    "errors": {
+      "limit": "Ve l'abbiamo già mandata più volte: riprovate tra un'ora.",
+      "unavailable": "Ora non riusciamo a mandare email. Riprovate più tardi.",
+      "failed": "Non siamo riusciti a mandarla. Riprovate."
+    },
+    "email": {
+      "subject": "L'anteprima del vostro invito · {names}",
+      "hello": "Ciao,",
+      "body": "ecco l'anteprima dell'invito di {names}. Apritela dal telefono per vederla come la vedranno i vostri ospiti.",
+      "button": "Apri l'anteprima",
+      "login": "Per aprirla entrate con questa email: vi mandiamo un codice. Se non l'avete chiesta voi, ignorate questo messaggio.",
+      "signoff": "A presto, Unfold"
+    }
+  },
+  "publish": {
+    "metaTitle": "Pubblica",
+    "eyebrow": "Pubblica",
+    "title": "Quasi pronti",
+    "soon": "Il passo per pubblicare l'invito arriva a breve. Intanto la vostra bozza resta salvata e potete continuare a modificarla.",
+    "back": "Torna all'anteprima"
   }
 }

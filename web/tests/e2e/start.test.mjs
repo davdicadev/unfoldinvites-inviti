@@ -96,8 +96,10 @@ test("crea la bozza Complete di tre giorni e la mostra in anteprima con filigran
   assert.equal(await page.getByRole("radio", { name: /Tre giorni/ }).getAttribute("aria-checked"), "true");
 
   const href = await page.getByRole("link", { name: "Anteprima" }).getAttribute("href");
+  assert.match(href, /^\/app\/inviti\/[0-9a-f-]{36}\/anteprima\?da=giorni$/);
+  const id = href.split("/")[3];
   const preview = await context.newPage();
-  await preview.goto(`${BASE}${href}?open=1`);
+  await preview.goto(`${BASE}/frame/invito/${id}?open=1`);
   assert.match(await preview.locator(".cover__place").first().innerText(), /Ravello · Costiera Amalfitana/i);
   assert.ok(await preview.locator("[data-watermark]").count(), "filigrana presente");
   // Separatori dei giorni che hanno sezioni: welcome party e grande giorno (il brunch

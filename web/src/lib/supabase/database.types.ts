@@ -63,6 +63,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"email_log": {
+                  Row: {
+                    "created_at": string,"id": number,"invitation_id": string | null,"kind": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"invitation_id"?: string | null,"kind": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"invitation_id"?: string | null,"kind"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "email_log_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: false
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"funnel_events": {
                   Row: {
                     "created_at": string,"event": string,"id": number,"invitation_id": string | null,"props": NonNullable<Json>,"user_id": string | null
@@ -392,6 +412,9 @@ isOneToOne: false
                            },
 "claim_auto_translation":
 { Args: { "p_invitation": string,"p_sources": Json }; Returns: number
+                           },
+"claim_preview_email":
+{ Args: { "p_invitation": string }; Returns: boolean
                            },
 "claim_writing_help":
 { Args: { "p_invitation": string }; Returns: number

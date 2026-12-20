@@ -1,0 +1,180 @@
+/* D4-Anteprima: fondo verde scuro, cornice del telefono, azioni in basso. */
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sage-900);
+  color: var(--white);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding: 0 16px;
+  border-radius: var(--pill);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  font: 600 13px var(--sans);
+  text-decoration: none;
+}
+.back:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.langs {
+  display: flex;
+  padding: 4px;
+  border-radius: var(--pill);
+  background: rgba(255, 255, 255, 0.1);
+}
+.lang {
+  min-width: var(--touch);
+  min-height: 36px;
+  border: 0;
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--white);
+  font: 600 12px var(--sans);
+  cursor: pointer;
+}
+.langOn {
+  background: var(--white);
+  color: var(--sage-800);
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 20px 0;
+  min-height: 0;
+}
+.phone {
+  /* Alta quanto lo schermo lo permette, con le proporzioni di un telefono (268 × 540 nel disegno). */
+  height: min(720px, max(420px, calc(100dvh - 250px)));
+  aspect-ratio: 268 / 540;
+  padding: 9px;
+  border-radius: 40px;
+  background: var(--frame);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--sand);
+}
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 100%;
+  border: 0;
+  transform: scale(var(--scale, 1));
+  transform-origin: top left;
+}
+.caption {
+  max-width: 340px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #c9d5cd;
+}
+
+.bottom {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--sage-900);
+}
+.note {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cream);
+}
+.note:empty {
+  display: none;
+}
+.noteBad {
+  color: #f2c4b8;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+}
+.secondary,
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  border-radius: var(--pill);
+  font: 600 14px var(--sans);
+  cursor: pointer;
+  text-decoration: none;
+}
+.secondary {
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: var(--white);
+}
+.secondary:hover {
+  border-color: var(--white);
+}
+.secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.primary {
+  flex: 1;
+  border: 0;
+  background: var(--white);
+  color: var(--sage-800);
+  font-size: 15px;
+}
+.primary:hover {
+  background: var(--ivory);
+}
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
