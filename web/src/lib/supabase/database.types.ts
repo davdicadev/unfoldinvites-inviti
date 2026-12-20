@@ -163,6 +163,26 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"invitation_writing_help": {
+                  Row: {
+                    "invitation_id": string,"updated_at": string,"used_draft": number,"used_unlocked": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "invitation_id": string,"updated_at"?: string,"used_draft"?: number,"used_unlocked"?: number
+                  }
+                  Update: {
+                    "invitation_id"?: string,"updated_at"?: string,"used_draft"?: number,"used_unlocked"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invitation_writing_help_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: true
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"invitations": {
                   Row: {
                     "content": NonNullable<Json>,"created_at": string,"days": NonNullable<Json>,"event_date": string | null,"expires_at": string | null,"id": string,"languages": (string)[],"owner_id": string | null,"pin_hash": string | null,"product": Database["public"]['Enums']["product"],"published_at": string | null,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"studio_id": string | null,"template_id": string,"tier": Database["public"]['Enums']["tier"],"unlocked_at": string | null,"updated_at": string
@@ -372,6 +392,9 @@ isOneToOne: false
                            },
 "claim_auto_translation":
 { Args: { "p_invitation": string,"p_sources": Json }; Returns: number
+                           },
+"claim_writing_help":
+{ Args: { "p_invitation": string }; Returns: number
                            },
 "log_admin_action":
 { Args: { "p_action": string,"p_details"?: Json,"p_target_id": string,"p_target_table": string }; Returns: undefined

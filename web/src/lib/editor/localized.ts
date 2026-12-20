@@ -36,7 +36,7 @@ function textOf(value: unknown, lang: Locale, primary: Locale): string {
   return "";
 }
 
-export function localizedFields(content: InvitationContent, schema: JsonSchema, target: Locale = "en"): LocalizedField[] {
+export function localizedFields(content: InvitationContent, schema: JsonSchema, target: Locale = "en", options: { includeEmpty?: boolean } = {}): LocalizedField[] {
   const primary = content.languages[0];
   const out: LocalizedField[] = [];
   const visit = (raw: Node | undefined, value: unknown, path: string, section: number | null, group: string, label?: string) => {
@@ -44,7 +44,7 @@ export function localizedFields(content: InvitationContent, schema: JsonSchema, 
     const def = ref(schema, raw) ?? raw;
     if (raw["x-localized"] || def["x-localized"]) {
       const source = textOf(value, primary, primary);
-      if (!source.trim()) return;
+      if (!source.trim() && !options.includeEmpty) return;
       const base = (def.anyOf ?? raw.anyOf ?? []).find((x: Node) => x.type === "string") ?? def;
       const maxLength: number | undefined = base.maxLength;
       out.push({

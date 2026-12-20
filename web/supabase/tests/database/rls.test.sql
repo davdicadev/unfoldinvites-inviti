@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(69);
+select plan(76);
 
 -- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
@@ -278,6 +278,43 @@ select throws_ok(
   $$select * from public.check_slugs('cccccccc-cccc-cccc-cccc-cccccccccccc', array['chiara-e-luca'])$$,
   '42501', 'slug_not_allowed', 'sposi in sola revisione: non controllano indirizzi'
 );
+select pg_temp.reset();
+
+-- ---------------------------------------------------------------------------
+-- Aiuto AI per i testi: 10 richieste prima dell'acquisto, 30 dopo
+-- ---------------------------------------------------------------------------
+update invitations set unlocked_at = null where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select is(public.claim_writing_help('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'), 9, 'sposi: in bozza la prima richiesta lascia 9');
+select pg_temp.reset();
+update invitation_writing_help set used_draft = 10 where invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select throws_ok(
+  $$select public.claim_writing_help('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')$$,
+  'P0001', 'writing_limit', 'sposi: in bozza dopo 10 richieste basta'
+);
+select throws_ok(
+  $$update invitation_writing_help set used_draft = 0$$,
+  '42501', null, 'sposi: il contatore non si azzera a mano'
+);
+select pg_temp.reset();
+update invitations set unlocked_at = now() where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select is(public.claim_writing_help('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'), 29, 'sposi: dopo l''acquisto ne hanno altre 30');
+select pg_temp.reset();
+update invitation_writing_help set used_unlocked = 30 where invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select throws_ok(
+  $$select public.claim_writing_help('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')$$,
+  'P0001', 'writing_limit', 'sposi: dopo l''acquisto, finite le 30 basta'
+);
+select pg_temp.reset();
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select throws_ok(
+  $$select public.claim_writing_help('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')$$,
+  '42501', 'writing_not_allowed', 'altri sposi: non usano l''aiuto di un invito altrui'
+);
+select is((select count(*)::int from invitation_writing_help), 0, 'altri sposi: non vedono i contatori altrui');
 select pg_temp.reset();
 
 -- ---------------------------------------------------------------------------

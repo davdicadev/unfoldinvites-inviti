@@ -9,6 +9,8 @@ import { cn } from "@/lib/cn";
 import { useEditor } from "./EditorContext";
 import { IconButton, ObjectFields, primaryText } from "./SchemaFields";
 import styles from "./Steps.module.css";
+import { WritingHelp, type WritingUsage } from "./WritingHelp";
+import { writableFields } from "@/lib/editor/writing";
 
 const LONG_PRESS_MS = 450;
 const LONG_PRESS_SLOP = 8;
@@ -19,7 +21,7 @@ type Section = { type: string; enabled?: boolean; day?: string; [k: string]: unk
 type Row = { s: Section; i: number };
 
 /** Passo 2 (D4-Editor): sezioni per giorno, con interruttori, riordino e campi. */
-export function StepSections() {
+export function StepSections({ writing }: { writing: WritingUsage }) {
   const t = useTranslations("editor.sections");
   const tStart = useTranslations("start");
   const format = useFormatter();
@@ -34,6 +36,8 @@ export function StepSections() {
   const activeDay = days.some((d) => d.id === dayTab) ? dayTab : mainId;
   const [open, setOpen] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [helpFor, setHelpFor] = useState<number | null>(null);
   const essential = content.tier === "essential";
 
   const setSections = (fn: (s: Section[]) => Section[]) => update((c) => ({ ...c, sections: fn(c.sections as Section[]) as InvitationContent["sections"] }));
@@ -301,6 +305,18 @@ export function StepSections() {
               <IconButton label={t("moveDown", { name: nameOf(s.type) })} icon="chevronDown" disabled={!nextMovable} onClick={() => moveTo(visibleIndex, visibleIndex + 1)} />
             </>
           )}
+          {writableFields(content, schema, r.i).length > 0 && (
+            <button
+              type="button"
+              className={styles.helpTool}
+              onClick={() => {
+                setHelpFor(r.i);
+                setHelpOpen(true);
+              }}
+            >
+              {t("askHelp")}
+            </button>
+          )}
           {meta?.repeatable && (
             <button
               type="button"
@@ -416,6 +432,15 @@ export function StepSections() {
           )}
         </div>
       )}
+
+      <WritingHelp
+        usage={writing}
+        open={helpOpen}
+        onOpen={setHelpOpen}
+        target={helpFor ?? open}
+        onTarget={setHelpFor}
+        options={rows.filter((r) => r.s.enabled !== false && writableFields(content, schema, r.i).length > 0).map((r) => ({ index: r.i, name: nameOf(r.s.type) }))}
+      />
     </div>
   );
 }

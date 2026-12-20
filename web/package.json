@@ -15,7 +15,7 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
-    "test:e2e": "node --test tests/e2e/*.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs",
     "templates:sync": "node scripts/sync-templates.mjs",
     "predev": "npm run templates:sync",
     "prebuild": "npm run templates:sync"

@@ -900,3 +900,128 @@ button.langChip:hover {
   opacity: 0.5;
   cursor: default;
 }
+
+/* --- Aiuto AI per i testi (D4-Editor, "Dubbi su cosa scrivere?") ------ */
+
+.helpCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--sand);
+}
+.helpIcon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--white);
+}
+.helpBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.helpText {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.helpText strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.helpLink {
+  align-self: flex-start;
+  min-height: var(--touch);
+  margin-top: -10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sage);
+  font: 600 13px var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.helpPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.helpActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.proposals .smallButton {
+  white-space: nowrap;
+}
+.proposals {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+.proposalList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.proposal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-row);
+  background: var(--white);
+}
+.proposalUsed {
+  border-color: var(--sage-300);
+  background: var(--sage-100);
+}
+.proposalText {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-line;
+}
+.proposalNow {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  white-space: pre-line;
+}
+.proposalDone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sage);
+}
+.helpTool {
+  min-height: var(--touch);
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--sage);
+  font: 600 13px var(--sans);
+  cursor: pointer;
+}

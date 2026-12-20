@@ -15,7 +15,15 @@ export default async function EditorStep({ params }: PageProps<"/app/inviti/[id]
   const { id, passo } = await params;
   if (!isStep(passo)) notFound();
   if (passo === "giorni") return <StepDays />;
-  if (passo === "sezioni") return <StepSections />;
+  if (passo === "sezioni") {
+    const supabase = await createClient();
+    const [{ data: inv }, { data: usage }] = await Promise.all([
+      supabase.from("invitations").select("unlocked_at").eq("id", id).maybeSingle(),
+      supabase.from("invitation_writing_help").select("used_draft, used_unlocked").eq("invitation_id", id).maybeSingle(),
+    ]);
+    const unlocked = !!inv?.unlocked_at;
+    return <StepSections writing={{ unlocked, used: (unlocked ? usage?.used_unlocked : usage?.used_draft) ?? 0 }} />;
+  }
   if (passo === "foto") return <StepPhotos />;
   if (passo === "musica") {
     const tracks = (await musicLibrary()).map(({ id, title, mood, duration, isBasic, filePath, url }) => ({ id, title, mood, duration, isBasic, filePath, url }));

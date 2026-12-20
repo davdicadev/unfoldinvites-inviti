@@ -252,7 +252,8 @@
       "add": "Add a section",
       "emptyDay": "There are no sections for this day yet.",
       "daysLeft": "{n} days to go",
-      "deadline": "Replies by {date}"
+      "deadline": "Replies by {date}",
+      "askHelp": "Ask for help with the texts"
     },
     "photos": {
       "privacy": "Your photos stay private until you publish the invitation. Before saving them we remove location and camera data.",
@@ -385,6 +386,39 @@
         "error": "We couldn't save it. Please try again."
       },
       "privacy": "Invitations don't appear on Google: only people with the link can open them. Even after publishing you can change the address, and the old one will lead to the new one."
+    },
+    "writing": {
+      "title": "Not sure what to write?",
+      "intro": "The assistant suggests the texts of a section based on what's already there: names, dates, times and places.",
+      "ask": "Ask for help",
+      "section": "Section",
+      "note": "What would you like to say? (optional)",
+      "notePlaceholder": "For example: cheerful tone, mention the lake, no gifts",
+      "submit": "Suggest the texts",
+      "retry": "Another suggestion",
+      "close": "Close",
+      "working": "The assistant is writing…",
+      "leftDraft": "{n} of {max} requests left before purchase. After purchase you'll have {after} more.",
+      "leftUnlocked": "{n} of {max} requests left.",
+      "proposals": "The assistant's suggestions",
+      "proposalsHint": "Read them and use the ones you like: you can always edit them afterwards.",
+      "englishHint": "If you change a text, update the English too in the Languages step.",
+      "now": "Now: {text}",
+      "use": "Use this text",
+      "useLabel": "Use the suggested text for “{label}”",
+      "used": "Used",
+      "useAll": "Use all",
+      "noSections": "Turn on a section with texts to ask for help.",
+      "errors": {
+        "limitDraft": "You've used the {max} draft requests: after purchase you'll have {after} more.",
+        "limitUnlocked": "You've used all {max} included requests.",
+        "nothing": "This section has no texts to write.",
+        "unavailable": "The assistant isn't available right now. Please try again later.",
+        "refused": "The assistant couldn't write this suggestion. Try changing your notes.",
+        "conflict": "The invitation is open in another tab: reload the page.",
+        "failed": "We couldn't prepare the suggestion. Please try again.",
+        "same": "The assistant found nothing to change: try giving it a few notes."
+      }
     }
   }
 }

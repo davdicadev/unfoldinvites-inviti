@@ -252,7 +252,8 @@
       "add": "Aggiungi una sezione",
       "emptyDay": "Per questo giorno non c'è ancora nessuna sezione.",
       "daysLeft": "Mancano {n} giorni",
-      "deadline": "Risposte entro il {date}"
+      "deadline": "Risposte entro il {date}",
+      "askHelp": "Chiedi aiuto per i testi"
     },
     "photos": {
       "privacy": "Le foto restano private finché non pubblicate l'invito. Prima di salvarle togliamo posizione e dati della fotocamera.",
@@ -385,6 +386,39 @@
         "error": "Non siamo riusciti a salvarlo. Riprovate."
       },
       "privacy": "Gli inviti non compaiono su Google: li apre solo chi riceve il link. Anche dopo la pubblicazione potete cambiare indirizzo, e il vecchio porterà al nuovo."
+    },
+    "writing": {
+      "title": "Dubbi su cosa scrivere?",
+      "intro": "L'assistente vi propone i testi di una sezione partendo da quello che c'è già: nomi, date, orari e luoghi.",
+      "ask": "Chiedi aiuto",
+      "section": "Sezione",
+      "note": "Cosa volete raccontare? (facoltativo)",
+      "notePlaceholder": "Per esempio: tono allegro, ricordate il lago, niente regali",
+      "submit": "Proponete i testi",
+      "retry": "Un'altra proposta",
+      "close": "Chiudi",
+      "working": "L'assistente sta scrivendo…",
+      "leftDraft": "Ancora {n} richieste su {max} prima dell'acquisto. Dopo l'acquisto ne avrete altre {after}.",
+      "leftUnlocked": "Ancora {n} richieste su {max}.",
+      "proposals": "Le proposte dell'assistente",
+      "proposalsHint": "Rileggetele e usate quelle che vi piacciono: poi potete sempre modificarle.",
+      "englishHint": "Se cambiate un testo, aggiornate anche l'inglese nel passo Lingue.",
+      "now": "Adesso: {text}",
+      "use": "Usa questo testo",
+      "useLabel": "Usa il testo proposto per «{label}»",
+      "used": "Usato",
+      "useAll": "Usa tutti",
+      "noSections": "Accendete una sezione con dei testi per chiedere aiuto.",
+      "errors": {
+        "limitDraft": "Avete usato le {max} richieste della bozza: dopo l'acquisto ne avrete altre {after}.",
+        "limitUnlocked": "Avete usato tutte le {max} richieste incluse.",
+        "nothing": "In questa sezione non ci sono testi da scrivere.",
+        "unavailable": "L'assistente non è disponibile in questo momento. Riprovate più tardi.",
+        "refused": "L'assistente non è riuscito a scrivere questa proposta. Provate a cambiare le indicazioni.",
+        "conflict": "L'invito è aperto in un'altra scheda: ricaricate la pagina.",
+        "failed": "Non siamo riusciti a preparare la proposta. Riprovate.",
+        "same": "L'assistente non ha trovato niente da cambiare: provate a dargli qualche indicazione."
+      }
     }
   }
 }
