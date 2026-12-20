@@ -419,6 +419,16 @@
         "failed": "We couldn't prepare the suggestion. Please try again.",
         "same": "The assistant found nothing to change: try giving it a few notes."
       }
+    },
+    "desktop": {
+      "savedAt": "Draft saved at {time}",
+      "fullPreview": "Full-screen preview",
+      "publish": "Publish",
+      "yourInvite": "Your invitation",
+      "liveHint": "Every change shows up straight away on the phone on the right.",
+      "live": "Live preview",
+      "language": "Preview language",
+      "frameTitle": "Live preview of the invitation"
     }
   },
   "preview": {

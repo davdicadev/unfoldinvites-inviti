@@ -2,22 +2,40 @@
 
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
-import { useEffect, useRef, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
-import { Icon } from "@/components/ui";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useFormatter, useTranslations } from "next-intl";
+import { Icon, Logo } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { isStep, STEPS, type Step } from "@/lib/editor/steps";
 import { useEditor } from "./EditorContext";
 import styles from "./EditorShell.module.css";
+import { LivePreview } from "./LivePreview";
 import { UpgradeScreen } from "./UpgradeScreen";
 
-/** Struttura dell'editor (D4-Editor): fascia verde con i passi, contenuto, Indietro/Avanti. */
+/** Da questa larghezza l'editor diventa quello da computer (D4-Desktop-Editor). Uguale al CSS. */
+const DESKTOP = "(min-width: 1100px)";
+const subscribe = (cb: () => void) => {
+  const mq = window.matchMedia(DESKTOP);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+/** Sul telefono l'anteprima dal vivo non si carica proprio. */
+function useDesktop() {
+  return useSyncExternalStore(subscribe, () => window.matchMedia(DESKTOP).matches, () => false);
+}
+
+/**
+ * Struttura dell'editor. Telefono (D4-Editor): fascia verde con i passi, contenuto, Indietro/Avanti.
+ * Computer (D4-Desktop-Editor): passi a sinistra, campi al centro, anteprima dal vivo a destra.
+ */
 export function EditorShell({ children }: { children: ReactNode }) {
   const t = useTranslations("editor");
   const segment = useSelectedLayoutSegment();
   const step: Step = segment && isStep(segment) ? segment : "giorni";
   const n = STEPS.indexOf(step);
-  const { id, content, templateName, status, pendingUpgrade, resolveUpgrade } = useEditor();
+  const { id, content, templateName, status, savedAt, pendingUpgrade, resolveUpgrade } = useEditor();
+  const format = useFormatter();
+  const desktop = useDesktop();
   const base = `/app/inviti/${id}/modifica`;
   const current = useRef<HTMLAnchorElement>(null);
 
@@ -38,11 +56,30 @@ export function EditorShell({ children }: { children: ReactNode }) {
     error: t("status.error"),
     conflict: t("status.conflict"),
   }[status];
+  const deskStatus =
+    status === "saved" && savedAt ? t("desktop.savedAt", { time: format.dateTime(savedAt, { hour: "2-digit", minute: "2-digit" }) }) : statusText;
+  const previewHref = `/app/inviti/${id}/anteprima?da=${step}`;
   const prev = n > 0 ? `${base}/${STEPS[n - 1]}` : null;
   const next = n < STEPS.length - 1 ? `${base}/${STEPS[n + 1]}` : null;
 
   return (
     <div className={styles.editor}>
+      <header className={styles.deskBar}>
+        <Link href="/app" className={styles.deskLogo} aria-label={t("exit")}>
+          <Logo />
+        </Link>
+        <p className={styles.deskNames}>
+          {couple.partner1} &amp; {couple.partner2}
+        </p>
+        <p className={cn(styles.deskStatus, (status === "error" || status === "conflict") && styles.deskStatusBad)} role="status" aria-live="polite">{deskStatus}</p>
+        <Link href={previewHref} className={styles.deskPreview}>
+          {t("desktop.fullPreview")}
+        </Link>
+        <Link href={`/app/inviti/${id}/pubblica`} className={styles.deskPublish}>
+          {t("desktop.publish")} <Icon name="arrowRight" size={16} />
+        </Link>
+      </header>
+
       <header className={styles.band}>
         <div className={styles.column}>
           <div className={styles.top}>
@@ -57,7 +94,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
                 {templateName} · {statusText}
               </p>
             </div>
-            <Link href={`/app/inviti/${id}/anteprima?da=${step}`} className={styles.preview}>
+            <Link href={previewHref} className={styles.preview}>
               {t("preview")}
             </Link>
           </div>
@@ -88,14 +125,42 @@ export function EditorShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className={styles.column}>
-        <div className={styles.head}>
-          <p className="eyebrow">{t("stepOf", { n: n + 1, total: STEPS.length })}</p>
-          <h1 className={`title ${styles.title}`}>{t(`steps.${step}.title`)}</h1>
-          <p className="text">{t(`steps.${step}.intro`)}</p>
-        </div>
-        <div className={styles.body}>{children}</div>
-      </main>
+      <div className={styles.layout}>
+        <nav className={styles.side} aria-label={t("stepsLabel")}>
+          <p className={`eyebrow ${styles.sideEyebrow}`}>{t("desktop.yourInvite")}</p>
+          <ol className={styles.sideSteps}>
+            {STEPS.map((s, i) => {
+              const isCurrent = s === step;
+              const done = i < n;
+              return (
+                <li key={s}>
+                  <Link href={`${base}/${s}`} className={cn(styles.sideStep, isCurrent && styles.sideStepCurrent)} aria-current={isCurrent ? "step" : undefined}>
+                    <span className={cn(styles.sideNum, done && styles.sideNumDone)} aria-hidden="true">
+                      {done ? <Icon name="check" size={12} /> : i + 1}
+                    </span>
+                    {t(`steps.${s}.nav`)}
+                    {done && <span className="sr-only">{t("doneSuffix")}</span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+
+        <main className={styles.column}>
+          <div className={styles.head}>
+            <p className="eyebrow">{t("stepOf", { n: n + 1, total: STEPS.length })}</p>
+            <h1 className={`title ${styles.title}`}>{t(`steps.${step}.title`)}</h1>
+            <p className="text">
+              {t(`steps.${step}.intro`)}
+              {desktop && <span className={styles.liveHint}> {t("desktop.liveHint")}</span>}
+            </p>
+          </div>
+          <div className={styles.body}>{children}</div>
+        </main>
+
+        {desktop && <LivePreview />}
+      </div>
 
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
@@ -113,7 +178,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
               {t("next", { step: t(`steps.${STEPS[n + 1]}.nav`) })} <Icon name="arrowRight" size={16} />
             </Link>
           ) : (
-            <Link href={`/app/inviti/${id}/anteprima?da=${step}`} className={styles.next}>
+            <Link href={previewHref} className={styles.next}>
               {t("seePreview")} <Icon name="arrowRight" size={16} />
             </Link>
           )}

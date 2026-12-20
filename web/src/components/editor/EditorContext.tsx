@@ -38,6 +38,11 @@ type EditorValue = {
   /** Indirizzo dell'invito (unfoldinvites.com/<slug>), null finché non è scelto. */
   slug: string | null;
   setSlug: (slug: string | null) => void;
+  /** Cresce a ogni salvataggio riuscito: l'anteprima dal vivo si ricarica. */
+  savedVersion: number;
+  /** Sezione su cui sta lavorando chi modifica (id nell'HTML dell'invito): l'anteprima ci scorre. */
+  previewFocus: string | null;
+  setPreviewFocus: (id: string | null) => void;
 };
 
 const Ctx = createContext<EditorValue | null>(null);
@@ -69,6 +74,8 @@ export function EditorProvider(props: {
   const [invalidPaths, setInvalidPaths] = useState<string[]>([]);
   const [pendingUpgrade, setPendingUpgrade] = useState<PendingUpgrade | null>(null);
   const [slug, setSlug] = useState(props.initialSlug);
+  const [savedVersion, setSavedVersion] = useState(0);
+  const [previewFocus, setPreviewFocus] = useState<string | null>(null);
   const updatedAt = useRef(props.initialUpdatedAt);
   const lastSaved = useRef(JSON.stringify(props.initialContent));
   const latest = useRef(props.initialContent);
@@ -91,6 +98,7 @@ export function EditorProvider(props: {
         setInvalidPaths([]);
         setStatus("saved");
         setSavedAt(new Date());
+        setSavedVersion((v) => v + 1);
       } else if (res.reason === "invalid") {
         setInvalidPaths(res.errors.map((e) => e.path));
         setStatus("error");
@@ -127,6 +135,7 @@ export function EditorProvider(props: {
         if (next) {
           updatedAt.current = next;
           ok = true;
+          setSavedVersion((v) => v + 1);
         }
       } finally {
         inFlight.current = false;
@@ -207,8 +216,11 @@ export function EditorProvider(props: {
       withVersion,
       slug,
       setSlug,
+      savedVersion,
+      previewFocus,
+      setPreviewFocus,
     }),
-    [props.id, props.assetBase, props.templateName, props.product, props.schema, props.catalog, props.sectionDefaults, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow, withVersion, slug],
+    [props.id, props.assetBase, props.templateName, props.product, props.schema, props.catalog, props.sectionDefaults, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow, withVersion, slug, savedVersion, previewFocus],
   );
 
   return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;

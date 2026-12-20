@@ -6,6 +6,7 @@ import type { InvitationContent, SectionInfo } from "@unfold/templates";
 import { initials } from "@unfold/templates/client";
 import { Icon, Segmented, Switch } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { previewAnchor } from "@/lib/editor/preview-anchor";
 import { useEditor } from "./EditorContext";
 import { IconButton, ObjectFields, primaryText } from "./SchemaFields";
 import styles from "./Steps.module.css";
@@ -26,7 +27,7 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
   const tStart = useTranslations("start");
   const format = useFormatter();
   const now = useNow();
-  const { content, update, schema, catalog, sectionDefaults, requireComplete } = useEditor();
+  const { content, update, schema, catalog, sectionDefaults, requireComplete, setPreviewFocus } = useEditor();
   const primary = content.languages[0];
   const info: Record<string, SectionInfo> = Object.fromEntries(catalog.map((c) => [c.type, c]));
   const sections = content.sections as Section[];
@@ -49,6 +50,12 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
   const rows: Row[] = sections
     .map((s, i) => ({ s, i }))
     .filter(({ s }) => info[s.type] && (days.length < 2 || (info[s.type].dayBound ? s.day === activeDay : activeDay === mainId)));
+
+  // Sull'editor da computer il telefono a destra scorre alla sezione aperta (o al giorno scelto).
+  const focus = open !== null ? previewAnchor(sections, open, locked) : days.length > 1 && activeDay ? `giorno-${activeDay}` : null;
+  useEffect(() => {
+    setPreviewFocus(focus);
+  }, [focus, setPreviewFocus]);
 
   const movable = (r: Row) => !info[r.s.type]?.fixed;
   /** Sposta la sezione r al posto della riga `to` (indici nella lista visibile). */

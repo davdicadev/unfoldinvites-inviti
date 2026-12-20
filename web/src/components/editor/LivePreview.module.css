@@ -1,0 +1,100 @@
+/* Colonna destra dell'editor da computer: fondo salvia, cerchi sottili, telefono al centro. */
+.panel {
+  position: sticky;
+  top: var(--desk-bar);
+  height: calc(100dvh - var(--desk-bar));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 28px 32px;
+  background: var(--sage);
+  color: var(--white);
+}
+
+.rings {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 560px;
+  height: 560px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.rings::after {
+  content: "";
+  position: absolute;
+  inset: 80px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 50%;
+}
+
+.langs {
+  position: relative;
+  display: flex;
+  padding: 4px;
+  border-radius: var(--pill);
+  background: rgb(255 255 255 / 0.14);
+}
+.lang {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--white);
+  font: 600 12px var(--sans);
+  cursor: pointer;
+}
+.lang:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.langOn,
+.langOn:hover {
+  background: var(--white);
+  color: var(--sage-800);
+}
+
+.phone {
+  position: relative;
+  /* Proporzioni di un telefono (320 × 640 nel disegno), alto quanto lo schermo lo permette. */
+  height: min(640px, calc(100dvh - var(--desk-bar) - 170px));
+  min-height: 380px;
+  aspect-ratio: 1 / 2;
+  max-width: 100%;
+  padding: 10px;
+  border-radius: 44px;
+  background: var(--frame);
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.3);
+}
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  background: var(--sand);
+}
+.frame {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 390px;
+  height: var(--frame-height, 100%);
+  border: 0;
+  transform: scale(var(--scale, 1));
+  transform-origin: 0 0;
+  background: var(--sand);
+}
+.frameLoading {
+  visibility: hidden;
+}
+
+.caption {
+  position: relative;
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.78);
+  text-align: center;
+}

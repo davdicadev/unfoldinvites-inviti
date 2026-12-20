@@ -210,3 +210,177 @@
   background: var(--sage-700);
   color: var(--white);
 }
+
+/* ---------- Editor da computer (D4-Desktop-Editor) ---------- */
+
+.deskBar,
+.side {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .editor {
+    --desk-bar: 72px;
+    padding-bottom: 0;
+  }
+
+  .band,
+  .footer {
+    display: none;
+  }
+
+  .deskBar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: var(--desk-bar);
+    padding: 0 32px;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+  .deskLogo {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
+    padding-right: 24px;
+    border-right: 1px solid var(--line);
+    color: var(--sage-800);
+    text-decoration: none;
+  }
+  .deskNames {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .deskStatus {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    color: var(--ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .deskStatus::first-letter {
+    text-transform: uppercase;
+  }
+  .deskStatusBad {
+    color: var(--danger);
+    font-weight: 600;
+  }
+  .deskPreview,
+  .deskPublish {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: var(--pill);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .deskPreview {
+    border: 1px solid var(--line-2);
+    background: var(--white);
+    color: var(--ink);
+  }
+  .deskPreview:hover {
+    background: var(--sand);
+    color: var(--ink);
+  }
+  .deskPublish {
+    background: var(--sage);
+    color: var(--white);
+  }
+  .deskPublish:hover {
+    background: var(--sage-700);
+    color: var(--white);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr) minmax(400px, 37%);
+    min-height: calc(100dvh - var(--desk-bar));
+  }
+
+  .side {
+    position: sticky;
+    top: var(--desk-bar);
+    display: block;
+    align-self: start;
+    height: calc(100dvh - var(--desk-bar));
+    padding: 32px 20px;
+    border-right: 1px solid var(--line);
+    background: var(--ivory);
+  }
+  .sideEyebrow {
+    padding: 0 16px 14px;
+  }
+  .sideSteps {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sideStep {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: var(--pill);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .sideStep:hover {
+    background: var(--sand);
+    color: var(--ink);
+  }
+  .sideStepCurrent,
+  .sideStepCurrent:hover {
+    background: var(--sage);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .sideNum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--sand);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .sideStepCurrent .sideNum {
+    background: var(--white);
+    color: var(--sage-800);
+  }
+  .sideNumDone {
+    background: var(--cream);
+    color: var(--sage-800);
+  }
+
+  .layout > .column {
+    max-width: 640px;
+    margin: 0;
+    padding: 20px 28px 64px;
+    justify-self: center;
+  }
+  .title {
+    font-size: 38px;
+  }
+}

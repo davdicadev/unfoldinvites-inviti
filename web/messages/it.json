@@ -419,6 +419,16 @@
         "failed": "Non siamo riusciti a preparare la proposta. Riprovate.",
         "same": "L'assistente non ha trovato niente da cambiare: provate a dargli qualche indicazione."
       }
+    },
+    "desktop": {
+      "savedAt": "Bozza salvata alle {time}",
+      "fullPreview": "Anteprima a schermo intero",
+      "publish": "Pubblica",
+      "yourInvite": "Il vostro invito",
+      "liveHint": "Ogni modifica si vede subito nel telefono a destra.",
+      "live": "Anteprima dal vivo",
+      "language": "Lingua dell'anteprima",
+      "frameTitle": "Anteprima dal vivo dell'invito"
     }
   },
   "preview": {
