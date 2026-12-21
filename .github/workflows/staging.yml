@@ -55,7 +55,9 @@ jobs:
       - name: Migrazioni e catalogo (template, brani di prova)
         run: npx supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --include-seed
       - name: Impostazioni di accesso (OTP, email, indirizzi)
-        run: npx supabase config push --remote="$SUPABASE_PROJECT_REF" --debug 2>&1 | grep -vE "^(Authorization|Cookie)" | grep -E "HTTP|status|permission|GET|PATCH|PUT|POST|rror|Updating|Finished" ; exit ${PIPESTATUS[0]}
+        env:
+          SITE_ORIGIN: https://staging.unfoldinvites.com
+        run: node scripts/staging-auth.mjs
       - name: Brani di prova nello storage
         run: npx supabase seed buckets --remote="$SUPABASE_PROJECT_REF"
 

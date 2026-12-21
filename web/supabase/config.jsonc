@@ -508,9 +508,9 @@
     }
   },
 
-  // Progetti su Supabase: valori che cambiano rispetto al locale. Si applicano con
-  // `supabase config push` dal workflow "Staging" (.github/workflows/staging.yml).
-  // I segreti arrivano dalle variabili d'ambiente del workflow (GitHub Secrets), mai da qui.
+  // Progetti su Supabase: valori che cambiano rispetto al locale (usati da `supabase db push`
+  // nel workflow "Staging"). Le impostazioni di accesso dello staging le scrive
+  // scripts/staging-auth.mjs, con i segreti dei GitHub Secrets.
   "remotes": {
     "staging": {
       "project_id": "aeouccnxfqpjpjgcwjbf",
@@ -518,24 +518,6 @@
       "db": {
         "seed": {
           "sql_paths": ["./catalog.sql"]
-        }
-      },
-      "auth": {
-        "site_url": "https://staging.unfoldinvites.com",
-        "additional_redirect_urls": ["https://staging.unfoldinvites.com/**"],
-        "rate_limit": {
-          "email_sent": 30
-        },
-        "email": {
-          "smtp": {
-            "enabled": true,
-            "host": "smtp-relay.brevo.com",
-            "port": 587,
-            "user": "env(BREVO_SMTP_LOGIN)",
-            "pass": "env(BREVO_SMTP_KEY)",
-            "admin_email": "ciao@unfoldinvites.com",
-            "sender_name": "Unfold"
-          }
         }
       }
     }
