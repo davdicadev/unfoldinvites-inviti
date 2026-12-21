@@ -15,7 +15,8 @@
     }
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "validators": "node tools/build-validators.mjs"
   },
   "devDependencies": {
     "vitest": "^5.1.2"

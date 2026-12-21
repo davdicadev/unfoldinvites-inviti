@@ -1,6 +1,6 @@
 // "Si comincia" (D4-Inizia): controllo dei dati e contenuti della nuova bozza.
 // Funzioni pure, usate dalla server action e dai test.
-import { createDraft, createValidator, sectionTiers, type InvitationContent, type Locale, type TemplateDefinition } from "@unfold/templates";
+import { createDraft, sectionTiers, validatorFor, type InvitationContent, type Locale, type TemplateDefinition } from "@unfold/templates";
 
 import { completeOnlyChoices, MAX_YEARS_AHEAD, NAME_MAX, PLACE_MAX, todayInRome, type StartErrors, type StartInput } from "./start-rules";
 
@@ -96,5 +96,5 @@ export function buildDraftContent(template: TemplateDefinition, input: StartInpu
 
 /** Errori di schema della bozza appena creata (dovrebbero essere zero). */
 export function draftSchemaErrors(template: TemplateDefinition, content: InvitationContent) {
-  return createValidator(template.schema)(content).errors;
+  return validatorFor(template)(content).errors;
 }

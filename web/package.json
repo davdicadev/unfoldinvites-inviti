@@ -18,12 +18,20 @@
     "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs",
     "templates:sync": "node scripts/sync-templates.mjs",
     "predev": "npm run templates:sync",
-    "prebuild": "npm run templates:sync"
+    "prebuild": "npm run templates:sync",
+    "pretypecheck": "npm run templates:sync",
+    "pretest": "npm run templates:sync",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare preview --port 8787"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
     "@fontsource/montserrat": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/png": "^3.1.1",
+    "@jsquash/resize": "^2.1.1",
+    "@jsquash/webp": "^1.5.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
     "@unfold/templates": "*",
@@ -31,10 +39,10 @@
     "next-intl": "^4.17.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "server-only": "^0.0.1",
-    "sharp": "^0.35.6"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
@@ -46,9 +54,11 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "jsdom": "^31.3.0",
+    "sharp": "^0.35.6",
     "supabase": "^3.7.0",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.1"
   },
   "engines": {
     "node": ">=22"

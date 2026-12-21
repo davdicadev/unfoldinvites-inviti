@@ -1,6 +1,6 @@
 import "server-only";
 import {
-  createValidator,
+  validatorFor as compiledValidatorFor,
   getTemplate,
   sectionCatalog,
   setLanguages,
@@ -11,15 +11,9 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { UUID } from "./steps";
 
-const validators = new Map<string, ReturnType<typeof createValidator>>();
-
+/** Validatore del template, con il codice generato in anticipo (su Cloudflare Workers non si genera codice). */
 export function validatorFor(t: TemplateDefinition) {
-  let v = validators.get(t.id);
-  if (!v) {
-    v = createValidator(t.schema);
-    validators.set(t.id, v);
-  }
-  return v;
+  return compiledValidatorFor(t);
 }
 
 export type EditorInvitation = {

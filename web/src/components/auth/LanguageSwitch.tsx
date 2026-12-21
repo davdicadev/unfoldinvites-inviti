@@ -14,7 +14,7 @@ export async function LanguageSwitch({ pathname, searchParams }: Props) {
   }
   params.set("lang", locale === "it" ? "en" : "it");
   return (
-    <Link href={`${pathname}?${params}`} className={styles.lang} aria-label={t("languageSwitchLabel")} hrefLang={locale === "it" ? "en" : "it"}>
+    <Link href={`${pathname}?${params}`} prefetch={false} className={styles.lang} aria-label={t("languageSwitchLabel")} hrefLang={locale === "it" ? "en" : "it"}>
       {t("languageSwitch")}
     </Link>
   );

@@ -268,7 +268,7 @@ select throws_ok(
   '23505', null, 'sposi: un indirizzo già preso non si usa'
 );
 select lives_ok(
-  $$update invitations set slug = 'giulia-e-marco-2027' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  $$update invitations set slug = 'prova-pgtap-indirizzo-libero' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
   'sposi: scelgono un indirizzo libero'
 );
 select throws_ok('select * from reserved_slugs', '42501', null, 'sposi: l''elenco delle parole riservate non si legge');

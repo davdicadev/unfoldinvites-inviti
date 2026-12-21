@@ -65,8 +65,8 @@ test("anteprima a schermo intero: filigrana, IT/EN, Invia a me, Modifica e Pubbl
   await page.getByText(`Fatto: l'abbiamo mandata a ${email}. Apritela dal telefono.`).waitFor();
   const mail = await previewMail(email);
   assert.match(mail.Subject, /L'anteprima del vostro invito · Sara & Davide/);
-  assert.ok(mail.Text.includes(`http://localhost:3000/app/inviti/${id}/anteprima`));
-  assert.ok(mail.HTML.includes(`href="http://localhost:3000/app/inviti/${id}/anteprima"`));
+  assert.ok(mail.Text.includes(`${BASE}/app/inviti/${id}/anteprima`));
+  assert.ok(mail.HTML.includes(`href="${BASE}/app/inviti/${id}/anteprima"`));
 
   // Al massimo 5 l'ora
   sql(`insert into email_log (user_id, kind, invitation_id) select owner_id, 'preview', id from invitations, generate_series(1, 4) where id = '${id}'`);

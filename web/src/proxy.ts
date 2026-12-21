@@ -11,6 +11,10 @@ function areaOf(pathname: string) {
   return PROTECTED_AREAS.find((a) => pathname === a || pathname.startsWith(`${a}/`));
 }
 
+function isPrefetch(h: Headers) {
+  return h.has("next-router-prefetch") || h.has("next-router-segment-prefetch") || h.get("purpose") === "prefetch" || h.get("sec-purpose")?.includes("prefetch") === true;
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const nonce = createNonce();
@@ -27,7 +31,10 @@ export async function proxy(request: NextRequest) {
   requestHeaders.set("Content-Security-Policy", csp);
 
   // Lingua da ?lang= (docs/DECISIONI.md): vale per questa richiesta e resta nel cookie.
-  const lang = request.nextUrl.searchParams.get("lang");
+  // Un precaricamento (il link "EN" visto, non cliccato) non cambia la lingua: il matcher sotto
+  // lo esclude già con Node, ma su Cloudflare (OpenNext) le condizioni "missing" non valgono.
+  const prefetch = isPrefetch(request.headers);
+  const lang = prefetch ? null : request.nextUrl.searchParams.get("lang");
   if (isLocale(lang)) requestHeaders.set(LOCALE_HEADER, lang);
 
   const session = await readSession(request);

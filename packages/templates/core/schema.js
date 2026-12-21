@@ -2,8 +2,6 @@
 // contenuti e controllo di completezza. Tutto si ricava dallo schema JSON, così
 // un nuovo template non richiede modifiche al wizard.
 
-import Ajv2020 from 'ajv/dist/2020.js';
-import addFormats from 'ajv-formats';
 import { TIER_LIMITS } from './tiers.js';
 
 export { TIER_LIMITS };
@@ -36,23 +34,27 @@ export function tierAllows(tier, required) {
 
 
 /**
- * Crea il validatore di un template.
- * Le sezioni si validano una per una con la loro definizione (e non con il
- * oneOf dello schema), così gli errori puntano al campo giusto.
+ * Gli schemi da compilare per un template: la radice (con le sezioni ridotte al solo tipo)
+ * e una per sezione, che punta alla definizione nella radice. Le sezioni si validano una per
+ * una con la loro definizione (e non con il oneOf dello schema), così gli errori puntano al
+ * campo giusto. Servono sia alla compilazione al volo (test, Node) sia a quella fatta in
+ * anticipo (tools/build-validators.mjs) per Cloudflare Workers, dove generare codice è vietato.
  */
-export function createValidator(schema) {
-  const ajv = new Ajv2020({ allErrors: true, strict: false });
-  addFormats(ajv);
-
+export function validatorSchemas(schema) {
   const root = structuredClone(schema);
   root.properties.sections = { type: 'array', items: { type: 'object', required: ['type'], properties: { type: { type: 'string' } } } };
-  const validateRoot = ajv.compile(root);
-
-  const sectionValidators = {};
+  const sections = {};
   for (const { type } of sectionCatalog(schema)) {
-    sectionValidators[type] = ajv.compile({ $defs: schema.$defs, $ref: `#/$defs/${type}` });
+    sections[type] = { $id: `urn:unfold:${schema.$id}:section:${type}`, $ref: `${schema.$id}#/$defs/${type}` };
   }
+  return { root, sections };
+}
 
+/**
+ * Validatore di un template a partire dalle funzioni già compilate
+ * ({ root, sections: { tipo: funzione } }).
+ */
+export function validatorFromCompiled(schema, { root: validateRoot, sections: sectionValidators }) {
   /**
    * @returns {{ errors: Issue[], missing: Issue[] }}
    *   errors: valori non validi (bloccano il salvataggio)

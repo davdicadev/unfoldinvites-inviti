@@ -48,3 +48,9 @@ supabase/signing_keys.json
 
 # asset dei template, generati da scripts/sync-templates.mjs
 /public/t
+
+# Cloudflare (OpenNext, wrangler)
+/.open-next
+/.wrangler
+.dev.vars*
+!.dev.vars.example

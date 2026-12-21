@@ -61,6 +61,8 @@ export function renderDocument(p: {
 export function safeJson(data: unknown): string;
 
 export function createValidator(schema: JsonSchema): (content: unknown) => { errors: Issue[]; missing: Issue[] };
+/** Validatore con il codice generato in anticipo (generated/validators): da usare nell'app. */
+export function validatorFor(template: TemplateDefinition): (content: unknown) => { errors: Issue[]; missing: Issue[] };
 export function sectionCatalog(schema: JsonSchema): SectionInfo[];
 export function sectionTiers(schema: JsonSchema): Record<string, Tier>;
 export function tierAllows(tier: Tier, required: Tier): boolean;

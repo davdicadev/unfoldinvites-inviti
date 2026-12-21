@@ -1,0 +1,7 @@
+# Variabili per provare l'app sul simulatore di Cloudflare (npm run cf:preview).
+# Copiare in .dev.vars. I valori NEXT_PUBLIC_* arrivano da .env.local al momento di cf:build.
+APP_ORIGIN=http://localhost:8787
+MAILPIT_URL=http://127.0.0.1:54324
+# Per i test end-to-end (server Claude finto):
+ANTHROPIC_API_KEY=test-e2e
+ANTHROPIC_BASE_URL=http://127.0.0.1:54399
