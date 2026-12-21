@@ -180,7 +180,8 @@
 
     // Store vector embeddings in S3 for large and durable datasets
     "vector": {
-      "enabled": true,
+      // Non usato (e sui progetti ospitati è del piano Pro): spento, così config push non lo tocca.
+      "enabled": false,
       "max_buckets": 10,
       "max_indexes": 5,
 
