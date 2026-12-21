@@ -79,7 +79,7 @@
       "enabled": true,
       // Specifies an ordered list of seed files to load during db reset.
       // Supports glob patterns relative to supabase directory: "./seeds/*.sql"
-      "sql_paths": ["./seed.sql"]
+      "sql_paths": ["./catalog.sql", "./seed.sql"]
     },
 
     "network_restrictions": {
@@ -504,6 +504,39 @@
       // formatted with uppercase keywords, indent 2, max width 180, trailing commas,
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
+    }
+  },
+
+  // Progetti su Supabase: valori che cambiano rispetto al locale. Si applicano con
+  // `supabase config push` dal workflow "Staging" (.github/workflows/staging.yml).
+  // I segreti arrivano dalle variabili d'ambiente del workflow (GitHub Secrets), mai da qui.
+  "remotes": {
+    "staging": {
+      "project_id": "aeouccnxfqpjpjgcwjbf",
+      // In staging solo il catalogo (template e brani di prova): niente utenti finti.
+      "db": {
+        "seed": {
+          "sql_paths": ["./catalog.sql"]
+        }
+      },
+      "auth": {
+        "site_url": "https://staging.unfoldinvites.com",
+        "additional_redirect_urls": ["https://staging.unfoldinvites.com/**"],
+        "rate_limit": {
+          "email_sent": 30
+        },
+        "email": {
+          "smtp": {
+            "enabled": true,
+            "host": "smtp-relay.brevo.com",
+            "port": 587,
+            "user": "env(BREVO_SMTP_LOGIN)",
+            "pass": "env(BREVO_SMTP_KEY)",
+            "admin_email": "ciao@unfoldinvites.com",
+            "sender_name": "Unfold"
+          }
+        }
+      }
     }
   }
 }

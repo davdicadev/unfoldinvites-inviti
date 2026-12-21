@@ -7,5 +7,13 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Lo staging risponde solo su staging.unfoldinvites.com (protetto da Cloudflare Access).
+  "workers_dev": false,
+  "routes": [{ "pattern": "staging.unfoldinvites.com", "custom_domain": true }],
+  "vars": {
+    "APP_ENV": "staging",
+    "APP_ORIGIN": "https://staging.unfoldinvites.com",
+    "MAIL_FROM": "Unfold (staging) <ciao@unfoldinvites.com>"
+  }
 }
