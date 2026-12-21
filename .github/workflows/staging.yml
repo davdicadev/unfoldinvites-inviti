@@ -1,7 +1,8 @@
 name: Staging
 
 # Pubblica lo staging (https://staging.unfoldinvites.com): a mano da Actions → Staging → Run workflow
-# (quando il file sarà su main), oppure con un push sul ramo di sviluppo il cui messaggio contiene [staging].
+# (quando il file sarà su main), oppure con un push sul ramo di sviluppo il cui messaggio contiene
+# [staging] (tutto), [staging:database] o [staging:app].
 # I segreti stanno nell'ambiente GitHub "staging" (Settings → Environments), mai nel codice:
 #   SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD      → database e impostazioni di accesso
 #   BREVO_SMTP_LOGIN, BREVO_SMTP_KEY                 → email del codice di accesso (Supabase Auth)
@@ -30,7 +31,7 @@ env:
 
 jobs:
   database:
-    if: ${{ (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[staging]')) && inputs.parte != 'app' }}
+    if: ${{ (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[staging]') || contains(github.event.head_commit.message, '[staging:database]')) && inputs.parte != 'app' }}
     runs-on: ubuntu-latest
     environment: staging
     defaults:
@@ -59,7 +60,7 @@ jobs:
         run: npx supabase seed buckets --remote="$SUPABASE_PROJECT_REF"
 
   app:
-    if: ${{ always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[staging]')) && inputs.parte != 'database' && needs.database.result != 'failure' }}
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[staging]') || contains(github.event.head_commit.message, '[staging:app]')) && inputs.parte != 'database' && needs.database.result != 'failure' }}
     needs: database
     runs-on: ubuntu-latest
     environment: staging
