@@ -26,8 +26,8 @@ type FormValues = {
   english: boolean;
 };
 
-/** Le scelte si ricordano sul dispositivo finché la bozza non è creata. */
-const STORAGE_KEY = "unfold.inizia.v1";
+/** Chiave usata dalle versioni precedenti, che ricordavano le scelte nel browser. */
+const LEGACY_STORAGE_KEY = "unfold.inizia.v1";
 
 type Pending = { reason: UpgradeReason; apply: (v: FormValues) => FormValues; returnFocus: HTMLElement | null };
 
@@ -46,34 +46,16 @@ export function StartForm({ catalog }: { catalog: CatalogItem[] }) {
     english: false,
   }));
   const [upgrade, setUpgrade] = useState<Pending | null>(null);
-  const loaded = useRef(false);
 
-  // Ripristina le scelte salvate (dopo l'idratazione, per non avere differenze con il server).
+  // Niente dati nel browser: con un altro account sullo stesso dispositivo si vedrebbero
+  // le scelte di chi è entrato prima. Si cancella anche quello che salvavano le versioni precedenti.
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null") as Partial<FormValues> | null;
-      if (saved) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- lettura una tantum da localStorage
-        setValues((v) => {
-          const next = { ...v, ...saved };
-          if (!catalog.some((c) => c.id === next.templateId)) next.templateId = v.templateId;
-          return next;
-        });
-      }
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch {
-      // Dati salvati illeggibili: si riparte da zero.
+      // Navigazione privata o archiviazione disattivata: non c'è niente da cancellare.
     }
-    loaded.current = true;
-  }, [catalog]);
-
-  useEffect(() => {
-    if (!loaded.current) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(values));
-    } catch {
-      // Spazio pieno o navigazione privata: non è indispensabile.
-    }
-  }, [values]);
+  }, []);
 
   const set = <K extends keyof FormValues>(key: K, value: FormValues[K]) => setValues((v) => ({ ...v, [key]: value }));
 
@@ -130,7 +112,6 @@ export function StartForm({ catalog }: { catalog: CatalogItem[] }) {
             <Link href="/app" className={styles.back} aria-label={t("back")}>
               <Icon name="arrowLeft" size={18} />
             </Link>
-            <p className={styles.autosave}>{t("autosave")}</p>
           </header>
 
           <div className={styles.hero}>

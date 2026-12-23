@@ -85,11 +85,6 @@ test("crea la bozza Complete di tre giorni e la mostra in anteprima con filigran
   await page.getByRole("radio", { name: /Tre giorni/ }).click();
   await page.getByRole("button", { name: /English/ }).click();
 
-  // Le scelte restano dopo un ricaricamento
-  await page.reload();
-  assert.equal(await page.getByLabel("Primo nome").inputValue(), "Sara");
-  assert.equal(await page.getByRole("radio", { name: /Tre giorni/ }).getAttribute("aria-checked"), "true");
-
   await page.getByRole("button", { name: /Crea la bozza, gratis/ }).click();
   await page.waitForURL(/\/app\/inviti\/[0-9a-f-]{36}\/modifica\/giorni$/);
   await page.getByRole("heading", { name: "I giorni di festa" }).waitFor();
@@ -119,5 +114,34 @@ test("l'anteprima di una bozza altrui non si apre", async () => {
   await signIn(page, `curioso-${Date.now()}@unfold.test`);
   const res = await page.goto(`${BASE}/frame/invito/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb`);
   assert.equal(res.status(), 404);
+  await context.close();
+});
+
+test("Due account sullo stesso browser: il secondo non vede le scelte del primo", async () => {
+  const { page, problems, context } = await newPage(browser);
+  // Dati lasciati nel browser da una versione precedente: vanno cancellati.
+  await context.addInitScript(() => {
+    if (!sessionStorage.getItem("seeded")) {
+      localStorage.setItem("unfold.inizia.v1", JSON.stringify({ partner1: "Vecchio", partner2: "Dato" }));
+      sessionStorage.setItem("seeded", "1");
+    }
+  });
+  await signIn(page, `primo-${Date.now()}@unfold.test`, "/app/inizia");
+  await page.getByLabel("Primo nome").waitFor();
+  assert.equal(await page.getByLabel("Primo nome").inputValue(), "");
+  assert.equal(await page.evaluate(() => localStorage.getItem("unfold.inizia.v1")), null);
+  await fillCouple(page);
+
+  await page.goto(`${BASE}/app`);
+  await page.getByRole("button", { name: "Esci" }).click();
+  await page.waitForURL(/\/app\/accesso/);
+
+  await signIn(page, `secondo-${Date.now()}@unfold.test`, "/app/inizia");
+  await page.getByLabel("Primo nome").waitFor();
+  for (const label of ["Primo nome", "Secondo nome", "Il giorno del sì", "Dove"]) {
+    assert.equal(await page.getByLabel(label).inputValue(), "", label);
+  }
+  assert.equal(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("unfold"))).then((k) => k.length), 0);
+  assert.deepEqual(problems, []);
   await context.close();
 });
