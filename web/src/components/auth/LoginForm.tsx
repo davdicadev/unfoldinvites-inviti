@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button, Field, Icon, OtpInput } from "@/components/ui";
 import { isPlausibleEmail, loginErrorKey, type LoginErrorKey } from "@/lib/auth/errors";
+import { clearDeviceCache } from "@/lib/client/device-cache";
 import { createClient } from "@/lib/supabase/client";
 import styles from "./LoginForm.module.css";
 
@@ -88,6 +89,8 @@ export function LoginForm({ next }: Props) {
         setCode("");
         return;
       }
+      // Nuovo accesso: si riparte senza i promemoria lasciati sul dispositivo.
+      clearDeviceCache();
       router.replace(next);
       router.refresh();
     } catch {

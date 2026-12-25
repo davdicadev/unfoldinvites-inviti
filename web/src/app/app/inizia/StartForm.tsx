@@ -5,6 +5,7 @@ import { useActionState, useCallback, useEffect, useRef, useState, type Keyboard
 import { useLocale, useTranslations } from "next-intl";
 import { UpgradeScreen, type UpgradeReason } from "@/components/editor/UpgradeScreen";
 import { Button, Field, Icon, Segmented } from "@/components/ui";
+import { cacheKey, clearDeviceCache, readDeviceCache, writeDeviceCache } from "@/lib/client/device-cache";
 import { cn } from "@/lib/cn";
 import { createDraftAction, type StartState } from "@/lib/invitations/actions";
 import { formatPrice, PRICES } from "@/lib/pricing";
@@ -26,12 +27,9 @@ type FormValues = {
   english: boolean;
 };
 
-/** Chiave usata dalle versioni precedenti, che ricordavano le scelte nel browser. */
-const LEGACY_STORAGE_KEY = "unfold.inizia.v1";
-
 type Pending = { reason: UpgradeReason; apply: (v: FormValues) => FormValues; returnFocus: HTMLElement | null };
 
-export function StartForm({ catalog }: { catalog: CatalogItem[] }) {
+export function StartForm({ catalog, userId }: { catalog: CatalogItem[]; userId: string }) {
   const t = useTranslations("start");
   const locale = useLocale();
   const [state, formAction, pending] = useActionState<StartState, FormData>(createDraftAction, { errors: {} });
@@ -47,15 +45,28 @@ export function StartForm({ catalog }: { catalog: CatalogItem[] }) {
   }));
   const [upgrade, setUpgrade] = useState<Pending | null>(null);
 
-  // Niente dati nel browser: con un altro account sullo stesso dispositivo si vedrebbero
-  // le scelte di chi è entrato prima. Si cancella anche quello che salvavano le versioni precedenti.
+  const loaded = useRef(false);
+  const storageKey = cacheKey("inizia.v2", userId);
+
+  // Le scelte si ricordano sul dispositivo, solo per questo account, finché la bozza non è creata.
+  // Si cancellano a ogni accesso e qui si tolgono quelle di altri account o di versioni precedenti.
   useEffect(() => {
-    try {
-      localStorage.removeItem(LEGACY_STORAGE_KEY);
-    } catch {
-      // Navigazione privata o archiviazione disattivata: non c'è niente da cancellare.
+    clearDeviceCache(storageKey);
+    const saved = readDeviceCache<Partial<FormValues>>(storageKey);
+    if (saved && typeof saved === "object") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- lettura una tantum dal dispositivo
+      setValues((v) => {
+        const next = { ...v, ...saved };
+        if (!catalog.some((c) => c.id === next.templateId)) next.templateId = v.templateId;
+        return next;
+      });
     }
-  }, []);
+    loaded.current = true;
+  }, [catalog, storageKey]);
+
+  useEffect(() => {
+    if (loaded.current) writeDeviceCache(storageKey, values);
+  }, [values, storageKey]);
 
   const set = <K extends keyof FormValues>(key: K, value: FormValues[K]) => setValues((v) => ({ ...v, [key]: value }));
 
@@ -112,6 +123,7 @@ export function StartForm({ catalog }: { catalog: CatalogItem[] }) {
             <Link href="/app" className={styles.back} aria-label={t("back")}>
               <Icon name="arrowLeft" size={18} />
             </Link>
+            <p className={styles.autosave}>{t("autosave")}</p>
           </header>
 
           <div className={styles.hero}>

@@ -5,6 +5,7 @@ import { useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Icon, Logo } from "@/components/ui";
+import { clearDeviceCache } from "@/lib/client/device-cache";
 import { cn } from "@/lib/cn";
 import { isStep, STEPS, type Step } from "@/lib/editor/steps";
 import { useEditor } from "./EditorContext";
@@ -38,6 +39,9 @@ export function EditorShell({ children }: { children: ReactNode }) {
   const desktop = useDesktop();
   const base = `/app/inviti/${id}/modifica`;
   const current = useRef<HTMLAnchorElement>(null);
+
+  // La bozza ora è sul server: il promemoria di "Si comincia" non serve più.
+  useEffect(() => clearDeviceCache(), []);
 
   // Il passo attivo resta visibile nella fila dei passi.
   useEffect(() => {

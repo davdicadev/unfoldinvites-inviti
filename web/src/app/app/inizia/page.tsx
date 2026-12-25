@@ -25,5 +25,5 @@ export default async function StartPage() {
   // Solo i template che esistono anche nel codice.
   const catalog: CatalogItem[] = (data ?? []).filter((t) => getTemplate(t.id)?.product === "invitation");
 
-  return <StartForm catalog={catalog} />;
+  return <StartForm catalog={catalog} userId={claims.claims.sub} />;
 }

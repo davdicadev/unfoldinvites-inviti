@@ -85,6 +85,11 @@ test("crea la bozza Complete di tre giorni e la mostra in anteprima con filigran
   await page.getByRole("radio", { name: /Tre giorni/ }).click();
   await page.getByRole("button", { name: /English/ }).click();
 
+  // Le scelte restano dopo un ricaricamento (sul dispositivo, solo per questo account)
+  await page.reload();
+  assert.equal(await page.getByLabel("Primo nome").inputValue(), "Sara");
+  assert.equal(await page.getByRole("radio", { name: /Tre giorni/ }).getAttribute("aria-checked"), "true");
+
   await page.getByRole("button", { name: /Crea la bozza, gratis/ }).click();
   await page.waitForURL(/\/app\/inviti\/[0-9a-f-]{36}\/modifica\/giorni$/);
   await page.getByRole("heading", { name: "I giorni di festa" }).waitFor();
@@ -131,17 +136,22 @@ test("Due account sullo stesso browser: il secondo non vede le scelte del primo"
   assert.equal(await page.getByLabel("Primo nome").inputValue(), "");
   assert.equal(await page.evaluate(() => localStorage.getItem("unfold.inizia.v1")), null);
   await fillCouple(page);
+  await page.reload();
+  assert.equal(await page.getByLabel("Primo nome").inputValue(), "Sara");
 
+  // Un altro account: modulo vuoto e nessuna traccia del primo
   await page.goto(`${BASE}/app`);
   await page.getByRole("button", { name: "Esci" }).click();
   await page.waitForURL(/\/app\/accesso/);
-
   await signIn(page, `secondo-${Date.now()}@unfold.test`, "/app/inizia");
   await page.getByLabel("Primo nome").waitFor();
   for (const label of ["Primo nome", "Secondo nome", "Il giorno del sì", "Dove"]) {
     assert.equal(await page.getByLabel(label).inputValue(), "", label);
   }
-  assert.equal(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("unfold"))).then((k) => k.length), 0);
+  const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("unfold.")));
+  // All'accesso si è cancellato tutto: resta al massimo la voce del secondo account.
+  assert.ok(keys.length <= 1 && keys.every((k) => k.startsWith("unfold.inizia.v2.")), keys.join(","));
+
   assert.deepEqual(problems, []);
   await context.close();
 });
