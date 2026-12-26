@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { Icon } from "@/components/ui";
+import { UUID } from "@/lib/editor/steps";
+import { inviteLabel, inviteUrl } from "@/lib/publish/url";
+import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { ShareCard } from "./ShareCard";
+import styles from "./page.module.css";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("published");
+  return { title: t("metaTitle") };
+}
+
+/**
+ * D4-Pubblicato: link e condivisione. QR, PIN, "Regalate un invito" e il resto del set
+ * arrivano con i passi successivi (PIN nella Fase 2, referral e area sposi nella Fase 3).
+ */
+export default async function PublishedPage({ params }: PageProps<"/app/inviti/[id]/pubblicato">) {
+  const { id } = await params;
+  if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/pubblicato`);
+  if (!UUID.test(id)) notFound();
+  const supabase = await createClient();
+  const { data } = await supabase.from("invitations").select("id, published_slug").eq("id", id).maybeSingle();
+  if (!data) notFound();
+  if (!data.published_slug) redirect(`/app/inviti/${id}/pubblica`);
+  const t = await getTranslations("published");
+  return (
+    <div className={styles.page}>
+      <header className={styles.band}>
+        <span className={styles.seal}>
+          <Icon name="check" size={26} />
+        </span>
+        <h1 className={`title ${styles.title}`}>
+          {t("titleStart")} <em>{t("titleEmphasis")}</em>
+        </h1>
+        <p className={styles.intro}>{t("intro")}</p>
+      </header>
+      <main className={styles.column}>
+        <ShareCard url={inviteUrl(data.published_slug)} label={inviteLabel(data.published_slug)} />
+        <Link href="/app" className={styles.home}>
+          {t("home")} <Icon name="arrowRight" size={16} />
+        </Link>
+      </main>
+    </div>
+  );
+}

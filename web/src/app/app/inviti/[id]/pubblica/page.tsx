@@ -1,34 +1,35 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
-import { Icon } from "@/components/ui";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
 import { loadInvitation } from "@/lib/editor/server";
-import { getCurrentUser } from "@/lib/supabase/server";
-import styles from "./page.module.css";
+import { inviteLabel } from "@/lib/publish/url";
+import { legalUrls, SITE_URL } from "@/lib/site/urls";
+import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { PublishForm } from "./PublishForm";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("publish");
   return { title: t("metaTitle") };
 }
 
-// Provvisoria: il passo Pubblica (D4-Pubblica, acquisto e pubblicazione) arriva nelle Fasi 2 e 3.
+/** D4-Pubblica: codice regalo (o lista d'attesa) e pubblicazione. Anche "Ripubblica". */
 export default async function PublishPage({ params }: PageProps<"/app/inviti/[id]/pubblica">) {
   const { id } = await params;
   if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/pubblica`);
   const inv = await loadInvitation(id);
   if (!inv) notFound();
-  const t = await getTranslations("publish");
+  const supabase = await createClient();
+  const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug").eq("id", id).maybeSingle();
+  const locale = (await getLocale()) as Locale;
   return (
-    <div className={styles.page}>
-      <main className={styles.card}>
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h1 className="title">{t("title")}</h1>
-        <p className="text">{t("soon")}</p>
-        <Link href={`/app/inviti/${inv.id}/anteprima`} className={styles.back}>
-          <Icon name="arrowLeft" size={16} /> {t("back")}
-        </Link>
-      </main>
-    </div>
+    <PublishForm
+      id={inv.id}
+      tier={inv.tier}
+      url={inv.slug ? inviteLabel(inv.slug) : null}
+      state={row?.published_slug ? "published" : row?.unlocked_at ? "unlocked" : "locked"}
+      termsUrl={legalUrls(locale).terms}
+      waitlistUrl={locale === "en" ? `${SITE_URL}/en/` : `${SITE_URL}/`}
+    />
   );
 }

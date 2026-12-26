@@ -25,6 +25,8 @@ function listFiles(dir, base = dir) {
 
 rmSync(outRoot, { recursive: true, force: true });
 const manifest = {};
+// Elenco dei file di ogni template: la pubblicazione li copia su R2 accanto all'invito.
+const files = {};
 for (const t of Object.values(templates)) {
   // Alcuni template condividono i file con un altro (es. il Save the Date di Madreperla).
   const src = path.join(pkgRoot, t.dir ?? t.id);
@@ -65,6 +67,8 @@ for (const t of Object.values(templates)) {
   cpSync(staging, dest, { recursive: true });
   rmSync(staging, { recursive: true, force: true });
   manifest[t.id] = id;
+  files[t.id] = listFiles(dest);
   console.log(`template ${t.id} → public/t/${t.id}/${id}`);
 }
 writeFileSync(path.join(outRoot, "manifest.json"), JSON.stringify(manifest, null, 2));
+writeFileSync(path.join(outRoot, "files.json"), JSON.stringify(files));

@@ -456,9 +456,83 @@
   },
   "publish": {
     "metaTitle": "Pubblica",
-    "eyebrow": "Pubblica",
-    "title": "Quasi pronti",
-    "soon": "Il passo per pubblicare l'invito arriva a breve. Intanto la vostra bozza resta salvata e potete continuare a modificarla.",
-    "back": "Torna all'anteprima"
+    "back": "Torna all'anteprima",
+    "eyebrow": "Ultimo passo",
+    "titleStart": "Mettete il",
+    "titleEmphasis": "sigillo",
+    "intro": "Pubblicando, l'invito va online su {url} e potete mandarlo a tutti.",
+    "introRepublish": "L'invito è già online su {url}. Ripubblicando, gli ospiti vedono le ultime modifiche con lo stesso link.",
+    "introUnlocked": "L'invito è già sbloccato: pubblicandolo va online su {url}.",
+    "how": "Come pubblicare",
+    "haveCode": "Ho un codice regalo",
+    "noCode": "Non ce l'ho",
+    "codeLabel": "Codice regalo",
+    "codeHint": "Lo trovate nell'email che vi abbiamo mandato, per esempio UNFOLD-7KQ2.",
+    "checking": "Controlliamo il codice…",
+    "tier": {
+      "complete": "Invito Completo",
+      "essential": "Invito Essential"
+    },
+    "source": {
+      "waitlist": "in regalo dalla lista d'attesa",
+      "referral": "in regalo da un'altra coppia",
+      "partner": "in regalo da un partner Unfold"
+    },
+    "valid": "Valido.",
+    "validText": "{tier}, {source}.",
+    "upgrade": "La vostra bozza passa a Complete, con tutte le sezioni.",
+    "codeStatus": {
+      "unknown": "Questo codice non esiste. Controllate di averlo scritto bene.",
+      "used": "Questo codice è già stato usato.",
+      "expired": "Questo codice è scaduto. Scriveteci a ciao@unfoldinvites.com e vediamo insieme.",
+      "wrong_product": "Questo codice vale per un altro prodotto, non per l'invito.",
+      "tier_too_low": "Questo codice vale per l'invito Essential, ma la vostra bozza è Complete. Scriveteci a ciao@unfoldinvites.com.",
+      "limit": "Troppi tentativi. Riprovate tra un'ora.",
+      "format": "Il codice inizia con UNFOLD- seguito da lettere e numeri.",
+      "failed": "Non riusciamo a controllare il codice adesso. Riprovate tra poco.",
+      "unlocked": "L'invito è già sbloccato: potete pubblicarlo."
+    },
+    "perks": {
+      "online": "Online fino a 12 mesi dopo il matrimonio",
+      "rsvp": "Risposte illimitate, per ogni giorno di festa",
+      "offline": "Ricordo offline da tenere per sempre"
+    },
+    "noCodeTitle": "La vostra bozza resta qui",
+    "noCodeText": "I posti gratuiti si assegnano dalla lista d'attesa. Iscrivetevi: quando c'è un posto vi mandiamo un codice regalo, e la bozza vi aspetta così com'è.",
+    "noCodeLink": "Iscrivetevi alla lista d'attesa",
+    "privacy": "Invito protetto da PIN, fuori da Google. Potete modificarlo e ripubblicarlo quando volete.",
+    "submit": "Pubblica il nostro invito",
+    "republish": "Ripubblica l'invito",
+    "publishing": "Mettiamo il sigillo…",
+    "footStart": "Pagamento con carta in arrivo dopo il lancio. Posti gratuiti assegnati secondo disponibilità, vedi",
+    "terms": "termini",
+    "errors": {
+      "noSlug": "Manca l'indirizzo dell'invito: sceglietelo nel passo Link.",
+      "noSlugLink": "Scegliete l'indirizzo",
+      "invalid": "Qualche sezione è incompleta. Controllatela nell'editor e riprovate.",
+      "invalidLink": "Apri l'editor",
+      "needCode": "Scrivete il vostro codice regalo.",
+      "upload": "Non siamo riusciti a mettere online l'invito. Il codice resta valido: riprovate tra poco.",
+      "slugChanged": "L'indirizzo è cambiato mentre pubblicavate. Riprovate.",
+      "failed": "Qualcosa non ha funzionato. Riprovate tra poco.",
+      "notFound": "Invito non trovato."
+    }
+  },
+  "published": {
+    "metaTitle": "Pubblicato",
+    "titleStart": "La busta è",
+    "titleEmphasis": "partita",
+    "intro": "Il vostro invito è online. Adesso il bello: vederlo aprire.",
+    "linkLabel": "Link dell'invito",
+    "copy": "Copia",
+    "copied": "Link copiato",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "open": "Apri",
+    "shareText": "Ecco il nostro invito: {url}",
+    "emailSubject": "Il nostro invito",
+    "tip": "Consiglio: mandatelo prima ai testimoni, così vedete la prima apertura insieme.",
+    "home": "Vai alla vostra area sposi",
+    "notPublished": "L'invito non è ancora online."
   }
 }

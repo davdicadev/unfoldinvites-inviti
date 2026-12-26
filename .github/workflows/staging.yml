@@ -85,6 +85,8 @@ jobs:
         run: |
           set -a; . env/staging.env; set +a
           npm run cf:build
+      - name: Spazio R2 per gli inviti pubblicati
+        run: npx wrangler r2 bucket info unfold-inviti-staging >/dev/null 2>&1 || npx wrangler r2 bucket create unfold-inviti-staging
       - name: Pubblicazione su Workers
         run: npx wrangler deploy
       - name: Segreti dell'app

@@ -1,0 +1,83 @@
+"use server";
+
+import { createClient } from "@/lib/supabase/server";
+import { loadInvitation, validatorFor } from "@/lib/editor/server";
+import { UUID } from "@/lib/editor/steps";
+import { writePublication } from "./publish";
+
+export type GiftCodeStatus = "valid" | "unknown" | "used" | "expired" | "wrong_product" | "tier_too_low";
+export type GiftCodeCheck =
+  | { status: GiftCodeStatus; tier: "essential" | "complete" | null; source: "waitlist" | "referral" | "partner" | null }
+  | { status: "limit" | "format" | "unlocked" | "failed"; tier: null; source: null };
+
+/** Stesso formato del database (gift_codes.code). */
+const CODE = /^UNFOLD-[A-Z0-9]{4,12}$/;
+const normalize = (code: string) => code.trim().toUpperCase();
+
+const fail = (status: "limit" | "format" | "unlocked" | "failed"): GiftCodeCheck => ({ status, tier: null, source: null });
+
+/** Verifica immediata, mentre gli sposi scrivono il codice: non lo consuma (conta come tentativo). */
+export async function checkGiftCode(id: string, rawCode: string): Promise<GiftCodeCheck> {
+  const code = normalize(rawCode);
+  if (!UUID.test(id) || !CODE.test(code)) return fail("format");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("check_gift_code", { p_invitation: id, p_code: code });
+  if (error) {
+    if (error.message.includes("gift_code_limit")) return fail("limit");
+    if (error.message.includes("already_unlocked")) return fail("unlocked");
+    return fail("failed");
+  }
+  const row = data?.[0];
+  if (!row) return fail("failed");
+  return { status: row.status as GiftCodeStatus, tier: row.tier, source: row.source };
+}
+
+export type PublishResult =
+  | { ok: true }
+  | { ok: false; reason: "notFound" | "noSlug" | "invalid" | "needCode" | "upload" | "failed" | "slugChanged" }
+  | { ok: false; reason: "code"; code: GiftCodeCheck };
+
+/**
+ * "Pubblica il nostro invito": controlla indirizzo e contenuti, usa il codice regalo se
+ * l'invito non è ancora sbloccato, scrive l'invito su R2 e lo segna online.
+ * Si può ripetere ("Ripubblica"): il link resta lo stesso, senza un altro codice.
+ */
+export async function publishInvitation(id: string, rawCode: string | null): Promise<PublishResult> {
+  if (!UUID.test(id)) return { ok: false, reason: "notFound" };
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  if (!claims?.claims) return { ok: false, reason: "notFound" };
+  let inv = await loadInvitation(id);
+  if (!inv) return { ok: false, reason: "notFound" };
+
+  // Prima i controlli che non consumano il codice.
+  if (!inv.slug) return { ok: false, reason: "noSlug" };
+  if (validatorFor(inv.template)(inv.content).errors.length) return { ok: false, reason: "invalid" };
+
+  const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug").eq("id", id).maybeSingle();
+  if (!row) return { ok: false, reason: "notFound" };
+  if (!row.unlocked_at) {
+    const code = rawCode ? normalize(rawCode) : "";
+    if (!CODE.test(code)) return { ok: false, reason: "needCode" };
+    const { data: status, error } = await supabase.rpc("redeem_gift_code", { p_invitation: id, p_code: code });
+    if (error) {
+      if (error.message.includes("gift_code_limit")) return { ok: false, reason: "code", code: fail("limit") };
+      if (!error.message.includes("already_unlocked")) return { ok: false, reason: "failed" };
+    } else if (status !== "valid") {
+      return { ok: false, reason: "code", code: { status: status as GiftCodeStatus, tier: null, source: null } };
+    }
+    // Il codice può aver portato la bozza a Complete: si rilegge.
+    inv = await loadInvitation(id);
+    if (!inv?.slug) return { ok: false, reason: "failed" };
+  }
+
+  try {
+    await writePublication({ template: inv.template, content: inv.content, invitationId: id, slug: inv.slug, previousSlug: row.published_slug });
+  } catch (e) {
+    console.error("Pubblicazione non riuscita", id, e instanceof Error ? e.message : e);
+    return { ok: false, reason: "upload" };
+  }
+  const { error } = await supabase.rpc("mark_published", { p_invitation: id, p_slug: inv.slug });
+  if (error) return { ok: false, reason: error.message.includes("publish_slug_changed") ? "slugChanged" : "failed" };
+  return { ok: true };
+}

@@ -54,3 +54,4 @@ supabase/signing_keys.json
 /.wrangler
 .dev.vars*
 !.dev.vars.example
+/.published

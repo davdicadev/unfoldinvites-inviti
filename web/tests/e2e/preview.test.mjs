@@ -73,10 +73,10 @@ test("anteprima a schermo intero: filigrana, IT/EN, Invia a me, Modifica e Pubbl
   await page.getByRole("button", { name: "Invia a me" }).click();
   await page.getByText("Ve l'abbiamo già mandata più volte: riprovate tra un'ora.").waitFor();
 
-  // Pubblica (per ora una pagina provvisoria) e ritorno all'editor
+  // Pubblica e ritorno all'editor
   await page.getByRole("link", { name: /Mi piace, pubblica/ }).click();
-  await page.getByRole("heading", { level: 1, name: "Quasi pronti" }).waitFor();
-  await page.getByRole("link", { name: /Torna all'anteprima/ }).click();
+  await page.getByRole("heading", { level: 1, name: "Mettete il sigillo" }).waitFor();
+  await page.getByRole("link", { name: "Torna all'anteprima" }).click();
   await page.getByRole("link", { name: /Modifica/ }).click();
   await page.waitForURL(`${BASE}/app/inviti/${id}/modifica/giorni`);
 

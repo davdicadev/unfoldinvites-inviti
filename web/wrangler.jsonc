@@ -11,8 +11,11 @@
   // Lo staging risponde solo su staging.unfoldinvites.com (protetto da Cloudflare Access).
   "workers_dev": false,
   "routes": [{ "pattern": "staging.unfoldinvites.com", "custom_domain": true }],
+  // Inviti pubblicati (HTML statico, foto, brani, file dei template). Il bucket lo crea il workflow Staging.
+  "r2_buckets": [{ "binding": "INVITI", "bucket_name": "unfold-inviti-staging" }],
   "vars": {
     "APP_ENV": "staging",
+    "INVITE_ORIGIN": "https://staging.unfoldinvites.com",
     "APP_ORIGIN": "https://staging.unfoldinvites.com",
     "MAIL_FROM": "Unfold (staging) <ciao@unfoldinvites.com>"
   }

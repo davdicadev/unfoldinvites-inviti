@@ -1,0 +1,68 @@
+import { renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
+import { uploadRefs } from "@/lib/editor/media-check";
+
+/** Prefisso degli URL dei file degli inviti pubblicati (non può essere uno slug: inizia con "_"). */
+export const PUBLIC_PREFIX = "/_u/";
+const LIBRARY = "library://";
+const TRACK = /^[a-z0-9][a-z0-9-]{0,80}\.mp3$/;
+
+export type PublishedPointer = { invitation: string; version: string; languages: string[] } | { redirect: string };
+
+export type PublishPlan = {
+  /** Pagine HTML da scrivere, una per lingua. */
+  pages: Array<{ key: string; html: string }>;
+  /** Foto caricate da copiare (percorsi nello storage, uguali alla chiave dopo "p/"). */
+  photos: string[];
+  /** Brani della libreria da copiare (nome del file, chiave dopo "m/"). */
+  tracks: string[];
+  /** Puntatore da scrivere per ultimo in s/<slug>.json. */
+  pointer: PublishedPointer;
+};
+
+/** URL della pagina di un invito pubblicato, per lingua (la principale senza suffisso). */
+export function pageHref(slug: string, lang: string, main: string): string {
+  return lang === main ? `/${slug}` : `/${slug}/${lang}`;
+}
+
+/**
+ * Cosa scrivere per pubblicare un invito: le pagine (senza filigrana) con gli URL dei file
+ * pubblicati, e l'elenco di foto e brani da copiare. Non tocca la rete né lo storage.
+ */
+export function planPublication(p: {
+  template: TemplateDefinition;
+  content: InvitationContent;
+  invitationId: string;
+  slug: string;
+  version: string;
+  assetDir: string;
+}): PublishPlan {
+  const languages = (p.content.languages?.length ? p.content.languages : ["it"]) as string[];
+  const main = languages[0];
+  const tracks: string[] = [];
+  let content = p.content;
+  const music = content.music as { src?: string } | null | undefined;
+  if (music?.src?.startsWith(LIBRARY)) {
+    const file = music.src.slice(LIBRARY.length);
+    if (TRACK.test(file)) {
+      tracks.push(file);
+      content = { ...content, music: { ...music, src: `${PUBLIC_PREFIX}m/${file}` } } as InvitationContent;
+    } else {
+      content = { ...content, music: null } as InvitationContent;
+    }
+  }
+  const photos = [...uploadRefs(content, p.invitationId)];
+  const assetBase = `${PUBLIC_PREFIX}t/${p.template.id}/${p.assetDir}/`;
+  const pages = languages.map((lang) => ({
+    key: `i/${p.invitationId}/${p.version}/${lang === main ? "index" : lang}.html`,
+    html: renderDocument({
+      template: p.template,
+      content,
+      lang,
+      assetBase,
+      mediaBase: (path: string) => `${PUBLIC_PREFIX}p/${path}`,
+      watermark: null,
+      languageHref: (l: string) => pageHref(p.slug, l, main),
+    }),
+  }));
+  return { pages, photos, tracks, pointer: { invitation: p.invitationId, version: p.version, languages } };
+}

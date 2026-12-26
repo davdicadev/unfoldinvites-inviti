@@ -456,9 +456,83 @@
   },
   "publish": {
     "metaTitle": "Publish",
-    "eyebrow": "Publish",
-    "title": "Almost there",
-    "soon": "The step to publish your invitation is coming soon. Meanwhile your draft stays saved and you can keep editing it.",
-    "back": "Back to the preview"
+    "back": "Back to the preview",
+    "eyebrow": "Last step",
+    "titleStart": "Add the",
+    "titleEmphasis": "seal",
+    "intro": "Once published, the invitation goes live at {url} and you can send it to everyone.",
+    "introRepublish": "The invitation is already live at {url}. Publishing again shows guests your latest changes, with the same link.",
+    "introUnlocked": "The invitation is already unlocked: publish it and it goes live at {url}.",
+    "how": "How to publish",
+    "haveCode": "I have a gift code",
+    "noCode": "I don't have one",
+    "codeLabel": "Gift code",
+    "codeHint": "You'll find it in the email we sent you, for example UNFOLD-7KQ2.",
+    "checking": "Checking the code…",
+    "tier": {
+      "complete": "Complete invitation",
+      "essential": "Essential invitation"
+    },
+    "source": {
+      "waitlist": "a gift from the waiting list",
+      "referral": "a gift from another couple",
+      "partner": "a gift from an Unfold partner"
+    },
+    "valid": "Valid.",
+    "validText": "{tier}, {source}.",
+    "upgrade": "Your draft moves to Complete, with every section.",
+    "codeStatus": {
+      "unknown": "This code doesn't exist. Check that you typed it correctly.",
+      "used": "This code has already been used.",
+      "expired": "This code has expired. Write to ciao@unfoldinvites.com and we'll sort it out together.",
+      "wrong_product": "This code is for another product, not the invitation.",
+      "tier_too_low": "This code is for the Essential invitation, but your draft is Complete. Write to ciao@unfoldinvites.com.",
+      "limit": "Too many attempts. Try again in an hour.",
+      "format": "The code starts with UNFOLD- followed by letters and numbers.",
+      "failed": "We can't check the code right now. Try again shortly.",
+      "unlocked": "The invitation is already unlocked: you can publish it."
+    },
+    "perks": {
+      "online": "Online until 12 months after the wedding",
+      "rsvp": "Unlimited replies, for every day of celebration",
+      "offline": "An offline keepsake to keep forever"
+    },
+    "noCodeTitle": "Your draft stays here",
+    "noCodeText": "Free places are given from the waiting list. Sign up: when a place is available we'll send you a gift code, and your draft will be waiting just as it is.",
+    "noCodeLink": "Join the waiting list",
+    "privacy": "PIN-protected invitation, hidden from Google. You can edit it and publish it again whenever you like.",
+    "submit": "Publish our invitation",
+    "republish": "Publish again",
+    "publishing": "Adding the seal…",
+    "footStart": "Card payment coming after launch. Free places given subject to availability, see the",
+    "terms": "terms",
+    "errors": {
+      "noSlug": "The invitation has no address yet: choose it in the Link step.",
+      "noSlugLink": "Choose the address",
+      "invalid": "Some sections are incomplete. Check them in the editor and try again.",
+      "invalidLink": "Open the editor",
+      "needCode": "Type your gift code.",
+      "upload": "We couldn't put the invitation online. The code is still valid: try again shortly.",
+      "slugChanged": "The address changed while you were publishing. Try again.",
+      "failed": "Something went wrong. Try again shortly.",
+      "notFound": "Invitation not found."
+    }
+  },
+  "published": {
+    "metaTitle": "Published",
+    "titleStart": "The envelope is",
+    "titleEmphasis": "on its way",
+    "intro": "Your invitation is live. Now the best part: watching it open.",
+    "linkLabel": "Invitation link",
+    "copy": "Copy",
+    "copied": "Link copied",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "open": "Open",
+    "shareText": "Here is our invitation: {url}",
+    "emailSubject": "Our invitation",
+    "tip": "Tip: send it to your witnesses first, so you can watch the first opening together.",
+    "home": "Go to your couple's area",
+    "notPublished": "The invitation isn't online yet."
   }
 }

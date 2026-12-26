@@ -25,7 +25,7 @@ const eslintConfig = defineConfig([
     "public/t/**",
     // Compilazione per Cloudflare (OpenNext, wrangler).
     ".open-next/**",
-    ".wrangler/**",
+    ".wrangler/**", ".published/**",
   ]),
 ]);
 
