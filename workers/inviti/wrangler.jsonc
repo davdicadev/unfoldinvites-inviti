@@ -1,0 +1,13 @@
+{
+  // Staging: Worker davanti a staging.unfoldinvites.com. Serve gli inviti da R2 e passa il resto
+  // all'app (unfold-app-staging) con un service binding. Protetto da Cloudflare Access come l'app.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "unfold-inviti-staging",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "routes": [{ "pattern": "staging.unfoldinvites.com", "custom_domain": true }],
+  "r2_buckets": [{ "binding": "INVITI", "bucket_name": "unfold-inviti-staging" }],
+  "services": [{ "binding": "APP", "service": "unfold-app-staging" }]
+}

@@ -99,6 +99,22 @@ test("codice regalo: verifica immediata, pubblicazione, pagina Pubblicato e Ripu
   const asset = html.match(/href="\/_u\/(t\/madreperla\/[^"]+\.css)"/)[1];
   assert.ok(await inStore(asset), `file del template copiato: ${asset}`);
 
+  // Gli ospiti aprono l'invito su /<slug> (solo con il Worker degli inviti davanti all'app)
+  if (R2) {
+    const guest = await context.newPage();
+    const failed = [];
+    guest.on("response", (r) => r.status() >= 400 && failed.push(`${r.status()} ${r.url()}`));
+    guest.on("console", (m) => m.type() === "error" && failed.push(m.text()));
+    const res = await guest.goto(`${BASE}/${slug}`);
+    assert.equal(res.status(), 200);
+    assert.equal(res.headers()["x-robots-tag"], "noindex, nofollow");
+    assert.match(await guest.title(), /Nora/);
+    await guest.waitForLoadState("networkidle");
+    assert.equal(await guest.locator(".watermark, [class*=watermark]").count(), 0, "niente filigrana");
+    assert.deepEqual(failed, [], "tutti i file dell'invito si caricano");
+    await guest.close();
+  }
+
   // Ripubblica: stesso link, nessun altro codice, nuova versione
   await page.goto(`${BASE}/app/inviti/${id}/pubblica`);
   await page.getByText(/L'invito è già online su/).waitFor();
@@ -116,6 +132,11 @@ test("codice regalo: verifica immediata, pubblicazione, pagina Pubblicato e Ripu
   await page.waitForURL(`${BASE}/app/inviti/${id}/pubblicato`);
   assert.deepEqual(JSON.parse(await readStore(`s/${slug}.json`)), { redirect: slug2 });
   assert.equal(JSON.parse(await readStore(`s/${slug2}.json`)).invitation, id);
+  if (R2) {
+    const res = await fetch(`${BASE}/${slug}`, { redirect: "manual" });
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), `/${slug2}`);
+  }
 
   assert.deepEqual(problems, []);
   await context.close();

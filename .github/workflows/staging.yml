@@ -87,8 +87,10 @@ jobs:
           npm run cf:build
       - name: Spazio R2 per gli inviti pubblicati
         run: npx wrangler r2 bucket info unfold-inviti-staging >/dev/null 2>&1 || npx wrangler r2 bucket create unfold-inviti-staging
-      - name: Pubblicazione su Workers
+      - name: Pubblicazione dell'app su Workers
         run: npx wrangler deploy
+      - name: Worker degli inviti (davanti a staging.unfoldinvites.com)
+        run: npx wrangler deploy -c ../workers/inviti/wrangler.jsonc
       - name: Segreti dell'app
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}

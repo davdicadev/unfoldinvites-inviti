@@ -3,7 +3,8 @@
   "private": true,
   "workspaces": [
     "web",
-    "packages/templates"
+    "packages/templates",
+    "workers/inviti"
   ],
   "engines": {
     "node": ">=22"

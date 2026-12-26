@@ -1,0 +1,10 @@
+{
+  "name": "@unfold/worker-inviti",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/*.test.js",
+    "dev": "wrangler dev --port 8788",
+    "deploy": "wrangler deploy"
+  }
+}

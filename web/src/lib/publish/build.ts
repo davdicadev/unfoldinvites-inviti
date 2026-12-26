@@ -1,4 +1,4 @@
-import { renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
+import { renderClosingDocument, renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
 import { uploadRefs } from "@/lib/editor/media-check";
 
 /** Prefisso degli URL dei file degli inviti pubblicati (non può essere uno slug: inizia con "_"). */
@@ -6,10 +6,10 @@ export const PUBLIC_PREFIX = "/_u/";
 const LIBRARY = "library://";
 const TRACK = /^[a-z0-9][a-z0-9-]{0,80}\.mp3$/;
 
-export type PublishedPointer = { invitation: string; version: string; languages: string[] } | { redirect: string };
+export type PublishedPointer = { invitation: string; version: string; languages: string[]; expiresAt: string | null } | { redirect: string };
 
 export type PublishPlan = {
-  /** Pagine HTML da scrivere, una per lingua. */
+  /** Pagine HTML da scrivere: una per lingua, più la pagina di chiusura dopo la scadenza. */
   pages: Array<{ key: string; html: string }>;
   /** Foto caricate da copiare (percorsi nello storage, uguali alla chiave dopo "p/"). */
   photos: string[];
@@ -35,6 +35,8 @@ export function planPublication(p: {
   slug: string;
   version: string;
   assetDir: string;
+  /** Fine della pubblicazione (12 mesi dopo l'evento): poi il Worker mostra closing.html. */
+  expiresAt: string | null;
 }): PublishPlan {
   const languages = (p.content.languages?.length ? p.content.languages : ["it"]) as string[];
   const main = languages[0];
@@ -64,5 +66,6 @@ export function planPublication(p: {
       languageHref: (l: string) => pageHref(p.slug, l, main),
     }),
   }));
-  return { pages, photos, tracks, pointer: { invitation: p.invitationId, version: p.version, languages } };
+  pages.push({ key: `i/${p.invitationId}/${p.version}/closing.html`, html: renderClosingDocument({ template: p.template, content, assetBase }) });
+  return { pages, photos, tracks, pointer: { invitation: p.invitationId, version: p.version, languages, expiresAt: p.expiresAt } };
 }

@@ -75,6 +75,7 @@ export async function writePublication(p: {
   invitationId: string;
   slug: string;
   previousSlug: string | null;
+  expiresAt: string | null;
 }): Promise<void> {
   const store = await publishStore();
   const dir = assetDir(p.template);

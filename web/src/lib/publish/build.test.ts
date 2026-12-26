@@ -16,10 +16,10 @@ function content(): InvitationContent {
 }
 
 describe("planPublication", () => {
-  const plan = planPublication({ template: madreperla, content: content(), invitationId: INV, slug: "giulia-e-marco", version: "v1", assetDir: "v1-abc" });
+  const plan = planPublication({ template: madreperla, content: content(), invitationId: INV, slug: "giulia-e-marco", version: "v1", assetDir: "v1-abc", expiresAt: "2028-06-12T00:00:00.000Z" });
 
-  it("una pagina per lingua, la principale come index", () => {
-    expect(plan.pages.map((p) => p.key)).toEqual([`i/${INV}/v1/index.html`, `i/${INV}/v1/en.html`]);
+  it("una pagina per lingua, la principale come index, più la chiusura", () => {
+    expect(plan.pages.map((p) => p.key)).toEqual([`i/${INV}/v1/index.html`, `i/${INV}/v1/en.html`, `i/${INV}/v1/closing.html`]);
   });
 
   it("niente filigrana, noindex, file del template e foto sotto /_u/", () => {
@@ -40,7 +40,10 @@ describe("planPublication", () => {
 
   it("foto da copiare e puntatore", () => {
     expect(plan.photos).toEqual([`${ME}/${INV}/${PHOTO}.webp`]);
-    expect(plan.pointer).toEqual({ invitation: INV, version: "v1", languages: ["it", "en"] });
+    expect(plan.pointer).toEqual({ invitation: INV, version: "v1", languages: ["it", "en"], expiresAt: "2028-06-12T00:00:00.000Z" });
+    const closing = plan.pages[2].html;
+    expect(closing).toContain("farewell");
+    expect(closing).not.toMatch(/IBAN|upload:\/\//);
   });
 
   it("selettore della lingua con gli indirizzi pubblici", () => {

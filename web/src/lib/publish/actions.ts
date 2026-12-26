@@ -14,6 +14,14 @@ export type GiftCodeCheck =
 const CODE = /^UNFOLD-[A-Z0-9]{4,12}$/;
 const normalize = (code: string) => code.trim().toUpperCase();
 
+/** Come mark_published: 12 mesi dopo l'evento, a mezzanotte UTC. */
+function expiryOf(eventDate: string | null): string | null {
+  if (!eventDate) return null;
+  const d = new Date(`${eventDate}T00:00:00Z`);
+  d.setUTCFullYear(d.getUTCFullYear() + 1);
+  return d.toISOString();
+}
+
 const fail = (status: "limit" | "format" | "unlocked" | "failed"): GiftCodeCheck => ({ status, tier: null, source: null });
 
 /** Verifica immediata, mentre gli sposi scrivono il codice: non lo consuma (conta come tentativo). */
@@ -54,7 +62,7 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
   if (!inv.slug) return { ok: false, reason: "noSlug" };
   if (validatorFor(inv.template)(inv.content).errors.length) return { ok: false, reason: "invalid" };
 
-  const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug").eq("id", id).maybeSingle();
+  const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug, event_date").eq("id", id).maybeSingle();
   if (!row) return { ok: false, reason: "notFound" };
   if (!row.unlocked_at) {
     const code = rawCode ? normalize(rawCode) : "";
@@ -72,7 +80,7 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
   }
 
   try {
-    await writePublication({ template: inv.template, content: inv.content, invitationId: id, slug: inv.slug, previousSlug: row.published_slug });
+    await writePublication({ template: inv.template, content: inv.content, invitationId: id, slug: inv.slug, previousSlug: row.published_slug, expiresAt: expiryOf(row.event_date) });
   } catch (e) {
     console.error("Pubblicazione non riuscita", id, e instanceof Error ? e.message : e);
     return { ok: false, reason: "upload" };

@@ -3,9 +3,9 @@ name: Piattaforma (web)
 on:
   push:
     branches: [main]
-    paths: ["web/**", "packages/**", "package.json", "package-lock.json", ".github/workflows/web.yml"]
+    paths: ["web/**", "packages/**", "workers/**", "package.json", "package-lock.json", ".github/workflows/web.yml"]
   pull_request:
-    paths: ["web/**", "packages/**", "package.json", "package-lock.json", ".github/workflows/web.yml"]
+    paths: ["web/**", "packages/**", "workers/**", "package.json", "package-lock.json", ".github/workflows/web.yml"]
 
 permissions:
   contents: read
@@ -34,6 +34,9 @@ jobs:
       - run: npm test
       - name: Test dei template
         run: npm test -w packages/templates
+        working-directory: .
+      - name: Test del Worker degli inviti
+        run: npm test -w workers/inviti
         working-directory: .
       - run: npm audit --audit-level=high
         working-directory: .
