@@ -473,13 +473,14 @@
   },
   "cookie": {
     "title": "Cookie policy",
-    "updated": "Ultimo aggiornamento: 17 dicembre 2026",
-    "intro": "I cookie sono piccoli file che un sito salva nel browser. unfoldinvites.com non salva cookie propri e usa solo strumenti tecnici, più Cloudflare Web Analytics per le statistiche delle visite, che si attiva solo se lo accetti. Nessun cookie di profilazione o pubblicità.",
+    "updated": "Ultimo aggiornamento: 28 dicembre 2026",
+    "intro": "I cookie sono piccoli file che un sito salva nel browser. unfoldinvites.com usa solo cookie e strumenti tecnici, più Cloudflare Web Analytics per le statistiche delle visite, che si attiva solo se lo accetti. Nessun cookie di profilazione o pubblicità.",
     "sections": [
       {
         "h": "1. Cookie di questo sito",
         "p": [
-          "Il sito non salva cookie propri. Salva nel browser (localStorage, alla voce unfold_consent) solo la tua scelta sul banner, per 6 mesi, così non te la chiediamo a ogni pagina.",
+          "Lingua scelta (cookie NEXT_LOCALE, durata 1 anno): si salva solo se cambi lingua con il selettore IT · EN o apri un link che la indica, e contiene solo \"it\" o \"en\". Serve a ritrovare il sito e la piattaforma Unfold nella lingua che hai scelto. È un cookie tecnico e non richiede consenso. Se non hai scelto, alla prima visita usiamo la lingua impostata nel tuo browser, senza salvare nulla.",
+          "Il sito salva inoltre nel browser (localStorage, alla voce unfold_consent) solo la tua scelta sul banner, per 6 mesi, così non te la chiediamo a ogni pagina.",
           "Se arrivi dal link di un amico, il suo codice resta solo nell'indirizzo della pagina (?ref=) e viene usato solo se ti iscrivi durante quella visita: non viene salvato nel browser."
         ]
       },
