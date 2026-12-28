@@ -44,6 +44,9 @@ export function PlaceSearch(p: {
   const [active, setActive] = useState(-1);
   const [status, setStatus] = useState<Status>("idle");
   const [query, setQuery] = useState<string | null>(null);
+  // Il testo come lo scrivono gli sposi, finché sono nel campo (virgole e spazi compresi):
+  // i dati salvati possono essere divisi in due righe.
+  const [draft, setDraft] = useState<string | null>(null);
   const token = useRef(newToken());
   const seq = useRef(0);
 
@@ -73,6 +76,7 @@ export function PlaceSearch(p: {
     setOpen(false);
     setSuggestions([]);
     setQuery(null);
+    setDraft(null);
     // Nome, indirizzo e id arrivano dal suggerimento: i campi si compilano subito.
     p.onPick(s);
     // Poi si chiude la sessione di Google (così i suggerimenti non si pagano uno per uno).
@@ -107,10 +111,11 @@ export function PlaceSearch(p: {
         aria-describedby={describedBy}
         autoComplete="off"
         data-path={p.path}
-        value={p.value}
+        value={draft ?? p.value}
         maxLength={p.maxLength}
         onChange={(e) => {
           p.onType(e.target.value);
+          setDraft(e.target.value);
           setQuery(e.target.value);
           if (e.target.value.trim().length < MIN_CHARS) {
             seq.current++;
@@ -131,7 +136,10 @@ export function PlaceSearch(p: {
             setOpen(false);
           }
         }}
-        onBlur={() => setOpen(false)}
+        onBlur={() => {
+          setOpen(false);
+          setDraft(null);
+        }}
       />
       <div className={styles.placeBox}>
         <ul id={listId} role="listbox" aria-label={t("suggestions")} className={styles.placeList} hidden={!expanded}>

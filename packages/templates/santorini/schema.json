@@ -786,11 +786,12 @@
               }
             },
             "x-place": {
-              "search": "venue",
-              "fill": {
-                "venue": "name",
-                "address": "address"
-              }
+              "fields": [
+                "venue",
+                "address"
+              ],
+              "label": "Indirizzo",
+              "note": "Scrivete il nome del posto o la via e sceglietelo dai suggerimenti. Nell'invito, la parte prima della virgola diventa il titolo."
             }
           },
           "x-label": "Momenti della giornata"
@@ -1475,10 +1476,10 @@
               }
             },
             "x-place": {
-              "search": "mapsQuery",
-              "fill": {
-                "mapsQuery": "full"
-              }
+              "fields": [
+                "mapsQuery"
+              ],
+              "label": "Indirizzo"
             }
           },
           "x-label": "Informazioni"
@@ -1577,11 +1578,12 @@
         }
       },
       "x-place": {
-        "search": "venue",
-        "fill": {
-          "venue": "name",
-          "address": "address"
-        }
+        "fields": [
+          "venue",
+          "address"
+        ],
+        "label": "Indirizzo",
+        "note": "Scrivete il nome del posto o la via e sceglietelo dai suggerimenti. Nell'invito, la parte prima della virgola diventa il titolo."
       }
     },
     "faq": {

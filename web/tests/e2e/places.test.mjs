@@ -67,7 +67,7 @@ test("luoghi: suggerimenti mentre si scrive, scelta con la tastiera, Apri in Map
   const id = await draftOnCeremony(page);
   calls.length = 0;
 
-  const field = page.getByRole("combobox", { name: "Luogo" }).first();
+  const field = page.getByRole("combobox", { name: "Indirizzo" }).first();
   await field.fill("Villa Me");
   const list = page.getByRole("listbox", { name: "Suggerimenti" });
   await list.getByRole("option", { name: /Villa Melzi/ }).waitFor();
@@ -85,8 +85,9 @@ test("luoghi: suggerimenti mentre si scrive, scelta con la tastiera, Apri in Map
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await list.waitFor({ state: "hidden" });
-  assert.equal(await field.inputValue(), "Villa Melzi");
-  assert.equal(await page.getByLabel("Indirizzo").first().inputValue(), "Via Lungolario Manzoni, Bellagio CO, Italia".slice(0, 80));
+  // Un solo campo: nell'invito il nome fa da titolo e il resto va sotto
+  assert.equal(await field.inputValue(), "Villa Melzi, Via Lungolario Manzoni, Bellagio CO, Italia");
+  assert.equal(await page.getByRole("textbox", { name: "Luogo", exact: true }).count(), 0, "niente campo Luogo a parte");
   await page.getByText("Apri in Maps porta a questo luogo").waitFor();
   // La sessione si chiude chiedendo solo l'id, nella stessa sessione dei suggerimenti
   await expectEventually(() => calls.some((c) => c.url.startsWith("/v1/places/ChIJ_villa_melzi")));
@@ -104,9 +105,17 @@ test("luoghi: suggerimenti mentre si scrive, scelta con la tastiera, Apri in Map
   assert.match(href, /query_place_id=ChIJ_villa_melzi/);
   await preview.close();
 
-  // Scrivere a mano scollega il luogo
-  await field.fill("Villa Melzi d'Eril");
+  const event0 = (k) => sql(`select content->'sections'->(select (i - 1)::int from jsonb_array_elements(content->'sections') with ordinality as x(s, i) where s->>'type' = 'ceremony' limit 1)->'events'->0->>'${k}' from invitations where id = '${id}'`);
+  assert.equal(event0("venue"), "Villa Melzi");
+  assert.equal(event0("address"), "Via Lungolario Manzoni, Bellagio CO, Italia");
+
+  // Scrivere a mano scollega il luogo; la virgola resta mentre si scrive e divide le due righe
+  await field.fill("");
+  await field.pressSequentially("Villa sul lago, Bellagio (CO)");
+  assert.equal(await field.inputValue(), "Villa sul lago, Bellagio (CO)");
   await page.getByText("Apri in Maps porta a questo luogo").waitFor({ state: "detached" });
+  await page.keyboard.press("Escape");
+  await expectEventually(() => event0("venue") === "Villa sul lago" && event0("address") === "Bellagio (CO)" && event0("placeId") === "", 8000);
   assert.deepEqual(problems, []);
   await context.close();
 });
@@ -116,7 +125,7 @@ test("luoghi: a tetto pieno nessuna chiamata a Google, si scrive a mano", async 
   const id = await draftOnCeremony(page);
   sql(`insert into invitation_place_search (invitation_id, searches) values ('${id}', 300)`);
   calls.length = 0;
-  const field = page.getByRole("combobox", { name: "Luogo" }).first();
+  const field = page.getByRole("combobox", { name: "Indirizzo" }).first();
   await field.fill("Villa Me");
   await page.getByText("Suggerimenti finiti per questo invito: scrivete luogo e indirizzo a mano.").waitFor();
   assert.equal(calls.length, 0);
@@ -132,7 +141,7 @@ test("luoghi: il tetto giornaliero della piattaforma ferma i suggerimenti", asyn
   sql(`insert into private.place_search_daily (day, searches) values ((now() at time zone 'utc')::date, 300) on conflict (day) do update set searches = 300`);
   calls.length = 0;
   try {
-    await page.getByRole("combobox", { name: "Luogo" }).first().fill("Villa Me");
+    await page.getByRole("combobox", { name: "Indirizzo" }).first().fill("Villa Me");
     await page.getByText("Suggerimenti in pausa fino a domani: intanto scrivete luogo e indirizzo a mano.").waitFor();
     assert.equal(calls.length, 0);
   } finally {
