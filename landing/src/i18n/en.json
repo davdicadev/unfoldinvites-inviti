@@ -225,7 +225,7 @@
     "titleA": "Your invitation, ",
     "titleEm": "free",
     "titleB": " at launch",
-    "text": "Join the waitlist: when we open, we'll give the digital invitation for free to couples on the list, while places last.",
+    "text": "Join the waitlist: when we open, we'll give the Complete digital invitation for free, with the Save the Date and 3D Pop-Up included, to couples on the list, while places last.",
     "seatsLabel": "Free places assigned",
     "seatsValue": "{n} of {tot}",
     "referralStrong": "Share it with a couple you know.",
@@ -285,6 +285,10 @@
       {
         "q": "Is the invitation really free?",
         "a": "Yes, for couples on the waitlist, while places last. Invitations are assigned at Unfold's discretion, depending on the platform's availability."
+      },
+      {
+        "q": "What does the invitation include?",
+        "a": "The Complete invitation has the animated envelope, the schedule with the venues, up to three days of celebration in Italian and English, guest replies for each day, the gallery, the gift list and music. The Save the Date and the 3D Pop-Up Save the Date from the same collection are included too, already filled in with your details."
       },
       {
         "q": "Do guests need to download anything?",

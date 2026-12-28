@@ -225,7 +225,7 @@
     "titleA": "Il vostro invito, ",
     "titleEm": "in regalo",
     "titleB": " al lancio",
-    "text": "Iscrivetevi alla lista d'attesa: all'apertura regaliamo l'invito digitale alle coppie in lista, fino a esaurimento dei posti disponibili.",
+    "text": "Iscrivetevi alla lista d'attesa: all'apertura regaliamo l'invito digitale Complete, con Save the Date e 3D Pop-Up inclusi, alle coppie in lista, fino a esaurimento dei posti disponibili.",
     "seatsLabel": "Posti gratuiti assegnati",
     "seatsValue": "{n} su {tot}",
     "referralStrong": "Regalalo anche a una coppia di amici.",
@@ -285,6 +285,10 @@
       {
         "q": "L'invito è davvero gratuito?",
         "a": "Sì, per le coppie in lista d'attesa, fino a esaurimento dei posti. L'assegnazione è a discrezione di Unfold in base alla disponibilità della piattaforma."
+      },
+      {
+        "q": "Cosa comprende l'invito?",
+        "a": "L'invito Complete ha la busta animata, il programma con i luoghi, fino a tre giorni di festa in italiano e in inglese, le conferme degli ospiti per ogni giorno, la galleria, la lista nozze e la musica. Nella stessa collezione sono inclusi anche il Save the Date e il Save the Date 3D Pop-Up, già compilati con i vostri dati."
       },
       {
         "q": "Gli ospiti devono scaricare qualcosa?",
