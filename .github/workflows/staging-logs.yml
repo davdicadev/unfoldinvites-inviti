@@ -27,6 +27,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ORE: ${{ inputs.ore || '48' }}
+          DETTAGLIO: "1"
         run: |
           node - <<'JS'
           const { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account, ORE } = process.env;
@@ -51,6 +52,11 @@ jobs:
           }
           const events = body.result?.events?.events ?? [];
           console.log(`Errori trovati: ${events.length}`);
+          if (process.env.DETTAGLIO && events[0]) {
+            const first = events.find((e) => /foto/.test(JSON.stringify(e))) ?? events[0];
+            const strip = (o) => JSON.parse(JSON.stringify(o, (k, v) => (/header|cookie|authorization|ip|cf$/i.test(k) ? undefined : v)));
+            console.log(JSON.stringify(strip(first), null, 1).slice(0, 4000));
+          }
           for (const e of events) {
             const m = e.$metadata ?? {};
             const when = new Date(e.timestamp ?? m.timestamp ?? 0).toISOString();
