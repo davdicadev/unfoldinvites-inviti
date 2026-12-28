@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { loadInvitation, validatorFor } from "@/lib/editor/server";
 import { UUID } from "@/lib/editor/steps";
+import { createIncluded } from "@/lib/invitations/included";
 import { writePublication } from "./publish";
 
 export type GiftCodeStatus = "valid" | "unknown" | "used" | "expired" | "wrong_product" | "tier_too_low";
@@ -74,6 +75,8 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
     } else if (status !== "valid") {
       return { ok: false, reason: "code", code: { status: status as GiftCodeStatus, tier: null, source: null } };
     }
+    // Con il Complete arrivano anche Save the Date e 3D Pop-Up.
+    await createIncluded(id);
     // Il codice può aver portato la bozza a Complete: si rilegge.
     inv = await loadInvitation(id);
     if (!inv?.slug) return { ok: false, reason: "failed" };
@@ -88,4 +91,30 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
   const { error } = await supabase.rpc("mark_published", { p_invitation: id, p_slug: inv.slug });
   if (error) return { ok: false, reason: error.message.includes("publish_slug_changed") ? "slugChanged" : "failed" };
   return { ok: true };
+}
+
+export type UnlockResult = { ok: true; tier: "essential" | "complete" } | { ok: false; reason: "notFound" | "failed" } | { ok: false; reason: "code"; code: GiftCodeCheck };
+
+/**
+ * Codice regalo usato prima di pubblicare (decisione del 28/12/2026): l'invito si sblocca
+ * e, con il Complete, si creano subito Save the Date e 3D Pop-Up. Si pubblica quando si vuole.
+ */
+export async function unlockInvitation(id: string, rawCode: string): Promise<UnlockResult> {
+  const code = normalize(rawCode);
+  if (!UUID.test(id)) return { ok: false, reason: "notFound" };
+  if (!CODE.test(code)) return { ok: false, reason: "code", code: fail("format") };
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  if (!claims?.claims) return { ok: false, reason: "notFound" };
+  const { data: status, error } = await supabase.rpc("redeem_gift_code", { p_invitation: id, p_code: code });
+  if (error) {
+    if (error.message.includes("gift_code_limit")) return { ok: false, reason: "code", code: fail("limit") };
+    if (error.message.includes("already_unlocked")) return { ok: false, reason: "code", code: fail("unlocked") };
+    if (error.message.includes("publish_not_allowed")) return { ok: false, reason: "notFound" };
+    return { ok: false, reason: "failed" };
+  }
+  if (status !== "valid") return { ok: false, reason: "code", code: { status: status as GiftCodeStatus, tier: null, source: null } };
+  await createIncluded(id);
+  const { data: row } = await supabase.from("invitations").select("tier").eq("id", id).maybeSingle();
+  return { ok: true, tier: row?.tier ?? "essential" };
 }

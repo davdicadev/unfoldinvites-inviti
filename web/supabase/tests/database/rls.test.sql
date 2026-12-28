@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(88);
+select plan(98);
 
 -- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
@@ -316,6 +316,37 @@ select throws_ok(
 );
 select is((select count(*)::int from invitation_writing_help), 0, 'altri sposi: non vedono i contatori altrui');
 select pg_temp.reset();
+
+-- ---------------------------------------------------------------------------
+-- Save the Date e Pop-Up inclusi nel Complete: solo Complete sbloccato, stessa collezione
+-- ---------------------------------------------------------------------------
+update invitations set tier = 'complete', unlocked_at = now() where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select isnt(public.create_included_product('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'madreperla-std', '{"days":[]}'), null, 'sposi: con il Complete sbloccato nasce il Save the Date incluso');
+select is((select count(*)::int from invitations where parent_invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb' and unlocked_at is not null), 1, 'sposi: il Save the Date incluso è già sbloccato');
+select is(
+  public.create_included_product('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'madreperla-std', '{}'),
+  (select id from invitations where parent_invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb' and product = 'save_the_date'),
+  'sposi: un solo Save the Date per invito'
+);
+select throws_ok($$select public.create_included_product('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'zagara-std', '{}')$$, '22023', 'included_template', 'sposi: niente prodotti di un''altra collezione');
+select throws_ok($$select public.create_included_product('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'madreperla', '{}')$$, '22023', 'included_template', 'sposi: un invito non è un prodotto incluso');
+select throws_ok($$update invitations set tier = 'essential' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$, '42501', null, 'sposi: sbloccato, la versione non si cambia più');
+select throws_ok($$update invitations set parent_invitation_id = null where parent_invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$, '42501', null, 'sposi: il collegamento all''invito non si cambia a mano');
+select pg_temp.reset();
+update invitations set tier = 'essential' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select throws_ok($$select public.create_included_product('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'madreperla-popup', '{}')$$, 'P0001', 'included_not_entitled', 'sposi: con Essential niente prodotti inclusi');
+select pg_temp.reset();
+update invitations set tier = 'complete', unlocked_at = null where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select throws_ok($$select public.create_included_product('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'madreperla-popup', '{}')$$, 'P0001', 'included_not_entitled', 'sposi: senza codice usato niente prodotti inclusi');
+select pg_temp.reset();
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select throws_ok($$select public.create_included_product('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'madreperla-popup', '{}')$$, '42501', 'included_not_allowed', 'altri sposi: niente prodotti inclusi su un invito altrui');
+select pg_temp.reset();
+delete from invitations where parent_invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+update invitations set unlocked_at = now() where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
 
 -- ---------------------------------------------------------------------------
 -- Suggerimenti dei luoghi: tetti per invito e giornaliero, solo chi modifica l'invito

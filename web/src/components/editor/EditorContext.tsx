@@ -16,6 +16,8 @@ type EditorValue = {
   assetBase: string;
   templateName: string;
   product: string;
+  /** Invito già sbloccato: la versione non si cambia più dall'editor. */
+  unlocked: boolean;
   schema: JsonSchema;
   catalog: SectionInfo[];
   sectionDefaults: Record<string, SectionDefault>;
@@ -62,6 +64,7 @@ export function EditorProvider(props: {
   assetBase: string;
   templateName: string;
   product: string;
+  unlocked?: boolean;
   schema: JsonSchema;
   catalog: SectionInfo[];
   sectionDefaults: Record<string, SectionDefault>;
@@ -204,6 +207,7 @@ export function EditorProvider(props: {
       assetBase: props.assetBase,
       templateName: props.templateName,
       product: props.product,
+      unlocked: !!props.unlocked,
       schema: props.schema,
       catalog: props.catalog,
       sectionDefaults: props.sectionDefaults,
@@ -224,7 +228,7 @@ export function EditorProvider(props: {
       previewFocus,
       setPreviewFocus,
     }),
-    [props.id, props.assetBase, props.templateName, props.product, props.schema, props.catalog, props.sectionDefaults, props.icons, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow, withVersion, slug, savedVersion, previewFocus],
+    [props.id, props.assetBase, props.templateName, props.product, props.unlocked, props.schema, props.catalog, props.sectionDefaults, props.icons, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow, withVersion, slug, savedVersion, previewFocus],
   );
 
   return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;

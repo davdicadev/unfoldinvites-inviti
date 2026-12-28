@@ -11,6 +11,8 @@ export type UpgradeReason = { kind: "days" } | { kind: "languages" } | { kind: "
 type Props = {
   reason: UpgradeReason;
   onUpgrade: () => void;
+  /** Essential già sbloccato con un codice: non si passa a Complete dall'editor. */
+  locked?: boolean;
   onStay: () => void;
 };
 
@@ -21,7 +23,7 @@ type Props = {
  * "Passa a Complete" tiene la scelta, "Resto su Essential" la annulla.
  */
 type Row = { label: string; essential: string; complete: string };
-export function UpgradeScreen({ reason, onUpgrade, onStay }: Props) {
+export function UpgradeScreen({ reason, onUpgrade, onStay, locked = false }: Props) {
   const t = useTranslations("upgrade");
   const locale = useLocale();
   const essentialPrice = formatPrice(PRICES.invitation.essential, locale);
@@ -122,13 +124,24 @@ export function UpgradeScreen({ reason, onUpgrade, onStay }: Props) {
         </div>
 
         <div className={styles.actions}>
-          <Button block onClick={onUpgrade}>
-            {t("upgrade", { price: completePrice })}
-          </Button>
-          <Button block variant="secondary" onClick={onStay}>
-            {t("stay", { price: essentialPrice })}
-          </Button>
-          <p className={styles.note}>{t("note")}</p>
+          {locked ? (
+            <>
+              <p className={styles.note}>{t("lockedNote")}</p>
+              <Button block variant="secondary" onClick={onStay}>
+                {t("lockedBack")}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button block onClick={onUpgrade}>
+                {t("upgrade", { price: completePrice })}
+              </Button>
+              <Button block variant="secondary" onClick={onStay}>
+                {t("stay", { price: essentialPrice })}
+              </Button>
+              <p className={styles.note}>{t("note")}</p>
+            </>
+          )}
         </div>
       </div>
     </section>

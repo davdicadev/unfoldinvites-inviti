@@ -19,6 +19,7 @@ export default async function PublishPage({ params }: PageProps<"/app/inviti/[id
   if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/pubblica`);
   const inv = await loadInvitation(id);
   if (!inv) notFound();
+  if (inv.template.product !== "invitation") redirect(`/app/inviti/${id}/anteprima`);
   const supabase = await createClient();
   const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug").eq("id", id).maybeSingle();
   const locale = (await getLocale()) as Locale;

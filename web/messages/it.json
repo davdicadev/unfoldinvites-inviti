@@ -44,7 +44,26 @@
     "soon": "Qui arriveranno il vostro invito, gli ospiti e le risposte.",
     "signOut": "Esci",
     "create": "Create il vostro invito",
-    "drafts": "Le vostre bozze"
+    "invitations": "I vostri inviti",
+    "state": {
+      "draft": "Bozza",
+      "unlocked": "Sbloccato, da pubblicare",
+      "online": "Online"
+    },
+    "haveCode": "Avete un codice regalo? Usatelo ora",
+    "includedTitle": "Inclusi nel Complete",
+    "extraTitle": "Si aggiungono a parte",
+    "products": {
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "Save the Date 3D Pop-Up"
+    },
+    "readyStatus": "Pronto, con i vostri dati",
+    "afterCodeStatus": "Arriva quando usate il codice regalo",
+    "comingStatus": "In arrivo per questa collezione",
+    "extraStatus": "Presto disponibile a parte",
+    "preview": "Anteprima",
+    "previewOf": "Anteprima del {product}",
+    "editSoon": "Modifica e pubblicazione del Save the Date e del Pop-Up arrivano a breve: intanto potete vederli in anteprima."
   },
   "start": {
     "metaTitle": "Si comincia",
@@ -185,7 +204,9 @@
     "priceNote": "una volta, per tutto l'invito",
     "backLabel": "Resto su Essential",
     "bundle": "Con Complete arrivano anche il Save the Date e il Save the Date 3D Pop-Up della stessa collezione, già compilati con i vostri nomi, la data e il luogo.",
-    "separately": "A parte · {price}"
+    "separately": "A parte · {price}",
+    "lockedNote": "Il vostro invito è già sbloccato come Essential: per passare a Complete scriveteci a ciao@unfoldinvites.com.",
+    "lockedBack": "Torna all'invito"
   },
   "editor": {
     "metaTitle": "Editor",
@@ -509,7 +530,8 @@
       "button": "Apri l'anteprima",
       "login": "Per aprirla entrate con questa email: vi mandiamo un codice. Se non l'avete chiesta voi, ignorate questo messaggio.",
       "signoff": "A presto, Unfold"
-    }
+    },
+    "backHome": "Torna all'area sposi"
   },
   "publish": {
     "metaTitle": "Pubblica",
@@ -591,6 +613,25 @@
     "emailSubject": "Il nostro invito",
     "tip": "Consiglio: mandatelo prima ai testimoni, così vedete la prima apertura insieme.",
     "home": "Vai alla vostra area sposi",
-    "notPublished": "L'invito non è ancora online."
+    "notPublished": "L'invito non è ancora online.",
+    "includedTitle": "Inclusi: Save the Date e 3D Pop-Up",
+    "includedText": "Con il vostro Complete avete anche il Save the Date e il Save the Date 3D Pop-Up, con lo stesso design e già compilati con i vostri dati.",
+    "includedLink": "Vedeteli nell'area sposi",
+    "extraTitle": "Save the Date e 3D Pop-Up",
+    "extraText": "Con lo stesso design del vostro invito: presto potrete aggiungerli a parte."
+  },
+  "unlock": {
+    "metaTitle": "Codice regalo",
+    "back": "Torna all'area sposi",
+    "eyebrow": "Codice regalo",
+    "titleStart": "Sbloccate il",
+    "titleEmphasis": "vostro invito",
+    "intro": "Potete usare il codice anche prima di pubblicare: la bozza resta vostra e la mettete online quando è pronta.",
+    "included": "Arrivano subito anche il Save the Date e il 3D Pop-Up, già compilati con i vostri nomi, la data e il luogo",
+    "essentialNote": "Invito Essential: il Save the Date e il 3D Pop-Up si aggiungono a parte",
+    "publishLater": "Pubblicate l'invito quando volete, senza un altro codice",
+    "submit": "Usa il codice",
+    "submitting": "Usiamo il codice…",
+    "failed": "Non riusciamo a usare il codice adesso. Riprovate tra poco."
   }
 }

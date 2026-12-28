@@ -22,6 +22,8 @@ export type EditorInvitation = {
   slug: string | null;
   updatedAt: string;
   tier: "essential" | "complete";
+  /** Codice usato (o, più avanti, pagato): la versione non si cambia più. */
+  unlocked: boolean;
   content: InvitationContent;
   template: TemplateDefinition;
 };
@@ -32,7 +34,7 @@ export async function loadInvitation(id: string): Promise<EditorInvitation | nul
   const supabase = await createClient();
   const { data } = await supabase
     .from("invitations")
-    .select("id, status, slug, updated_at, template_id, tier, content")
+    .select("id, status, slug, updated_at, template_id, tier, content, unlocked_at")
     .eq("id", id)
     .maybeSingle();
   const template = data ? getTemplate(data.template_id) : null;
@@ -44,6 +46,7 @@ export async function loadInvitation(id: string): Promise<EditorInvitation | nul
     slug: data.slug,
     updatedAt: data.updated_at,
     tier: data.tier,
+    unlocked: !!data.unlocked_at,
     // La versione vera è la colonna del database.
     content: template.product === "invitation" ? { ...content, tier: data.tier } : content,
     template,

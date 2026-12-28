@@ -94,3 +94,8 @@ export function initials(p1: string, p2: string): string;
 
 export function renderClosingDocument(p: { template: TemplateDefinition; content: InvitationContent; assetBase: string }): string;
 export function sampleContent(content: InvitationContent, demo: InvitationContent): { index: number; type: string; photos: boolean; texts: number }[];
+
+/** Save the Date e 3D Pop-Up inclusi nel Complete. */
+export const INCLUDED_PRODUCTS: readonly ["save_the_date", "save_the_date_popup"];
+export function includedTemplate(templates: Record<string, TemplateDefinition>, invitationTemplate: TemplateDefinition, product: "save_the_date" | "save_the_date_popup"): TemplateDefinition | null;
+export function includedDraft(template: TemplateDefinition, invitation: InvitationContent): InvitationContent;

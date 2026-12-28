@@ -44,7 +44,26 @@
     "soon": "Your invitation, guests and replies will appear here.",
     "signOut": "Sign out",
     "create": "Create your invitation",
-    "drafts": "Your drafts"
+    "invitations": "Your invitations",
+    "state": {
+      "draft": "Draft",
+      "unlocked": "Unlocked, ready to publish",
+      "online": "Online"
+    },
+    "haveCode": "Have a gift code? Use it now",
+    "includedTitle": "Included in Complete",
+    "extraTitle": "Can be added separately",
+    "products": {
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "3D Pop-Up Save the Date"
+    },
+    "readyStatus": "Ready, with your details",
+    "afterCodeStatus": "Arrives when you use your gift code",
+    "comingStatus": "Coming soon for this collection",
+    "extraStatus": "Soon available separately",
+    "preview": "Preview",
+    "previewOf": "Preview of the {product}",
+    "editSoon": "Editing and publishing the Save the Date and Pop-Up are coming soon: for now you can preview them."
   },
   "start": {
     "metaTitle": "Let's begin",
@@ -185,7 +204,9 @@
     "priceNote": "one-off, for the whole invitation",
     "backLabel": "Stay on Essential",
     "bundle": "Complete also includes the Save the Date and the 3D Pop-Up Save the Date from the same collection, already filled in with your names, date and place.",
-    "separately": "Separately · {price}"
+    "separately": "Separately · {price}",
+    "lockedNote": "Your invitation is already unlocked as Essential: to move to Complete, write to us at ciao@unfoldinvites.com.",
+    "lockedBack": "Back to the invitation"
   },
   "editor": {
     "metaTitle": "Editor",
@@ -509,7 +530,8 @@
       "button": "Open the preview",
       "login": "To open it, sign in with this email: we'll send you a code. If you didn't ask for it, ignore this message.",
       "signoff": "See you soon, Unfold"
-    }
+    },
+    "backHome": "Back to your area"
   },
   "publish": {
     "metaTitle": "Publish",
@@ -591,6 +613,25 @@
     "emailSubject": "Our invitation",
     "tip": "Tip: send it to your witnesses first, so you can watch the first opening together.",
     "home": "Go to your couple's area",
-    "notPublished": "The invitation isn't online yet."
+    "notPublished": "The invitation isn't online yet.",
+    "includedTitle": "Included: Save the Date and 3D Pop-Up",
+    "includedText": "Your Complete also includes the Save the Date and the 3D Pop-Up Save the Date, in the same design and already filled in with your details.",
+    "includedLink": "See them in your area",
+    "extraTitle": "Save the Date and 3D Pop-Up",
+    "extraText": "In the same design as your invitation: soon you'll be able to add them separately."
+  },
+  "unlock": {
+    "metaTitle": "Gift code",
+    "back": "Back to your area",
+    "eyebrow": "Gift code",
+    "titleStart": "Unlock",
+    "titleEmphasis": "your invitation",
+    "intro": "You can use the code before publishing: your draft stays yours and goes online when it's ready.",
+    "included": "Your Save the Date and 3D Pop-Up arrive right away, already filled in with your names, date and place",
+    "essentialNote": "Essential invitation: the Save the Date and 3D Pop-Up can be added separately",
+    "publishLater": "Publish your invitation whenever you like, with no other code",
+    "submit": "Use the code",
+    "submitting": "Using your code…",
+    "failed": "We can't use the code right now. Please try again shortly."
   }
 }

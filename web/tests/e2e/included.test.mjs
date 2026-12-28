@@ -1,0 +1,120 @@
+// Save the Date e 3D Pop-Up inclusi nel Complete (decisione del 28/12/2026): il codice regalo
+// si usa anche prima di pubblicare e crea subito le due bozze, compilate con i dati dell'invito.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { BASE, chromium, newPage, signIn, sql } from "./helpers.mjs";
+
+let browser;
+before(async () => {
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+});
+
+const rand = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+
+async function draft(page, { tier = "Complete", envelope = "Madreperla" } = {}) {
+  await signIn(page, `inclusi-${Date.now()}-${rand()}@unfold.test`, "/app/inizia");
+  await page.evaluate(() => localStorage.clear());
+  await page.getByRole("radio", { name: new RegExp(envelope) }).click();
+  await page.getByLabel("Primo nome").fill("Elena");
+  await page.getByLabel("Secondo nome").fill("Tommaso");
+  await page.getByLabel("Il giorno del sì").fill("2027-07-10");
+  await page.getByLabel("Dove").fill("Verona");
+  await page.getByRole("radio", { name: new RegExp(`^${tier}`) }).click();
+  await page.getByRole("button", { name: /Crea la bozza, gratis/ }).click();
+  await page.waitForURL(/\/modifica\/giorni$/);
+  return page.url().match(/inviti\/([0-9a-f-]{36})/)[1];
+}
+
+test("Complete: codice usato prima di pubblicare, Save the Date e Pop-Up pronti con i dati dell'invito", async () => {
+  const { page, problems, context } = await newPage(browser);
+  const id = await draft(page);
+  await page.goto(`${BASE}/app`);
+  const card = page.getByRole("article", { name: "Elena & Tommaso" });
+  await card.getByText("Complete · Bozza").waitFor();
+  await card.getByRole("heading", { name: "Inclusi nel Complete" }).waitFor();
+  assert.equal(await card.getByText("Arriva quando usate il codice regalo").count(), 2);
+
+  const code = `UNFOLD-${rand()}`;
+  sql(`insert into gift_codes (code, source, expires_at) values ('${code}', 'waitlist', now() + interval '30 days')`);
+  await card.getByRole("link", { name: "Avete un codice regalo? Usatelo ora" }).click();
+  await page.waitForURL(`${BASE}/app/inviti/${id}/codice`);
+  await page.getByRole("heading", { name: "Sbloccate il vostro invito" }).waitFor();
+  await page.getByText("Arrivano subito anche il Save the Date e il 3D Pop-Up").waitFor();
+  await page.getByLabel("Codice regalo").fill(code);
+  await page.getByText("Invito Completo, in regalo dalla lista d'attesa.").waitFor();
+  await page.getByRole("button", { name: "Usa il codice" }).click();
+  await page.waitForURL(`${BASE}/app?sbloccato=${id}`);
+
+  await card.getByText("Complete · Sbloccato, da pubblicare").waitFor();
+  assert.equal(await card.getByText("Pronto, con i vostri dati").count(), 2);
+  assert.equal(sql(`select count(*) from invitations where parent_invitation_id = '${id}' and unlocked_at is not null`), "2");
+  assert.equal(sql(`select string_agg(template_id, ',' order by template_id) from invitations where parent_invitation_id = '${id}'`), "madreperla-popup,madreperla-std");
+  assert.equal(sql(`select content->'couple'->>'partner1' || ' ' || (content->'event'->>'start')::text from invitations where parent_invitation_id = '${id}' and product = 'save_the_date'`).slice(0, 23), "Elena 2027-07-10T16:00:");
+  assert.equal(sql(`select used_at is not null and invitation_id = '${id}' from gift_codes where code = '${code}'`), "t");
+  // L'invito resta da pubblicare: il codice non va chiesto di nuovo
+  assert.equal(sql(`select published_at is null from invitations where id = '${id}'`), "t");
+
+  // Anteprima del Save the Date, senza "pubblica" (arriva più avanti)
+  await card.getByRole("link", { name: "Anteprima del Save the Date", exact: true }).click();
+  await page.waitForURL(/\/anteprima$/);
+  const std = page.url().match(/inviti\/([0-9a-f-]{36})/)[1];
+  assert.notEqual(std, id);
+  await page.frameLocator("iframe").first().getByText("Elena", { exact: false }).first().waitFor();
+  assert.equal(await page.getByRole("link", { name: /Mi piace, pubblica/ }).count(), 0);
+  await page.getByRole("link", { name: /Torna all'area sposi/ }).first().waitFor();
+  // L'editor e la pubblicazione del Save the Date portano all'anteprima
+  await page.goto(`${BASE}/app/inviti/${std}/modifica/giorni`);
+  await page.waitForURL(`${BASE}/app/inviti/${std}/anteprima`);
+
+  // Nella pagina Pubblica: già sbloccato, nessun codice
+  await page.goto(`${BASE}/app/inviti/${id}/pubblica`);
+  await page.getByRole("button", { name: "Pubblica il nostro invito" }).waitFor();
+  assert.equal(await page.getByLabel("Codice regalo").count(), 0);
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test("Santorini: inclusi in arrivo; Essential: a parte, e la versione non cambia dopo il codice", async () => {
+  const { page, problems, context } = await newPage(browser);
+  const id = await draft(page, { envelope: "Santorini" });
+  const code = `UNFOLD-${rand()}`;
+  sql(`insert into gift_codes (code, source, expires_at) values ('${code}', 'referral', now() + interval '30 days')`);
+  await page.goto(`${BASE}/app/inviti/${id}/codice`);
+  await page.getByLabel("Codice regalo").fill(code);
+  await page.getByText(/^Valido\./).waitFor();
+  await page.getByRole("button", { name: "Usa il codice" }).click();
+  await page.waitForURL(/\/app\?sbloccato=/);
+  const card = page.getByRole("article", { name: "Elena & Tommaso" });
+  assert.equal(await card.getByText("In arrivo per questa collezione").count(), 2);
+  assert.equal(sql(`select count(*) from invitations where parent_invitation_id = '${id}'`), "0");
+  await context.close();
+
+  const other = await newPage(browser);
+  const essential = await draft(other.page, { tier: "Essential" });
+  const code2 = `UNFOLD-${rand()}`;
+  sql(`insert into gift_codes (code, tier, source, expires_at) values ('${code2}', 'essential', 'partner', now() + interval '30 days')`);
+  await other.page.goto(`${BASE}/app/inviti/${essential}/codice`);
+  await other.page.getByText("Invito Essential: il Save the Date e il 3D Pop-Up si aggiungono a parte").waitFor();
+  await other.page.getByLabel("Codice regalo").fill(code2);
+  await other.page.getByText(/^Valido\./).waitFor();
+  await other.page.getByRole("button", { name: "Usa il codice" }).click();
+  await other.page.waitForURL(/\/app\?sbloccato=/);
+  const card2 = other.page.getByRole("article", { name: "Elena & Tommaso" });
+  await card2.getByRole("heading", { name: "Si aggiungono a parte" }).waitFor();
+  assert.equal(await card2.getByText("Presto disponibile a parte").count(), 2);
+  assert.equal(sql(`select count(*) from invitations where parent_invitation_id = '${essential}'`), "0");
+  // Essential sbloccato: nell'editor non si passa più a Complete da soli
+  await other.page.goto(`${BASE}/app/inviti/${essential}/modifica/giorni`);
+  await other.page.getByRole("radio", { name: /Due giorni/ }).click();
+  await other.page.getByText("Il vostro invito è già sbloccato come Essential: per passare a Complete scriveteci a ciao@unfoldinvites.com.").waitFor();
+  assert.equal(await other.page.getByRole("button", { name: /Passa a Complete/ }).count(), 0);
+  await other.page.getByRole("button", { name: "Torna all'invito" }).click();
+  assert.equal(await other.page.getByRole("radio", { name: "Un giorno", exact: true }).getAttribute("aria-checked"), "true");
+  assert.equal(sql(`select tier from invitations where id = '${essential}'`), "essential");
+  assert.deepEqual(problems, []);
+  assert.deepEqual(other.problems, []);
+  await other.context.close();
+});

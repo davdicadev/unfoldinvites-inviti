@@ -23,7 +23,7 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
   if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/pubblicato`);
   if (!UUID.test(id)) notFound();
   const supabase = await createClient();
-  const { data } = await supabase.from("invitations").select("id, published_slug").eq("id", id).maybeSingle();
+  const { data } = await supabase.from("invitations").select("id, published_slug, tier").eq("id", id).maybeSingle();
   if (!data) notFound();
   if (!data.published_slug) redirect(`/app/inviti/${id}/pubblica`);
   const t = await getTranslations("published");
@@ -40,6 +40,18 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
       </header>
       <main className={styles.column}>
         <ShareCard url={inviteUrl(data.published_slug)} label={inviteLabel(data.published_slug)} />
+        {/* Proposta Save the Date e Pop-Up (D4-Pubblicato): inclusi nel Complete, a parte con Essential. */}
+        <section className={styles.extra} aria-labelledby="pubblicato-extra">
+          <h2 id="pubblicato-extra" className={styles.extraTitle}>
+            {data.tier === "complete" ? t("includedTitle") : t("extraTitle")}
+          </h2>
+          <p className={styles.extraText}>{data.tier === "complete" ? t("includedText") : t("extraText")}</p>
+          {data.tier === "complete" && (
+            <Link href="/app" className={styles.extraLink}>
+              {t("includedLink")} <Icon name="arrowRight" size={16} />
+            </Link>
+          )}
+        </section>
         <Link href="/app" className={styles.home}>
           {t("home")} <Icon name="arrowRight" size={16} />
         </Link>

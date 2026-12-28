@@ -34,7 +34,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
   const segment = useSelectedLayoutSegment();
   const step: Step = segment && isStep(segment) ? segment : "giorni";
   const n = STEPS.indexOf(step);
-  const { id, content, templateName, status, savedAt, pendingUpgrade, resolveUpgrade } = useEditor();
+  const { id, content, templateName, status, savedAt, pendingUpgrade, resolveUpgrade, unlocked } = useEditor();
   const format = useFormatter();
   const desktop = useDesktop();
   const base = `/app/inviti/${id}/modifica`;
@@ -49,7 +49,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
   }, [step]);
 
   if (pendingUpgrade) {
-    return <UpgradeScreen reason={pendingUpgrade.reason} onUpgrade={() => resolveUpgrade(true)} onStay={() => resolveUpgrade(false)} />;
+    return <UpgradeScreen reason={pendingUpgrade.reason} locked={unlocked} onUpgrade={() => resolveUpgrade(true)} onStay={() => resolveUpgrade(false)} />;
   }
 
   const couple = content.couple ?? { partner1: "", partner2: "" };
