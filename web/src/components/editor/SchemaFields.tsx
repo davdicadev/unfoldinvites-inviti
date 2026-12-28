@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 import { useEditor } from "./EditorContext";
 import { ColorField } from "./ColorField";
 import { IconPicker } from "./IconPicker";
+import { PlaceSearch } from "./PlaceSearch";
 import styles from "./SchemaFields.module.css";
 
 type Node = JsonSchema;
@@ -82,7 +83,7 @@ export function ObjectFields(props: {
   const n = resolveNode(schema, props.node);
   const value = props.value ?? {};
   const entries = Object.entries<Node>(n.properties ?? {}).filter(
-    ([k, v]) => !HIDDEN.has(k) && !(props.skip ?? []).includes(k) && !v["x-derived"] && !resolveNode(schema, v)["x-derived"] && !("const" in v),
+    ([k, v]) => !HIDDEN.has(k) && !(props.skip ?? []).includes(k) && !v["x-hidden"] && !v["x-derived"] && !resolveNode(schema, v)["x-derived"] && !("const" in v),
   );
   const isAdvanced = (raw: Node) => raw["x-advanced"] || resolveNode(schema, raw)["x-advanced"];
   const main = entries.filter(([, v]) => !isAdvanced(v));
@@ -93,9 +94,54 @@ export function ObjectFields(props: {
     else next[k] = v;
     props.onChange(next);
   };
-  const render = ([k, raw]: [string, Node]) => (
-    <SchemaField key={k} name={k} raw={raw} value={value[k]} onChange={set(k)} path={`${props.path}/${k}`} />
-  );
+  // Luoghi (x-place): il campo di ricerca propone i suggerimenti di Google Maps; la scelta
+  // compila i campi indicati e salva l'id del luogo per "Apri in Maps".
+  const place = n["x-place"] as { search: string; fill: Record<string, "name" | "address" | "full"> } | undefined;
+  const { invalidPaths } = useEditor();
+  const renderPlace = (k: string, raw: Node) => {
+    const node = resolveNode(schema, raw);
+    const path = `${props.path}/${k}`;
+    const fit = (field: string, text: string) => {
+      const max = resolveNode(schema, n.properties?.[field] ?? {}).maxLength as number | undefined;
+      return max ? text.slice(0, max).trim() : text;
+    };
+    return (
+      <PlaceSearch
+        key={k}
+        label={raw["x-label"] ?? node["x-label"] ?? k}
+        path={path}
+        value={typeof value[k] === "string" ? (value[k] as string) : ""}
+        maxLength={node.maxLength}
+        linked={typeof value.placeId === "string"}
+        hint={node["x-note"]}
+        error={invalidPaths.some((x) => x === path) ? t("invalidField") : undefined}
+        onType={(v) => {
+          const next = { ...value };
+          if (v === "") delete next[k];
+          else next[k] = v;
+          delete next.placeId;
+          props.onChange(next);
+        }}
+        onPick={(s) => {
+          const next: Record<string, unknown> = { ...value, placeId: s.placeId };
+          const texts = { name: s.name, address: s.address, full: [s.name, s.address].filter(Boolean).join(", ") };
+          for (const [field, from] of Object.entries(place!.fill)) {
+            if (texts[from]) next[field] = fit(field, texts[from]);
+            else delete next[field];
+          }
+          // Una ricerca su Maps scritta a parte porterebbe altrove: vince il luogo scelto.
+          if (!("mapsQuery" in place!.fill)) delete next.mapsQuery;
+          props.onChange(next);
+        }}
+      />
+    );
+  };
+  const render = ([k, raw]: [string, Node]) =>
+    place?.search === k && resolveNode(schema, raw).type === "string" ? (
+      renderPlace(k, raw)
+    ) : (
+      <SchemaField key={k} name={k} raw={raw} value={value[k]} onChange={set(k)} path={`${props.path}/${k}`} />
+    );
   return (
     <div className={styles.fields}>
       {main.map(render)}

@@ -463,6 +463,15 @@
         "y": "Yellow",
         "k": "Black"
       }
+    },
+    "place": {
+      "suggestions": "Suggestions",
+      "attribution": "Suggestions from Google Maps",
+      "linked": "Open in Maps goes to this place",
+      "count": "{count, plural, =0 {No suggestions} one {One suggestion} other {# suggestions}}",
+      "limit": "No more suggestions for this invitation: type the place and address by hand.",
+      "daily": "Suggestions paused until tomorrow: for now, type the place and address by hand.",
+      "failed": "Suggestions are not available right now: you can type the place and address by hand."
     }
   },
   "preview": {

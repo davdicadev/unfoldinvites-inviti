@@ -778,9 +778,22 @@
               "mapsQuery": {
                 "type": "string",
                 "maxLength": 120,
-                "x-widget": "place-search",
-                "x-label": "Ricerca su Maps (se diversa dall'indirizzo)",
+                "x-label": "Ricerca su Maps (se diversa da luogo e indirizzo)",
                 "x-advanced": true
+              },
+              "placeId": {
+                "type": "string",
+                "maxLength": 400,
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "x-hidden": true,
+                "x-note": "Identificativo Google del luogo scelto dai suggerimenti: porta Apri in Maps al punto esatto"
+              }
+            },
+            "x-place": {
+              "search": "venue",
+              "fill": {
+                "venue": "name",
+                "address": "address"
               }
             }
           },
@@ -1454,8 +1467,21 @@
               "mapsQuery": {
                 "type": "string",
                 "maxLength": 120,
-                "x-label": "Ricerca su Maps (se diversa dall'indirizzo)",
+                "x-label": "Luogo su Maps",
                 "x-advanced": true
+              },
+              "placeId": {
+                "type": "string",
+                "maxLength": 400,
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "x-hidden": true,
+                "x-note": "Identificativo Google del luogo scelto dai suggerimenti: porta Apri in Maps al punto esatto"
+              }
+            },
+            "x-place": {
+              "search": "mapsQuery",
+              "fill": {
+                "mapsQuery": "full"
               }
             }
           },
@@ -1517,8 +1543,22 @@
         "mapsQuery": {
           "type": "string",
           "maxLength": 120,
-          "x-label": "Ricerca su Maps (se diversa dall'indirizzo)",
+          "x-label": "Ricerca su Maps (se diversa da luogo e indirizzo)",
           "x-advanced": true
+        },
+        "placeId": {
+          "type": "string",
+          "maxLength": 400,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "x-hidden": true,
+          "x-note": "Identificativo Google del luogo scelto dai suggerimenti: porta Apri in Maps al punto esatto"
+        }
+      },
+      "x-place": {
+        "search": "venue",
+        "fill": {
+          "venue": "name",
+          "address": "address"
         }
       }
     },

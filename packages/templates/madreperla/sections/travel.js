@@ -28,7 +28,7 @@ export function render(s, ctx) {
         <div>
           <h3 class="travel__title">${it.title}</h3>
           <p class="travel__text">${it.text}</p>
-          ${it.mapsQuery ? html`<a class="btn btn--caps travel__btn" href="${mapsUrl(it.mapsQuery)}" target="_blank" rel="noopener">${icon('pin', 15)}${ctx.t('actions.maps')}<span class="visually-hidden"> ${ctx.t('actions.newTab')}</span></a>` : ''}
+          ${it.mapsQuery ? html`<a class="btn btn--caps travel__btn" href="${mapsUrl(it.mapsQuery, it.placeId)}" target="_blank" rel="noopener">${icon('pin', 15)}${ctx.t('actions.maps')}<span class="visually-hidden"> ${ctx.t('actions.newTab')}</span></a>` : ''}
         </div>
       </li>`)}
     </ul>`;

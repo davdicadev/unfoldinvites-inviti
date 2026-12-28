@@ -6,6 +6,8 @@ import { icon, ornament } from '../lib/ornaments.js';
 export const meta = {};
 
 export function placeActions(item, ctx, title) {
+  // Apri in Maps: la ricerca scritta a parte, altrimenti luogo e indirizzo della card.
+  const maps = item.mapsQuery || [item.venue, item.address].filter(Boolean).join(', ');
   const ics = JSON.stringify({
     title,
     start: item.start,
@@ -14,7 +16,7 @@ export function placeActions(item, ctx, title) {
     filename: 'evento.ics',
   });
   return html`<div class="btn-row">
-    ${item.mapsQuery ? html`<a class="btn btn--line" href="${mapsUrl(item.mapsQuery)}" target="_blank" rel="noopener">${icon('pin')}${ctx.t('actions.maps')}<span class="visually-hidden"> ${ctx.t('actions.newTab')}</span></a>` : ''}
+    ${maps ? html`<a class="btn btn--line" href="${mapsUrl(maps, item.placeId)}" target="_blank" rel="noopener">${icon('pin')}${ctx.t('actions.maps')}<span class="visually-hidden"> ${ctx.t('actions.newTab')}</span></a>` : ''}
     ${item.start ? html`<button type="button" class="btn btn--solid" data-ics="${ics}">${icon('calendar')}${ctx.t('actions.calendar')}</button>` : ''}
   </div>`;
 }

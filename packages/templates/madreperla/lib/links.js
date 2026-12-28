@@ -1,8 +1,13 @@
 // Link a Maps e file di calendario (.ics) generati nel browser:
 // nessun servizio esterno, nessun dato inviato.
 
-export function mapsUrl(query) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+/**
+ * Link di ricerca su Google Maps (Maps URLs, gratuito e senza chiave). Con il placeId del
+ * luogo scelto dai suggerimenti, Maps apre esattamente quel luogo; la query resta di riserva.
+ */
+export function mapsUrl(query, placeId) {
+  const id = typeof placeId === 'string' && /^[A-Za-z0-9_-]{1,400}$/.test(placeId) ? `&query_place_id=${placeId}` : '';
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}${id}`;
 }
 
 function icsDate(d) {

@@ -92,7 +92,6 @@
       "durationMinutes": 180,
       "venue": "Terrazza del Lido",
       "address": "Lungolago Marconi, Bellagio (CO)",
-      "mapsQuery": "Lungolago Marconi, Bellagio CO",
       "day": "d1"
     },
     {
@@ -111,16 +110,14 @@
           "start": "2027-06-12T16:00:00+02:00",
           "durationMinutes": 75,
           "venue": "Chiesa di San Martino",
-          "address": "Bellagio (CO)",
-          "mapsQuery": "Chiesa di San Martino, Bellagio CO"
+          "address": "Bellagio (CO)"
         },
         {
           "label": "Ricevimento",
           "start": "2027-06-12T18:30:00+02:00",
           "durationMinutes": 330,
           "venue": "Villa sul lago",
-          "address": "Bellagio (CO)",
-          "mapsQuery": "Bellagio CO"
+          "address": "Bellagio (CO)"
         }
       ],
       "day": "d2"

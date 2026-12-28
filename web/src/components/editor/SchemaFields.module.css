@@ -370,3 +370,61 @@
   flex-direction: column;
   gap: 4px;
 }
+
+/* Luoghi con i suggerimenti di Google Maps */
+.place {
+  position: relative;
+}
+.placeBox {
+  position: relative;
+}
+.placeList {
+  position: absolute;
+  z-index: 20;
+  top: 4px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--white);
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgb(38 54 45 / 0.14);
+}
+.placeOption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.placeOption:hover,
+.placeOption[aria-selected="true"] {
+  background: var(--sand);
+}
+.placeName {
+  font-weight: 500;
+  color: var(--ink);
+}
+.placeAddress {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.placeAttribution {
+  padding: 6px 14px 2px;
+  font-size: 11px;
+  color: var(--ink-3);
+  text-align: right;
+}
+.placeLinked {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--sage);
+}

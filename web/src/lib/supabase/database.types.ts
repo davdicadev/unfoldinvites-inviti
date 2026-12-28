@@ -163,6 +163,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"invitation_place_search": {
+                  Row: {
+                    "invitation_id": string,"picks": number,"searches": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "invitation_id": string,"picks"?: number,"searches"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "invitation_id"?: string,"picks"?: number,"searches"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invitation_place_search_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: true
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"invitation_translations": {
                   Row: {
                     "invitation_id": string,"sources": NonNullable<Json>,"updated_at": string,"used": number,"wanted": boolean
@@ -417,6 +437,9 @@ isOneToOne: false
                            },
 "claim_auto_translation":
 { Args: { "p_invitation": string,"p_sources": Json }; Returns: number
+                           },
+"claim_place_search":
+{ Args: { "p_invitation": string,"p_kind": string }; Returns: number
                            },
 "claim_preview_email":
 { Args: { "p_invitation": string }; Returns: boolean

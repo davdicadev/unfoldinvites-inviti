@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(81);
+select plan(88);
 
 -- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
@@ -315,6 +315,41 @@ select throws_ok(
   '42501', 'writing_not_allowed', 'altri sposi: non usano l''aiuto di un invito altrui'
 );
 select is((select count(*)::int from invitation_writing_help), 0, 'altri sposi: non vedono i contatori altrui');
+select pg_temp.reset();
+
+-- ---------------------------------------------------------------------------
+-- Suggerimenti dei luoghi: tetti per invito e giornaliero, solo chi modifica l'invito
+-- ---------------------------------------------------------------------------
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select is(public.claim_place_search('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'search'), 299, 'sposi: la prima ricerca lascia 299');
+select is(public.claim_place_search('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'pick'), 39, 'sposi: il primo luogo scelto lascia 39');
+select pg_temp.reset();
+update invitation_place_search set searches = 300 where invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select throws_ok(
+  $$select public.claim_place_search('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'search')$$,
+  'P0001', 'place_limit', 'sposi: dopo 300 ricerche l''invito si ferma'
+);
+select pg_temp.reset();
+update invitation_place_search set searches = 0 where invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+insert into private.place_search_daily (day, searches) values ((now() at time zone 'utc')::date, 300)
+  on conflict (day) do update set searches = 300;
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select throws_ok(
+  $$select public.claim_place_search('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'search')$$,
+  'P0001', 'place_daily_limit', 'sposi: a tetto giornaliero pieno nessuna ricerca'
+);
+select pg_temp.reset();
+select is((select searches from invitation_place_search where invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'), 0, 'tetto giornaliero: la ricerca non scala dall''invito');
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select throws_ok(
+  $$select public.claim_place_search('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'search')$$,
+  '42501', 'place_not_allowed', 'altri sposi: non usano le ricerche di un invito altrui'
+);
+select throws_ok(
+  $$select * from private.place_search_daily$$,
+  '42501', null, 'sposi: il contatore giornaliero non si legge'
+);
 select pg_temp.reset();
 
 -- ---------------------------------------------------------------------------

@@ -463,6 +463,15 @@
         "y": "Giallo",
         "k": "Nero"
       }
+    },
+    "place": {
+      "suggestions": "Suggerimenti",
+      "attribution": "Suggerimenti da Google Maps",
+      "linked": "Apri in Maps porta a questo luogo",
+      "count": "{count, plural, =0 {Nessun suggerimento} one {Un suggerimento} other {# suggerimenti}}",
+      "limit": "Suggerimenti finiti per questo invito: scrivete luogo e indirizzo a mano.",
+      "daily": "Suggerimenti in pausa fino a domani: intanto scrivete luogo e indirizzo a mano.",
+      "failed": "Suggerimenti non disponibili ora: potete scrivere luogo e indirizzo a mano."
     }
   },
   "preview": {

@@ -22,7 +22,7 @@ export function render(s, ctx) {
             <p class="lbl travel__lbl">${ctx.t(`travel.${ic}`)}</p>
             <h3 class="travel__title">${it.title}</h3>
             ${it.text ? html`<p class="travel__text">${it.text}</p>` : ''}
-            ${it.mapsQuery ? html`<a class="link-arrow" href="${mapsUrl(it.mapsQuery)}" target="_blank" rel="noopener">${ctx.t('actions.maps')}${icon('arrow', 16)}<span class="visually-hidden"> ${ctx.t('actions.newTab')}</span></a>` : ''}
+            ${it.mapsQuery ? html`<a class="link-arrow" href="${mapsUrl(it.mapsQuery, it.placeId)}" target="_blank" rel="noopener">${ctx.t('actions.maps')}${icon('arrow', 16)}<span class="visually-hidden"> ${ctx.t('actions.newTab')}</span></a>` : ''}
           </div>
         </li>`;
       })}

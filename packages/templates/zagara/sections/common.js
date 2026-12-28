@@ -35,15 +35,17 @@ export function icsData({ title, start, durationMinutes = 120, location = '', fi
 
 /** Bottoni "Apri in Maps" e "Calendario" di un luogo. */
 export function placeActions(item, ctx, title, { light = false } = {}) {
+  // Apri in Maps: la ricerca scritta a parte, altrimenti luogo e indirizzo della card.
+  const maps = item.mapsQuery || [item.venue, item.address].filter(Boolean).join(', ');
   const ics = icsData({
     title,
     start: item.start,
     durationMinutes: item.durationMinutes ?? 120,
     location: [item.venue, item.address].filter(Boolean).join(', '),
   });
-  if (!item.mapsQuery && !item.start) return '';
+  if (!maps && !item.start) return '';
   return html`<div class="btn-row${light ? ' btn-row--light' : ''}">
-    ${item.mapsQuery ? html`<a class="btn btn--solid" href="${mapsUrl(item.mapsQuery)}" target="_blank" rel="noopener">${icon('pin')}${ctx.t('actions.maps')}<span class="visually-hidden"> ${ctx.t('actions.newTab')}</span></a>` : ''}
+    ${maps ? html`<a class="btn btn--solid" href="${mapsUrl(maps, item.placeId)}" target="_blank" rel="noopener">${icon('pin')}${ctx.t('actions.maps')}<span class="visually-hidden"> ${ctx.t('actions.newTab')}</span></a>` : ''}
     ${item.start ? html`<button type="button" class="btn btn--line" data-ics="${ics}">${icon('calendar')}${ctx.t('actions.calendar')}</button>` : ''}
   </div>`;
 }
