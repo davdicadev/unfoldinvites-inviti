@@ -1016,3 +1016,12 @@ fieldset.field > legend { margin-block-end: 7px; }
 .closing__rose { position: absolute; inset-block-start: 8px; width: 112px; height: 124px; opacity: 0.35; }
 .closing__rose--l { inset-inline-start: calc(50% - 195px + 4px); }
 .closing__rose--r { inset-inline-start: calc(50% - 195px + 274px); }
+
+/* Dress code con i soli nomi dei colori (pallini spenti nell'editor). */
+.swatches--names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
+}
+.swatches--names .swatch__name { margin-top: 0; }

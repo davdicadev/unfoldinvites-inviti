@@ -444,6 +444,25 @@
       "star": "Star",
       "heart": "Heart",
       "accessible": "Accessibility"
+    },
+    "color": {
+      "picker": "Choose the colour",
+      "hex": "Hex",
+      "hexError": "Write a colour like #4F6B5A.",
+      "cmyk": "CMYK (0 to 100)",
+      "cmykHint": "Converted for screens: printed, the colour may look slightly different.",
+      "keys": {
+        "c": "C",
+        "m": "M",
+        "y": "Y",
+        "k": "K"
+      },
+      "names": {
+        "c": "Cyan",
+        "m": "Magenta",
+        "y": "Yellow",
+        "k": "Black"
+      }
     }
   },
   "preview": {

@@ -18,8 +18,8 @@ export function render(s, ctx) {
     </header>
     ${s.text ? html`<p class="body dress__text">${s.text}</p>` : ''}
     ${s.palette?.length ? html`<p class="lbl dress__pal">${ctx.t('dresscode.palette')}</p>
-      <ul class="swatches">
-        ${s.palette.map((c) => html`<li class="swatch"><span class="swatch__chip" style="background:${safeColor(c.color)}"></span><span class="swatch__name">${c.name}</span></li>`)}
+      <ul class="swatches${s.showSwatches === false ? ' swatches--names' : ''}">
+        ${s.palette.map((c) => html`<li class="swatch">${s.showSwatches === false ? '' : html`<span class="swatch__chip" style="background:${safeColor(c.color)}"></span>`}<span class="swatch__name">${c.name}</span></li>`)}
       </ul>` : ''}
     ${s.avoid ? html`<p class="dress__avoid">${s.avoid}</p>` : ''}`;
 }

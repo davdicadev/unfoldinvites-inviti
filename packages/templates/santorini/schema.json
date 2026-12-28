@@ -973,6 +973,12 @@
           },
           "x-label": "I colori che ci piacerebbe vedere"
         },
+        "showSwatches": {
+          "type": "boolean",
+          "default": true,
+          "x-label": "Mostra i colori nell'invito",
+          "x-note": "Spento: nell'invito restano solo i nomi dei colori"
+        },
         "avoid": {
           "type": "string",
           "maxLength": 40,

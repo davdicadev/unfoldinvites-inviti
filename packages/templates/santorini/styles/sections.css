@@ -372,3 +372,12 @@
   .rsvp__spinner { animation-duration: 2s; }
   .gal__btn img { transition: none; }
 }
+
+/* Dress code con i soli nomi dei colori (pallini spenti nell'editor). */
+.swatches--names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
+}
+.swatches--names .swatch__name { margin-top: 0; }

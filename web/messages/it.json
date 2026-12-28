@@ -444,6 +444,25 @@
       "star": "Stella",
       "heart": "Cuore",
       "accessible": "Accessibilità"
+    },
+    "color": {
+      "picker": "Scegli il colore",
+      "hex": "Esadecimale",
+      "hexError": "Scrivete un colore come #4F6B5A.",
+      "cmyk": "Quadricromia (CMYK, da 0 a 100)",
+      "cmykHint": "La conversione è per lo schermo: stampato, il colore può risultare un po' diverso.",
+      "keys": {
+        "c": "C",
+        "m": "M",
+        "y": "Y",
+        "k": "K"
+      },
+      "names": {
+        "c": "Ciano",
+        "m": "Magenta",
+        "y": "Giallo",
+        "k": "Nero"
+      }
     }
   },
   "preview": {

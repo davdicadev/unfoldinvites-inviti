@@ -262,3 +262,111 @@
   line-height: 1.3;
   color: var(--ink-2);
 }
+
+/* Colore (ColorField): selettore, esadecimale e quadricromia. */
+.colorField {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.colorRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.colorSwatch {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: var(--white);
+  cursor: pointer;
+}
+.colorSwatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.colorSwatch::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+.colorSwatch::-moz-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+.colorSwatch:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+.colorHex {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.colorSub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.colorInput {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--pill);
+  background: var(--white);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.colorInput:focus-visible {
+  outline: none;
+  border: 2px solid var(--sage);
+  padding: 0 15px;
+}
+.colorInput[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.colorCmyk {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.colorCmykRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.colorCmykItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.colorCmykKey {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.colorCmykItem .colorInput {
+  padding: 0 6px;
+  text-align: center;
+}
+.colorCmykItem .colorInput:focus-visible {
+  padding: 0 5px;
+}
+
+.switchField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

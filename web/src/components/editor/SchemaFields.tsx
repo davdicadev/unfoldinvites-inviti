@@ -11,6 +11,7 @@ import { isLocalizedValue, zonedIso } from "@unfold/templates/client";
 import { Field as TextField, Icon, Switch } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useEditor } from "./EditorContext";
+import { ColorField } from "./ColorField";
 import { IconPicker } from "./IconPicker";
 import styles from "./SchemaFields.module.css";
 
@@ -131,9 +132,13 @@ export function SchemaField(props: { name: string; raw: Node; value: unknown; on
   }
   if (types.includes("boolean")) {
     return (
-      <div className={styles.switchRow}>
-        <span className={styles.label}>{label}</span>
-        <Switch label={label} checked={!!props.value} onChange={(v) => props.onChange(v)} />
+      <div className={styles.switchField}>
+        <div className={styles.switchRow}>
+          <span className={styles.label}>{label}</span>
+          {/* Un booleano mai impostato vale il suo default (es. i pallini del dress code: accesi). */}
+          <Switch label={label} checked={props.value === undefined ? n.default === true : !!props.value} onChange={(v) => props.onChange(v)} />
+        </div>
+        {common.hint && <p className={styles.hint}>{common.hint}</p>}
       </div>
     );
   }
@@ -150,7 +155,7 @@ export function SchemaField(props: { name: string; raw: Node; value: unknown; on
   if (n.format === "date-time") return <DateTimeField {...common} value={props.value as string} onChange={props.onChange} />;
   if (n.format === "date") return <TextField {...common} type="date" data-path={props.path} value={(props.value as string) ?? ""} onChange={(e) => props.onChange(e.target.value)} />;
   if (n.pattern === TIME_PATTERN || props.name === "time") return <TextField {...common} type="time" data-path={props.path} value={(props.value as string) ?? ""} onChange={(e) => props.onChange(e.target.value)} />;
-  if (n["x-widget"] === "color") return <TextField {...common} type="color" data-path={props.path} value={(props.value as string) ?? "#ffffff"} onChange={(e) => props.onChange(e.target.value.toUpperCase())} />;
+  if (n["x-widget"] === "color") return <ColorField label={label} path={props.path} value={props.value as string | undefined} onChange={props.onChange} error={common.error} />;
   if (n.format === "uri") return <TextField {...common} type="url" inputMode="url" data-path={props.path} value={(props.value as string) ?? ""} onChange={(e) => props.onChange(e.target.value)} />;
   const multiline = n["x-widget"] === "textarea" || (n.maxLength ?? 0) > 120;
   return <TextInput {...common} multiline={multiline} maxLength={n.maxLength} value={(props.value as string) ?? ""} onChange={props.onChange} placeholder={n["x-placeholder"]} />;

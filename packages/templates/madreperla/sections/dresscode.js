@@ -15,8 +15,8 @@ export function render(s, ctx) {
       <p class="body-text dress__text" data-reveal>${s.text}</p>
       ${s.palette?.length
         ? html`<p class="lbl dress__pal-label" data-reveal>${ctx.t('dresscode.palette')}</p>
-          <ul class="swatches" data-reveal>
-            ${s.palette.map((c) => html`<li class="swatch"><span class="swatch__chip" style="background:${safeColor(c.color)}"></span><span class="swatch__name">${c.name}</span></li>`)}
+          <ul class="swatches${s.showSwatches === false ? ' swatches--names' : ''}" data-reveal>
+            ${s.palette.map((c) => html`<li class="swatch">${s.showSwatches === false ? '' : html`<span class="swatch__chip" style="background:${safeColor(c.color)}"></span>`}<span class="swatch__name">${c.name}</span></li>`)}
           </ul>`
         : ''}
       ${s.avoid
