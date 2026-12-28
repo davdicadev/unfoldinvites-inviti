@@ -21,6 +21,10 @@ const tmp = path.join(pub, "_anteprime");
 
 // Stesse proporzioni della card (150×210).
 const VIEWPORT = { width: 390, height: 546 };
+const CARD_WIDTH = 150;
+// Nella card la pagina è rimpicciolita (150/390): un testo che lì misurerebbe meno di
+// questi pixel non si legge, quindi nell'anteprima non compare.
+const MIN_READABLE_PX = 9;
 
 rmSync(tmp, { recursive: true, force: true });
 mkdirSync(tmp, { recursive: true });
@@ -50,6 +54,26 @@ try {
     await page.waitForFunction(() => !document.querySelector(".env") || document.querySelector(".env[data-ready]"), null, { timeout: 5000 }).catch(() => {});
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(1500);
+    await page.evaluate(({ minCss }) => {
+      for (const el of document.body.querySelectorAll("*")) {
+        const own = [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+        // La "&" tra i nomi resta: fa parte dei nomi.
+        if (!own || /^(&|e|and)$/i.test(el.textContent.trim())) continue;
+        if (parseFloat(getComputedStyle(el).fontSize) < minCss) el.style.setProperty("visibility", "hidden");
+      }
+      // Icone a tratto (la mano, il tasto della musica, le lingue): nella card sarebbero puntini.
+      const small = (el) => {
+        const box = el.getBoundingClientRect();
+        return box.width < 80 && box.height < 80;
+      };
+      for (const el of document.querySelectorAll("svg.icon, button, .unfold-lang")) {
+        if (!small(el)) continue;
+        // Con l'icona va via anche il suo cerchio di sfondo.
+        let target = el;
+        while (target.parentElement && target.parentElement !== document.body && small(target.parentElement)) target = target.parentElement;
+        target.style.setProperty("visibility", "hidden");
+      }
+    }, { minCss: (MIN_READABLE_PX * VIEWPORT.width) / CARD_WIDTH });
     const png = await page.screenshot({ type: "png" });
     const dir = path.join(pkgRoot, t.dir ?? t.id, "assets", "preview");
     mkdirSync(dir, { recursive: true });
