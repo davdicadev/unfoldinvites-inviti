@@ -20,8 +20,11 @@ import { wasm } from "./wasm";
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 export const MAX_OUTPUT_BYTES = 200 * 1024;
 const MAX_SIDE = 1600;
-/** Il browser manda al massimo 2400 px di lato; oltre questo limite la memoria di un Worker non basta. */
-const MAX_INPUT_PIXELS = 12_000_000;
+/**
+ * Il browser manda al massimo 1600 px di lato (lib/media/prepare.ts). Margine per chi carica
+ * da un browser che non rimpicciolisce; oltre, la memoria di un Worker (128 MB) non basta.
+ */
+const MAX_INPUT_PIXELS = 6_000_000;
 
 export type EncodedPhoto = { data: Buffer; width: number; height: number };
 export class PhotoError extends Error {
@@ -189,7 +192,9 @@ async function fit(img: Pixels, side: number): Promise<Pixels> {
   if (scale === 1) return img;
   const width = Math.max(1, Math.round(img.width * scale));
   const height = Math.max(1, Math.round(img.height * scale));
-  return resize(img as ImageData, { width, height, method: "lanczos3", fitMethod: "stretch", premultiply: true, linearRGB: true });
+  // Senza linearRGB né premultiply: il ridimensionamento lavora sugli 8 bit, senza copie in
+  // virgola mobile (4 volte più memoria). L'immagine è già opaca (flatten).
+  return resize(img as ImageData, { width, height, method: "lanczos3", fitMethod: "stretch", premultiply: false, linearRGB: false });
 }
 
 export async function encodePhoto(input: Buffer): Promise<EncodedPhoto> {

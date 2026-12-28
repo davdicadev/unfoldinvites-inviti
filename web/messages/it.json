@@ -200,11 +200,6 @@
         "title": "Cosa raccontare",
         "intro": "Accendete le sezioni che servono e ordinatele come volete: tenete premuta una sezione per spostarla. Ogni giorno ha le sue."
       },
-      "foto": {
-        "nav": "Foto",
-        "title": "Le vostre foto",
-        "intro": "Scegliete le vostre foto: le ritagliamo noi, nel formato giusto per ogni sezione."
-      },
       "musica": {
         "nav": "Musica",
         "title": "La colonna sonora",
@@ -229,7 +224,6 @@
     "moveDown": "Sposta giù: {name}",
     "removeItem": "Togli {name}",
     "addItem": "Aggiungi",
-    "photosInStep": "La foto si sceglie nel passo Foto.",
     "days": {
       "countHint": "Più giorni: welcome party, matrimonio e brunch, ognuno con le sue pagine e le sue risposte.",
       "dayN": "Giorno {n}",
@@ -253,16 +247,14 @@
       "emptyDay": "Per questo giorno non c'è ancora nessuna sezione.",
       "daysLeft": "Mancano {n} giorni",
       "deadline": "Risposte entro il {date}",
-      "askHelp": "Chiedi aiuto per i testi"
+      "askHelp": "Chiedi aiuto per i testi",
+      "clearTexts": "Cancella testi segnaposto",
+      "cleared": "Testi segnaposto cancellati: scrivete i vostri.",
+      "undoClear": "Annulla"
     },
     "photos": {
+      "title": "Foto",
       "privacy": "Le foto restano private finché non pubblicate l'invito. Prima di salvarle togliamo posizione e dati della fotocamera.",
-      "none": "Nessuna delle vostre sezioni ha foto.",
-      "moreSections": "La storia, la galleria e la sezione libera si aggiungono nel <link>passo Sezioni</link>.",
-      "off": "La sezione è spenta: le foto compariranno quando la accendete.",
-      "turnOn": "Accendi la sezione",
-      "locked": "Questa sezione è inclusa in Complete.",
-      "unlock": "Scopri Complete",
       "count": "{count} di {max}",
       "number": "Foto {n}",
       "example": "Esempio",

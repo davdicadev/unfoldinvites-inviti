@@ -31,7 +31,7 @@ export function render(s, ctx) {
         <h3 class="lbl place__when">${ctx.t('ceremony.timeLine', { label: ev.label, time: ctx.fmt.time(ev.start) })}</h3>
         <p class="place__venue">${ev.venue}</p>
         ${ev.address ? html`<p class="place__address">${lines(ev.address)}</p>` : ''}
-        ${placeActions(ev, ctx, `${ev.label} · ${couple.partner1} e ${couple.partner2}`)}
+        ${placeActions(ev, ctx, [ev.label, `${couple.partner1} e ${couple.partner2}`].filter(Boolean).join(' · '))}
       </article>`)}
     </div>`;
 }

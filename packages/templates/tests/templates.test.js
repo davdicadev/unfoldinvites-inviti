@@ -93,7 +93,8 @@ describe('lingue', () => {
 describe('pagina dell\'invito', () => {
   it('compone tutte le sezioni attive con il separatore dei giorni', () => {
     const html = doc(madreperla.demo, { lang: 'it' });
-    expect(html).toContain('<html lang="it" dir="ltr">');
+    expect(html).toContain('<html lang="it" dir="ltr" class="is-booting">');
+    expect(doc(madreperla.demo, { lang: 'it', open: true })).toContain('<html lang="it" dir="ltr">');
     expect(html).toContain('id="giorno-d1"');
     expect(html).toContain('id="giorno-d2"');
     expect((html.match(/<section /g) || []).length).toBe(madreperla.demo.sections.length);

@@ -52,6 +52,14 @@ export function isPhotoNode(schema: JsonSchema, node: Node): boolean {
 }
 
 /** Testo nella lingua principale (gli altri si scrivono nel passo Lingue). */
+/** Un campo foto: una foto, una foto facoltativa (oneOf con null) o un elenco di foto. */
+export function isPhotoField(schema: JsonSchema, node: Node): boolean {
+  const n = resolveNode(schema, node);
+  if (isPhotoNode(schema, n)) return true;
+  if (n.type === "array" && n.items) return isPhotoNode(schema, n.items);
+  return ((n.oneOf ?? n.anyOf) as Node[] | undefined)?.some((a) => isPhotoNode(schema, a)) ?? false;
+}
+
 export function primaryText(value: unknown, primary: Locale): string {
   if (typeof value === "string") return value;
   if (isLocalizedValue(value)) return (value as Partial<Record<Locale, string>>)[primary] ?? "";
@@ -107,11 +115,12 @@ export function SchemaField(props: { name: string; raw: Node; value: unknown; on
   const invalid = invalidPaths.some((p) => p === props.path || p.startsWith(`${props.path}/`));
   const common = { label, path: props.path, error: invalid ? t("invalidField") : undefined, hint: n["x-note"] as string | undefined };
 
+  // Le foto (singole, facoltative o in elenco) hanno il loro riquadro: SectionPhotos.
+  if (isPhotoField(schema, n)) return null;
   if (n["x-localized"]) return <LocalizedField {...common} node={n} value={props.value} onChange={props.onChange} placeholder={n["x-placeholder"] ?? props.raw["x-placeholder"]} />;
   const types: string[] = Array.isArray(n.type) ? n.type : [n.type];
   if (types.includes("array")) return <ArrayField {...common} node={n} value={props.value as unknown[] | undefined} onChange={props.onChange} />;
   if (types.includes("object") || n.properties) {
-    if (isPhotoNode(schema, n)) return <PhotoNote label={label} />;
     return (
       <fieldset className={styles.group}>
         <legend>{label}</legend>
@@ -232,7 +241,7 @@ function ArrayField(p: Common & { node: Node; value: unknown[] | undefined; onCh
   const itemNode = resolveNode(schema, p.node.items);
   const max = p.node.maxItems ?? 50;
   const min = p.node.minItems ?? 0;
-  if (isPhotoNode(schema, itemNode)) return <PhotoNote label={p.label} />;
+  if (isPhotoNode(schema, itemNode)) return null;
   const isObject = itemNode.type === "object" || !!itemNode.properties;
   const set = (i: number, v: unknown) => p.onChange(items.map((x, j) => (j === i ? v : x)));
   const move = (i: number, d: number) => {
@@ -274,16 +283,6 @@ function ArrayField(p: Common & { node: Node; value: unknown[] | undefined; onCh
       {p.hint && <p className={styles.hint}>{p.hint}</p>}
       {p.error && <p className={styles.error} role="alert">{p.error}</p>}
     </fieldset>
-  );
-}
-
-function PhotoNote({ label }: { label: string }) {
-  const t = useTranslations("editor");
-  return (
-    <div className={styles.photoNote}>
-      <span className={styles.label}>{label}</span>
-      <span className={styles.hint}>{t("photosInStep")}</span>
-    </div>
   );
 }
 

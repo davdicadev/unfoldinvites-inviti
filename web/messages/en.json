@@ -200,11 +200,6 @@
         "title": "What to tell",
         "intro": "Turn on the sections you need and put them in order: press and hold a section to move it. Each day has its own."
       },
-      "foto": {
-        "nav": "Photos",
-        "title": "Your photos",
-        "intro": "Choose your photos: we crop them to fit each section."
-      },
       "musica": {
         "nav": "Music",
         "title": "The soundtrack",
@@ -229,7 +224,6 @@
     "moveDown": "Move down: {name}",
     "removeItem": "Remove {name}",
     "addItem": "Add",
-    "photosInStep": "The photo is chosen in the Photos step.",
     "days": {
       "countHint": "Several days: welcome party, wedding and brunch, each with its own pages and replies.",
       "dayN": "Day {n}",
@@ -253,16 +247,14 @@
       "emptyDay": "There are no sections for this day yet.",
       "daysLeft": "{n} days to go",
       "deadline": "Replies by {date}",
-      "askHelp": "Ask for help with the texts"
+      "askHelp": "Ask for help with the texts",
+      "clearTexts": "Clear placeholder texts",
+      "cleared": "Placeholder texts cleared: write your own.",
+      "undoClear": "Undo"
     },
     "photos": {
+      "title": "Photos",
       "privacy": "Your photos stay private until you publish the invitation. Before saving them we remove location and camera data.",
-      "none": "None of your sections has photos.",
-      "moreSections": "Story, gallery and free section can be added in the <link>Sections step</link>.",
-      "off": "This section is off: the photos will appear once you turn it on.",
-      "turnOn": "Turn the section on",
-      "locked": "This section is included in Complete.",
-      "unlock": "Discover Complete",
       "count": "{count} of {max}",
       "number": "Photo {n}",
       "example": "Sample",

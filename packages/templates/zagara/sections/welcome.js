@@ -13,7 +13,7 @@ export function render(s, ctx) {
     ${s.venue ? html`<p class="welcome__venue">${s.venue}</p>` : ''}
     ${s.address ? html`<p class="welcome__address">${lines(s.address)}</p>` : ''}
     ${s.lead ? html`<p class="body welcome__lead">${s.lead}</p>` : ''}
-    ${placeActions(s, ctx, `${s.title} · ${couple.partner1} & ${couple.partner2}`, { light: true })}`;
+    ${placeActions(s, ctx, [s.title, `${couple.partner1} & ${couple.partner2}`].filter(Boolean).join(' · '), { light: true })}`;
 }
 
 export function enhance(el) {

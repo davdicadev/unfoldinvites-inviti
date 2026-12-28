@@ -20,7 +20,8 @@ test("editor da computer: passi, barra in alto e anteprima dal vivo", async () =
   await signIn(page, `desktop-${Date.now()}@unfold.test`, "/app/inizia");
   await page.evaluate(() => localStorage.clear());
   await page.getByLabel("Primo nome").fill("Giulia");
-  await page.getByLabel("Secondo nome").fill("Marco");
+  // Un nome diverso a ogni prova: gli indirizzi proposti restano liberi anche dopo tante prove.
+  await page.getByLabel("Secondo nome").fill(`Marco${Math.random().toString(36).replace(/[^a-z]/g, "").slice(0, 5)}`);
   await page.getByLabel("Il giorno del sì").fill("2027-06-12");
   await page.getByLabel("Dove").fill("Bellagio");
   await page.getByRole("radio", { name: /^Complete/ }).click();

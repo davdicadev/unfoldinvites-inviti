@@ -28,6 +28,16 @@ export function safeJson(data) {
  * @param {((lang: string) => string)|null} [p.languageHref] link alle altre lingue (selettore per gli ospiti)
  * @param {boolean} [p.offline] versione da aprire con un doppio clic (ZIP): script classico in un solo file
  */
+/**
+ * Il JavaScript dell'invito, raccolto in un solo modulo (web/scripts/sync-templates.mjs):
+ * una richiesta invece di una catena di import, così la busta compare prima sui telefoni.
+ * Sta in bundle/, un livello sotto la radice del template come i file in effects/ e lib/,
+ * perché i percorsi calcolati da import.meta.url (es. "../assets/") restino giusti.
+ */
+export function runtimePath(template) {
+  return `bundle/${template.runtime}`;
+}
+
 export function renderDocument({ template, content, lang, assetBase, mediaBase = null, open = false, watermark = null, languageHref = null, offline = false }) {
   const languages = content.languages?.length ? content.languages : ['it'];
   const pageLang = languages.includes(lang) ? lang : languages[0];
@@ -42,7 +52,7 @@ export function renderDocument({ template, content, lang, assetBase, mediaBase =
   const data = { content: resolved, strings, options: { open, sectionTiers: tiers, watermark: !!watermark } };
 
   return `<!doctype html>
-<html lang="${esc(pageLang)}" dir="${esc(dir)}">
+<html lang="${esc(pageLang)}" dir="${esc(dir)}"${open ? '' : ' class="is-booting"'}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,7 +64,7 @@ ${template.fonts.map((f) => `<link rel="preload" href="${esc(base + f)}" as="fon
 ${template.stylesheets.map((s) => `<link rel="stylesheet" href="${esc(base + s)}">`).join('\n')}
 ${offline
     ? `<script src="${esc(`${base}offline/bundle.js`)}" defer></script>`
-    : `<link rel="modulepreload" href="${esc(base + template.runtime)}">\n<script type="module" src="${esc(base + template.runtime)}"></script>`}
+    : `<link rel="modulepreload" href="${esc(base + runtimePath(template))}">\n<script type="module" src="${esc(base + runtimePath(template))}"></script>`}
 ${watermark ? WATERMARK_STYLE : ''}
 ${languageHref && languages.length > 1 ? LANG_STYLE : ''}
 </head>

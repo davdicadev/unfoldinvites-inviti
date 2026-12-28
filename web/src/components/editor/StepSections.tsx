@@ -9,9 +9,10 @@ import { cn } from "@/lib/cn";
 import { previewAnchor } from "@/lib/editor/preview-anchor";
 import { useEditor } from "./EditorContext";
 import { IconButton, ObjectFields, primaryText } from "./SchemaFields";
+import { SectionPhotos } from "./SectionPhotos";
 import styles from "./Steps.module.css";
 import { WritingHelp, type WritingUsage } from "./WritingHelp";
-import { writableFields } from "@/lib/editor/writing";
+import { clearableFields, clearTexts, writableFields } from "@/lib/editor/writing";
 
 const LONG_PRESS_MS = 450;
 const LONG_PRESS_SLOP = 8;
@@ -39,7 +40,11 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
   const [adding, setAdding] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [helpFor, setHelpFor] = useState<number | null>(null);
+  // Cresce solo con "Chiedi aiuto per i testi": è l'unico caso in cui la card dell'aiuto si porta in vista.
+  const [helpRequest, setHelpRequest] = useState(0);
   const essential = content.tier === "essential";
+  // "Cancella testi segnaposto": la sezione com'era, per poter annullare subito.
+  const [undo, setUndo] = useState<{ i: number; section: Section } | null>(null);
 
   const setSections = (fn: (s: Section[]) => Section[]) => update((c) => ({ ...c, sections: fn(c.sections as Section[]) as InvitationContent["sections"] }));
   const patch = (i: number, v: Partial<Section>) => setSections((all) => all.map((x, j) => (j === i ? { ...x, ...v } : x)));
@@ -188,6 +193,7 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
       return;
     }
     setOpen(isOpen ? null : i);
+    setUndo(null);
   };
   // Durante il trascinamento la pagina non deve scorrere (serve un listener non passivo).
   useEffect(() => {
@@ -244,8 +250,39 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
     const visibleIndex = rows.indexOf(r);
     const prevMovable = visibleIndex > 0 && movable(rows[visibleIndex - 1]);
     const nextMovable = visibleIndex < rows.length - 1 && movable(rows[visibleIndex + 1]);
+    const clearable = clearableFields(content, schema, r.i);
     return (
       <div id={`sezione-${r.i}`} className={styles.panel}>
+        {(clearable.length > 0 || undo?.i === r.i) && (
+          <div className={styles.clearRow}>
+            {undo?.i === r.i ? (
+              <p role="status" className={styles.clearDone}>
+                {t("cleared")}{" "}
+                <button
+                  type="button"
+                  className={styles.textButton}
+                  onClick={() => {
+                    setSections((all) => all.map((x, j) => (j === undo.i && x.type === undo.section.type ? undo.section : x)));
+                    setUndo(null);
+                  }}
+                >
+                  {t("undoClear")}
+                </button>
+              </p>
+            ) : (
+              <button
+                type="button"
+                className={styles.smallButton}
+                onClick={() => {
+                  setUndo({ i: r.i, section: structuredClone(s) });
+                  update((c) => clearTexts(c, clearable.map((f) => f.path)));
+                }}
+              >
+                {t("clearTexts")}
+              </button>
+            )}
+          </div>
+        )}
         {s.type === "cover" && (
           <>
             <ObjectFields
@@ -305,6 +342,7 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
           path={`/sections/${r.i}`}
           onChange={(v) => setSections((all) => all.map((x, j) => (j === r.i ? ({ ...x, ...v, type: x.type, enabled: x.enabled, day: x.day } as Section) : x)))}
         />
+        <SectionPhotos index={r.i} />
         <div className={styles.panelTools}>
           {movable(r) && (
             <>
@@ -319,6 +357,7 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
               onClick={() => {
                 setHelpFor(r.i);
                 setHelpOpen(true);
+                setHelpRequest((n) => n + 1);
               }}
             >
               {t("askHelp")}
@@ -445,6 +484,7 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
         open={helpOpen}
         onOpen={setHelpOpen}
         target={helpFor ?? open}
+        request={helpRequest}
         onTarget={setHelpFor}
         options={rows.filter((r) => r.s.enabled !== false && writableFields(content, schema, r.i).length > 0).map((r) => ({ index: r.i, name: nameOf(r.s.type) }))}
       />

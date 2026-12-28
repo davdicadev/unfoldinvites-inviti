@@ -38,16 +38,26 @@ async function draftOnPhotos(page) {
   await page.getByRole("button", { name: /Crea la bozza, gratis/ }).click();
   await page.waitForURL(/\/modifica\/giorni$/);
   const id = page.url().match(/inviti\/([0-9a-f-]{36})/)[1];
+  // Il vecchio passo Foto rimanda alle Sezioni: le foto si scelgono dentro ogni sezione.
   await page.goto(`${BASE}/app/inviti/${id}/modifica/foto`);
-  await page.getByRole("heading", { level: 1, name: "Le vostre foto" }).waitFor();
+  await page.waitForURL(/\/modifica\/sezioni$/);
   return id;
+}
+
+/** Apre la sezione e restituisce il riquadro delle sue foto. */
+async function openPhotos(page, name) {
+  const row = page.locator("ol > li button[aria-expanded]", { hasText: name }).first();
+  if ((await row.getAttribute("aria-expanded")) !== "true") await row.click();
+  const panel = page.locator(`#${await row.getAttribute("aria-controls")}`);
+  const slot = panel.getByRole("group", { name: "Foto" });
+  await slot.waitFor();
+  return slot;
 }
 
 test("una foto caricata arriva ricodificata, senza GPS, e si vede nell'anteprima", async () => {
   const { page, problems, context } = await newPage(browser);
   const id = await draftOnPhotos(page);
-  const story = page.locator("section", { has: page.getByRole("heading", { level: 2, name: /La nostra storia/ }) });
-  await story.waitFor();
+  const story = await openPhotos(page, "La nostra storia");
 
   // Sostituisco la prima foto di esempio della storia
   const chooser = page.waitForEvent("filechooser");
@@ -85,7 +95,7 @@ test("una foto caricata arriva ricodificata, senza GPS, e si vede nell'anteprima
 
   // Ricaricando resta; tolta, sparisce anche dallo storage
   await page.reload();
-  await story.waitFor();
+  await openPhotos(page, "La nostra storia");
   assert.equal(await story.locator("li").first().locator("img").getAttribute("src"), src);
   await story.getByRole("button", { name: "Togli la foto 1" }).click();
   await saved(page);
@@ -97,8 +107,7 @@ test("una foto caricata arriva ricodificata, senza GPS, e si vede nell'anteprima
 test("galleria: le foto nuove prendono il posto degli esempi; file non validi rifiutati", async () => {
   const { page, context } = await newPage(browser);
   const id = await draftOnPhotos(page);
-  const gallery = page.locator("section", { has: page.getByRole("heading", { level: 2, name: /Galleria foto/ }) });
-  await gallery.waitFor();
+  const gallery = await openPhotos(page, "Galleria foto");
   assert.match(await gallery.innerText(), /0 di 12/i);
 
   const chooser = page.waitForEvent("filechooser");
@@ -140,5 +149,22 @@ test("non si caricano foto nell'invito di un altro", async () => {
     headers: { origin: BASE },
   });
   assert.equal(res.status(), 404);
+  await context.close();
+});
+
+test("sezione libera: la foto si carica dentro la sezione, niente campo di testo", async () => {
+  const { page, problems, context } = await newPage(browser);
+  await draftOnPhotos(page);
+  await page.getByRole("button", { name: /Aggiungi una sezione/ }).click();
+  await page.locator("#aggiungi-sezione").getByRole("button", { name: /Sezione libera/ }).click();
+  const free = await openPhotos(page, "Sezione libera");
+  const panel = free.locator("xpath=ancestor::*[starts-with(@id,'sezione-')][1]");
+  assert.equal(await panel.getByRole("textbox", { name: /^Foto$/ }).count(), 0);
+  const chooser = page.waitForEvent("filechooser");
+  await free.getByRole("button", { name: "Scegli una foto" }).click();
+  await (await chooser).setFiles({ name: "IMG.jpg", mimeType: "image/jpeg", buffer: photo });
+  await free.locator('li img[src^="/frame/media/"]').waitFor();
+  await saved(page);
+  assert.deepEqual(problems, []);
   await context.close();
 });

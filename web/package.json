@@ -22,7 +22,8 @@
     "pretypecheck": "npm run templates:sync",
     "pretest": "npm run templates:sync",
     "cf:build": "opennextjs-cloudflare build",
-    "cf:preview": "opennextjs-cloudflare preview --port 8787"
+    "cf:preview": "opennextjs-cloudflare preview --port 8787",
+    "cf:dev": "wrangler dev -c ../workers/inviti/wrangler.jsonc -c wrangler.jsonc --port 8787 --local-upstream localhost:8787 --persist-to .wrangler/state"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

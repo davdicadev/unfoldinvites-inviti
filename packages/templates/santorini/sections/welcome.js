@@ -19,7 +19,7 @@ export function render(s, ctx) {
         ${s.start ? html`<p class="lbl place__when">${ctx.t('welcome.timeLine', { day: ctx.fmt.dayMonth(s.start), time: ctx.fmt.time(s.start) })}</p>` : ''}
         <p class="place__venue">${s.venue}</p>
         ${s.address ? html`<p class="place__address">${lines(s.address)}</p>` : ''}
-        ${placeActions(s, ctx, `${s.title} · ${couple.partner1} e ${couple.partner2}`)}
+        ${placeActions(s, ctx, [s.title, `${couple.partner1} e ${couple.partner2}`].filter(Boolean).join(' · '))}
       </article>
     </div>`;
 }

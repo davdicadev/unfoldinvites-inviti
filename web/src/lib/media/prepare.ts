@@ -1,8 +1,10 @@
-// Nel browser: prima di caricare, la foto si rimpicciolisce (lato lungo 2400 px, JPEG).
-// Così dal telefono si mandano 1–2 MB invece di 10, e l'EXIF (con il GPS) non parte nemmeno.
+// Nel browser: prima di caricare, la foto si rimpicciolisce alla misura finale (lato lungo
+// 1600 px, come lib/media/encode.ts) e diventa JPEG. Così dal telefono si manda meno di 1 MB,
+// l'EXIF (con il GPS) non parte nemmeno e il server non deve ridimensionare: su Cloudflare
+// ogni richiesta ha 128 MB di memoria e il ridimensionamento di una foto grande li superava.
 // La ricodifica vera, quella che conta per la sicurezza, la rifà comunque il server.
 
-const MAX_SIDE = 2400;
+const MAX_SIDE = 1600;
 export const ACCEPT = "image/jpeg,image/png,image/webp";
 
 export class PrepareError extends Error {

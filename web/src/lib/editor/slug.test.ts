@@ -32,8 +32,13 @@ describe("slug", () => {
       "giulia-e-marco-2027",
       "marco-e-giulia-2027",
       "sposi-giulia-marco",
+      "giulia-e-marco-1206",
+      "giulia-e-marco-12-06-2027",
+      "giulia-e-marco-2",
+      "giulia-e-marco-3",
+      "giulia-e-marco-4",
     ]);
     expect(suggestSlugs("Giulia", "", "2027-06-12")).toEqual([]);
-    expect(suggestSlugs("Lù", "Bo")).toEqual(["lu-e-bo", "bo-e-lu", "lubo", "sposi-lu-bo"]);
+    expect(suggestSlugs("Lù", "Bo")).toEqual(["lu-e-bo", "bo-e-lu", "lubo", "sposi-lu-bo", "lu-e-bo-2", "lu-e-bo-3", "lu-e-bo-4"]);
   });
 });

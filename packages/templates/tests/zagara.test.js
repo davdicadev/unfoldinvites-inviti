@@ -22,7 +22,6 @@ describe('Zagara · invito', () => {
   it('è nel registro come invito', () => {
     expect(getTemplate('zagara')).toBe(zagara);
     expect(zagara.product).toBe('invitation');
-    expect(zagara.bundle).toBe(true);
   });
 
   it('ha le stesse sezioni di Madreperla, con gli stessi livelli', () => {

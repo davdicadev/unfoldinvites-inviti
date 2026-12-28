@@ -175,11 +175,3 @@
   margin-bottom: 8px;
 }
 
-.photoNote {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  border-radius: var(--radius-row);
-  border: 1px dashed var(--line-2);
-}

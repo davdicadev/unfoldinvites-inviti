@@ -34,7 +34,14 @@ export function StepLink() {
   useEffect(() => {
     if (!ideas.length) return;
     let live = true;
-    void checkSlugs(id, ideas.slice(0, 8)).then((res) => {
+    // Al massimo 8 per richiesta: le proposte di riserva si controllano solo se le prime sono prese.
+    const look = async () => {
+      const first = await checkSlugs(id, ideas.slice(0, 8));
+      if (!first || ideas.slice(0, 8).some((x) => first[x] === "available") || ideas.length <= 8) return first;
+      const more = await checkSlugs(id, ideas.slice(8, 16));
+      return more ? { ...first, ...more } : first;
+    };
+    void look().then((res) => {
       if (!live) return;
       if (res) setResults((r) => ({ ...r, ...res }));
       const list = res ? ideas.filter((s) => res[s] === "available") : [];

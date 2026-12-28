@@ -34,7 +34,7 @@ for (const [t, name] of pages) {
     format: 'esm',
     minify: true,
     target: 'es2020',
-    outfile: path.join(dest, t.runtime),
+    outfile: path.join(dest, 'bundle', t.runtime),
     logLevel: 'warning',
   });
   const file = (l) => (l === 'it' ? `${name}.html` : `${name}-${l}.html`);

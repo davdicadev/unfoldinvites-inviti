@@ -35,7 +35,7 @@ export function render(s, ctx) {
         <p class="place__time" data-reveal>${ctx.fmt.time(ev.start)}</p>
         <p class="place__venue" data-reveal>${ev.venue}</p>
         <p class="place__address" data-reveal>${ev.address}</p>
-        ${placeActions(ev, ctx, `${ev.label} · ${couple.partner1} e ${couple.partner2}`)}
+        ${placeActions(ev, ctx, [ev.label, `${couple.partner1} e ${couple.partner2}`].filter(Boolean).join(' · '))}
       </article>`)}
     </div>`;
 }

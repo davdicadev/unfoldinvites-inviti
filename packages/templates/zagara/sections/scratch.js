@@ -11,6 +11,7 @@ export const meta = {};
 /** Giorno, mese (2 cifre) e anno del grande giorno nel fuso dell'evento. */
 export function dateParts(iso, ctx) {
   const tz = ctx.content.meta?.timeZone || 'Europe/Rome';
+  if (Number.isNaN(new Date(iso).getTime())) return ['', '', ''];
   const parts = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: tz }).formatToParts(new Date(iso));
   const get = (t) => parts.find((p) => p.type === t)?.value ?? '';
   return [get('day'), get('month'), get('year')];

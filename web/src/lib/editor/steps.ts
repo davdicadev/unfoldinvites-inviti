@@ -1,5 +1,6 @@
-// I 6 passi dell'editor (D4-Editor), nell'ordine.
-export const STEPS = ["giorni", "sezioni", "foto", "musica", "lingue", "link"] as const;
+// I passi dell'editor (D4-Editor), nell'ordine. Le foto si scelgono dentro le sezioni
+// (osservazioni del 27/12/2026): il vecchio passo "foto" rimanda a "sezioni".
+export const STEPS = ["giorni", "sezioni", "musica", "lingue", "link"] as const;
 export type Step = (typeof STEPS)[number];
 
 export function isStep(value: string): value is Step {

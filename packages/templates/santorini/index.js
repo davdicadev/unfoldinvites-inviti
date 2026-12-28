@@ -28,7 +28,6 @@ export const santorini = {
   fonts: ['assets/fonts/fondamento.woff2', 'assets/fonts/barlow-500.woff2', 'assets/fonts/barlow-600.woff2'],
   runtime: 'main.js',
   /** Il runtime è un solo modulo ES (main.js) prodotto da esbuild: importa file di Madreperla. */
-  bundle: true,
   publicDirs: ['assets', 'styles'],
   publicFiles: [],
 };

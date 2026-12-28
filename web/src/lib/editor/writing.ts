@@ -43,3 +43,31 @@ export function setPrimaryText(content: InvitationContent, path: string, text: s
   };
   return write(content, 0) as InvitationContent;
 }
+
+/**
+ * "Cancella testi segnaposto": i testi della sezione `index` che si possono svuotare (non le
+ * descrizioni delle foto, non i nomi né i dati dell'evento della copertina).
+ */
+export function clearableFields(content: InvitationContent, schema: JsonSchema, index: number): LocalizedField[] {
+  return writableFields(content, schema, index).filter((f) => f.section === index && f.source.trim() !== "");
+}
+
+/**
+ * Toglie i testi indicati, in tutte le lingue: un segnaposto tradotto è ancora un segnaposto.
+ * Un campo obbligatorio rimasto vuoto blocca solo la pubblicazione, non il salvataggio.
+ */
+export function clearTexts(content: InvitationContent, paths: string[]): InvitationContent {
+  return paths.reduce((acc, path) => {
+    const keys = parts(path);
+    const drop = (node: unknown, i: number): unknown => {
+      const k = keys[i];
+      if (Array.isArray(node)) return node.map((x, j) => (String(j) === k ? drop(x, i + 1) : x));
+      if (!node || typeof node !== "object") return node;
+      const o = { ...(node as Record<string, unknown>) };
+      if (i === keys.length - 1) delete o[k];
+      else o[k] = drop(o[k], i + 1);
+      return o;
+    };
+    return drop(acc, 0) as InvitationContent;
+  }, content);
+}

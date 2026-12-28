@@ -48,9 +48,12 @@ export function suggestSlugs(partner1: string, partner2: string, mainDate?: stri
   const a = slugify(partner1);
   const b = slugify(partner2);
   if (!a || !b) return [];
-  const year = /^\d{4}/.exec(mainDate ?? "")?.[0];
+  const date = /^(\d{4})-(\d{2})-(\d{2})/.exec(mainDate ?? "");
   const list = [`${a}-e-${b}`, `${b}-e-${a}`, `${a}${b}`];
-  if (year) list.push(`${a}-e-${b}-${year}`, `${b}-e-${a}-${year}`);
+  if (date) list.push(`${a}-e-${b}-${date[1]}`, `${b}-e-${a}-${date[1]}`);
   list.push(`sposi-${a}-${b}`);
+  // Nomi frequenti: se i primi sono già presi, restano giorno e mese e qualche numero.
+  if (date) list.push(`${a}-e-${b}-${date[3]}${date[2]}`, `${a}-e-${b}-${date[3]}-${date[2]}-${date[1]}`);
+  for (const n of [2, 3, 4]) list.push(`${a}-e-${b}-${n}`);
   return [...new Set(list.map((s) => s.slice(0, SLUG_MAX).replace(/-+$/, "")))].filter(isValidSlug);
 }

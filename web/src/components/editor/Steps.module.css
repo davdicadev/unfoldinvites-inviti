@@ -269,10 +269,14 @@
 
 /* --- Passo Foto ------------------------------------------------------ */
 
-.photos {
+/* Le foto dentro una sezione aperta (passo Sezioni). */
+.sectionPhotos {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
 .privacy {
@@ -289,40 +293,6 @@
 .privacy svg {
   flex: none;
   margin-top: 1px;
-}
-
-.cardDay {
-  font-weight: 500;
-  color: var(--ink-3);
-}
-
-.photoOff {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 12px;
-  padding: 12px 16px;
-  border-radius: var(--radius-row);
-  background: var(--sand);
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-.linkButton {
-  min-height: var(--touch);
-  padding: 0 4px;
-  border: 0;
-  background: transparent;
-  color: var(--sage);
-  font: 600 13px var(--sans);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.linkButton:hover {
-  color: var(--sage-700);
 }
 
 .slot {
@@ -1024,4 +994,17 @@ button.langChip:hover {
   color: var(--sage);
   font: 600 13px var(--sans);
   cursor: pointer;
+}
+
+/* "Cancella testi segnaposto", in cima alla sezione aperta. */
+.clearRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+.clearDone {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
 }

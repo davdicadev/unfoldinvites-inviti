@@ -17,7 +17,7 @@ import {
 } from "@/components/ui";
 import styles from "./Showcase.module.css";
 
-const STEPS = ["Giorni", "Sezioni", "Foto", "Musica", "Lingue", "Link"];
+const STEPS = ["Giorni", "Sezioni", "Musica", "Lingue", "Link"];
 const DAYS = [
   { value: "ven", label: "Ven 11" },
   { value: "sab", label: "Sab 12 · il sì" },

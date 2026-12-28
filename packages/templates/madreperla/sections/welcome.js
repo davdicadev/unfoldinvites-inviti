@@ -25,7 +25,7 @@ export function render(s, ctx, { dayDate = null } = {}) {
       <p class="lbl welcome__gap" data-reveal>${ctx.t('welcome.where')}</p>
       <p class="welcome__value" data-reveal>${s.venue}</p>
       <p class="welcome__address" data-reveal>${s.address}</p>
-      <div class="welcome__actions">${placeActions(s, ctx, `${s.title} · ${couple.partner1} e ${couple.partner2}`)}</div>
+      <div class="welcome__actions">${placeActions(s, ctx, [s.title, `${couple.partner1} e ${couple.partner2}`].filter(Boolean).join(' · '))}</div>
     </div>
   </article>`;
 }

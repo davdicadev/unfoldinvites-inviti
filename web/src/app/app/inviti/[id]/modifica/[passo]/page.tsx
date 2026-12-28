@@ -1,10 +1,9 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { StepDays } from "@/components/editor/StepDays";
 import { StepLanguages } from "@/components/editor/StepLanguages";
 import { StepLink } from "@/components/editor/StepLink";
 import { StepMusic } from "@/components/editor/StepMusic";
-import { StepPhotos } from "@/components/editor/StepPhotos";
 import { StepSections } from "@/components/editor/StepSections";
 import styles from "@/components/editor/Steps.module.css";
 import { musicLibrary } from "@/lib/editor/music";
@@ -13,6 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export default async function EditorStep({ params }: PageProps<"/app/inviti/[id]/modifica/[passo]">) {
   const { id, passo } = await params;
+  if (passo === "foto") redirect(`/app/inviti/${id}/modifica/sezioni`);
   if (!isStep(passo)) notFound();
   if (passo === "giorni") return <StepDays />;
   if (passo === "sezioni") {
@@ -24,7 +24,6 @@ export default async function EditorStep({ params }: PageProps<"/app/inviti/[id]
     const unlocked = !!inv?.unlocked_at;
     return <StepSections writing={{ unlocked, used: (unlocked ? usage?.used_unlocked : usage?.used_draft) ?? 0 }} />;
   }
-  if (passo === "foto") return <StepPhotos />;
   if (passo === "musica") {
     const tracks = (await musicLibrary()).map(({ id, title, mood, duration, isBasic, filePath, url }) => ({ id, title, mood, duration, isBasic, filePath, url }));
     return <StepMusic tracks={tracks} />;

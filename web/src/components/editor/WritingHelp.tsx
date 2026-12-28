@@ -23,7 +23,7 @@ type State =
  * Aiuto AI per i testi (D4-Editor, "Dubbi su cosa scrivere?"): l'assistente propone i testi
  * di una sezione; gli sposi usano quelli che vogliono. 10 richieste in bozza, 30 dopo l'acquisto.
  */
-export function WritingHelp(props: { options: Option[]; target: number | null; onTarget: (i: number) => void; open: boolean; onOpen: (open: boolean) => void; usage: WritingUsage }) {
+export function WritingHelp(props: { options: Option[]; target: number | null; onTarget: (i: number) => void; open: boolean; onOpen: (open: boolean) => void; usage: WritingUsage; request: number }) {
   const t = useTranslations("editor.writing");
   const { id, content, schema, update, saveNow } = useEditor();
   const limit = props.usage.unlocked ? WRITING_LIMIT_UNLOCKED : WRITING_LIMIT_DRAFT;
@@ -36,10 +36,11 @@ export function WritingHelp(props: { options: Option[]; target: number | null; o
   const selected = props.options.some((o) => o.index === props.target) ? props.target! : (props.options[0]?.index ?? null);
   const sections = content.sections as { type: string }[];
 
-  // Aperta da una sezione ("Chiedi aiuto per questa sezione"): la card si porta in vista.
+  // Solo quando si chiede aiuto da una sezione la card si porta in vista. Aprire o cambiare
+  // sezione mentre l'aiuto è aperto non deve far scorrere la pagina.
   useEffect(() => {
-    if (props.open) card.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [props.open, props.target]);
+    if (props.request > 0) card.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [props.request]);
 
   const ask = async () => {
     if (selected === null || state.kind === "working") return;

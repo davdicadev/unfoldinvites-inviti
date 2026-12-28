@@ -28,7 +28,6 @@ export const zagara = {
   fonts: ['assets/fonts/cormorant.woff2', 'assets/fonts/cormorant-italic.woff2', 'assets/fonts/jost.woff2'],
   runtime: 'main.js',
   /** Il runtime è un solo modulo ES (main.js) prodotto da esbuild: importa file di Madreperla. */
-  bundle: true,
   publicDirs: ['assets', 'styles'],
   publicFiles: [],
 };

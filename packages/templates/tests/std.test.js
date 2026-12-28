@@ -78,7 +78,7 @@ describe('Save the Date 3D Pop-Up Madreperla', () => {
     expect(c.days).toHaveLength(1);
     expect(v(c).errors).toEqual([]);
     const html = renderDocument({ template: madreperlaPopup, content: c, lang: 'it', assetBase: '/t/x/' });
-    expect(html).toContain('/t/x/main-popup.js');
+    expect(html).toContain('/t/x/bundle/main-popup.js');
     expect(html).toContain('/t/x/styles/popup.css');
     expect(html).not.toContain('/t/x/main.js"');
     expect(html).toContain('Apri il biglietto toccando il sigillo');
