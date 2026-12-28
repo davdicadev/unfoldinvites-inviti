@@ -38,6 +38,9 @@ test("Essential: due giorni aprono la schermata Complete; si può restare o pass
   // Prezzi nelle due versioni
   assert.match(await page.getByRole("radio", { name: /^Essential/ }).innerText(), /59\s€/);
   assert.match(await page.getByRole("radio", { name: /^Complete/ }).innerText(), /119\s€/);
+  // Complete comprende Save the Date e 3D Pop-Up; con Essential si aggiungono a parte
+  assert.match(await page.getByRole("radio", { name: /^Complete/ }).innerText(), /Inclusi il Save the Date e il 3D Pop-Up/);
+  assert.match(await page.getByRole("radio", { name: /^Essential/ }).innerText(), /Save the Date e 3D Pop-Up si aggiungono a parte/);
 
   await page.getByRole("radio", { name: /^Essential/ }).click();
   await page.getByRole("radio", { name: /Due giorni/ }).click();
@@ -47,6 +50,10 @@ test("Essential: due giorni aprono la schermata Complete; si può restare o pass
   await heading.waitFor();
   assert.ok(await heading.evaluate((el) => el === document.activeElement), "il titolo riceve il focus");
   assert.equal(await page.locator("form").isVisible(), false);
+  await page.getByText(/Con Complete arrivano anche il Save the Date e il Save the Date 3D Pop-Up/).waitFor();
+  const stdRow = page.getByRole("row", { name: /Save the Date, con lo stesso design/ });
+  assert.match(await stdRow.innerText(), /A parte · 39\s€/);
+  assert.match(await page.getByRole("row", { name: /Save the Date 3D Pop-Up/ }).innerText(), /A parte · 59\s€/);
 
   // Confronto con i prezzi delle due versioni
   const table = page.getByRole("table", { name: "Funzioni e prezzo di Essential e Complete" });

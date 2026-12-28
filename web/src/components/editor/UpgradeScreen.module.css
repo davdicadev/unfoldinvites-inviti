@@ -64,6 +64,24 @@
   line-height: 1.6;
   color: var(--sage-100);
 }
+/* Save the Date e 3D Pop-Up inclusi: lo stesso messaggio per ogni motivo della schermata */
+.bundle {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgb(231 220 198 / 0.16);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--white);
+}
+.bundle svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--cream);
+}
 
 .card {
   margin: -48px 16px 0;

@@ -75,7 +75,8 @@ test("codice regalo: verifica immediata, pubblicazione, pagina Pubblicato e Ripu
   // Codice valido: messaggio, bozza Essential che passa a Complete
   await field.fill(code);
   await page.getByText("Invito Completo, in regalo dalla lista d'attesa.").waitFor();
-  await page.getByText("La vostra bozza passa a Complete").waitFor();
+  await page.getByText("La vostra bozza passa a Complete: tutte le sezioni, più il Save the Date e il 3D Pop-Up.").waitFor();
+  await page.getByText("Save the Date e 3D Pop-Up con lo stesso design, inclusi").waitFor();
   assert.equal(sql(`select used_at is null from gift_codes where code = '${code}'`), "t", "la verifica non consuma il codice");
 
   await page.getByRole("button", { name: "Pubblica il nostro invito" }).click();

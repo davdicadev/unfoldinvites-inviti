@@ -145,6 +145,11 @@ export function PublishForm({ id, tier, url, state, termsUrl, waitlistUrl }: Pro
                       <Icon name="check" size={14} /> {t("perks.rsvp")}
                     </li>
                   )}
+                  {(tier === "complete" || check?.tier === "complete") && (
+                    <li>
+                      <Icon name="check" size={14} /> {t("perks.bundle")}
+                    </li>
+                  )}
                   <li>
                     <Icon name="check" size={14} /> {t("perks.offline")}
                   </li>

@@ -336,6 +336,24 @@
   line-height: 1.5;
   color: var(--ink-2);
 }
+/* Save the Date e 3D Pop-Up: inclusi in Complete, a parte con Essential */
+.tierExtra {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+.tierExtraIncluded {
+  padding: 5px 12px 5px 8px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 500;
+}
 
 .error {
   font-size: 12px;

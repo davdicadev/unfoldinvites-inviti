@@ -52,6 +52,9 @@ export function UpgradeScreen({ reason, onUpgrade, onStay }: Props) {
         <span className={styles.no} aria-hidden="true">–</span>
         <span className="sr-only">{t("notIncluded")}</span>
       </>
+    ) : v.startsWith("extra:") ? (
+      // Save the Date e Pop-Up: con Essential si comprano a parte.
+      t("separately", { price: formatPrice(PRICES[v.slice(6) as "save_the_date" | "save_the_date_popup"], locale) })
     ) : (
       v
     );
@@ -72,6 +75,10 @@ export function UpgradeScreen({ reason, onUpgrade, onStay }: Props) {
               {t("titleStart")} <em>{t("titleEmphasis")}</em>
             </h1>
             <p className={styles.lead}>{lead}</p>
+            <p className={styles.bundle}>
+              <Icon name="envelope" size={18} />
+              <span>{t("bundle")}</span>
+            </p>
           </div>
         </div>
       </div>

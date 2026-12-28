@@ -218,8 +218,8 @@ export function StartForm({ catalog, userId }: { catalog: CatalogItem[]; userId:
               value={values.tier}
               onChange={setTier}
               options={[
-                { value: "essential", title: t("essential"), text: t("essentialText"), price: formatPrice(PRICES.invitation.essential, locale) },
-                { value: "complete", title: t("complete"), text: t("completeText"), price: formatPrice(PRICES.invitation.complete, locale) },
+                { value: "essential", title: t("essential"), text: t("essentialText"), extra: { text: t("essentialExtra"), included: false }, price: formatPrice(PRICES.invitation.essential, locale) },
+                { value: "complete", title: t("complete"), text: t("completeText"), extra: { text: t("completeExtra"), included: true }, price: formatPrice(PRICES.invitation.complete, locale) },
               ]}
             />
             <p className={styles.hint}>{t("tierHint")}</p>
@@ -379,7 +379,7 @@ function TierPicker({
   label: string;
   value: Tier;
   onChange: (t: Tier) => void;
-  options: Array<{ value: Tier; title: string; text: string; price: string }>;
+  options: Array<{ value: Tier; title: string; text: string; price: string; extra?: { text: string; included: boolean } }>;
 }) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const onKey = (e: KeyboardEvent, i: number) => {
@@ -414,6 +414,12 @@ function TierPicker({
                 <span className={styles.tierPrice}>{o.price}</span>
               </span>
               <span className={styles.tierText}>{o.text}</span>
+              {o.extra && (
+                <span className={cn(styles.tierExtra, o.extra.included && styles.tierExtraIncluded)}>
+                  {o.extra.included && <Icon name="check" size={14} />}
+                  {o.extra.text}
+                </span>
+              )}
             </span>
           </button>
         );

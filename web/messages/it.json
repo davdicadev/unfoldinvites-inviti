@@ -76,7 +76,7 @@
     "essentialText": "Un giorno, una lingua: busta animata, programma, luoghi, dress code, la vostra storia.",
     "complete": "Complete",
     "completeText": "Tutto l'Essential, più fino a 3 giorni, italiano e inglese, RSVP, galleria, regali, FAQ e gratta e scopri.",
-    "tierHint": "Il prezzo è per tutto l'invito. Potete cambiare versione finché non pubblicate.",
+    "tierHint": "Un solo prezzo, una volta. Con Complete il Save the Date e il 3D Pop-Up li trovate già compilati con i vostri dati. Potete cambiare versione finché non pubblicate.",
     "daysTitle": "4. Quanto dura la festa",
     "daysGroup": "Giorni di festa",
     "days1": "Un giorno",
@@ -102,7 +102,9 @@
       "templateId": "Scegliete una busta.",
       "generic": "Non siamo riusciti a creare la bozza. Riprovate tra poco.",
       "summary": "Manca qualcosa: controllate i campi segnati."
-    }
+    },
+    "completeExtra": "Inclusi il Save the Date e il 3D Pop-Up, con lo stesso design",
+    "essentialExtra": "Save the Date e 3D Pop-Up si aggiungono a parte"
   },
   "upgrade": {
     "eyebrow": "Versione Complete",
@@ -167,11 +169,23 @@
         "label": "Gratta e scopri, PIN per nucleo",
         "essential": "no",
         "complete": "yes"
+      },
+      {
+        "label": "Save the Date, con lo stesso design",
+        "essential": "extra:save_the_date",
+        "complete": "yes"
+      },
+      {
+        "label": "Save the Date 3D Pop-Up",
+        "essential": "extra:save_the_date_popup",
+        "complete": "yes"
       }
     ],
     "price": "Prezzo",
     "priceNote": "una volta, per tutto l'invito",
-    "backLabel": "Resto su Essential"
+    "backLabel": "Resto su Essential",
+    "bundle": "Con Complete arrivano anche il Save the Date e il Save the Date 3D Pop-Up della stessa collezione, già compilati con i vostri nomi, la data e il luogo.",
+    "separately": "A parte · {price}"
   },
   "editor": {
     "metaTitle": "Editor",
@@ -523,7 +537,7 @@
     },
     "valid": "Valido.",
     "validText": "{tier}, {source}.",
-    "upgrade": "La vostra bozza passa a Complete, con tutte le sezioni.",
+    "upgrade": "La vostra bozza passa a Complete: tutte le sezioni, più il Save the Date e il 3D Pop-Up.",
     "codeStatus": {
       "unknown": "Questo codice non esiste. Controllate di averlo scritto bene.",
       "used": "Questo codice è già stato usato.",
@@ -538,7 +552,8 @@
     "perks": {
       "online": "Online fino a 12 mesi dopo il matrimonio",
       "rsvp": "Risposte illimitate, per ogni giorno di festa",
-      "offline": "Ricordo offline da tenere per sempre"
+      "offline": "Ricordo offline da tenere per sempre",
+      "bundle": "Save the Date e 3D Pop-Up con lo stesso design, inclusi"
     },
     "noCodeTitle": "La vostra bozza resta qui",
     "noCodeText": "I posti gratuiti si assegnano dalla lista d'attesa. Iscrivetevi: quando c'è un posto vi mandiamo un codice regalo, e la bozza vi aspetta così com'è.",

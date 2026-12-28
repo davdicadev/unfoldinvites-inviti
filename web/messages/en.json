@@ -76,7 +76,7 @@
     "essentialText": "One day, one language: animated envelope, schedule, venues, dress code, your story.",
     "complete": "Complete",
     "completeText": "Everything in Essential, plus up to 3 days, Italian and English, RSVP, gallery, gifts, FAQ and scratch-to-reveal.",
-    "tierHint": "The price is for the whole invitation. You can change version until you publish.",
+    "tierHint": "One price, paid once. With Complete, your Save the Date and 3D Pop-Up come already filled in with your details. You can change version until you publish.",
     "daysTitle": "4. How long is the celebration",
     "daysGroup": "Celebration days",
     "days1": "One day",
@@ -102,7 +102,9 @@
       "templateId": "Choose an envelope.",
       "generic": "We couldn't create the draft. Please try again shortly.",
       "summary": "Something is missing: check the highlighted fields."
-    }
+    },
+    "completeExtra": "Save the Date and 3D Pop-Up included, in the same design",
+    "essentialExtra": "Save the Date and 3D Pop-Up can be added separately"
   },
   "upgrade": {
     "eyebrow": "Complete version",
@@ -167,11 +169,23 @@
         "label": "Scratch-to-reveal, PIN for each household",
         "essential": "no",
         "complete": "yes"
+      },
+      {
+        "label": "Save the Date, in the same design",
+        "essential": "extra:save_the_date",
+        "complete": "yes"
+      },
+      {
+        "label": "3D Pop-Up Save the Date",
+        "essential": "extra:save_the_date_popup",
+        "complete": "yes"
       }
     ],
     "price": "Price",
     "priceNote": "one-off, for the whole invitation",
-    "backLabel": "Stay on Essential"
+    "backLabel": "Stay on Essential",
+    "bundle": "Complete also includes the Save the Date and the 3D Pop-Up Save the Date from the same collection, already filled in with your names, date and place.",
+    "separately": "Separately · {price}"
   },
   "editor": {
     "metaTitle": "Editor",
@@ -523,7 +537,7 @@
     },
     "valid": "Valid.",
     "validText": "{tier}, {source}.",
-    "upgrade": "Your draft moves to Complete, with every section.",
+    "upgrade": "Your draft moves to Complete: every section, plus the Save the Date and the 3D Pop-Up.",
     "codeStatus": {
       "unknown": "This code doesn't exist. Check that you typed it correctly.",
       "used": "This code has already been used.",
@@ -538,7 +552,8 @@
     "perks": {
       "online": "Online until 12 months after the wedding",
       "rsvp": "Unlimited replies, for every day of celebration",
-      "offline": "An offline keepsake to keep forever"
+      "offline": "An offline keepsake to keep forever",
+      "bundle": "Save the Date and 3D Pop-Up in the same design, included"
     },
     "noCodeTitle": "Your draft stays here",
     "noCodeText": "Free places are given from the waiting list. Sign up: when a place is available we'll send you a gift code, and your draft will be waiting just as it is.",
