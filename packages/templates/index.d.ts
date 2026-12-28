@@ -33,6 +33,8 @@ export interface TemplateDefinition {
   sprite: string;
   /** Anteprima delle icone a scelta (id → SVG autonomo), solo per i template che le usano. */
   icons?: Record<string, string>;
+  /** Foto della busta chiusa (percorso nella cartella del template), per la scelta della busta. */
+  envelopePreview?: string;
   themeColor?: string;
   stylesheets: string[];
   fonts: string[];

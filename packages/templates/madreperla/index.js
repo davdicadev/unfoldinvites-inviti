@@ -22,6 +22,8 @@ export const madreperla = {
   createContext,
   renderSections,
   sprite: `<div id="unfold-sprite">${SPRITE}</div>`,
+  /** Foto della busta chiusa per "Si comincia" (web/scripts/envelope-previews.mjs). */
+  envelopePreview: 'assets/preview/busta.webp',
   /** Le icone a scelta di Viaggio e alloggi come appaiono nell'invito, per l'editor. */
   icons: iconPreviews(SPRITE, 1.5),
   themeColor: '#EEE6DA',

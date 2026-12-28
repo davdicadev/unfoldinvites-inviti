@@ -17,6 +17,7 @@
     "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
     "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs",
     "templates:sync": "node scripts/sync-templates.mjs",
+    "templates:previews": "npm run templates:sync && node scripts/envelope-previews.mjs",
     "predev": "npm run templates:sync",
     "prebuild": "npm run templates:sync",
     "pretypecheck": "npm run templates:sync",

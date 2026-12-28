@@ -27,6 +27,10 @@ test("Essential: due giorni aprono la schermata Complete; si può restare o pass
   // Tre buste, Madreperla scelta
   const envelopes = page.getByRole("radiogroup", { name: "Collezione" }).getByRole("radio");
   assert.equal(await envelopes.count(), 3);
+  // Ogni busta ha la sua anteprima vera (foto della busta chiusa), caricata
+  const previews = page.getByRole("radiogroup", { name: "Collezione" }).locator("img");
+  assert.equal(await previews.count(), 3);
+  await page.waitForFunction(() => [...document.querySelectorAll('[role="radiogroup"] img')].every((i) => i.complete && i.naturalWidth > 0));
   await page.getByRole("radio", { name: /Zagara/ }).click();
   assert.equal(await page.getByRole("radio", { name: /Zagara/ }).getAttribute("aria-checked"), "true");
   assert.equal(await page.getByRole("link", { name: /Apri la demo di Zagara/ }).getAttribute("href"), "/frame/demo/zagara");

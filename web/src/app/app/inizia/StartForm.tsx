@@ -12,7 +12,8 @@ import { formatPrice, PRICES } from "@/lib/pricing";
 import { NAME_MAX, PLACE_MAX, todayInRome, type StartField } from "@/lib/invitations/start-rules";
 import styles from "./StartForm.module.css";
 
-export type CatalogItem = { id: string; name: string; collection: string };
+/** preview: foto della busta chiusa del template (null: si disegna una busta semplice). */
+export type CatalogItem = { id: string; name: string; collection: string; preview: string | null };
 
 type Tier = "essential" | "complete";
 type DayCount = "1" | "2" | "3";
@@ -342,12 +343,17 @@ function EnvelopePicker({
             onKeyDown={(e) => onKey(e, i)}
           >
             <span className={cn(styles.swatch, styles[`swatch_${c.collection}`])} aria-hidden="true">
-              <span className={styles.mini}>
-                <svg width="92" height="62" viewBox="0 0 92 62" fill="none">
-                  <path d="M0 0 L46 34 L92 0" stroke="#D9CFC0" />
-                </svg>
-                <span className={styles.seal} />
-              </span>
+              {c.preview ? (
+                // eslint-disable-next-line @next/next/no-img-element -- immagine statica del template, già alla misura giusta
+                <img className={styles.preview} src={c.preview} alt="" width={150} height={210} decoding="async" />
+              ) : (
+                <span className={styles.mini}>
+                  <svg width="92" height="62" viewBox="0 0 92 62" fill="none">
+                    <path d="M0 0 L46 34 L92 0" stroke="#D9CFC0" />
+                  </svg>
+                  <span className={styles.seal} />
+                </span>
+              )}
               {checked && (
                 <span className={styles.tick}>
                   <Icon name="check" size={14} />
