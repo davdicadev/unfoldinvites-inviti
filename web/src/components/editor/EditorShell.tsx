@@ -12,6 +12,7 @@ import { useEditor } from "./EditorContext";
 import styles from "./EditorShell.module.css";
 import { LivePreview } from "./LivePreview";
 import { UpgradeScreen } from "./UpgradeScreen";
+import { UpsellNote } from "./UpsellNote";
 
 /** Da questa larghezza l'editor diventa quello da computer (D4-Desktop-Editor). Uguale al CSS. */
 const DESKTOP = "(min-width: 1100px)";
@@ -49,7 +50,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
   }, [step]);
 
   if (pendingUpgrade) {
-    return <UpgradeScreen reason={pendingUpgrade.reason} locked={unlocked} onUpgrade={() => resolveUpgrade(true)} onStay={() => resolveUpgrade(false)} />;
+    return <UpgradeScreen reason={pendingUpgrade.reason} locked={unlocked} upgradeHref={`/app/inviti/${id}/complete`} onUpgrade={() => resolveUpgrade(true)} onStay={() => resolveUpgrade(false)} />;
   }
 
   const couple = content.couple ?? { partner1: "", partner2: "" };
@@ -160,7 +161,10 @@ export function EditorShell({ children }: { children: ReactNode }) {
               {desktop && <span className={styles.liveHint}> {t("desktop.liveHint")}</span>}
             </p>
           </div>
-          <div className={styles.body}>{children}</div>
+          <div className={styles.body}>
+            {unlocked && content.tier === "essential" && <UpsellNote id={id} />}
+            {children}
+          </div>
         </main>
 
         {desktop && <LivePreview />}

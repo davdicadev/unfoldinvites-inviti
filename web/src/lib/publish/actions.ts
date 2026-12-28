@@ -118,3 +118,39 @@ export async function unlockInvitation(id: string, rawCode: string): Promise<Unl
   const { data: row } = await supabase.from("invitations").select("tier").eq("id", id).maybeSingle();
   return { ok: true, tier: row?.tier ?? "essential" };
 }
+
+/** Verifica immediata di un codice Complete per passare da Essential a Complete (non lo consuma). */
+export async function checkUpgradeCode(id: string, rawCode: string): Promise<GiftCodeCheck> {
+  const code = normalize(rawCode);
+  if (!UUID.test(id) || !CODE.test(code)) return fail("format");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("check_upgrade_code", { p_invitation: id, p_code: code });
+  if (error) return fail(error.message.includes("gift_code_limit") ? "limit" : "failed");
+  const row = data?.[0];
+  if (!row) return fail("failed");
+  return { status: row.status as GiftCodeStatus, tier: row.tier, source: row.source };
+}
+
+export type UpgradeResult = { ok: true } | { ok: false; reason: "notAllowed" | "failed" } | { ok: false; reason: "code"; code: GiftCodeCheck };
+
+/**
+ * "Passate a Complete" con un codice Complete (prima di Stripe). Poi, come per ogni Complete,
+ * nascono Save the Date e 3D Pop-Up. Le sezioni nuove vanno online con "Ripubblica".
+ */
+export async function upgradeInvitation(id: string, rawCode: string): Promise<UpgradeResult> {
+  const code = normalize(rawCode);
+  if (!UUID.test(id)) return { ok: false, reason: "notAllowed" };
+  if (!CODE.test(code)) return { ok: false, reason: "code", code: fail("format") };
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  if (!claims?.claims) return { ok: false, reason: "notAllowed" };
+  const { data: status, error } = await supabase.rpc("upgrade_with_gift_code", { p_invitation: id, p_code: code });
+  if (error) {
+    if (error.message.includes("gift_code_limit")) return { ok: false, reason: "code", code: fail("limit") };
+    if (error.message.includes("upgrade_not_allowed")) return { ok: false, reason: "notAllowed" };
+    return { ok: false, reason: "failed" };
+  }
+  if (status !== "valid") return { ok: false, reason: "code", code: { status: status as GiftCodeStatus, tier: null, source: null } };
+  await createIncluded(id);
+  return { ok: true };
+}

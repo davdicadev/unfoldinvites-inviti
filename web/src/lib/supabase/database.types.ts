@@ -441,6 +441,11 @@ isOneToOne: false
               "slug": string,"status": string
             }[]
                            },
+"check_upgrade_code":
+{ Args: { "p_code": string,"p_invitation": string }; Returns: {
+              "source": Database["public"]['Enums']["gift_code_source"],"status": string,"tier": Database["public"]['Enums']["tier"]
+            }[]
+                           },
 "claim_auto_translation":
 { Args: { "p_invitation": string,"p_sources": Json }; Returns: number
                            },
@@ -467,6 +472,9 @@ isOneToOne: false
                            },
 "set_auto_translate":
 { Args: { "p_invitation": string,"p_wanted": boolean }; Returns: boolean
+                           },
+"upgrade_with_gift_code":
+{ Args: { "p_code": string,"p_invitation": string }; Returns: string
                            }
           }
           Enums: {

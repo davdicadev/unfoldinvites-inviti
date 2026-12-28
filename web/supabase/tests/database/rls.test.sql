@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(98);
+select plan(105);
 
 -- Impersona un utente come farebbe l'API: ruolo authenticated + JWT con sub e livello di autenticazione.
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
@@ -347,6 +347,27 @@ select throws_ok($$select public.create_included_product('bbbbbbbb-bbbb-bbbb-bbb
 select pg_temp.reset();
 delete from invitations where parent_invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
 update invitations set unlocked_at = now() where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+
+-- ---------------------------------------------------------------------------
+-- Da Essential sbloccato a Complete: solo con un codice Complete, solo il proprietario
+-- ---------------------------------------------------------------------------
+insert into gift_codes (code, tier, source, expires_at) values
+  ('UNFOLD-UPGESS', 'essential', 'partner', now() + interval '30 days'),
+  ('UNFOLD-UPGCOM', 'complete', 'waitlist', now() + interval '30 days');
+update invitations set tier = 'essential', unlocked_at = now() where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select is((select status from public.check_upgrade_code('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'UNFOLD-UPGESS')), 'tier_too_low', 'sposi: un codice Essential non basta per Complete');
+select is((select status from public.check_upgrade_code('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'UNFOLD-UPGCOM')), 'valid', 'sposi: il codice Complete vale per il passaggio');
+select is(public.upgrade_with_gift_code('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'UNFOLD-UPGESS'), 'tier_too_low', 'sposi: con un codice Essential non si passa');
+select is(public.upgrade_with_gift_code('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'UNFOLD-UPGCOM'), 'valid', 'sposi: con il codice Complete si passa a Complete');
+select is((select tier::text from invitations where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'), 'complete', 'sposi: ora l''invito è Complete');
+select throws_ok($$select public.upgrade_with_gift_code('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'UNFOLD-UPGCOM')$$, '42501', 'upgrade_not_allowed', 'sposi: un Complete non passa di nuovo');
+select pg_temp.reset();
+update invitations set tier = 'essential' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444');
+select throws_ok($$select public.check_upgrade_code('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'UNFOLD-UPGCOM')$$, '42501', 'upgrade_not_allowed', 'altri sposi: niente passaggi su un invito altrui');
+select pg_temp.reset();
+delete from gift_codes where code in ('UNFOLD-UPGESS', 'UNFOLD-UPGCOM');
 
 -- ---------------------------------------------------------------------------
 -- Suggerimenti dei luoghi: tetti per invito e giornaliero, solo chi modifica l'invito

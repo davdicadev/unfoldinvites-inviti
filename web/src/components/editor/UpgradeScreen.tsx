@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Button, Icon } from "@/components/ui";
-import { formatPrice, PRICES } from "@/lib/pricing";
+import { Button, ButtonLink, Icon } from "@/components/ui";
+import { formatPrice, PRICES, UPGRADE_PRICE } from "@/lib/pricing";
 import styles from "./UpgradeScreen.module.css";
 
 export type UpgradeReason = { kind: "days" } | { kind: "languages" } | { kind: "music" } | { kind: "section"; name: string };
@@ -13,6 +13,8 @@ type Props = {
   onUpgrade: () => void;
   /** Essential già sbloccato con un codice: non si passa a Complete dall'editor. */
   locked?: boolean;
+  /** Con locked: la pagina per passare a Complete pagando la differenza. */
+  upgradeHref?: string;
   onStay: () => void;
 };
 
@@ -23,7 +25,7 @@ type Props = {
  * "Passa a Complete" tiene la scelta, "Resto su Essential" la annulla.
  */
 type Row = { label: string; essential: string; complete: string };
-export function UpgradeScreen({ reason, onUpgrade, onStay, locked = false }: Props) {
+export function UpgradeScreen({ reason, onUpgrade, onStay, locked = false, upgradeHref }: Props) {
   const t = useTranslations("upgrade");
   const locale = useLocale();
   const essentialPrice = formatPrice(PRICES.invitation.essential, locale);
@@ -126,10 +128,15 @@ export function UpgradeScreen({ reason, onUpgrade, onStay, locked = false }: Pro
         <div className={styles.actions}>
           {locked ? (
             <>
-              <p className={styles.note}>{t("lockedNote")}</p>
+              {upgradeHref && (
+                <ButtonLink href={upgradeHref} block>
+                  {t("lockedUpgrade", { price: formatPrice(UPGRADE_PRICE, locale) })}
+                </ButtonLink>
+              )}
               <Button block variant="secondary" onClick={onStay}>
                 {t("lockedBack")}
               </Button>
+              <p className={styles.note}>{t("lockedNote", { price: formatPrice(UPGRADE_PRICE, locale) })}</p>
             </>
           ) : (
             <>

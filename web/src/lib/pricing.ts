@@ -8,6 +8,9 @@ export const PRICES = {
   save_the_date_popup: 59,
 } as const;
 
+/** Da Essential a Complete dopo lo sblocco: si paga la differenza (decisione del 28/12/2026). */
+export const UPGRADE_PRICE = PRICES.invitation.complete - PRICES.invitation.essential;
+
 /** "59 €" in italiano, "€59" in inglese. */
 export function formatPrice(amount: number, locale: string): string {
   return new Intl.NumberFormat(locale === "en" ? "en-IE" : "it-IT", {

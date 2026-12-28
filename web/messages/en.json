@@ -205,8 +205,9 @@
     "backLabel": "Stay on Essential",
     "bundle": "Complete also includes the Save the Date and the 3D Pop-Up Save the Date from the same collection, already filled in with your names, date and place.",
     "separately": "Separately · {price}",
-    "lockedNote": "Your invitation is already unlocked as Essential: to move to Complete, write to us at ciao@unfoldinvites.com.",
-    "lockedBack": "Back to the invitation"
+    "lockedNote": "Your invitation is already unlocked as Essential: moving to Complete you only pay the difference, {price}.",
+    "lockedBack": "Back to the invitation",
+    "lockedUpgrade": "Move to Complete · {price}"
   },
   "editor": {
     "metaTitle": "Editor",
@@ -507,6 +508,12 @@
       "limit": "No more suggestions for this invitation: type the place and address by hand.",
       "daily": "Suggestions paused until tomorrow: for now, type the place and address by hand.",
       "failed": "Suggestions are not available right now: you can type the place and address by hand."
+    },
+    "upsell": {
+      "label": "Complete version",
+      "text": "Want more? With Complete: more days, RSVP, gallery and gifts, with Save the Date and 3D Pop-Up included.",
+      "link": "Discover Complete",
+      "close": "Close this suggestion"
     }
   },
   "preview": {
@@ -633,5 +640,36 @@
     "submit": "Use the code",
     "submitting": "Using your code…",
     "failed": "We can't use the code right now. Please try again shortly."
+  },
+  "toComplete": {
+    "metaTitle": "Move to Complete",
+    "back": "Back to the editor",
+    "eyebrow": "Complete version",
+    "titleStart": "Your invitation,",
+    "titleEmphasis": "complete",
+    "intro": "Your invitation stays as it is, with the same link. Moving to Complete you only pay the difference: {price}.",
+    "featuresTitle": "What you add",
+    "features": [
+      "Up to 3 days of celebration, in Italian and English",
+      "RSVP per day, with +1, children and dietary needs",
+      "Gallery, gift list and IBAN, travel and stay, FAQ",
+      "Scratch to reveal and a PIN per household",
+      "The whole music library",
+      "Save the Date and 3D Pop-Up in the same design, included"
+    ],
+    "codeTitle": "With a Complete gift code",
+    "codeHint": "Card payment for the difference ({price}) arrives after launch: for now you move with a Complete gift code.",
+    "essentialCode": "This code is for an Essential invitation: moving to Complete needs a Complete code.",
+    "validText": "Complete code: your invitation moves to Complete.",
+    "submit": "Move to Complete · {price}",
+    "submitting": "Moving to Complete…",
+    "foot": "No code? Write to us at ciao@unfoldinvites.com.",
+    "failed": "We can't use the code right now. Please try again shortly.",
+    "doneStart": "You're now",
+    "doneEmphasis": "Complete",
+    "doneText": "In the editor you'll find all the Complete sections; in your area, the Save the Date and 3D Pop-Up.",
+    "doneTextPublished": "In the editor you'll find all the Complete sections: turn them on and republish, the link stays the same. In your area you'll find the Save the Date and 3D Pop-Up.",
+    "doneEditor": "Add sections",
+    "doneHome": "Go to your area"
   }
 }

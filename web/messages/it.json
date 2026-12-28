@@ -205,8 +205,9 @@
     "backLabel": "Resto su Essential",
     "bundle": "Con Complete arrivano anche il Save the Date e il Save the Date 3D Pop-Up della stessa collezione, già compilati con i vostri nomi, la data e il luogo.",
     "separately": "A parte · {price}",
-    "lockedNote": "Il vostro invito è già sbloccato come Essential: per passare a Complete scriveteci a ciao@unfoldinvites.com.",
-    "lockedBack": "Torna all'invito"
+    "lockedNote": "Il vostro invito è già sbloccato come Essential: passando a Complete pagate solo la differenza, {price}.",
+    "lockedBack": "Torna all'invito",
+    "lockedUpgrade": "Passate a Complete · {price}"
   },
   "editor": {
     "metaTitle": "Editor",
@@ -507,6 +508,12 @@
       "limit": "Suggerimenti finiti per questo invito: scrivete luogo e indirizzo a mano.",
       "daily": "Suggerimenti in pausa fino a domani: intanto scrivete luogo e indirizzo a mano.",
       "failed": "Suggerimenti non disponibili ora: potete scrivere luogo e indirizzo a mano."
+    },
+    "upsell": {
+      "label": "Versione Complete",
+      "text": "Volete di più? Con Complete: più giorni, RSVP, galleria e regali, con Save the Date e 3D Pop-Up inclusi.",
+      "link": "Scoprite Complete",
+      "close": "Chiudi la proposta"
     }
   },
   "preview": {
@@ -633,5 +640,36 @@
     "submit": "Usa il codice",
     "submitting": "Usiamo il codice…",
     "failed": "Non riusciamo a usare il codice adesso. Riprovate tra poco."
+  },
+  "toComplete": {
+    "metaTitle": "Passate a Complete",
+    "back": "Torna all'editor",
+    "eyebrow": "Versione Complete",
+    "titleStart": "Il vostro invito,",
+    "titleEmphasis": "al completo",
+    "intro": "Il vostro invito resta com'è, con lo stesso link. Passando a Complete pagate solo la differenza: {price}.",
+    "featuresTitle": "Cosa si aggiunge",
+    "features": [
+      "Fino a 3 giorni di festa, in italiano e in inglese",
+      "RSVP per giorno, con +1, bambini ed esigenze alimentari",
+      "Galleria, lista nozze e IBAN, viaggio e alloggi, FAQ",
+      "Gratta e scopri e PIN per nucleo",
+      "Tutta la libreria musicale",
+      "Save the Date e 3D Pop-Up con lo stesso design, inclusi"
+    ],
+    "codeTitle": "Con un codice regalo Complete",
+    "codeHint": "Il pagamento con carta della differenza ({price}) arriva dopo il lancio: per ora si passa con un codice regalo Complete.",
+    "essentialCode": "Questo codice vale per un invito Essential: per passare a Complete serve un codice Complete.",
+    "validText": "Codice Complete: il vostro invito passa a Complete.",
+    "submit": "Passate a Complete · {price}",
+    "submitting": "Passiamo a Complete…",
+    "foot": "Niente codice? Scriveteci a ciao@unfoldinvites.com.",
+    "failed": "Non riusciamo a usare il codice adesso. Riprovate tra poco.",
+    "doneStart": "Ora siete",
+    "doneEmphasis": "Complete",
+    "doneText": "Nell'editor trovate tutte le sezioni Complete; nell'area sposi il Save the Date e il 3D Pop-Up.",
+    "doneTextPublished": "Nell'editor trovate tutte le sezioni Complete: attivatele e ripubblicate, il link resta lo stesso. Nell'area sposi trovate il Save the Date e il 3D Pop-Up.",
+    "doneEditor": "Aggiungete le sezioni",
+    "doneHome": "Vai all'area sposi"
   }
 }
