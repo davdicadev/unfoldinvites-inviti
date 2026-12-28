@@ -14,3 +14,4 @@ export { templates, getTemplate } from './registry.js';
 export { validatorFor } from './generated/validators/index.js';
 export { createDraft, moveDay, setDayCount, setLanguages, syncDerived, mainDay, zonedIso, addDays, initials } from './core/draft.js';
 export { LOCALES, isLocalizedValue, pickText, resolveLanguage } from './core/l10n.js';
+export { TRAVEL_ICONS } from './core/icons.js';

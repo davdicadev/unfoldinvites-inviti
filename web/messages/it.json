@@ -421,6 +421,29 @@
       "live": "Anteprima dal vivo",
       "language": "Lingua dell'anteprima",
       "frameTitle": "Anteprima dal vivo dell'invito"
+    },
+    "icons": {
+      "none": "Scegliete un'icona",
+      "bed": "Letto",
+      "car": "Auto",
+      "plane": "Aereo",
+      "train": "Treno",
+      "bus": "Autobus",
+      "boat": "Barca",
+      "parking": "Parcheggio",
+      "walk": "A piedi",
+      "pin": "Luogo",
+      "house": "Casa",
+      "calendar": "Calendario",
+      "clock": "Orologio",
+      "phone": "Telefono",
+      "food": "Posate",
+      "glass": "Calici",
+      "sun": "Sole",
+      "umbrella": "Ombrello",
+      "star": "Stella",
+      "heart": "Cuore",
+      "accessible": "Accessibilità"
     }
   },
   "preview": {

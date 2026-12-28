@@ -3,6 +3,7 @@
 // fiori Bouganville. Raccolti in uno sprite SVG inserito una volta sola.
 
 import { raw } from '../../madreperla/lib/html.js';
+import { SHARED_ICON_SYMBOLS } from '../../core/icons.js';
 
 const EGEO = '#1F3A68';
 const COBALT = '#2B4F9E';
@@ -47,6 +48,8 @@ export const SPRITE = `
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
   <symbol id="i-speaker-on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
   <symbol id="i-speaker-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></symbol>
+  <!-- Icone condivise per Viaggio e alloggi (core/icons.js) -->
+  ${SHARED_ICON_SYMBOLS}
 </svg>`;
 
 export function injectSprite(doc = document) {

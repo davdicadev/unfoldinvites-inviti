@@ -3,6 +3,7 @@
 // I decori dipinti (maioliche, rami di limone, illustrazioni) sono immagini in assets/art.
 
 import { raw } from '../../madreperla/lib/html.js';
+import { SHARED_ICON_SYMBOLS } from '../../core/icons.js';
 
 export const SPRITE = `
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -29,6 +30,8 @@ export const SPRITE = `
   <symbol id="i-speaker-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
   <symbol id="i-speaker-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
   <symbol id="s-limone" viewBox="0 0 120 16"><path d="M4 8h40M76 8h40" stroke="#C9B48E" stroke-width="1"/><ellipse cx="60" cy="8" rx="7" ry="5" fill="#F0C23B" stroke="#B8901E" stroke-width="0.8"/><path d="M52 8c-4-4-9-4-12 0c3 3 8 3 12 0z" fill="#3E6A3A"/></symbol>
+  <!-- Icone condivise per Viaggio e alloggi (core/icons.js) -->
+  ${SHARED_ICON_SYMBOLS}
 </svg>`;
 
 export function injectSprite(doc = document) {

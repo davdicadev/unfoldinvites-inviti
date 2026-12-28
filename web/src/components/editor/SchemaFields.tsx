@@ -11,6 +11,7 @@ import { isLocalizedValue, zonedIso } from "@unfold/templates/client";
 import { Field as TextField, Icon, Switch } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useEditor } from "./EditorContext";
+import { IconPicker } from "./IconPicker";
 import styles from "./SchemaFields.module.css";
 
 type Node = JsonSchema;
@@ -136,6 +137,7 @@ export function SchemaField(props: { name: string; raw: Node; value: unknown; on
       </div>
     );
   }
+  if (n.enum && (n["x-widget"] ?? props.raw["x-widget"]) === "icon") return <IconPicker label={label} path={props.path} options={n.enum} value={props.value as string | undefined} onChange={props.onChange} />;
   if (n.enum) return <SelectField {...common} options={n.enum} value={props.value as string} onChange={props.onChange} />;
   if (types.includes("integer") || types.includes("number")) {
     return (

@@ -2,6 +2,7 @@
 import { html, raw } from '../lib/html.js';
 import { icon } from '../lib/ornaments.js';
 import { mapsUrl } from '../lib/links.js';
+import { travelIcon } from '../../core/icons.js';
 
 export const meta = { tone: 'light' };
 
@@ -13,7 +14,6 @@ const VILLA = raw(`<svg class="travel__villa" width="220" height="96" viewBox="0
 <path d="M18 86 C14 70 16 54 22 42 C28 54 30 70 26 86"/><path d="M198 86 C194 70 196 54 202 42 C208 54 210 70 206 86"/>
 <path d="M30 92 h40 M150 92 h40" stroke-opacity="0.5"/></g></svg>`);
 
-const ICONS = new Set(['bed', 'car', 'star', 'pin', 'calendar']);
 
 export function render(s, ctx) {
   return html`
@@ -24,7 +24,7 @@ export function render(s, ctx) {
     </header>
     <ul class="travel__list">
       ${(s.items || []).map((it) => html`<li class="travel__row" data-reveal>
-        <span class="travel__ic">${icon(ICONS.has(it.icon) ? it.icon : 'star', 18)}</span>
+        <span class="travel__ic">${icon(travelIcon(it.icon), 18)}</span>
         <div>
           <h3 class="travel__title">${it.title}</h3>
           <p class="travel__text">${it.text}</p>

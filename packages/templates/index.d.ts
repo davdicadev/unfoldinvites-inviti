@@ -31,6 +31,8 @@ export interface TemplateDefinition {
   createContext: (content: object, strings: Record<string, string>) => object;
   renderSections: (ctx: object, opts?: { sectionTiers?: Record<string, string> }) => { id: string; markup: string }[];
   sprite: string;
+  /** Anteprima delle icone a scelta (id → SVG autonomo), solo per i template che le usano. */
+  icons?: Record<string, string>;
   themeColor?: string;
   stylesheets: string[];
   fonts: string[];
@@ -68,6 +70,7 @@ export const TIER_LIMITS: Record<Tier, { languages: number }>;
 export function missingTranslations(content: InvitationContent, schema: JsonSchema): { path: string; lang: Locale }[];
 
 export const LOCALES: Locale[];
+export const TRAVEL_ICONS: readonly string[];
 export function isLocalizedValue(value: unknown): boolean;
 export function pickText(value: LocalizedText, lang: string, primary: string): string;
 export function resolveLanguage<T extends object>(content: T, lang: string): T;

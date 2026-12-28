@@ -1390,11 +1390,27 @@
                 "enum": [
                   "bed",
                   "car",
-                  "star",
+                  "plane",
+                  "train",
+                  "bus",
+                  "boat",
+                  "parking",
+                  "walk",
                   "pin",
-                  "calendar"
+                  "house",
+                  "calendar",
+                  "clock",
+                  "phone",
+                  "food",
+                  "glass",
+                  "sun",
+                  "umbrella",
+                  "star",
+                  "heart",
+                  "accessible"
                 ],
-                "x-label": "Icona"
+                "x-label": "Icona",
+                "x-widget": "icon"
               },
               "title": {
                 "x-localized": true,

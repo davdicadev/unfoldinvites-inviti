@@ -2,10 +2,10 @@
 import { html } from '../../madreperla/lib/html.js';
 import { mapsUrl } from '../../madreperla/lib/links.js';
 import { icon } from '../lib/ornaments.js';
+import { travelIcon } from '../../core/icons.js';
 
 export const meta = {};
 
-const ICONS = new Set(['bed', 'car', 'star', 'pin', 'calendar']);
 
 export function render(s, ctx) {
   return html`<header class="sec-head">
@@ -14,7 +14,7 @@ export function render(s, ctx) {
     </header>
     <div class="cards">
       ${(s.items || []).map((it) => {
-        const ic = ICONS.has(it.icon) ? it.icon : 'star';
+        const ic = travelIcon(it.icon);
         return html`<article class="card travel">
           <p class="lbl travel__lbl">${icon(ic, 16)}${ctx.t(`travel.${ic}`)}</p>
           <h3 class="travel__title">${it.title}</h3>

@@ -421,6 +421,29 @@
       "live": "Live preview",
       "language": "Preview language",
       "frameTitle": "Live preview of the invitation"
+    },
+    "icons": {
+      "none": "Choose an icon",
+      "bed": "Bed",
+      "car": "Car",
+      "plane": "Plane",
+      "train": "Train",
+      "bus": "Bus",
+      "boat": "Boat",
+      "parking": "Parking",
+      "walk": "On foot",
+      "pin": "Place",
+      "house": "House",
+      "calendar": "Calendar",
+      "clock": "Clock",
+      "phone": "Phone",
+      "food": "Cutlery",
+      "glass": "Glasses",
+      "sun": "Sun",
+      "umbrella": "Umbrella",
+      "star": "Star",
+      "heart": "Heart",
+      "accessible": "Accessibility"
     }
   },
   "preview": {

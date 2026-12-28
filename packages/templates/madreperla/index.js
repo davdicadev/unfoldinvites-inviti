@@ -7,6 +7,7 @@ import it from './i18n/it.json' with { type: 'json' };
 import en from './i18n/en.json' with { type: 'json' };
 import { createContext } from './lib/context.js';
 import { SPRITE } from './lib/ornaments.js';
+import { iconPreviews } from '../core/icons.js';
 import { renderSections } from './render.js';
 
 /** @type {import('../index.js').TemplateDefinition} */
@@ -21,6 +22,8 @@ export const madreperla = {
   createContext,
   renderSections,
   sprite: `<div id="unfold-sprite">${SPRITE}</div>`,
+  /** Le icone a scelta di Viaggio e alloggi come appaiono nell'invito, per l'editor. */
+  icons: iconPreviews(SPRITE, 1.5),
   themeColor: '#EEE6DA',
   stylesheets: ['styles/tokens.css', 'styles/base.css', 'styles/sections.css', 'styles/effects.css'],
   fonts: ['assets/fonts/pinyon.woff2', 'assets/fonts/cormorant.woff2', 'assets/fonts/jost.woff2'],

@@ -175,3 +175,90 @@
   margin-bottom: 8px;
 }
 
+
+/* Scelta dell'icona (IconPicker): tendina con le anteprime come nell'invito. */
+.iconTrigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--pill);
+  background: var(--white);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.iconTrigger:focus-visible {
+  outline: none;
+  border: 2px solid var(--sage);
+  padding: 0 19px;
+}
+.iconTrigger > svg:last-child {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+.iconValue {
+  flex: 1;
+}
+.iconSvg {
+  display: inline-flex;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--sage-800);
+}
+.iconSvg svg {
+  width: 24px;
+  height: 24px;
+}
+.iconMenu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 10px 30px rgb(30 42 35 / 0.12);
+}
+.iconOption {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 72px;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: center;
+}
+.iconOption:hover {
+  background: var(--ivory);
+}
+.iconOptionOn {
+  border-color: var(--sage);
+  background: var(--sage-100);
+}
+.iconOption:has(.iconRadio:focus-visible) {
+  outline: 2px solid var(--sage);
+  outline-offset: 1px;
+}
+.iconRadio {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.iconName {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}

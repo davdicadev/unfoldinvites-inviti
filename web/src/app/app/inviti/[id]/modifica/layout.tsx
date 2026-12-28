@@ -26,6 +26,7 @@ export default async function EditorLayout({ children, params }: LayoutProps<"/a
       schema={inv.template.schema}
       catalog={catalogFor(inv.template)}
       sectionDefaults={sectionDefaults(inv.template, inv.content.languages)}
+      icons={inv.template.icons}
       initialContent={inv.content}
       initialUpdatedAt={inv.updatedAt}
       initialSlug={inv.slug}
