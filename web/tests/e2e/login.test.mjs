@@ -33,8 +33,8 @@ async function readCode(to, { after: since = 0 } = {}) {
   throw new Error(`nessuna email per ${to}`);
 }
 
-async function newPage() {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+async function newPage(locale = "it-IT") {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale });
   const page = await context.newPage();
   const problems = [];
   page.on("console", (m) => {
@@ -107,6 +107,19 @@ test("?lang=en mostra l'inglese e la scelta resta memorizzata", async () => {
   assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), "Your invitation is waiting");
   await page.getByRole("link", { name: "Passa all'italiano" }).click();
   await page.getByRole("heading", { name: "Il vostro invito vi aspetta" }).waitFor();
+  await context.close();
+});
+
+test("prima visita: browser in tedesco → inglese; la scelta dell'italiano resta nel cookie", async () => {
+  const { page, context } = await newPage("de-DE");
+  await page.goto(`${BASE}/app/accesso`);
+  assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), "Your invitation is waiting");
+  assert.equal((await context.cookies()).some((c) => c.name === "NEXT_LOCALE"), false, "senza scelta nessun cookie");
+  await page.getByRole("link", { name: "Passa all'italiano" }).click();
+  await page.getByRole("heading", { name: "Il vostro invito vi aspetta" }).waitFor();
+  await page.goto(`${BASE}/app/accesso`);
+  assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), "Il vostro invito vi aspetta");
+  assert.equal((await context.cookies()).find((c) => c.name === "NEXT_LOCALE")?.value, "it");
   await context.close();
 });
 
