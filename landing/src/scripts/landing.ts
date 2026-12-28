@@ -203,6 +203,18 @@ function keepRef() {
   });
 }
 
+/* ---------- Lingua scelta con IT · EN: cookie tecnico di 1 anno, lo stesso della piattaforma ---------- */
+function rememberLang() {
+  document.querySelectorAll<HTMLAnchorElement>('.lang a, a.lang-m').forEach((a) => {
+    a.addEventListener('click', () => {
+      const lang = a.lang || a.hreflang;
+      if (lang !== 'it' && lang !== 'en') return;
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `NEXT_LOCALE=${lang}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+    });
+  });
+}
+
 /* ---------- Form di iscrizione ---------- */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -516,6 +528,7 @@ function initSeats() {
 }
 
 keepRef();
+rememberLang();
 initMenu();
 initProductFilter();
 initCarousel();

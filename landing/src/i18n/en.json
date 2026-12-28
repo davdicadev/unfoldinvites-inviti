@@ -473,13 +473,14 @@
   },
   "cookie": {
     "title": "Cookie policy",
-    "updated": "Last updated: 17 December 2026",
-    "intro": "Cookies are small files a website stores in your browser. unfoldinvites.com sets no cookies of its own and only uses technical tools, plus Cloudflare Web Analytics for visit statistics, which runs only if you accept it. No profiling or advertising cookies.",
+    "updated": "Last updated: 28 December 2026",
+    "intro": "Cookies are small files a website stores in your browser. unfoldinvites.com only uses technical cookies and tools, plus Cloudflare Web Analytics for visit statistics, which runs only if you accept it. No profiling or advertising cookies.",
     "sections": [
       {
         "h": "1. Cookies set by this site",
         "p": [
-          "This site sets no cookies of its own. It only saves your choice on the banner in your browser (localStorage, under unfold_consent) for 6 months, so we don't ask you on every page.",
+          "Chosen language (NEXT_LOCALE cookie, lasts 1 year): it is saved only if you change language with the IT · EN switch or open a link that sets it, and contains only \"it\" or \"en\". It lets you find the site and the Unfold platform in the language you chose. It is a technical cookie and does not require consent. If you haven't chosen, on your first visit we use the language set in your browser, without saving anything.",
+          "The site also saves your choice on the banner in your browser (localStorage, under unfold_consent) for 6 months, so we don't ask you on every page.",
           "If you arrive from a friend's link, their code stays only in the page address (?ref=) and is used only if you sign up during that visit: it is not saved in your browser."
         ]
       },

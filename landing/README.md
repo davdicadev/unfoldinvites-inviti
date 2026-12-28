@@ -32,6 +32,7 @@ PUBLIC_PREVIEW=1 SITE_URL=https://davdicadev.github.io BASE_PATH=/unfoldinvites-
 | Stili | `src/styles/global.css` |
 | Comportamenti (menu, filtri, tab, barra fissa, form) | `src/scripts/` |
 | Screenshot delle demo | `src/assets/shots/` (esportati in AVIF/WebP alla build) |
+| Lingua alla prima visita (home) | `edge/index.js` |
 | Worker della lista d'attesa (Cloudflare) | `worker/` (istruzioni in `worker/README.md`) |
 
 ## Stato

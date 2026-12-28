@@ -66,7 +66,10 @@ const desc = description ?? t.meta.description;
       (function () {
         var q = new URLSearchParams(location.search);
         var want = q.get('lang');
-        if (!want || want === lang || !langPaths[want]) return;
+        if (want !== 'it' && want !== 'en') return;
+        // Lingua scelta: cookie tecnico, lo stesso della piattaforma (vedi cookie policy).
+        document.cookie = 'NEXT_LOCALE=' + want + '; Path=/; Max-Age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        if (want === lang) return;
         q.delete('lang');
         var rest = q.toString();
         location.replace(langPaths[want] + (rest ? '?' + rest : '') + location.hash);

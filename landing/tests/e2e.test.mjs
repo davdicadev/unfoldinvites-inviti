@@ -8,8 +8,10 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
+import edge, { browserLang } from '../edge/index.js';
+
 const { chromium } = createRequire(import.meta.url)('playwright');
-const PORT = 4329;
+const PORT = Number(process.env.E2E_PORT) || 4329;
 const BASE = `http://127.0.0.1:${PORT}`;
 let server, browser;
 
@@ -17,6 +19,11 @@ let server, browser;
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm', '.xml': 'application/xml', '.txt': 'text/plain' };
 async function serve(req, res) {
+  // Come su Cloudflare: la home passa prima dal codice della lingua.
+  if (new URL(req.url, BASE).pathname === '/') {
+    const r = await edge.fetch(new Request(BASE + req.url, { headers: req.headers }), { ASSETS: { fetch: () => null } });
+    if (r) return res.writeHead(r.status, Object.fromEntries(r.headers)).end();
+  }
   let file = join(DIST, normalize(decodeURIComponent(new URL(req.url, BASE).pathname)));
   if (!file.startsWith(DIST)) return res.writeHead(403).end();
   try {
@@ -35,8 +42,8 @@ before(async () => {
 after(async () => { await browser?.close(); server?.close(); });
 
 /** Pagina con il Worker e Turnstile simulati; raccoglie errori, violazioni CSP ed eventi. */
-async function open(path, { count = null, width = 390, waitlist, reducedMotion = 'no-preference', consent = 0 } = {}) {
-  const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion });
+async function open(path, { count = null, width = 390, waitlist, reducedMotion = 'no-preference', consent = 0, locale = 'it-IT' } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion, locale });
   // Scelta sul banner già fatta (0 = rifiutato), salvo consent: null per vedere il banner.
   if (consent !== null) await ctx.addInitScript((a) => localStorage.setItem('unfold_consent', JSON.stringify({ a, t: Date.now() })), consent);
   const page = await ctx.newPage();
@@ -130,6 +137,51 @@ test('referral senza cookie: il codice resta nel cambio lingua', async () => {
   assert.deepEqual((await ctx.cookies()).filter((c) => c.domain.includes('127.0.0.1')), []);
   assert.match(await page.getAttribute('.lang a[lang=en]', 'href'), /\/en\/\?ref=amica12345$/);
   await ctx.close();
+});
+
+test('lingua: prima visita dal browser, scelta ricordata nel cookie', async () => {
+  const de = await open('/?ref=amica12345', { locale: 'de-DE', width: 1440 });
+  assert.match(de.page.url(), /\/en\/\?ref=amica12345$/);
+  assert.equal(await de.page.evaluate(() => document.cookie), '', 'nessun cookie senza una scelta');
+  await de.page.click('.lang a[lang=it]');
+  await de.page.waitForURL((u) => u.pathname === '/' && u.search === '?ref=amica12345');
+  const c = (await de.ctx.cookies()).find((x) => x.name === 'NEXT_LOCALE');
+  assert.equal(c.value, 'it');
+  assert.equal(c.path, '/');
+  // Nuova visita dall'esterno: resta l'italiano scelto
+  await de.page.goto(BASE + '/');
+  assert.equal(await de.page.getAttribute('html', 'lang'), 'it');
+  assert.deepEqual(de.problems, []);
+  await de.ctx.close();
+
+  // Browser italiano che sceglie l'inglese, dal telefono
+  const it = await open('/');
+  assert.equal(await it.page.getAttribute('html', 'lang'), 'it');
+  await it.page.click('a.lang-m');
+  await it.page.waitForURL(/\/en\/$/);
+  await it.page.goto(BASE + '/');
+  assert.match(it.page.url(), /\/en\/$/);
+  await it.ctx.close();
+
+  // ?lang= vince sul browser e vale come scelta
+  const q = await open('/?lang=it', { locale: 'fr-FR' });
+  assert.equal(await q.page.getAttribute('html', 'lang'), 'it');
+  assert.match(await q.page.evaluate(() => document.cookie), /NEXT_LOCALE=it/);
+  await q.ctx.close();
+});
+
+test('lingua: motori di ricerca, anteprime dei link e navigazione interna non si spostano', async () => {
+  const go = async (headers) => (await edge.fetch(new Request('https://unfoldinvites.com/', { headers }), { ASSETS: { fetch: () => new Response('ok') } })).status;
+  const en = { 'accept-language': 'en-US,en;q=0.9' };
+  assert.equal(await go({ ...en, 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1' }), 302);
+  assert.equal(await go({}), 200);
+  for (const ua of ['Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'Mozilla/5.0 (compatible; bingbot/2.0)', 'facebookexternalhit/1.1', 'WhatsApp/2.23.20.0']) {
+    assert.equal(await go({ ...en, 'user-agent': ua }), 200, ua);
+  }
+  assert.equal(await go({ ...en, referer: 'https://unfoldinvites.com/en/' }), 200, 'cookie bloccati: il selettore IT funziona');
+  assert.equal(await go({ ...en, referer: 'https://www.google.com/' }), 302);
+  assert.equal(browserLang('en;q=0.5, it;q=0.9'), 'it');
+  assert.equal(browserLang('de-DE,de;q=0.9,it;q=0.8'), 'en');
 });
 
 test('errori del form: email già in lista e troppi tentativi', async () => {
