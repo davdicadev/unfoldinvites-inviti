@@ -304,7 +304,7 @@
           "minimum": 0,
           "maximum": 10,
           "default": 4,
-          "x-label": "Accompagnatori massimi per invitato"
+          "x-label": "Accompagnatori massimi per invitato (adulti e bambini)"
         },
         "endpoint": {
           "type": [

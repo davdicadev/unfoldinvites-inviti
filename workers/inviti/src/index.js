@@ -3,20 +3,27 @@
 //   /<slug>            → pagina dell'invito nella lingua principale
 //   /<slug>/<lingua>   → le altre lingue (es. /giulia-e-marco/en)
 //   /_u/t|p|m/…        → file dei template, foto e brani copiati alla pubblicazione
+//   /_r/<invito>       → risposte degli ospiti, salvate su D1 (rsvp.js)
 //   tutto il resto     → l'app (service binding APP)
 //
 // Gli inviti non dipendono dall'app né da Supabase: se l'app è ferma, si aprono lo stesso.
 // I file in R2 li scrive l'app alla pubblicazione (web/src/lib/publish).
 
+import { handleRsvp, purge } from "./rsvp.js";
+
 /** Primi segmenti che appartengono all'app, mai a un invito. */
 const APP_PREFIXES = new Set(["app", "pro", "admin", "api", "frame", "_next", "t", "dev", "cdn-cgi", "monitoring"]);
 const SLUG = /^[a-z0-9](?:[a-z0-9-]{1,58}[a-z0-9])$/;
 const LANG = /^[a-z]{2}$/;
+const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const PUBLIC_FILE = /^(t|p|m)\/[A-Za-z0-9._/-]+$/;
 
-const INVITE_CSP = [
+/** Turnstile (controllo anti-robot dell'RSVP) solo dove è attivo. */
+const TURNSTILE = "https://challenges.cloudflare.com";
+const inviteCsp = (turnstile) => [
   "default-src 'self'",
-  "script-src 'self'",
+  `script-src 'self'${turnstile ? ` ${TURNSTILE}` : ""}`,
+  `frame-src ${turnstile ? TURNSTILE : "'none'"}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "media-src 'self'",
@@ -36,13 +43,13 @@ const SECURITY = {
   "X-Robots-Tag": "noindex, nofollow",
 };
 
-function htmlResponse(body, status = 200) {
+function htmlResponse(body, status = 200, turnstile = false) {
   return new Response(body, {
     status,
     headers: {
       ...SECURITY,
       "Content-Type": "text/html; charset=utf-8",
-      "Content-Security-Policy": INVITE_CSP,
+      "Content-Security-Policy": inviteCsp(turnstile),
       "X-Frame-Options": "DENY",
       "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
       // Si ricontrolla a ogni apertura: dopo "Ripubblica" gli ospiti vedono subito la versione nuova.
@@ -98,7 +105,7 @@ async function serveInvitation(env, slug, lang, search) {
     return closing ? htmlResponse(closing.body, 410) : htmlResponse(NOT_FOUND_PAGE, 410);
   }
   const page = await env.INVITI.get(`${base}${lang ? lang : "index"}.html`);
-  return page ? htmlResponse(page.body) : null;
+  return page ? htmlResponse(page.body, 200, !!env.TURNSTILE_SECRET) : null;
 }
 
 export async function handle(request, env) {
@@ -111,6 +118,12 @@ export async function handle(request, env) {
     if (!readOnly) return new Response("Metodo non consentito", { status: 405, headers: SECURITY });
     const file = await servePublicFile(request, env, parts.slice(1).join("/"));
     return file ?? new Response("Non trovato", { status: 404, headers: { ...SECURITY, "Cache-Control": "no-store" } });
+  }
+
+  if (first === "_r") {
+    const id = parts.length === 2 && UUID.test(parts[1]) ? parts[1] : null;
+    if (!id) return Response.json({ error: "closed" }, { status: 404, headers: { ...SECURITY, "Cache-Control": "no-store" } });
+    return handleRsvp(request, env, id, () => readJson(env.INVITI, `r/${id}.json`));
   }
 
   const maybeInvite = readOnly && parts.length >= 1 && parts.length <= 2 && !APP_PREFIXES.has(first) && SLUG.test(first) && (parts.length === 1 || LANG.test(parts[1]));
@@ -137,4 +150,8 @@ function forwarded(request, url) {
   return new Request(request, { headers });
 }
 
-export default { fetch: handle };
+export default {
+  fetch: handle,
+  /** Ogni notte: cancella le risposte scadute (wrangler.jsonc, triggers). */
+  scheduled: (event, env) => purge(env, (id) => readJson(env.INVITI, `r/${id}.json`), new Date(event.scheduledTime)),
+};

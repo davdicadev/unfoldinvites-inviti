@@ -12,7 +12,7 @@ export class RsvpError extends Error {
 }
 
 /**
- * @typedef {{name:string, days:Record<string,boolean>, companions:number, allergies:string, allergiesConsent:boolean, notes:string, lang:string}} RsvpPayload
+ * @typedef {{name:string, days:Record<string,boolean>, companions:number, children:number, vegetarians:number, allergies:string, allergiesConsent:boolean, notes:string, lang:string}} RsvpPayload
  * @param {RsvpPayload} payload
  * @param {{endpoint?:string|null, edit?:{id:string, token:string}|null}} options
  */
@@ -34,6 +34,8 @@ export async function submitRsvp(payload, { endpoint = null, edit = null } = {})
     throw new RsvpError('network');
   }
   const body = await res.json().catch(() => ({}));
+  // La risposta di prima non c'è più (cancellata): si rimanda come nuova.
+  if (edit && body.error === 'edit') return submitRsvp(payload, { endpoint });
   if (!res.ok) throw new RsvpError(body.error || 'network');
   return { ok: true, id: body.id, token: body.token ?? edit?.token ?? null };
 }

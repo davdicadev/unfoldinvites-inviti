@@ -51,4 +51,22 @@ describe("planPublication", () => {
     expect(plan.pages[1].html).toContain('href="/giulia-e-marco"');
     expect(pageHref("a-b", "it", "it")).toBe("/a-b");
   });
+
+  it("RSVP: endpoint del Worker nella pagina e regole per le risposte", () => {
+    expect(plan.rsvp).toMatchObject({ enabled: true, days: (madreperla.demo as { days: Array<{ id: string }> }).days.map((d) => d.id), maxCompanions: 4, timeZone: "Europe/Rome" });
+    if (!plan.rsvp.enabled) throw new Error();
+    expect((Date.parse(plan.rsvp.deleteAfter) - Date.parse(plan.rsvp.lastDay)) / 86_400_000).toBe(90);
+    expect(plan.pages[0].html).toContain(`/_r/${INV}`);
+    expect(plan.pages[0].html).not.toContain("cf-turnstile");
+  });
+
+  it("RSVP: spento con Essential, e un endpoint salvato nei contenuti non passa mai", () => {
+    const c = { ...content(), tier: "essential", rsvp: { endpoint: "https://altro.it/ruba", turnstileSiteKey: "finta" } } as unknown as InvitationContent;
+    const off = planPublication({ template: madreperla, content: c, invitationId: INV, slug: "a-b", version: "v1", assetDir: "x", expiresAt: null, turnstileSiteKey: "0x4" });
+    expect(off.rsvp).toEqual({ enabled: false });
+    expect(off.pages[0].html).not.toMatch(/altro\.it|finta|_r\//);
+    const on = planPublication({ template: madreperla, content: { ...c, tier: "complete" } as unknown as InvitationContent, invitationId: INV, slug: "a-b", version: "v1", assetDir: "x", expiresAt: null, turnstileSiteKey: "0x4" });
+    expect(on.pages[0].html).not.toContain("altro.it");
+    expect(on.pages[0].html).toContain('data-sitekey="0x4"');
+  });
 });

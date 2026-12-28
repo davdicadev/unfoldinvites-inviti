@@ -80,13 +80,14 @@ export async function writePublication(p: {
   const store = await publishStore();
   const dir = assetDir(p.template);
   const version = Date.now().toString(36);
-  const plan = planPublication({ ...p, version, assetDir: dir });
+  const plan = planPublication({ ...p, version, assetDir: dir, turnstileSiteKey: process.env.RSVP_TURNSTILE_SITEKEY || null });
 
   await copyTemplate(store, p.template, dir);
   await copyPhotos(store, plan.photos);
   await copyTracks(store, plan.tracks);
   for (const page of plan.pages) await store.put(page.key, page.html, "text/html; charset=utf-8", true);
 
+  await store.put(`r/${p.invitationId}.json`, JSON.stringify(plan.rsvp), "application/json");
   await store.put(pointerKey(p.slug), JSON.stringify(plan.pointer), "application/json");
   if (p.previousSlug && p.previousSlug !== p.slug) {
     const redirect: PublishedPointer = { redirect: p.slug };

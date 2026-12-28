@@ -3,7 +3,7 @@
 // Dopo l'invio: la porta blu ad arco, "Risposta ricevuta", il riepilogo e il calendario.
 import { html } from '../../madreperla/lib/html.js';
 import { bindCalendarButtons } from '../../madreperla/lib/links.js';
-import { enhance as madreperlaEnhance, rsvpDays } from '../../madreperla/sections/rsvp.js';
+import { counters, editUntilDate, enhance as madreperlaEnhance, rsvpDays } from '../../madreperla/sections/rsvp.js';
 import { icon, limone } from '../lib/ornaments.js';
 import { art, icsData } from './common.js';
 
@@ -24,11 +24,10 @@ function yesNo(ctx, name, legendHtml) {
 export function render(s, ctx) {
   const { couple, event } = ctx.content;
   const r = ctx.content.rsvp || {};
-  const max = r.maxCompanions ?? 4;
   const days = rsvpDays(ctx);
   const multi = days.length > 1;
   const deadline = r.deadline ? ctx.fmt.dayMonth(`${r.deadline}T12:00:00`) : null;
-  const editUntil = r.deadline ? ctx.fmt.dayMonth(`${r.deadline}T12:00:00`) : null;
+  const editUntil = editUntilDate(ctx);
   const ics = icsData({ title: event.calendarTitle || `${couple.partner1} & ${couple.partner2}`, start: event.start, durationMinutes: 480, location: event.place, filename: 'matrimonio.ics' });
   return html`<div class="rsvp" data-view="form">
       <header class="sec-head">
@@ -54,17 +53,7 @@ export function render(s, ctx) {
           <p class="field__err" id="rsvp-att-err" hidden>${alert()}<span>${ctx.t(multi ? 'rsvp.errorAttendingDays' : 'rsvp.errorAttending')}</span></p>
         </div>
 
-        <div class="field rsvp__if-yes" data-field="companions">
-          <span class="field__label" id="rsvp-comp-label">${ctx.t('rsvp.companions')}</span>
-          <div class="stepper-row">
-            <div class="stepper" role="group" aria-labelledby="rsvp-comp-label">
-              <button type="button" class="stepper__btn" data-step="-1" aria-label="${ctx.t('rsvp.companionsLess')}">${icon('minus', 18)}</button>
-              <output class="stepper__val" name="companions" aria-live="polite" aria-labelledby="rsvp-comp-label">0</output>
-              <button type="button" class="stepper__btn" data-step="1" aria-label="${ctx.t('rsvp.companionsMore')}" data-max="${max}">${icon('plus', 18)}</button>
-            </div>
-            <span class="stepper__max">${ctx.t('rsvp.companionsMax', { max })}</span>
-          </div>
-        </div>
+        ${counters(ctx, { minus: icon('minus', 18), plus: icon('plus', 18) })}
 
         <div class="field rsvp__if-yes" data-field="allergies">
           <label class="field__label" for="rsvp-allergies">${ctx.t('rsvp.allergies')}</label>

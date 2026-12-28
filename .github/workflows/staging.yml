@@ -8,6 +8,7 @@ name: Staging
 #   BREVO_SMTP_LOGIN, BREVO_SMTP_KEY                 → email del codice di accesso (Supabase Auth)
 #   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID      → pubblicazione dell'app su Workers
 #   BREVO_API_KEY, ANTHROPIC_API_KEY                 → segreti dell'app (email, aiuto AI e traduzioni)
+#   TURNSTILE_SECRET                                 → anti-robot delle risposte (facoltativo; con RSVP_TURNSTILE_SITEKEY in web/wrangler.jsonc)
 #   GOOGLE_MAPS_API_KEY                              → suggerimenti dei luoghi (facoltativo: senza, campi a mano)
 on:
   push:
@@ -88,10 +89,30 @@ jobs:
           npm run cf:build
       - name: Spazio R2 per gli inviti pubblicati
         run: npx wrangler r2 bucket info unfold-inviti-staging >/dev/null 2>&1 || npx wrangler r2 bucket create unfold-inviti-staging
+      - name: Database D1 delle risposte (creato in UE se manca) e migrazioni
+        working-directory: workers/inviti
+        run: |
+          npx wrangler d1 info unfold-rsvp-staging --json > /tmp/d1.json 2>/dev/null || npx wrangler d1 create unfold-rsvp-staging --jurisdiction eu
+          npx wrangler d1 info unfold-rsvp-staging --json > /tmp/d1.json
+          node -e '
+            const fs = require("fs");
+            const id = JSON.parse(fs.readFileSync("/tmp/d1.json", "utf8")).uuid;
+            if (!/^[0-9a-f-]{36}$/.test(id ?? "")) throw new Error("id del database D1 non trovato");
+            fs.writeFileSync("wrangler.jsonc", fs.readFileSync("wrangler.jsonc", "utf8").replace("00000000-0000-0000-0000-000000000000", id));'
+          npx wrangler d1 migrations apply RSVP --remote
       - name: Pubblicazione dell'app su Workers
         run: npx wrangler deploy
       - name: Worker degli inviti (davanti a staging.unfoldinvites.com)
         run: npx wrangler deploy -c ../workers/inviti/wrangler.jsonc
+      - name: Segreti del Worker degli inviti
+        working-directory: workers/inviti
+        env:
+          TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
+        # RATE_SECRET protegge le impronte degli indirizzi (durano un'ora): può cambiare a ogni pubblicazione.
+        run: |
+          node -e 'const s={RATE_SECRET:require("crypto").randomBytes(32).toString("hex")}; if (process.env.TURNSTILE_SECRET) s.TURNSTILE_SECRET=process.env.TURNSTILE_SECRET; require("fs").writeFileSync("/tmp/inviti-secrets.json", JSON.stringify(s))'
+          npx wrangler secret bulk /tmp/inviti-secrets.json
+          rm -f /tmp/inviti-secrets.json
       - name: Segreti dell'app
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}

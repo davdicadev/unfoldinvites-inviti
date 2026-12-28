@@ -1,5 +1,6 @@
 import { renderClosingDocument, renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
 import { uploadRefs } from "@/lib/editor/media-check";
+import { rsvpConfig, rsvpEndpoint, type RsvpConfig } from "./rsvp";
 
 /** Prefisso degli URL dei file degli inviti pubblicati (non può essere uno slug: inizia con "_"). */
 export const PUBLIC_PREFIX = "/_u/";
@@ -15,6 +16,8 @@ export type PublishPlan = {
   photos: string[];
   /** Brani della libreria da copiare (nome del file, chiave dopo "m/"). */
   tracks: string[];
+  /** Regole per le risposte degli ospiti, in r/<invito>.json. */
+  rsvp: RsvpConfig;
   /** Puntatore da scrivere per ultimo in s/<slug>.json. */
   pointer: PublishedPointer;
 };
@@ -37,6 +40,8 @@ export function planPublication(p: {
   assetDir: string;
   /** Fine della pubblicazione (12 mesi dopo l'evento): poi il Worker mostra closing.html. */
   expiresAt: string | null;
+  /** Chiave pubblica di Turnstile per il modulo RSVP (senza, nessun controllo anti-robot). */
+  turnstileSiteKey?: string | null;
 }): PublishPlan {
   const languages = (p.content.languages?.length ? p.content.languages : ["it"]) as string[];
   const main = languages[0];
@@ -51,6 +56,14 @@ export function planPublication(p: {
     } else {
       content = { ...content, music: null } as InvitationContent;
     }
+  }
+  // Indirizzo e chiave li decide sempre la pubblicazione, mai i contenuti salvati.
+  const rsvp = rsvpConfig(content);
+  if (content.rsvp || rsvp.enabled) {
+    content = {
+      ...content,
+      rsvp: { ...(content.rsvp as object | undefined), endpoint: rsvp.enabled ? rsvpEndpoint(p.invitationId) : null, turnstileSiteKey: (rsvp.enabled && p.turnstileSiteKey) || null },
+    } as InvitationContent;
   }
   const photos = [...uploadRefs(content, p.invitationId)];
   const assetBase = `${PUBLIC_PREFIX}t/${p.template.id}/${p.assetDir}/`;
@@ -67,5 +80,5 @@ export function planPublication(p: {
     }),
   }));
   pages.push({ key: `i/${p.invitationId}/${p.version}/closing.html`, html: renderClosingDocument({ template: p.template, content, assetBase }) });
-  return { pages, photos, tracks, pointer: { invitation: p.invitationId, version: p.version, languages, expiresAt: p.expiresAt } };
+  return { pages, photos, tracks, rsvp, pointer: { invitation: p.invitationId, version: p.version, languages, expiresAt: p.expiresAt } };
 }

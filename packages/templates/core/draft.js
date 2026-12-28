@@ -160,6 +160,11 @@ export function createDraft(template, input) {
   const demoMain = mainDay(c);
   const shift = Math.round((Date.parse(`${input.mainDate}T12:00:00Z`) - Date.parse(`${demoMain.date}T12:00:00Z`)) / 86400000);
   for (const d of c.days) c = moveDay(c, d.id, addDays(d.date, shift));
+  // Anche la scadenza delle risposte; se cade nel passato la sceglieranno gli sposi.
+  if (c.rsvp?.deadline) {
+    c.rsvp.deadline = addDays(c.rsvp.deadline, shift);
+    if (c.rsvp.deadline < new Date().toISOString().slice(0, 10)) delete c.rsvp.deadline;
+  }
   c = setDayCount(c, input.dayCount, input.labels);
 
   // Il giorno prima (welcome party) esiste solo se la festa dura più di un giorno.

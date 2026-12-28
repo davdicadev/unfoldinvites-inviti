@@ -9,5 +9,9 @@
   "workers_dev": false,
   "routes": [{ "pattern": "staging.unfoldinvites.com", "custom_domain": true }],
   "r2_buckets": [{ "binding": "INVITI", "bucket_name": "unfold-inviti-staging" }],
+  // Risposte degli ospiti. L'id vero lo mette il workflow Staging (crea il database se manca, dati in UE).
+  "d1_databases": [{ "binding": "RSVP", "database_name": "unfold-rsvp-staging", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  // Pulizia delle risposte 90 giorni dopo la festa.
+  "triggers": { "crons": ["17 3 * * *"] },
   "services": [{ "binding": "APP", "service": "unfold-app-staging" }]
 }

@@ -31,9 +31,41 @@ function yesNo(ctx, name, legendHtml, describedBy) {
   </fieldset>`;
 }
 
+function counter(ctx, name, { minus, plus }, hint) {
+  return html`<div class="field rsvp__if-yes" data-field="${name}">
+          <span class="field__label" id="rsvp-${name}-label">${ctx.t(`rsvp.${name}`)}</span>
+          <div class="stepper-row">
+            <div class="stepper" role="group" aria-labelledby="rsvp-${name}-label" data-counter="${name}">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="${ctx.t(`rsvp.${name}Less`)}">${minus}</button>
+              <output class="stepper__val" aria-live="polite" aria-labelledby="rsvp-${name}-label">0</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="${ctx.t(`rsvp.${name}More`)}">${plus}</button>
+            </div>
+            ${hint ? html`<span class="stepper__max">${hint}</span>` : ''}
+          </div>
+        </div>`;
+}
+
+/**
+ * Quante persone: altri adulti e bambini (insieme, al massimo maxCompanions) e quanti
+ * menù vegetariani. Senza accompagnatori ammessi restano solo i menù.
+ */
+export function counters(ctx, icons = { minus: '−', plus: '+' }) {
+  const max = ctx.content.rsvp?.maxCompanions ?? 4;
+  return html`${max > 0 ? html`${counter(ctx, 'companions', icons, ctx.t('rsvp.companionsMax', { max }))}
+        ${counter(ctx, 'children', icons)}` : ''}
+        ${counter(ctx, 'vegetarians', icons)}`;
+}
+
+/** "Puoi cambiarla fino al venerdì 20 agosto": in italiano il giorno a metà frase è minuscolo. */
+export function editUntilDate(ctx) {
+  const d = ctx.content.rsvp?.deadline;
+  if (!d) return null;
+  const text = ctx.fmt.dayMonth(`${d}T12:00:00`);
+  return ctx.locale.startsWith('en') ? text : text.charAt(0).toLowerCase() + text.slice(1);
+}
+
 export function render(s, ctx) {
   const r = ctx.content.rsvp || {};
-  const max = r.maxCompanions ?? 4;
   const days = rsvpDays(ctx);
   const multi = days.length > 1;
   return html`
@@ -60,14 +92,7 @@ export function render(s, ctx) {
           <p class="field__err" id="rsvp-att-err" hidden>${alert()}<span>${ctx.t(multi ? 'rsvp.errorAttendingDays' : 'rsvp.errorAttending')}</span></p>
         </div>
 
-        <div class="field rsvp__if-yes" data-field="companions">
-          <span class="field__label" id="rsvp-comp-label">${ctx.t('rsvp.companions')}</span>
-          <div class="stepper" role="group" aria-labelledby="rsvp-comp-label">
-            <button type="button" class="stepper__btn" data-step="-1" aria-label="${ctx.t('rsvp.companionsLess')}">−</button>
-            <output class="stepper__val" name="companions" aria-live="polite" aria-labelledby="rsvp-comp-label">0</output>
-            <button type="button" class="stepper__btn" data-step="1" aria-label="${ctx.t('rsvp.companionsMore')}" data-max="${max}">+</button>
-          </div>
-        </div>
+        ${counters(ctx)}
 
         <div class="field rsvp__if-yes" data-field="allergies">
           <label class="field__label" for="rsvp-allergies">${ctx.t('rsvp.allergies')}</label>
@@ -109,31 +134,39 @@ function firstName(full) {
   return full.trim().split(/\s+/)[0] || full.trim();
 }
 
-const ERROR_TEXT = { rate: 'rsvp.errorRate', pin: 'rsvp.errorPin', captcha: 'rsvp.errorCaptcha', name: 'rsvp.errorName', days: 'rsvp.errorAttendingDays', consent: 'rsvp.errorConsent' };
+const ERROR_TEXT = { rate: 'rsvp.errorRate', pin: 'rsvp.errorPin', captcha: 'rsvp.errorCaptcha', name: 'rsvp.errorName', days: 'rsvp.errorAttendingDays', consent: 'rsvp.errorConsent', closed: 'rsvp.errorClosed' };
 
 export function enhance(el, s, ctx) {
   const root = el.querySelector('.rsvp');
   const form = root.querySelector('.rsvp__form');
   const summary = root.querySelector('.rsvp__summary');
   const done = root.querySelector('.rsvp__done');
-  const out = form.querySelector('.stepper__val');
   const consent = form.querySelector('.rsvp__consent');
   const max = ctx.content.rsvp?.maxCompanions ?? 4;
   const endpoint = ctx.content.rsvp?.endpoint ?? null;
   const days = rsvpDays(ctx);
   const dayIds = days.map((d) => d.id);
-  const state = { companions: 0, edit: null };
+  const state = { companions: 0, children: 0, vegetarians: 0, edit: null };
 
-  const setCompanions = (n) => {
-    state.companions = Math.max(0, Math.min(max, n));
-    out.value = String(state.companions);
-    out.textContent = String(state.companions);
-    form.querySelector('[data-step="-1"]').disabled = state.companions === 0;
-    form.querySelector('[data-step="1"]').disabled = state.companions === max;
+  const limit = (name) => (name === 'companions' ? max - state.children : name === 'children' ? max - state.companions : 1 + state.companions + state.children);
+  /** Cambia un contatore; gli altri si adeguano (bambini e adulti insieme non superano il massimo). */
+  const setCount = (name, n) => {
+    state[name] = Math.max(0, Math.min(limit(name), Number(n) || 0));
+    state.vegetarians = Math.min(state.vegetarians, limit('vegetarians'));
+    for (const el of form.querySelectorAll('[data-counter]')) {
+      const key = el.dataset.counter;
+      const out = el.querySelector('.stepper__val');
+      if (out.textContent !== String(state[key])) out.textContent = String(state[key]);
+      el.querySelector('[data-step="-1"]').disabled = state[key] === 0;
+      el.querySelector('[data-step="1"]').disabled = state[key] >= limit(key);
+    }
   };
-  setCompanions(0);
+  setCount('companions', 0);
   form.querySelectorAll('[data-step]').forEach((b) =>
-    b.addEventListener('click', () => setCompanions(state.companions + Number(b.dataset.step)))
+    b.addEventListener('click', () => {
+      const name = b.closest('[data-counter]').dataset.counter;
+      setCount(name, state[name] + Number(b.dataset.step));
+    })
   );
 
   const dayValue = (id) => {
@@ -176,6 +209,8 @@ export function enhance(el, s, ctx) {
       name: form.elements.name.value.trim(),
       days: Object.fromEntries(dayIds.map((id) => [id, dayValue(id)])),
       companions: attending ? state.companions : 0,
+      children: attending ? state.children : 0,
+      vegetarians: attending ? state.vegetarians : 0,
       allergies,
       allergiesConsent: !!allergies && form.elements.allergiesConsent.checked,
       notes: form.elements.notes.value.trim(),
@@ -190,7 +225,8 @@ export function enhance(el, s, ctx) {
       const v = data.days?.[id];
       for (const input of form.querySelectorAll(`input[name="day-${id}"]`)) input.checked = (v === true && input.value === 'yes') || (v === false && input.value === 'no');
     }
-    setCompanions(data.companions ?? 0);
+    state.companions = state.children = state.vegetarians = 0;
+    for (const name of ['companions', 'children', 'vegetarians']) setCount(name, data[name]);
     form.elements.allergies.value = data.allergies ?? '';
     form.elements.allergiesConsent.checked = !!data.allergiesConsent;
     form.elements.notes.value = data.notes ?? '';
@@ -232,7 +268,7 @@ export function enhance(el, s, ctx) {
       // Verifica anti-bot (solo inviti pubblicati con la chiave Turnstile).
       const token = form.querySelector('[name="cf-turnstile-response"]')?.value || null;
       const res = await submitRsvp(token ? { ...data, turnstile: token } : data, { endpoint, edit: state.edit });
-      if (res.id && res.token) state.edit = { id: res.id, token: res.token };
+      state.edit = res.id && res.token ? { id: res.id, token: res.token } : null;
       saveLocal(endpoint, { edit: state.edit, data });
       showDone(data, true);
     } catch (err) {
@@ -257,7 +293,11 @@ export function enhance(el, s, ctx) {
     const rows = days.length > 1
       ? [[ctx.t('rsvp.summaryDays'), yesDays.length ? yesDays.join(', ') : ctx.t('rsvp.none')]]
       : [[ctx.t('rsvp.summaryAttending'), ctx.t(attending ? 'rsvp.yes' : 'rsvp.no')]];
-    if (attending) rows.push([ctx.t('rsvp.summaryCompanions'), String(data.companions)]);
+    if (attending) {
+      if (max > 0) rows.push([ctx.t('rsvp.companions'), String(data.companions)]);
+      if (data.children) rows.push([ctx.t('rsvp.children'), String(data.children)]);
+      if (data.vegetarians) rows.push([ctx.t('rsvp.vegetarians'), String(data.vegetarians)]);
+    }
     done.querySelector('.rsvp__recap').innerHTML = rows
       .map(([k, v]) => toString(html`<div class="rsvp__recap-row"><dt>${k}</dt><dd>${v}</dd></div>`))
       .join('');
@@ -286,11 +326,13 @@ export function enhance(el, s, ctx) {
     form.elements.name.focus();
   });
 
+  root.dataset.ready = '1';
   // Risposta già data da questo telefono: si mostra il riepilogo, con "Modifica".
   const saved = loadSaved(endpoint);
-  if (saved?.data && saved.data.days && dayIds.every((id) => typeof saved.data.days[id] === 'boolean')) {
+  if (saved?.data?.days) {
     state.edit = saved.edit ?? null;
     fill(saved.data);
-    showDone(saved.data, false);
+    // Se gli sposi hanno cambiato i giorni, resta il modulo già compilato, da completare.
+    if (dayIds.every((id) => typeof saved.data.days[id] === 'boolean')) showDone(saved.data, false);
   }
 }

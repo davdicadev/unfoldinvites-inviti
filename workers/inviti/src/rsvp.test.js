@@ -1,0 +1,125 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import worker, { handle } from "./index.js";
+import { RATE_LIMIT, today } from "./rsvp.js";
+import { fakeD1 } from "../test/d1.js";
+
+const INV = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb";
+const URL_ = `https://unfoldinvites.com/_r/${INV}`;
+const plus = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+const CFG = { enabled: true, days: ["d1", "d2"], deadline: plus(30), maxCompanions: 3, lastDay: plus(60), deleteAfter: plus(150), timeZone: "Europe/Rome" };
+const OK = { name: "Zia Paola", days: { d1: true, d2: false }, companions: 1, children: 2, vegetarians: 1, allergies: "", allergiesConsent: false, notes: "Evviva", lang: "it" };
+
+function setup(cfg = CFG, extra = {}) {
+  const files = { [`r/${INV}.json`]: cfg };
+  const env = {
+    RSVP: fakeD1(),
+    RATE_SECRET: "segreto",
+    INVITI: { get: async (k) => (files[k] ? { json: async () => files[k] } : null) },
+    APP: { fetch: async () => assert.fail("l'RSVP non deve passare dall'app") },
+    ...extra,
+  };
+  const send = async (body, { ip = "1.2.3.4", headers = {}, method = "POST", url = URL_ } = {}) => {
+    const res = await handle(new Request(url, { method, headers: { Origin: "https://unfoldinvites.com", "Content-Type": "application/json", "CF-Connecting-IP": ip, ...headers }, body: method === "POST" ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined }), env);
+    return { status: res.status, ...(await res.json()) };
+  };
+  return { env, files, send, rows: () => env.RSVP.rows("SELECT * FROM rsvp_responses ORDER BY created_at") };
+}
+
+test("salva la risposta, con il codice di modifica solo come hash", async () => {
+  const { send, rows, env } = setup();
+  const r = await send(OK);
+  assert.equal(r.status, 201);
+  assert.match(r.token, /^[0-9a-f]{64}$/);
+  const [row] = rows();
+  assert.deepEqual([row.name, row.days, row.attending, row.companions, row.children, row.vegetarians, row.notes, row.late, row.guest_id], ["Zia Paola", '{"d1":true,"d2":false}', 1, 1, 2, 1, "Evviva", 0, null]);
+  assert.equal(row.delete_after, CFG.deleteAfter);
+  assert.ok(!JSON.stringify(row).includes(r.token));
+  assert.ok(!JSON.stringify(env.RSVP.rows("SELECT * FROM rsvp_rate")).includes("1.2.3.4"), "mai l'IP");
+});
+
+test("correzione dallo stesso telefono; con un codice sbagliato no", async () => {
+  const { send, rows } = setup();
+  const r = await send(OK);
+  assert.equal((await send({ ...OK, days: { d1: false, d2: false }, editId: r.id, editToken: r.token })).status, 200);
+  assert.equal(rows().length, 1);
+  assert.deepEqual([rows()[0].attending, rows()[0].companions, rows()[0].children, rows()[0].vegetarians], [0, 0, 0, 0], "chi non viene non porta nessuno");
+  const bad = await send({ ...OK, name: "Altro", editId: r.id, editToken: "0".repeat(64) });
+  assert.deepEqual([bad.status, bad.error], [403, "edit"]);
+  assert.equal(rows()[0].name, "Zia Paola");
+});
+
+test("risposte non valide", async () => {
+  const { send, rows } = setup();
+  for (const [change, error] of [
+    [{ name: " a " }, "name"], [{ name: 5 }, "name"],
+    [{ days: { d1: true } }, "days"], [{ days: { d1: true, d2: "sì" } }, "days"], [{ days: { d1: true, d2: true, d9: true } }, "days"], [{ days: null }, "days"],
+    [{ companions: 2, children: 2 }, "companions"], [{ companions: -1 }, "companions"], [{ children: 1.5 }, "companions"], [{ children: "2" }, "companions"], [{ vegetarians: 5 }, "companions"],
+    [{ allergies: "noci" }, "consent"], [{ allergies: "noci", allergiesConsent: "true" }, "consent"],
+  ]) {
+    const r = await send({ ...OK, ...change });
+    assert.deepEqual([r.status, r.error], [422, error], JSON.stringify(change));
+  }
+  assert.equal((await send("{")).status, 400);
+  assert.equal((await send("null")).status, 400);
+  assert.equal((await send({ ...OK, notes: "x".repeat(9000) })).status, 413);
+  assert.equal(rows().length, 0);
+  assert.equal((await send({ ...OK, allergies: "noci", allergiesConsent: true })).status, 201);
+  assert.equal(rows()[0].allergies, "noci");
+});
+
+test("solo dalla pagina dell'invito, solo POST, solo inviti con RSVP attivo", async () => {
+  const { send, files } = setup();
+  assert.equal((await send(OK, { headers: { Origin: "https://altro.it" } })).status, 403);
+  assert.equal((await send(OK, { headers: { "Content-Type": "text/plain" } })).status, 415);
+  assert.equal((await send(null, { method: "GET" })).status, 405);
+  assert.equal((await send(OK, { url: "https://unfoldinvites.com/_r/altro" })).status, 404);
+  files[`r/${INV}.json`] = { enabled: false };
+  assert.deepEqual([(await send(OK)).status, (await send(OK)).error], [404, "closed"]);
+});
+
+test("dopo la scadenza: accettata e segnata in ritardo; dopo la festa: chiusa", async () => {
+  const late = setup({ ...CFG, deadline: plus(-2) });
+  assert.equal((await late.send(OK)).late, true);
+  assert.equal(late.rows()[0].late, 1);
+  const over = setup({ ...CFG, lastDay: plus(-2) });
+  assert.deepEqual([(await over.send(OK)).status, over.rows().length], [410, 0]);
+  assert.equal(today("Europe/Rome", new Date("2027-06-12T22:30:00Z")), "2027-06-13");
+  assert.equal(today("Non/Esiste", new Date("2027-06-12T22:30:00Z")), "2027-06-13");
+});
+
+test("limite di invii per indirizzo", async () => {
+  const { send } = setup();
+  for (let i = 0; i < RATE_LIMIT; i++) assert.equal((await send(OK)).status, 201);
+  assert.deepEqual([(await send(OK)).status, (await send(OK)).error], [429, "rate"]);
+  assert.equal((await send(OK, { ip: "5.6.7.8" })).status, 201);
+});
+
+test("Turnstile: con la chiave serve un gettone valido", async () => {
+  const seen = [];
+  const { send, rows } = setup(CFG, {
+    TURNSTILE_SECRET: "chiave",
+    fetch: async (_url, { body }) => (seen.push(body.get("response")), Response.json({ success: body.get("response") === "buono" })),
+  });
+  assert.deepEqual([(await send(OK)).status, (await send(OK)).error], [403, "captcha"]);
+  assert.equal((await send({ ...OK, turnstile: "falso" })).status, 403);
+  // Risposta cancellata: "edit" senza consumare il gettone
+  assert.equal((await send({ ...OK, turnstile: "buono", editId: "0".repeat(32), editToken: "0".repeat(64) })).error, "edit");
+  assert.deepEqual(seen, ["falso"]);
+  assert.equal((await send({ ...OK, turnstile: "buono" })).status, 201);
+  assert.equal(rows().length, 1);
+});
+
+test("pulizia notturna: 90 giorni dopo la festa, salvo festa rimandata", async () => {
+  const { send, env, files, rows } = setup();
+  await send(OK);
+  const run = async (date) => worker.scheduled({ scheduledTime: Date.parse(`${date}T03:00:00Z`) }, env);
+  await run(CFG.deleteAfter);
+  assert.equal(rows().length, 1);
+  files[`r/${INV}.json`] = { ...CFG, deleteAfter: plus(300) };
+  await run(plus(200));
+  assert.equal(rows()[0].delete_after, plus(300));
+  await run(plus(301));
+  assert.equal(rows().length, 0);
+  assert.equal(env.RSVP.rows("SELECT * FROM rsvp_rate").length, 0);
+});

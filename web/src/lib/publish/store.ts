@@ -7,6 +7,7 @@ import "server-only";
  * Chiavi (le legge anche il Worker che serve gli inviti su /<slug>):
  *   s/<slug>.json                       → quale invito e quale versione mostrare (o un redirect)
  *   i/<invito>/<versione>/index.html    → pagina nella lingua principale; <lingua>.html per le altre
+ *   r/<invito>.json                     → regole per le risposte degli ospiti (RSVP)
  *   p/<proprietario>/<invito>/<foto>.webp → foto caricate (immutabili: il nome è un uuid)
  *   m/<brano>.mp3                       → brani della libreria
  *   t/<template>/<impronta>/…           → file del template (immutabili per impronta)
