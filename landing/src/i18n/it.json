@@ -212,6 +212,37 @@
       }
     ]
   },
+  "panel": {
+    "eyebrow": "Il vostro pannello",
+    "titleA": "Dietro le quinte, ",
+    "titleEm": "è tutto semplice",
+    "text": "Dal telefono sul divano o dal computer, l'invito lo create e lo seguite voi. Senza installare niente.",
+    "items": [
+      {
+        "id": "editor",
+        "title": "Create l'invito",
+        "text": "Scegliete la busta, accendete le sezioni che vi servono e scrivete i testi. Ogni modifica si vede subito nell'anteprima.",
+        "points": [
+          "Fino a tre giorni di festa, ognuno con le sue sezioni",
+          "Modifiche in ogni momento, anche dopo l'invio",
+          "La bozza si salva da sola"
+        ],
+        "alt": "La pagina di modifica dell'invito di Giulia e Marco: a sinistra le sezioni da accendere o spegnere, a destra l'anteprima dal vivo sul telefono"
+      },
+      {
+        "id": "ospiti",
+        "title": "Raccogliete le risposte",
+        "text": "Chi ci sarà, giorno per giorno, in un'unica lista. Con i bambini, i menù vegetariani e le note per la cucina già contati.",
+        "points": [
+          "Ogni famiglia vede solo i giorni a cui è invitata",
+          "Un promemoria a chi non ha ancora risposto",
+          "La lista per il catering, pronta da scaricare"
+        ],
+        "alt": "La pagina con le risposte degli ospiti: 11 confermati su 13, tre bambini, un menù vegetariano e la lista delle famiglie"
+      }
+    ],
+    "note": "Schermate della piattaforma con dati di esempio."
+  },
   "craft": {
     "eyebrow": "Disegnati in Italia",
     "titleA": "La cura della carta, ",

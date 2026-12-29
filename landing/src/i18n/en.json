@@ -212,6 +212,37 @@
       }
     ]
   },
+  "panel": {
+    "eyebrow": "Your dashboard",
+    "titleA": "Behind the scenes, ",
+    "titleEm": "it's all simple",
+    "text": "From your phone on the sofa or from your computer, you create the invitation and follow it yourselves. Nothing to install.",
+    "items": [
+      {
+        "id": "editor",
+        "title": "Create the invitation",
+        "text": "Choose the envelope, turn on the sections you need and write your words. Every change shows up straight away in the preview.",
+        "points": [
+          "Up to three days of celebration, each with its own sections",
+          "Changes at any time, even after sending",
+          "Your draft saves itself"
+        ],
+        "alt": "The editing page for Giulia and Marco's invitation: sections to turn on or off on the left, a live phone preview on the right"
+      },
+      {
+        "id": "ospiti",
+        "title": "Collect the replies",
+        "text": "Who's coming, day by day, in a single list. With children, vegetarian menus and kitchen notes already counted.",
+        "points": [
+          "Each family sees only the days they're invited to",
+          "A reminder for those who haven't replied yet",
+          "The list for the caterer, ready to download"
+        ],
+        "alt": "The page with guest replies: 11 confirmed out of 13, three children, one vegetarian menu and the list of families"
+      }
+    ],
+    "note": "Screens from the platform, with sample data."
+  },
   "craft": {
     "eyebrow": "Designed in Italy",
     "titleA": "The care of paper, ",

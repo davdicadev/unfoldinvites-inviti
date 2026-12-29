@@ -277,3 +277,26 @@ test('mobile: le file scorrevoli non bloccano lo scorrimento verticale della pag
   assert.deepEqual(stuck, []);
   await ctx.close();
 });
+
+test('pannello degli sposi: da computer finestra e telefono, da telefono solo il telefono, in due lingue', async () => {
+  for (const [path, title] of [['/?lang=it', 'Raccogliete le risposte'], ['/en/', 'Collect the replies']]) {
+    for (const [width, windows, phones] of [[1440, 2, 2], [390, 0, 2]]) {
+      const context = await browser.newContext({ viewport: { width, height: 844 } });
+      const page = await context.newPage();
+      await page.goto(BASE + path);
+      const section = page.locator('#pannello');
+      const heading = section.locator('h2');
+      await heading.scrollIntoViewIfNeeded();
+      await page.waitForFunction((el) => { for (let n = el; n; n = n.parentElement) if (Number(getComputedStyle(n).opacity) < 1) return false; return true; }, await heading.elementHandle());
+      await section.getByRole('heading', { name: title }).scrollIntoViewIfNeeded();
+      const images = section.locator('img').filter({ visible: true });
+      assert.equal(await images.count(), windows + phones);
+      for (const img of await images.all()) {
+        await img.scrollIntoViewIfNeeded();
+        await page.waitForFunction((el) => el.complete && el.naturalWidth > 0, await img.elementHandle());
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+      await context.close();
+    }
+  }
+});
