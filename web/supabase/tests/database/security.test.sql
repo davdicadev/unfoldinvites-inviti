@@ -1,7 +1,7 @@
 -- Revisione di sicurezza: indirizzi già usati, tetti per persona, conservazione della lista invitati.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(13);
+select plan(14);
 
 create function pg_temp.as_user(p uuid) returns void language plpgsql as $$
 begin
@@ -52,5 +52,8 @@ do $$ begin execute (select command from cron.job where jobname = 'guests-retent
 select is((select count(*)::int from guests where household_name = 'Vecchi'), 0, 'lista cancellata 90 giorni dopo la festa');
 select is((select count(*)::int from guests where household_name = 'Recenti'), 1, 'quella recente resta');
 
+reset role;
+insert into invitations (id, owner_id, product, tier, template_id, content) select '99999999-eeee-0000-0000-000000000001', owner_id, 'invitation', 'essential', template_id, content from invitations where product = 'invitation' limit 1;
+select throws_ok($$insert into guests (invitation_id, household_name, people_count, invited_days) values ('99999999-eeee-0000-0000-000000000001', 'Zia', 2, '{1}')$$, 'P0001', 'guests_complete_only', 'lista invitati: solo nel Complete, anche nel database');
 select * from finish();
 rollback;

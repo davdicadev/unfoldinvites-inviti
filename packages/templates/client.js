@@ -4,4 +4,4 @@ export { addDays, initials, mainDay, moveDay, setDayCount, setLanguages, syncDer
 export { isLocalizedValue, LOCALES, pickText, RTL } from './core/l10n.js';
 export { missingTranslations } from './core/translations.js';
 export { cropRules } from './core/photo.js';
-export { TIER_LIMITS } from './core/tiers.js';
+export { isSimpleRsvp, SIMPLE_RSVP_PEOPLE, TIER_LIMITS } from './core/tiers.js';

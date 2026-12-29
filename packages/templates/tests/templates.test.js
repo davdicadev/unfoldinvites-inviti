@@ -111,7 +111,7 @@ describe('pagina dell\'invito', () => {
     c.tier = 'essential';
     const html = doc(c);
     expect(html).not.toContain('data-section="gallery"');
-    expect(html).not.toContain('data-section="rsvp"');
+    expect(html).toContain('data-section="rsvp"');
     expect(html).toContain('data-section="ceremony"');
   });
   it('le sezioni spente non compaiono', () => {

@@ -58,7 +58,7 @@ export async function deleteGuest(invitationId: string, guestId: string): Promis
 /** Abbina una risposta libera a un nucleo della lista che non ha ancora risposto. */
 export async function matchReply(invitationId: string, replyId: string, guestId: string): Promise<GuestResult> {
   const inv = REPLY.test(replyId) && UUID.test(guestId) ? await ownInvitation(invitationId, true) : null;
-  if (!inv) return failed;
+  if (!inv || inv.tier !== "complete") return failed;
   const { data } = await inv.supabase.from("guests").select("id").eq("id", guestId).eq("invitation_id", inv.id).maybeSingle();
   if (!data) return failed;
   const db = await rsvpDb();

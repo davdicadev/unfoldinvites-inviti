@@ -336,9 +336,21 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
             node={schema.properties.rsvp}
             value={content.rsvp as Record<string, unknown>}
             path="/rsvp"
-            skip={["endpoint"]}
-            onChange={(v) => update((c) => ({ ...c, rsvp: { ...v, endpoint: null } }))}
+            skip={essential ? ["endpoint", "maxCompanions"] : ["endpoint"]}
+            onChange={(v) => update((c) => ({ ...c, rsvp: { ...(c.rsvp as object | undefined), ...v, endpoint: null } }))}
           />
+        )}
+        {s.type === "rsvp" && essential && (
+          // Risposta semplice: si dice cosa chiede e cosa c'è in più nel Complete, senza bloccare niente.
+          <div className={styles.inComplete}>
+            <p>{t("rsvpSimple")}</p>
+            <p className={styles.inCompleteTitle}>
+              <span className={styles.badgeSmall}>{t("inComplete")}</span> {t("rsvpFull")}
+            </p>
+            <button type="button" className={styles.compareLink} onClick={() => requireComplete({ kind: "rsvp" }, (c) => c)}>
+              {t("rsvpCompare")}
+            </button>
+          </div>
         )}
         {meta?.dayBound && days.length > 1 && (
           <Segmented

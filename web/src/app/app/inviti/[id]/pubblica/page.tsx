@@ -39,7 +39,7 @@ export default async function PublishPage({ params }: PageProps<"/app/inviti/[id
   const legal = legalUrls(locale);
   const { data: gift } = row?.unlocked_at ? { data: null } : await supabase.rpc("my_gift_link");
   return (
-    <AreaFrame task guestsOf={product === "invitation" && inv.tier === "complete" ? inv.id : null}>
+    <AreaFrame task guestsOf={product === "invitation" ? inv.id : null}>
     <PublishForm
       id={inv.id}
       product={product}

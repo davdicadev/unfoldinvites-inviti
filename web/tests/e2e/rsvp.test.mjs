@@ -99,6 +99,75 @@ for (const envelope of ["Madreperla", "Santorini", "Zagara"]) {
   });
 }
 
+test("Essential: risposta semplice, area sposi con totali, funzioni Complete chiuse sul server", async () => {
+  const { page, problems, context } = await newPage(browser, { viewport: { width: 1440, height: 900 } });
+  const { id, slug } = await publishInvite(page, "Santorini", null);
+  const cfg = JSON.parse(await readFile(path.join(STORE, `r/${id}.json`), "utf8"));
+  assert.deepEqual([cfg.mode, cfg.days.length, cfg.maxCompanions], ["simple", 1, 9]);
+
+  const guest = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "it-IT", reducedMotion: "reduce" });
+  const p = await guest.newPage();
+  const press = (loc) => loc.evaluate((el) => el.click());
+  const openInvite = async () => {
+    await p.goto(`${GUEST}/${slug}`);
+    await p.locator(".rsvp[data-ready]").waitFor({ state: "attached" });
+    await p.evaluate(() => document.querySelectorAll("[inert]").forEach((el) => el.removeAttribute("inert")));
+  };
+  await openInvite();
+  const form = p.locator(".rsvp__form");
+  const people = form.locator('[data-counter="people"]');
+  assert.equal(await form.locator('[name="allergies"], [name="notes"], [data-counter="children"]').count(), 0);
+  assert.equal(await people.isVisible(), false, "le persone si chiedono solo a chi viene");
+  await form.locator("#rsvp-name").fill("Zia Paola");
+  await press(form.locator('input[value="yes"]'));
+  await people.waitFor();
+  assert.equal(await people.locator(".stepper__val").innerText(), "1");
+  for (let i = 0; i < 3; i++) await press(people.locator('[data-step="1"]'));
+  if (process.env.SHOT) await shot(p, `${process.env.SHOT}/rsvp-semplice.png`);
+  await press(form.locator(".rsvp__submit"));
+  await p.locator(".rsvp__done").waitFor({ state: "visible" });
+  assert.match(await p.locator(".rsvp__recap").innerText(), /In quanti sarete\s+4/i);
+  assert.deepEqual([rows(id)[0].companions, rows(id)[0].children], [3, 0]);
+  // Corregge dallo stesso telefono
+  await openInvite();
+  await p.locator(".rsvp__done").waitFor({ state: "visible" });
+  await press(p.locator(".rsvp__edit"));
+  assert.equal(await people.locator(".stepper__val").innerText(), "4");
+  await press(people.locator('[data-step="-1"]'));
+  await press(form.locator(".rsvp__submit"));
+  await p.locator(".rsvp__done").waitFor({ state: "visible" });
+  assert.deepEqual([rows(id).length, rows(id)[0].companions], [1, 2]);
+  await guest.close();
+
+  // Una richiesta manipolata: allergie, bambini e note non si salvano
+  const forged = await fetch(`${GUEST}/_r/${id}`, { method: "POST", headers: { Origin: GUEST, "Content-Type": "application/json" }, body: JSON.stringify({ name: "Furbo Rossi", days: { [cfg.days[0]]: false }, companions: 0, children: 2, vegetarians: 1, allergies: "noci", allergiesConsent: true, notes: "x", lang: "it" }) });
+  assert.equal(forged.status, 201);
+  const bad = rows(id).find((r) => r.name === "Furbo Rossi");
+  assert.deepEqual([bad.children, bad.vegetarians, bad.allergies, bad.notes], [0, 0, null, null]);
+
+  // Area sposi: elenco e totali, niente lista invitati né esportazione
+  await page.goto(`${BASE}/app/inviti/${id}/ospiti`);
+  await page.getByText("Persone presenti: 3").waitFor();
+  await page.getByText("Assenti: 1").waitFor();
+  await page.getByRole("button", { name: /^Zia Paola/ }).waitFor();
+  await page.getByRole("heading", { name: "Incluso nel Complete" }).waitFor();
+  assert.equal(await page.getByRole("button", { name: "Aggiungi invitati" }).count() + await page.getByText("Esporta per il catering").count(), 0);
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/ospiti-essential.png`, fullPage: true });
+  assert.equal((await context.request.get(`${BASE}/api/inviti/${id}/catering?giorno=main`)).status(), 403);
+  await page.goto(`${BASE}/app`);
+  await page.getByText("Zia Paola").waitFor();
+
+  // Editor: la sezione dice cosa c'è nel Complete, senza bloccare
+  await page.goto(`${BASE}/app/inviti/${id}/modifica/sezioni`);
+  await page.locator("ol > li button[aria-expanded]", { hasText: "Conferma la presenza" }).click();
+  await page.getByLabel("Rispondere entro").waitFor();
+  assert.equal(await page.getByLabel(/Accompagnatori massimi/).count(), 0);
+  await page.getByText("Incluso nel Complete").waitFor();
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/editor-essential.png` });
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
 test("lista invitati: link personale con i soli giorni del nucleo, risposta abbinata, totali e catering", async () => {
   const { page, problems, context } = await newPage(browser, { permissions: ["clipboard-read", "clipboard-write"] });
   const { id } = await publishInvite(page, "Madreperla", /^(3|Tre)/);

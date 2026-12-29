@@ -128,5 +128,11 @@
   "rsvp.vegetarians": "Menù vegetariani",
   "rsvp.vegetariansLess": "Togli un menù vegetariano",
   "rsvp.vegetariansMore": "Aggiungi un menù vegetariano",
-  "rsvp.errorClosed": "Le risposte sono chiuse. Scrivi direttamente agli sposi."
+  "rsvp.errorClosed": "Le risposte sono chiuse. Scrivi direttamente agli sposi.",
+  "rsvp.simpleYes": "Ci sarò",
+  "rsvp.simpleNo": "Non ci sarò",
+  "rsvp.people": "In quanti sarete",
+  "rsvp.peopleLess": "Togli una persona",
+  "rsvp.peopleMore": "Aggiungi una persona",
+  "rsvp.peopleMax": "tu compreso, al massimo {max}"
 }

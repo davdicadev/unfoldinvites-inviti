@@ -53,7 +53,7 @@ test("Essential: due giorni aprono la schermata Complete; si può restare o pass
   await page.getByText(/Con Complete arrivano anche il Save the Date e il Save the Date 3D Pop-Up/).waitFor();
   const stdRow = page.getByRole("row", { name: /Save the Date, con lo stesso design/ });
   assert.match(await stdRow.innerText(), /A parte · 39\s€/);
-  assert.match(await page.getByRole("row", { name: /Save the Date 3D Pop-Up/ }).innerText(), /A parte · 59\s€/);
+  assert.match(await page.getByRole("row", { name: /Save the Date 3D Pop-Up/ }).innerText(), /A parte · 39\s€/);
 
   // Confronto con i prezzi delle due versioni
   const table = page.getByRole("table", { name: "Funzioni e prezzo di Essential e Complete" });
@@ -98,7 +98,8 @@ test("crea la bozza Complete di tre giorni e la mostra in anteprima con filigran
 
   // Le scelte restano dopo un ricaricamento (sul dispositivo, solo per questo account)
   await page.reload();
-  assert.equal(await page.getByLabel("Primo nome").inputValue(), "Sara");
+  // Le scelte tornano appena la pagina è attiva, non nell'HTML iniziale
+  await page.waitForFunction(() => document.querySelector("input[name=partner1]")?.value === "Sara");
   assert.equal(await page.getByRole("radio", { name: /Tre giorni/ }).getAttribute("aria-checked"), "true");
 
   await page.getByRole("button", { name: /Crea la bozza, gratis/ }).click();
@@ -148,7 +149,8 @@ test("Due account sullo stesso browser: il secondo non vede le scelte del primo"
   assert.equal(await page.evaluate(() => localStorage.getItem("unfold.inizia.v1")), null);
   await fillCouple(page);
   await page.reload();
-  assert.equal(await page.getByLabel("Primo nome").inputValue(), "Sara");
+  // Le scelte tornano appena la pagina è attiva, non nell'HTML iniziale
+  await page.waitForFunction(() => document.querySelector("input[name=partner1]")?.value === "Sara");
 
   // Un altro account: modulo vuoto e nessuna traccia del primo
   await page.goto(`${BASE}/app/aiuto`);

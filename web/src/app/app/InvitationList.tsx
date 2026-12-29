@@ -62,7 +62,7 @@ export async function InvitationList({ deleted = false }: { deleted?: boolean })
     }),
   );
 
-  const guestsOf = invitations.find((i) => i.tier === "complete" && i.published_slug)?.id ?? invitations.find((i) => i.tier === "complete")?.id ?? null;
+  const guestsOf = (invitations.find((i) => i.published_slug) ?? invitations[0])?.id ?? null;
 
   return (
     <AreaFrame guestsOf={guestsOf}>
@@ -146,11 +146,9 @@ export async function InvitationList({ deleted = false }: { deleted?: boolean })
                       </Link>
                     )}
 
-                    {inv.tier === "complete" && (
                       <Link className={styles.codeLink} href={`/app/inviti/${inv.id}/ospiti`}>
                         {t("guests")}
                       </Link>
-                    )}
                       <Link className={styles.codeLink} href={`/app/inviti/${inv.id}/elimina`} aria-label={`${t("delete")}: ${name}`}>
                         {t("delete")}
                       </Link>

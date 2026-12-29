@@ -26,7 +26,7 @@ export default async function UnlockPage({ params }: PageProps<"/app/inviti/[id]
   if (!inv || inv.product !== "invitation" || inv.owner_id !== user.id || inv.studio_id) notFound();
   if (inv.unlocked_at) redirect("/app");
   return (
-    <AreaFrame task guestsOf={inv.tier === "complete" ? inv.id : null}>
+    <AreaFrame task guestsOf={inv.id}>
       <UnlockForm id={inv.id} tier={inv.tier} />
     </AreaFrame>
   );

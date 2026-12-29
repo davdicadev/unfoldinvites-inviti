@@ -98,7 +98,7 @@ describe("buildDraftContent", () => {
     expect(c.tier).toBe("essential");
     expect(c.days).toHaveLength(1);
     const on = c.sections.filter((s) => s.enabled !== false).map((s) => s.type);
-    expect(on).not.toContain("rsvp");
+    expect(on).toContain("rsvp"); // la risposta semplice parte accesa
     expect(on).not.toContain("gallery");
     expect(on).toContain("cover");
   });

@@ -4,7 +4,7 @@ import { BottomNav } from "@/components/ui";
 import styles from "./AreaFrame.module.css";
 
 type Props = {
-  /** Invito aperto da "Ospiti" (solo Complete); null: la voce non c'è. */
+  /** Invito aperto da "Ospiti"; null: la voce non c'è. */
   guestsOf: string | null;
   /** Pagina di un compito (PIN, cambio busta, …): da telefono si torna con la freccia, senza barra. */
   task?: boolean;

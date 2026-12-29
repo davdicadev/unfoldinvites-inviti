@@ -42,7 +42,7 @@ export async function serveInvites(port) {
   return { origin, db, close: () => (server.close(), server.closeAllConnections()) };
 }
 
-/** Un invito Complete pubblicato, con la festa di `days` giorni. */
+/** Un invito pubblicato, con la festa di `days` giorni (null: Essential, un giorno). */
 export async function publishInvite(page, envelope, days) {
   await signIn(page, `rsvp-${Date.now()}-${rand()}@unfold.test`, "/app/inizia");
   await page.evaluate(() => localStorage.clear());
@@ -51,8 +51,8 @@ export async function publishInvite(page, envelope, days) {
   await page.getByLabel("Secondo nome").fill("Elia");
   await page.getByLabel("Il giorno del sì").fill("2027-10-02");
   await page.getByLabel("Dove").fill("Spoleto");
-  await page.getByRole("radio", { name: /^Complete/ }).click();
-  await page.getByRole("radio", { name: days }).first().click();
+  await page.getByRole("radio", { name: days ? /^Complete/ : /^Essential/ }).click();
+  if (days) await page.getByRole("radio", { name: days }).first().click();
   await page.getByRole("button", { name: /Crea la bozza, gratis/ }).click();
   await page.waitForURL(/\/modifica\/giorni$/);
   const id = page.url().match(/inviti\/([0-9a-f-]{36})/)[1];

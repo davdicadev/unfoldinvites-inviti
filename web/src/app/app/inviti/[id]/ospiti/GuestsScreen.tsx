@@ -23,12 +23,14 @@ type Props = {
   studio: { names: string; kitchen: Record<DayKey, { vegetarians: number; kitchenNotes: number }> } | null;
   /** false: guarda soltanto (sposi in revisione, collaboratori in sola lettura). */
   canWrite: boolean;
+  /** Essential: elenco e totali delle risposte, senza lista invitati, menù ed export. */
+  simple: boolean;
   importer: ReactNode;
   /** Interruttore degli avvisi via email. */
   notice: ReactNode;
 };
 
-export function GuestsScreen({ invitationId, days, guests, replies, opens, links, published, rsvpOn, studio, canWrite, importer, notice }: Props) {
+export function GuestsScreen({ invitationId, days, guests, replies, opens, links, published, rsvpOn, studio, canWrite, simple, importer, notice }: Props) {
   const t = useTranslations("guests");
   const [day, setDay] = useState<DayKey>("main");
   const [query, setQuery] = useState("");
@@ -53,7 +55,7 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
         <Link href={home} className={styles.back} aria-label={t(studio ? "backStudio" : "back")}>
           <Icon name="arrowLeft" size={18} />
         </Link>
-        {sum.yes > 0 && (
+        {sum.yes > 0 && !simple && (
           <a className={styles.export} href={`/api/inviti/${invitationId}/catering?giorno=${day}`} download>
             {t(studio ? "exportStudioCta" : "exportCta")}
           </a>
@@ -97,20 +99,20 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
             )}
           </svg>
           <ul className={styles.legend}>
-            <li className={styles.legendYes}>{t("legend.yes", { n: sum.yes })}</li>
-            <li className={styles.legendNo}>{t("legend.no", { n: sum.no })}</li>
+            <li className={styles.legendYes}>{t(simple ? "simple.yes" : "legend.yes", { n: sum.yes })}</li>
+            <li className={styles.legendNo}>{t(simple ? "simple.no" : "legend.no", { n: sum.no })}</li>
             {guests.length > 0 && <li className={styles.legendWaiting}>{t("legend.waiting", { n: sum.waiting })}</li>}
           </ul>
         </section>
 
-        <ul className={styles.tiles}>
+        {!simple && <ul className={styles.tiles}>
           {(["vegetarians", "children", "kitchenNotes"] as const).map((k) => (
             <li key={k}>
               <strong>{sum[k]}</strong>
               {t(`tiles.${k}`, { n: sum[k] })}
             </li>
           ))}
-        </ul>
+        </ul>}
 
         {sum.waitingEntries > 0 && published && (
           <div className={styles.remind}>
@@ -126,7 +128,7 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
         </div>
 
         <div className={styles.people}>
-        {!canWrite ? null : editing ? (
+        {!canWrite || simple ? null : editing ? (
           <GuestForm
             key={editing === "new" ? "new" : editing.id}
             invitationId={invitationId}
@@ -140,7 +142,8 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
           </Button>
         )}
         {importer}
-        {!guests.length && !editing && <p className={styles.tip}>{t("listTip")}</p>}
+        {simple && !all.length && <p className={styles.tip}>{t("simple.empty")}</p>}
+        {!simple && !guests.length && !editing && <p className={styles.tip}>{t("listTip")}</p>}
 
         {all.length > 0 && (
           <>
@@ -159,6 +162,7 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
                     invitationId={invitationId}
                     names={studio?.names ?? null}
                     canWrite={canWrite}
+                    simple={simple}
                     opens={e.guest ? (opens[e.guest.id] ?? 0) : 0}
                     link={e.guest ? links[e.guest.id] : null}
                     remind={waitingOnly}
@@ -179,6 +183,13 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
         )}
         </div>
         {notice}
+        {simple && (
+          <aside className={styles.inComplete} aria-labelledby="ospiti-complete">
+            <h2 id="ospiti-complete">{t("simple.moreTitle")}</h2>
+            <p>{t("simple.moreText")}</p>
+            <Link href={`/app/inviti/${invitationId}/complete`}>{t("essentialCta")}</Link>
+          </aside>
+        )}
       </main>
     </div>
   );
@@ -191,6 +202,7 @@ type RowProps = {
   invitationId: string;
   names: string | null;
   canWrite: boolean;
+  simple: boolean;
   opens: number;
   link: string | null;
   remind: boolean;
@@ -200,7 +212,7 @@ type RowProps = {
   onEdit: () => void;
 };
 
-function Row({ entry: e, day, days, invitationId, names, canWrite, opens, link, remind, matches, expanded, onToggle, onEdit }: RowProps) {
+function Row({ entry: e, day, days, invitationId, names, canWrite, simple, opens, link, remind, matches, expanded, onToggle, onEdit }: RowProps) {
   const t = useTranslations("guests");
   const toast = useToast();
   const [pending, start] = useTransition();
@@ -215,7 +227,7 @@ function Row({ entry: e, day, days, invitationId, names, canWrite, opens, link, 
       ? t("row.opened", { n: opens })
       : t("row.notOpened")
     : [
-        yes && t("row.adults", { n: 1 + r.companions }),
+        yes && t(simple ? "simple.people" : "row.adults", { n: 1 + r.companions }),
         yes && r.children > 0 && t("row.children", { n: r.children }),
         yes && r.vegetarians > 0 && t("row.vegetarians", { n: r.vegetarians }),
         yes && r.allergies,

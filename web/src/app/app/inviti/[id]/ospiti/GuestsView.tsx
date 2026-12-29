@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { ProFrame } from "@/components/pro/ProFrame";
-import { ButtonLink, ToastProvider } from "@/components/ui";
+import { ToastProvider } from "@/components/ui";
 import { guestCoder } from "@/lib/guests/links";
 import { dayKeys, DAY_KEYS, entries, forStudio, totals, type Guest } from "@/lib/guests/rules";
 import { loadGuests, loadOpens, loadReplies, ownInvitation, rsvpDb } from "@/lib/guests/server";
@@ -25,26 +25,11 @@ export async function GuestsView({ id, area }: { id: string; area: "app" | "pro"
   if (!inv) notFound();
   const studio = inv.role.startsWith("studio");
   if (studio !== pro) redirect(studio ? `/pro/matrimoni/${id}/ospiti` : `/app/inviti/${id}/ospiti`);
-  const t = await getTranslations("guests");
 
-  // Le risposte fanno parte del Complete: con Essential si spiega e si propone il passaggio.
-  if (inv.tier !== "complete") {
-    return (
-      <AreaFrame guestsOf={null}>
-      <main className={`${styles.page} ${styles.locked}`}>
-        <h1 className={`title ${styles.title}`}>{t("title")}</h1>
-        <p className="text">{t("essential")}</p>
-        <ButtonLink href={`/app/inviti/${id}/complete`}>{t("essentialCta")}</ButtonLink>
-        <ButtonLink href="/app" variant="secondary">
-          {t("back")}
-        </ButtonLink>
-      </main>
-      </AreaFrame>
-    );
-  }
-
+  // Essential: risposte semplici (chi viene e in quanti). Lista invitati, menù ed export sono del Complete.
+  const simple = inv.tier !== "complete";
   const db = await rsvpDb();
-  const [guests, allReplies, opens, code, locale] = await Promise.all([loadGuests(inv.supabase, id), loadReplies(db, id), loadOpens(db, id), guestCoder(id), getLocale()]);
+  const [guests, allReplies, opens, code, locale] = await Promise.all([simple ? [] : loadGuests(inv.supabase, id), loadReplies(db, id), loadOpens(db, id), guestCoder(id), getLocale()]);
   // Le esigenze alimentari sono dati sanitari: allo studio arrivano solo i totali (docs/DECISIONI.md).
   const kitchen = studio
     ? Object.fromEntries(DAY_KEYS.map((d) => { const { vegetarians, kitchenNotes } = totals(entries(guests, allReplies), d); return [d, { vegetarians, kitchenNotes }]; }))
@@ -53,7 +38,7 @@ export async function GuestsView({ id, area }: { id: string; area: "app" | "pro"
   const replies = studio ? allReplies.map((r) => forStudio(r, shared)) : allReplies;
   const content = inv.content as unknown as { days?: Day[]; sections?: Array<{ type: string; enabled?: boolean }> };
   const days = content.days ?? [];
-  const keys = dayKeys(days.length);
+  const keys = dayKeys(simple ? 1 : days.length);
   const weekday = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
   const labels = keys.map((key, i) => {
     const d = days[i];
@@ -70,6 +55,7 @@ export async function GuestsView({ id, area }: { id: string; area: "app" | "pro"
       invitationId={id}
       studio={studio ? { names: coupleNames(inv.content), kitchen: kitchen as never } : null}
       canWrite={canWrite}
+      simple={simple}
       importer={inv.role === "studio" ? <GuestImport id={id} days={labels} /> : null}
       days={labels}
       guests={guests}

@@ -62,7 +62,7 @@ describe('Zagara · invito', () => {
     const c = clone(zagara.demo);
     c.tier = 'essential';
     const html = doc(c);
-    for (const t of ['gallery', 'rsvp', 'gifts', 'faq', 'scratch', 'travel', 'welcome']) expect(html).not.toContain(`data-section="${t}"`);
+    for (const t of ['gallery', 'gifts', 'faq', 'scratch', 'travel', 'welcome']) expect(html).not.toContain(`data-section="${t}"`);
     expect(html).toContain('data-section="ceremony"');
   });
 

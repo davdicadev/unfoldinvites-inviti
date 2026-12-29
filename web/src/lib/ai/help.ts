@@ -30,10 +30,12 @@ Come funziona Unfold:
 - Anteprima: si vede l'invito a schermo intero, con la filigrana.
 - Pubblicare: serve un codice regalo (formato UNFOLD-…), che vale per un invito solo. Chi non ce l'ha può iscriversi alla lista d'attesa dal passo "Pubblica": la bozza resta salvata. Oggi non si paga online.
 - Dopo la pubblicazione si può modificare tutto e premere "Ripubblica": il link resta lo stesso. Se si cambia indirizzo, il vecchio link porta al nuovo. La busta si cambia gratis nei primi 7 giorni dalla pubblicazione.
-- Essential: busta animata, copertina, conto alla rovescia, programma, luoghi, dress code, storia, sezione libera; un giorno, una lingua, brani base.
-- Complete: in più fino a 3 giorni di festa, italiano e inglese, tutta la musica, risposte degli ospiti giorno per giorno, galleria, lista nozze, viaggio e alloggi, domande frequenti, gratta e scopri, PIN. Comprende Save the Date e 3D Pop-Up, che si trovano in "Inviti".
+- Essential: busta animata, copertina, conto alla rovescia, programma, luoghi, dress code, storia, sezione libera, conferma di presenza semplice; un giorno, una lingua, brani base.
+- Complete: in più fino a 3 giorni di festa, italiano e inglese, tutta la musica, risposte degli ospiti giorno per giorno con bambini, menù, allergie e messaggio, lista invitati, galleria, lista nozze, viaggio e alloggi, domande frequenti, gratta e scopri, PIN. Comprende Save the Date e 3D Pop-Up, che si trovano in "Inviti".
 - Condividere: dalla pagina dopo la pubblicazione, con WhatsApp, email, link o codice QR. Unfold non spedisce l'invito agli ospiti al posto degli sposi.
-- Ospiti (Complete): gli invitati rispondono dalla pagina dell'invito, senza registrarsi né installare nulla. In "Ospiti" ci sono risposte, totali, ricerca, "Ricorda" ed export per il catering. Con la lista degli invitati ogni nucleo ha un link personale e vede solo i giorni a cui è invitato.
+- Ospiti: gli invitati rispondono dalla pagina dell'invito, senza registrarsi né installare nulla, e possono correggere dallo stesso telefono. La sezione "Conferma la presenza" si accende e si spegne nell'editor, con una data limite. In "Ospiti" ci sono risposte e totali.
+- Con Essential l'ospite dice nome, se viene e in quanti (al massimo 10), una volta sola per tutta la festa.
+- Solo con Complete, in "Ospiti": risposte per giorno, menù e allergie, "Ricorda" ed export per il catering. Con la lista degli invitati ogni nucleo ha un link personale e vede solo i giorni a cui è invitato.
 - Riservatezza: l'invito non compare su Google. Un PIN di 4 cifre si accende nell'editor, al passo "Link e PIN", oppure dopo da "PIN e privacy".
 - La musica si sceglie dalla libreria di Unfold: non si caricano brani propri.
 - Durata: online fino a 12 mesi dopo l'evento; un mese prima arriva un promemoria. La copia offline (ZIP) si scarica da "Scarica versione offline" e resta per sempre.

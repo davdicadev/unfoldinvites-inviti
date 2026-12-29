@@ -52,7 +52,7 @@ Tre prodotti nell’MVP, tutti per il matrimonio, con le stesse collezioni: Madr
 | Invito di matrimonio — Essential | ~€59 | Sì |
 | Invito di matrimonio — Complete | ~€119 | Sì (è il livello dei codici regalo) |
 | Save the Date | ~€39 | Sì |
-| Save the Date 3D Pop-Up | ~€59 | Sì, ultimo |
+| Save the Date 3D Pop-Up | €39 | Sì, ultimo |
 | Proposal per testimoni e damigelle | ~€29 | No |
 
 | Funzione | Essential | Complete |
@@ -63,6 +63,7 @@ Tre prodotti nell’MVP, tutti per il matrimonio, con le stesse collezioni: Madr
 | Giorni di festa | 1 | fino a 3 |
 | Lingue | 1 | fino a 3 |
 | Musica | brani base | tutta la libreria |
+| Conferma di presenza semplice (nome, sì o no, numero di persone) | Sì | Sì |
 | RSVP per giorno (+1, bambini, allergie, note, export, promemoria) | — | Sì |
 | Galleria, lista nozze/IBAN, viaggio e alloggi, FAQ, gratta e scopri | — | Sì |
 | PIN per nucleo familiare | — | Sì |

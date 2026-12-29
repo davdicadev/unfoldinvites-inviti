@@ -24,7 +24,7 @@ export default async function HelpPage() {
   const t = await getTranslations("help");
   const tDelete = await getTranslations("delete");
   const supabase = await createClient();
-  const { data } = await supabase.from("invitations").select("id, published_slug").eq("owner_id", user.id).eq("product", "invitation").eq("tier", "complete").order("created_at", { ascending: false });
+  const { data } = await supabase.from("invitations").select("id, published_slug").eq("owner_id", user.id).eq("product", "invitation").order("created_at", { ascending: false });
   const guestsOf = (data?.find((i) => i.published_slug) ?? data?.[0])?.id ?? null;
   return (
     <AreaFrame guestsOf={guestsOf}>

@@ -40,7 +40,7 @@ Se una decisione non è coperta da queste fonti, **chiedi**: non inventare.
 - **Modello di pubblicazione:**
   - Crea gratis, pubblica con un **codice regalo** (MVP).
   - Stripe arriva dopo, **nello stesso passo "Pubblica"**: progettalo come un metodo di sblocco intercambiabile.
-- **Prezzi:** non mostrati al pubblico durante il lancio, nessuno sconto visibile. Indicativi: Essential €59, Complete €119, Save the Date €39, Pop-Up €59.
+- **Prezzi:** non mostrati al pubblico durante il lancio, nessuno sconto né prezzo barrato. Confermati il 29/12/2026, pagamento unico: Essential €59, Complete €119 (con Save the Date e Pop-Up inclusi), Save the Date €39, Pop-Up €39. Prezzi e contenuto dei piani stanno solo in `web/src/lib/pricing.ts`; l'importo si calcola sempre sul server.
 - **Codici regalo:** di norma Invito Complete, monouso, con scadenza. Origine: lista d'attesa, referral o partner.
 - **Referral:** ogni coppia ha un link regalo; la coppia invitata riceve un invito gratuito finché ci sono posti. I posti gratuiti sono limitati e assegnati **a discrezione del titolare**.
 - **Link:** `unfoldinvites.com/<slug>`, con lista di slug riservati. "Ripubblica" mantiene il link; un cambio di slug fa redirect dal vecchio. Il cambio busta è gratis per 7 giorni dalla pubblicazione.
@@ -56,6 +56,7 @@ Se una decisione non è coperta da queste fonti, **chiedi**: non inventare.
 | Programma, luoghi (Maps, calendario), dress code, storia, sezione libera | ✓ | ✓ |
 | Giorni di festa / lingue | 1 / 1 | fino a 3 / fino a 3 |
 | Musica | brani base | tutta la libreria |
+| Conferma di presenza semplice (nome, sì o no, numero di persone, data limite) | ✓ | ✓ |
 | RSVP per giorno (+1, bambini, esigenze alimentari, note, export, promemoria) | — | ✓ |
 | Galleria, lista nozze/IBAN, viaggio e alloggi, FAQ, gratta e scopri, PIN per nucleo | — | ✓ |
 
@@ -221,7 +222,7 @@ Riferimento visivo: le schermate in `docs/design/` e la landing online.
    - design token e componenti base (bottone pillola, campo, OTP, tab, switch, card, stepper, bottom nav, toast).
 1. **Template ed editor:**
    - sistema a schema e template Madreperla;
-   - "Si comincia" ed editor a 6 passi;
+   - "Si comincia" ed editor a 5 passi (le foto stanno nelle sezioni);
    - più giorni, IT/EN con traduzione proposta;
    - anteprima con filigrana; editor desktop.
 2. **Pubblicazione e RSVP:**

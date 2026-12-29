@@ -96,5 +96,11 @@
   "rsvp.vegetarians": "Vegetarian menus",
   "rsvp.vegetariansLess": "Remove a vegetarian menu",
   "rsvp.vegetariansMore": "Add a vegetarian menu",
-  "rsvp.errorClosed": "Replies are closed. Please write to the couple directly."
+  "rsvp.errorClosed": "Replies are closed. Please write to the couple directly.",
+  "rsvp.simpleYes": "I'll be there",
+  "rsvp.simpleNo": "I can't make it",
+  "rsvp.people": "How many of you",
+  "rsvp.peopleLess": "Remove one person",
+  "rsvp.peopleMore": "Add one person",
+  "rsvp.peopleMax": "including you, up to {max}"
 }

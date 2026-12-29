@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { InviteStage } from "@/components/invite/InviteStage";
 import { Button, ButtonLink, Field, Icon } from "@/components/ui";
 import { checkUpgradeCode, upgradeInvitation, type GiftCodeCheck } from "@/lib/publish/actions";
+import { COMPLETE_ONLY } from "@/lib/pricing";
 import styles from "../pubblica/PublishForm.module.css";
 
 const CODE = /^UNFOLD-[A-Z0-9]{4,12}$/;
@@ -53,7 +54,9 @@ export function UpgradeForm({ id, price, published }: { id: string; price: strin
 
   const codeMessage =
     check && check.status !== "valid" ? (check.status === "tier_too_low" ? t("essentialCode") : tp(`codeStatus.${check.status}`)) : undefined;
-  const features = t.raw("features") as string[];
+  const tPlans = useTranslations("plans");
+  // "Giorni di festa: Fino a 3", "Galleria, lista nozze e IBAN": dallo stesso elenco del confronto.
+  const features = COMPLETE_ONLY.map((f) => [tPlans(`${f.key}.label` as never), f.complete === "text" && tPlans(`${f.key}.complete` as never)].filter(Boolean).join(": "));
 
   if (done) {
     return (

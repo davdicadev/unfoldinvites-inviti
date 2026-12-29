@@ -52,6 +52,18 @@ test("correzione dallo stesso telefono; con un codice sbagliato no", async () =>
   assert.equal(rows()[0].name, "Zia Paola");
 });
 
+test("Essential: solo nome, presenza e persone; i campi del Complete si scartano anche se arrivano", async () => {
+  const { send, rows } = setup({ ...CFG, mode: "simple", days: ["d1"], maxCompanions: 9 });
+  const forged = { ...OK, days: { d1: true }, companions: 9, children: 3, vegetarians: 2, allergies: "noci", allergiesConsent: true, notes: "ciao", guest: "abcdefghijkmnpqr" };
+  const r = await send(forged);
+  assert.equal(r.status, 201);
+  const [row] = rows();
+  assert.deepEqual([row.name, row.attending, row.companions, row.children, row.vegetarians, row.allergies, row.notes, row.guest_id], ["Zia Paola", 1, 9, 0, 0, null, null, null]);
+  assert.equal((await send({ ...forged, companions: 10 })).error, "companions", "al massimo 10 persone");
+  assert.equal((await send({ ...forged, days: { d1: false }, editId: r.id, editToken: r.token })).status, 200);
+  assert.deepEqual([rows().length, rows()[0].attending, rows()[0].companions], [1, 0, 0]);
+});
+
 test("risposte non valide", async () => {
   const { send, rows } = setup();
   for (const [change, error] of [

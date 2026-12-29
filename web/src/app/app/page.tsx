@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("metaTitle") };
 }
 
-type Content = { couple?: { partner1?: string; partner2?: string }; days?: Array<{ date: string }>; languages?: string[] };
+type Content = { couple?: { partner1?: string; partner2?: string }; days?: Array<{ date: string }>; languages?: string[]; sections?: Array<{ type: string; enabled?: boolean }> };
 
 /** D4-Dashboard: la Home degli sposi quando l'invito è online. Prima mostra l'elenco degli inviti. */
 export default async function CoupleHome() {
@@ -45,11 +45,13 @@ export default async function CoupleHome() {
   const db = await rsvpDb();
   const [guests, replies, opens, pin] = await Promise.all([
     complete ? loadGuests(supabase, inv.id) : [],
-    complete ? loadReplies(db, inv.id) : [],
+    loadReplies(db, inv.id),
     loadOpens(db, inv.id),
     invitationPin(inv.id, inv.pin_version),
   ]);
   const content = inv.content as unknown as Content;
+  // Con Essential le risposte (semplici) si accendono a scelta: spente e senza risposte non si mostrano.
+  const answering = complete || replies.length > 0 || !!content.sections?.some((s) => s.type === "rsvp" && s.enabled !== false);
   const dates = (content.days ?? []).map((d) => d.date);
   const keys = dayKeys(dates.length);
   const list = entries(guests, replies);
@@ -77,7 +79,7 @@ export default async function CoupleHome() {
   ];
 
   return (
-    <AreaFrame guestsOf={complete ? inv.id : null}>
+    <AreaFrame guestsOf={inv.id}>
     <div className={styles.page}>
       <header className={styles.head}>
         <Logo />
@@ -85,7 +87,7 @@ export default async function CoupleHome() {
           {(content.couple?.partner1 ?? user.email ?? "U").charAt(0).toUpperCase()}
         </Link>
       </header>
-      <main className={cn(styles.main, !complete && styles.noGuests)}>
+      <main className={cn(styles.main, !answering && styles.noGuests)}>
         <section className={styles.hero} aria-labelledby="sposi">
           <div className={styles.heroText}>
           <div className={styles.heroTop}>
@@ -98,8 +100,8 @@ export default async function CoupleHome() {
           <p className={styles.when}>{[days !== null && days >= 0 && (days === 0 ? t("today") : t("daysLeft", { n: days })), when].filter(Boolean).join(" · ")}</p>
           <ul className={styles.numbers}>
             <Num n={opens.total} label={t("opens", { n: opens.total })} />
-            {complete && <Num n={sum.yes} label={t("coming", { n: sum.yes })} />}
-            {complete && <Num n={sum.no} label={t("notComing", { n: sum.no })} />}
+            {answering && <Num n={sum.yes} label={t("coming", { n: sum.yes })} />}
+            {answering && <Num n={sum.no} label={t("notComing", { n: sum.no })} />}
           </ul>
           <div className={styles.heroActions}>
             <ButtonLink href={`/app/inviti/${inv.id}/pubblicato`} variant="light">
@@ -113,7 +115,7 @@ export default async function CoupleHome() {
           <InviteStage id={inv.id} bare />
         </section>
 
-        {complete && (
+        {answering && (
           <section className={styles.latest} aria-labelledby="ultime">
             <div className={styles.sectionHead}>
               <h2 id="ultime">{t("latest")}</h2>

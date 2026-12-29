@@ -156,11 +156,9 @@ export function PublishForm({ id, product, tier, url, state, termsUrl, examples,
                   <li>
                     <Icon name="check" size={14} /> {t("perks.online")}
                   </li>
-                  {(tier === "complete" || check?.tier === "complete") && (
-                    <li>
-                      <Icon name="check" size={14} /> {t("perks.rsvp")}
-                    </li>
-                  )}
+                  <li>
+                    <Icon name="check" size={14} /> {t(tier === "complete" || check?.tier === "complete" ? "perks.rsvp" : "perks.rsvpSimple")}
+                  </li>
                   {(tier === "complete" || check?.tier === "complete") && (
                     <li>
                       <Icon name="check" size={14} /> {t("perks.bundle")}

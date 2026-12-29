@@ -530,3 +530,29 @@
   padding: 0;
   list-style: none;
 }
+
+/* Essential: cosa c'è in più nel Complete, in fondo e senza bloccare. */
+.inComplete {
+  padding: 18px 20px;
+  border-radius: var(--radius-card);
+  background: var(--sand);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.inComplete h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.inComplete p {
+  margin: 0;
+}
+.inComplete a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 600;
+  color: var(--sage-800);
+}

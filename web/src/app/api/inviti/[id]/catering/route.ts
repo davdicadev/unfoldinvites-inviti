@@ -9,6 +9,8 @@ export async function GET(request: NextRequest, { params }: RouteContext<"/api/i
   const day = request.nextUrl.searchParams.get("giorno") as DayKey;
   const inv = DAY_KEYS.includes(day) ? await ownInvitation(id) : null;
   if (!inv) return new Response(null, { status: 404 });
+  // L'esportazione è del Complete.
+  if (inv.tier !== "complete") return new Response(null, { status: 403 });
   const t = await getTranslations("guests.export");
   const [guests, replies] = await Promise.all([loadGuests(inv.supabase, id), loadReplies(await rsvpDb(), id)]);
   const head = { name: t("name"), adults: t("adults"), children: t("children"), vegetarians: t("vegetarians"), allergies: t("allergies"), table: t("table"), total: t("total"), needs: t("needs") };

@@ -1,7 +1,9 @@
 // Risposte degli ospiti (RSVP): POST /_r/<invito>, salvate su D1.
 // Funziona anche con l'app e Supabase spenti: giorni, scadenza e accompagnatori massimi sono in
 // r/<invito>.json su R2, scritto dall'app alla pubblicazione (web/src/lib/publish/rsvp.ts):
-//   { enabled, days: ["d1", …], deadline, maxCompanions, lastDay, deleteAfter, timeZone }
+//   { enabled, mode, days: ["d1", …], deadline, maxCompanions, lastDay, deleteAfter, timeZone }
+// mode "simple" (Essential): solo nome, presenza e numero di persone; il resto si scarta qui, qualunque
+// cosa mandi il telefono. Senza mode (inviti pubblicati prima) vale "full" (Complete).
 
 import { findGuest, guestDays, positions, sha256 } from "./guests.js";
 
@@ -60,15 +62,16 @@ export function validate(input, cfg) {
   if (Object.keys(given).length !== cfg.days.length) return { error: "days" };
   const attending = Object.values(days).some(Boolean);
   const count = (v) => (attending ? (v ?? 0) : 0);
+  const simple = cfg.mode === "simple";
   const companions = count(input.companions);
-  const children = count(input.children);
-  const vegetarians = count(input.vegetarians);
+  const children = simple ? 0 : count(input.children);
+  const vegetarians = simple ? 0 : count(input.vegetarians);
   if (![companions, children, vegetarians].every((n) => Number.isInteger(n) && n >= 0)) return { error: "companions" };
   if (companions + children > cfg.maxCompanions || vegetarians > 1 + companions + children) return { error: "companions" };
   // Le esigenze alimentari sono un dato sanitario: solo con il consenso esplicito.
-  const allergies = attending ? cleanText(input.allergies, 200) : null;
+  const allergies = attending && !simple ? cleanText(input.allergies, 200) : null;
   if (allergies && input.allergiesConsent !== true) return { error: "consent" };
-  return { name, days, attending, companions, children, vegetarians, allergies, notes: cleanText(input.notes, 500), lang: LANGS.has(input.lang) ? input.lang : "it" };
+  return { name, days, attending, companions, children, vegetarians, allergies, notes: simple ? null : cleanText(input.notes, 500), lang: LANGS.has(input.lang) ? input.lang : "it" };
 }
 
 /** Controllo anti-robot di Cloudflare Turnstile. Senza chiave segreta (in locale) passa. */
@@ -128,7 +131,8 @@ export async function handleRsvp(request, env, invitation, readConfig, readGuest
   if (day > cfg.lastDay) return json({ error: "closed" }, 410);
 
   let guest = null;
-  if (input.guest != null) {
+  // I link personali sono del Complete: con Essential il codice non conta.
+  if (input.guest != null && cfg.mode !== "simple") {
     // Contato prima di cercare il codice: niente tentativi a raffica.
     if (await rateLimited(env, request.headers.get("CF-Connecting-IP") ?? "local", invitation)) return json({ error: "rate" }, 429);
     guest = await findGuest(input.guest, readGuests);

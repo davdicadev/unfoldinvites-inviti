@@ -285,7 +285,7 @@
     },
     "rsvp": {
       "type": "object",
-      "x-tier": "complete",
+      "x-tier": "essential",
       "properties": {
         "deadline": {
           "type": "string",
@@ -297,7 +297,8 @@
           "minimum": 0,
           "maximum": 10,
           "default": 4,
-          "x-label": "Accompagnatori massimi per invitato (adulti e bambini)"
+          "x-label": "Accompagnatori massimi per invitato (adulti e bambini)",
+          "x-tier": "complete"
         },
         "endpoint": {
           "type": [
@@ -1246,7 +1247,7 @@
         }
       ],
       "x-label": "Conferma la presenza (RSVP)",
-      "x-tier": "complete",
+      "x-tier": "essential",
       "properties": {
         "type": {
           "const": "rsvp"

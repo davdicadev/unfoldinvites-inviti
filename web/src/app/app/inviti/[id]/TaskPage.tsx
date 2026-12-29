@@ -32,7 +32,7 @@ export function TaskPage({ invitation, title, back, intro, children }: Props) {
   );
   if (studio) return <ProFrame task>{page}</ProFrame>;
   return (
-    <AreaFrame task guestsOf={invitation.tier === "complete" ? invitation.id : null}>
+    <AreaFrame task guestsOf={invitation.id}>
       {page}
     </AreaFrame>
   );

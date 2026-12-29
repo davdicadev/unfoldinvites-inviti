@@ -1,9 +1,10 @@
 // RSVP: scheda carta con Sì / No per ogni giorno, accompagnatori, allergie (con consenso) e messaggio.
 // Validazione, invio al Worker, risposta salvata e modifica: logica di Madreperla, stessi agganci.
 // Dopo l'invio: la porta blu ad arco, "Risposta ricevuta", il riepilogo e il calendario.
+import { isSimpleRsvp } from '../../core/tiers.js';
 import { html } from '../../madreperla/lib/html.js';
 import { bindCalendarButtons } from '../../madreperla/lib/links.js';
-import { counters, editUntilDate, enhance as madreperlaEnhance, rsvpDays } from '../../madreperla/sections/rsvp.js';
+import { answerText, counters, editUntilDate, enhance as madreperlaEnhance, rsvpDays } from '../../madreperla/sections/rsvp.js';
 import { icon, limone } from '../lib/ornaments.js';
 import { art, icsData } from './common.js';
 
@@ -15,10 +16,28 @@ function yesNo(ctx, name, legendHtml) {
   return html`<fieldset class="field" data-field="${name}" aria-describedby="rsvp-att-err">
     ${legendHtml}
     <div class="opts">
-      <label class="opt"><input type="radio" name="${name}" value="yes"><span class="opt__face">${ctx.t('rsvp.yes')}</span></label>
-      <label class="opt"><input type="radio" name="${name}" value="no"><span class="opt__face">${ctx.t('rsvp.no')}</span></label>
+      <label class="opt"><input type="radio" name="${name}" value="yes"><span class="opt__face">${answerText(ctx, 'yes')}</span></label>
+      <label class="opt"><input type="radio" name="${name}" value="no"><span class="opt__face">${answerText(ctx, 'no')}</span></label>
     </div>
   </fieldset>`;
+}
+
+/** Solo Complete: allergie (con consenso) e messaggio agli sposi. */
+function fullFields(ctx) {
+  return html`<div class="field rsvp__if-yes" data-field="allergies">
+          <label class="field__label" for="rsvp-allergies">${ctx.t('rsvp.allergies')}</label>
+          <input class="field__input" id="rsvp-allergies" name="allergies" type="text" maxlength="200" placeholder="${ctx.t('rsvp.allergiesPlaceholder')}">
+          <label class="rsvp__consent" hidden>
+            <input type="checkbox" name="allergiesConsent" aria-describedby="rsvp-consent-err">
+            <span>${ctx.t('rsvp.allergiesConsent')}</span>
+          </label>
+          <p class="field__err" id="rsvp-consent-err" hidden>${alert()}<span>${ctx.t('rsvp.errorConsent')}</span></p>
+        </div>
+
+        <div class="field" data-field="notes">
+          <label class="field__label" for="rsvp-notes">${ctx.t('rsvp.notes')}</label>
+          <textarea class="field__input field__input--area" id="rsvp-notes" name="notes" rows="3" maxlength="500" placeholder="${ctx.t('rsvp.notesPlaceholder')}"></textarea>
+        </div>`;
 }
 
 export function render(s, ctx) {
@@ -56,20 +75,7 @@ export function render(s, ctx) {
 
         ${counters(ctx, { minus: icon('minus', 18), plus: icon('plus', 18) })}
 
-        <div class="field rsvp__if-yes" data-field="allergies">
-          <label class="field__label" for="rsvp-allergies">${ctx.t('rsvp.allergies')}</label>
-          <input class="field__input" id="rsvp-allergies" name="allergies" type="text" maxlength="200" placeholder="${ctx.t('rsvp.allergiesPlaceholder')}">
-          <label class="rsvp__consent" hidden>
-            <input type="checkbox" name="allergiesConsent" aria-describedby="rsvp-consent-err">
-            <span>${ctx.t('rsvp.allergiesConsent')}</span>
-          </label>
-          <p class="field__err" id="rsvp-consent-err" hidden>${alert()}<span>${ctx.t('rsvp.errorConsent')}</span></p>
-        </div>
-
-        <div class="field" data-field="notes">
-          <label class="field__label" for="rsvp-notes">${ctx.t('rsvp.notes')}</label>
-          <textarea class="field__input field__input--area" id="rsvp-notes" name="notes" rows="3" maxlength="500" placeholder="${ctx.t('rsvp.notesPlaceholder')}"></textarea>
-        </div>
+        ${isSimpleRsvp(ctx.content) ? '' : fullFields(ctx)}
 
         <p class="rsvp__neterr" role="alert" hidden>${alert()}<span>${ctx.t('rsvp.errorNetwork')}</span></p>
 

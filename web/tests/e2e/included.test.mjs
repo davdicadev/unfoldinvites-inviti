@@ -135,7 +135,7 @@ test("Santorini: Save the Date e Pop-Up pronti; Essential sbloccato: riquadro di
   // Pagina "Passate a Complete": un codice Essential non basta, uno Complete sì
   await p2.goto(`${BASE}/app/inviti/${essential}/complete`);
   await p2.getByRole("heading", { name: /Il vostro invito, al completo/ }).waitFor();
-  await p2.getByText("Save the Date e 3D Pop-Up con lo stesso design, inclusi").waitFor();
+  await p2.getByText("Save the Date, con lo stesso design").waitFor();
   const ess = `UNFOLD-${rand()}`;
   const com = `UNFOLD-${rand()}`;
   sql(`insert into gift_codes (code, tier, source, expires_at) values ('${ess}', 'essential', 'partner', now() + interval '30 days'), ('${com}', 'complete', 'waitlist', now() + interval '30 days')`);

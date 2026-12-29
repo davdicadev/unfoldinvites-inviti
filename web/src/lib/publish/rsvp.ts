@@ -1,3 +1,4 @@
+import { mainDay, isSimpleRsvp, SIMPLE_RSVP_PEOPLE } from "@unfold/templates/client";
 import type { InvitationContent } from "@unfold/templates";
 
 /**
@@ -6,7 +7,7 @@ import type { InvitationContent } from "@unfold/templates";
  */
 export type RsvpConfig =
   | { enabled: false }
-  | { enabled: true; days: string[]; deadline: string | null; maxCompanions: number; lastDay: string; deleteAfter: string; timeZone: string };
+  | { enabled: true; mode: "simple" | "full"; days: string[]; deadline: string | null; maxCompanions: number; lastDay: string; deleteAfter: string; timeZone: string };
 
 /** Le risposte si cancellano 90 giorni dopo l'ultimo giorno di festa (lo dice il modulo agli ospiti). */
 const KEEP_DAYS = 90;
@@ -29,13 +30,16 @@ export function rsvpConfig(content: InvitationContent): RsvpConfig {
     sections?: Array<{ type: string; enabled?: boolean }>;
   };
   const keep = keepUntil(content);
-  const on = c.tier === "complete" && c.sections?.some((s) => s.type === "rsvp" && s.enabled !== false);
+  const on = c.sections?.some((s) => s.type === "rsvp" && s.enabled !== false);
   if (!on || !keep) return { enabled: false };
+  // Essential: una risposta per tutta la festa, sul grande giorno, senza i campi del Complete.
+  const simple = isSimpleRsvp(c);
   return {
     enabled: true,
-    days: c.days!.map((d) => d.id),
+    mode: simple ? "simple" : "full",
+    days: simple ? [mainDay(content)!.id] : c.days!.map((d) => d.id),
     deadline: c.rsvp?.deadline ?? null,
-    maxCompanions: c.rsvp?.maxCompanions ?? 4,
+    maxCompanions: simple ? SIMPLE_RSVP_PEOPLE - 1 : (c.rsvp?.maxCompanions ?? 4),
     ...keep,
     timeZone: c.meta?.timeZone ?? "Europe/Rome",
   };

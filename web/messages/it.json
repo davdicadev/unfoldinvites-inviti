@@ -103,9 +103,9 @@
     "tierTitle": "3. Scegliete la versione",
     "tierGroup": "Versione dell'invito",
     "essential": "Essential",
-    "essentialText": "Un giorno, una lingua: busta animata, programma, luoghi, dress code, la vostra storia.",
+    "essentialText": "Un giorno, una lingua: busta animata, programma, luoghi, dress code, la vostra storia e la conferma di presenza.",
     "complete": "Complete",
-    "completeText": "Tutto l'Essential, più fino a 3 giorni, italiano e inglese, RSVP, galleria, regali, FAQ e gratta e scopri.",
+    "completeText": "Tutto l'Essential, più fino a 3 giorni, italiano e inglese, risposte per giorno con menù e allergie, galleria, regali, FAQ e gratta e scopri.",
     "tierHint": "Un solo prezzo, una volta. Con Complete il Save the Date e il 3D Pop-Up li trovate già compilati con i vostri dati. Potete cambiare versione finché non pubblicate.",
     "daysTitle": "4. Quanto dura la festa",
     "daysGroup": "Giorni di festa",
@@ -144,7 +144,8 @@
       "days": "Più giorni di festa sono inclusi nella versione Complete: welcome party, matrimonio e brunch, ognuno con il suo programma e le sue risposte.",
       "languages": "L'invito in italiano e in inglese è incluso nella versione Complete. La traduzione ve la proponiamo noi, voi la rivedete.",
       "section": "La sezione «{name}» è inclusa nella versione Complete.",
-      "music": "Tutta la libreria musicale è inclusa nella versione Complete. Con Essential scegliete tra i brani base."
+      "music": "Tutta la libreria musicale è inclusa nella versione Complete. Con Essential scegliete tra i brani base.",
+      "rsvp": "Con Essential gli ospiti dicono se vengono e in quanti. Con Complete rispondono giorno per giorno, con bambini, menù, allergie e un messaggio per voi."
     },
     "upgrade": "Passa a Complete · {price}",
     "stay": "Resto su Essential · {price}",
@@ -154,63 +155,6 @@
     "feature": "Funzione",
     "included": "Inclusa",
     "notIncluded": "Non inclusa",
-    "rows": [
-      {
-        "label": "Busta animata, copertina, countdown",
-        "essential": "yes",
-        "complete": "yes"
-      },
-      {
-        "label": "Programma, luoghi, dress code, storia, sezione libera",
-        "essential": "yes",
-        "complete": "yes"
-      },
-      {
-        "label": "Giorni di festa",
-        "essential": "1",
-        "complete": "Fino a 3"
-      },
-      {
-        "label": "Lingue",
-        "essential": "Italiano",
-        "complete": "Italiano e inglese"
-      },
-      {
-        "label": "Musica",
-        "essential": "Brani base",
-        "complete": "Tutta la libreria"
-      },
-      {
-        "label": "RSVP per giorno, con +1, bambini ed esigenze alimentari",
-        "essential": "no",
-        "complete": "yes"
-      },
-      {
-        "label": "Galleria, lista nozze e IBAN",
-        "essential": "no",
-        "complete": "yes"
-      },
-      {
-        "label": "Viaggio e alloggi, FAQ",
-        "essential": "no",
-        "complete": "yes"
-      },
-      {
-        "label": "Gratta e scopri, PIN per nucleo",
-        "essential": "no",
-        "complete": "yes"
-      },
-      {
-        "label": "Save the Date, con lo stesso design",
-        "essential": "extra:save_the_date",
-        "complete": "yes"
-      },
-      {
-        "label": "Save the Date 3D Pop-Up",
-        "essential": "extra:save_the_date_popup",
-        "complete": "yes"
-      }
-    ],
     "price": "Prezzo",
     "priceNote": "una volta, per tutto l'invito",
     "backLabel": "Resto su Essential",
@@ -301,7 +245,11 @@
       "clearTexts": "Togli i testi d'esempio",
       "cleared": "Testi d'esempio tolti: scrivete i vostri.",
       "undoClear": "Annulla",
-      "examplesNote": "In grigio ci sono testi d'esempio: scrivete i vostri al loro posto."
+      "examplesNote": "In grigio ci sono testi d'esempio: scrivete i vostri al loro posto.",
+      "rsvpSimple": "Gli ospiti scrivono il nome, scelgono \"Ci sarò\" o \"Non ci sarò\" e dicono in quanti vengono (al massimo 10).",
+      "inComplete": "Incluso nel Complete",
+      "rsvpFull": "Risposte per giorno, menù, allergie, bambini, messaggi, lista invitati, promemoria ed esportazione.",
+      "rsvpCompare": "Vedete la differenza"
     },
     "photos": {
       "title": "Foto",
@@ -538,7 +486,7 @@
     },
     "upsell": {
       "label": "Versione Complete",
-      "text": "Volete di più? Con Complete: più giorni, RSVP, galleria e regali, con Save the Date e 3D Pop-Up inclusi.",
+      "text": "Volete di più? Con Complete: più giorni, risposte per giorno, galleria e regali, con Save the Date e 3D Pop-Up inclusi.",
       "link": "Scoprite Complete",
       "close": "Chiudi la proposta"
     },
@@ -622,7 +570,8 @@
       "online": "Online fino a 12 mesi dopo il matrimonio",
       "rsvp": "Risposte illimitate, per ogni giorno di festa",
       "offline": "Ricordo offline da tenere per sempre",
-      "bundle": "Save the Date e 3D Pop-Up con lo stesso design, inclusi"
+      "bundle": "Save the Date e 3D Pop-Up con lo stesso design, inclusi",
+      "rsvpSimple": "Conferma di presenza: sapete chi viene e in quanti"
     },
     "noCodeTitle": "La vostra bozza resta qui",
     "noCodeText": "I posti gratuiti si assegnano dalla lista d'attesa. Iscrivetevi: quando c'è un posto vi mandiamo un codice regalo, e la bozza vi aspetta così com'è.",
@@ -715,14 +664,6 @@
     "titleEmphasis": "al completo",
     "intro": "Il vostro invito resta com'è, con lo stesso link. Passando a Complete pagate solo la differenza: {price}.",
     "featuresTitle": "Cosa si aggiunge",
-    "features": [
-      "Fino a 3 giorni di festa, in italiano e in inglese",
-      "RSVP per giorno, con +1, bambini ed esigenze alimentari",
-      "Galleria, lista nozze e IBAN, viaggio e alloggi, FAQ",
-      "Gratta e scopri e PIN per nucleo",
-      "Tutta la libreria musicale",
-      "Save the Date e 3D Pop-Up con lo stesso design, inclusi"
-    ],
     "codeTitle": "Con un codice regalo Complete",
     "codeHint": "Il pagamento con carta della differenza ({price}) arriva dopo il lancio: per ora si passa con un codice regalo Complete.",
     "essentialCode": "Questo codice vale per un invito Essential: per passare a Complete serve un codice Complete.",
@@ -742,7 +683,6 @@
     "metaTitle": "Chi ci sarà",
     "title": "Chi ci sarà",
     "back": "Torna all'area sposi",
-    "essential": "Le risposte degli ospiti fanno parte del Complete: chi viene, giorno per giorno, menù e allergie per il catering.",
     "essentialCta": "Passate a Complete",
     "notPublished": "Le risposte arrivano quando l'invito è online. Intanto potete preparare la lista.",
     "notPublishedCta": "Pubblica",
@@ -845,7 +785,15 @@
     },
     "backStudio": "Torna alla scheda del matrimonio",
     "exportStudioCta": "Esporta per catering e tavoli",
-    "studioText": "Ciao! Ecco l'invito di {names}: {url}"
+    "studioText": "Ciao! Ecco l'invito di {names}: {url}",
+    "simple": {
+      "yes": "Persone presenti: {n}",
+      "no": "Assenti: {n}",
+      "people": "{n, plural, one {1 persona} other {# persone}}",
+      "empty": "Ancora nessuna risposta. Appena un ospite risponde, lo vedete qui.",
+      "moreTitle": "Incluso nel Complete",
+      "moreText": "Risposte per giorno, menù e allergie, bambini, messaggi degli ospiti, lista invitati con link personali, promemoria ed esportazione per il catering."
+    }
   },
   "privacy": {
     "title": "PIN e privacy",
@@ -922,7 +870,7 @@
       },
       "guests": {
         "q": "Come rispondono gli ospiti?",
-        "a": "Dalla pagina dell'invito, senza registrarsi. Con il Complete trovate le risposte in \"Ospiti\", giorno per giorno. Se aggiungete la lista degli invitati, ognuno ha il suo link personale."
+        "a": "Dalla pagina dell'invito, senza registrarsi: dicono se vengono e in quanti, e possono correggere dallo stesso telefono. Trovate risposte e totali in \"Ospiti\". Con il Complete rispondono giorno per giorno, con menù e allergie, e se aggiungete la lista degli invitati ognuno ha il suo link personale."
       },
       "pin": {
         "q": "Chi può vedere l'invito?",
@@ -1460,5 +1408,52 @@
     "goodbye": "Account e inviti eliminati. Grazie per aver provato Unfold.",
     "dangerTitle": "Zona delicata: eliminare l'account",
     "dangerText": "Usate questo pulsante solo se volete eliminare l'account e tutti i vostri inviti. L'azione è definitiva: non si può annullare."
+  },
+  "plans": {
+    "envelope": {
+      "label": "Busta animata, copertina, countdown"
+    },
+    "sections": {
+      "label": "Programma, luoghi, dress code, storia, sezione libera"
+    },
+    "rsvp": {
+      "label": "Conferma di presenza: chi viene e in quanti"
+    },
+    "days": {
+      "label": "Giorni di festa",
+      "essential": "1",
+      "complete": "Fino a 3"
+    },
+    "languages": {
+      "label": "Lingue",
+      "essential": "Italiano",
+      "complete": "Italiano e inglese"
+    },
+    "music": {
+      "label": "Musica",
+      "essential": "Brani base",
+      "complete": "Tutta la libreria"
+    },
+    "rsvpFull": {
+      "label": "Risposte per giorno, con bambini, menù, allergie e messaggi"
+    },
+    "guestList": {
+      "label": "Lista invitati con link personali, promemoria ed esportazione"
+    },
+    "gallery": {
+      "label": "Galleria, lista nozze e IBAN"
+    },
+    "travel": {
+      "label": "Viaggio e alloggi, FAQ"
+    },
+    "scratch": {
+      "label": "Gratta e scopri, PIN per nucleo"
+    },
+    "saveTheDate": {
+      "label": "Save the Date, con lo stesso design"
+    },
+    "popup": {
+      "label": "Save the Date 3D Pop-Up"
+    }
   }
 }

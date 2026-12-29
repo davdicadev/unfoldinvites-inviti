@@ -39,7 +39,7 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
   const product = t(`products.${data.product}`);
   const gift = invitation ? await myGiftLink(supabase, (await getLocale()) as Locale) : null;
   return (
-    <AreaFrame task guestsOf={data.tier === "complete" ? (data.parent_invitation_id ?? id) : null}>
+    <AreaFrame task guestsOf={data.parent_invitation_id ?? (invitation ? id : null)}>
     <div className={styles.page}>
       <header className={styles.band}>
         <span className={styles.seal}>

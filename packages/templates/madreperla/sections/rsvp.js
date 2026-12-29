@@ -1,7 +1,9 @@
 // RSVP: modulo, validazione, conferma.
 // Con un giorno solo: "Parteciperai? Sì / No". Con più giorni: Sì / No per ogni giorno.
+// Con Essential: nome, Ci sarò / Non ci sarò e numero di persone, una risposta per tutta la festa.
 // Pubblicato, invia al Worker (content.rsvp.endpoint); in anteprima simula l'invio.
 // Dopo l'invio la risposta resta su questo telefono e si può modificare.
+import { isSimpleRsvp, SIMPLE_RSVP_PEOPLE } from '../../core/tiers.js';
 import { html, raw, toString } from '../lib/html.js';
 import { icon, seal } from '../lib/ornaments.js';
 import { loadSaved, RsvpError, saveLocal, submitRsvp, validateRsvp } from '../lib/rsvp-client.js';
@@ -10,9 +12,10 @@ export const meta = { tone: 'light' };
 
 const alert = () => icon('alert', 16, { strokeWidth: 1.6 });
 
-/** I giorni a cui si risponde: tutti quelli dell'invito (almeno uno). */
+/** I giorni a cui si risponde: tutti quelli dell'invito (almeno uno). Con Essential solo il grande giorno. */
 export function rsvpDays(ctx) {
-  const days = Array.isArray(ctx.content.days) && ctx.content.days.length ? ctx.content.days : [{ id: 'd1' }];
+  const all = Array.isArray(ctx.content.days) && ctx.content.days.length ? ctx.content.days : [{ id: 'd1' }];
+  const days = isSimpleRsvp(ctx.content) ? [all.find((d) => d.main) ?? all[0]] : all;
   const short = (date) => new Intl.DateTimeFormat(ctx.locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
   return days.map((d) => ({
     id: d.id,
@@ -21,23 +24,26 @@ export function rsvpDays(ctx) {
   }));
 }
 
+/** Le parole della risposta: "Ci sarò" / "Non ci sarò" con Essential, quelle della collezione con Complete. */
+export const answerText = (ctx, value) => ctx.t(`rsvp.${isSimpleRsvp(ctx.content) ? (value === 'yes' ? 'simpleYes' : 'simpleNo') : value}`);
+
 function yesNo(ctx, name, legendHtml, describedBy) {
   return html`<fieldset class="field" data-field="${name}" aria-describedby="${describedBy}">
     ${legendHtml}
     <div class="opts">
-      <label class="opt"><input type="radio" name="${name}" value="yes"><span class="opt__face">${icon('check', 16, { strokeWidth: 1.8, cls: 'opt__check' })}${ctx.t('rsvp.yes')}</span></label>
-      <label class="opt"><input type="radio" name="${name}" value="no"><span class="opt__face">${icon('check', 16, { strokeWidth: 1.8, cls: 'opt__check' })}${ctx.t('rsvp.no')}</span></label>
+      <label class="opt"><input type="radio" name="${name}" value="yes"><span class="opt__face">${icon('check', 16, { strokeWidth: 1.8, cls: 'opt__check' })}${answerText(ctx, 'yes')}</span></label>
+      <label class="opt"><input type="radio" name="${name}" value="no"><span class="opt__face">${icon('check', 16, { strokeWidth: 1.8, cls: 'opt__check' })}${answerText(ctx, 'no')}</span></label>
     </div>
   </fieldset>`;
 }
 
 function counter(ctx, name, { minus, plus }, hint) {
-  return html`<div class="field rsvp__if-yes" data-field="${name}"${name !== 'vegetarians' && ctx.content.rsvp?.maxCompanions === 0 ? raw(' hidden') : ''}>
+  return html`<div class="field rsvp__if-yes" data-field="${name}"${name === 'people' || (name !== 'vegetarians' && ctx.content.rsvp?.maxCompanions === 0) ? raw(' hidden') : ''}>
           <span class="field__label" id="rsvp-${name}-label">${ctx.t(`rsvp.${name}`)}</span>
           <div class="stepper-row">
             <div class="stepper" role="group" aria-labelledby="rsvp-${name}-label" data-counter="${name}">
               <button type="button" class="stepper__btn" data-step="-1" aria-label="${ctx.t(`rsvp.${name}Less`)}">${minus}</button>
-              <output class="stepper__val" aria-live="polite" aria-labelledby="rsvp-${name}-label">0</output>
+              <output class="stepper__val" aria-live="polite" aria-labelledby="rsvp-${name}-label">${name === 'people' ? 1 : 0}</output>
               <button type="button" class="stepper__btn" data-step="1" aria-label="${ctx.t(`rsvp.${name}More`)}">${plus}</button>
             </div>
             ${hint ? html`<span class="stepper__max">${hint}</span>` : ''}
@@ -51,6 +57,7 @@ function counter(ctx, name, { minus, plus }, hint) {
  * di un nucleo può ammetterne: lo decide enhance).
  */
 export function counters(ctx, icons = { minus: '−', plus: '+' }) {
+  if (isSimpleRsvp(ctx.content)) return counter(ctx, 'people', icons, ctx.t('rsvp.peopleMax', { max: SIMPLE_RSVP_PEOPLE }));
   const max = ctx.content.rsvp?.maxCompanions ?? 4;
   return html`${counter(ctx, 'companions', icons, ctx.t('rsvp.companionsMax', { max }))}
         ${counter(ctx, 'children', icons)}
@@ -63,6 +70,24 @@ export function editUntilDate(ctx) {
   if (!d) return null;
   const text = ctx.fmt.dayMonth(`${d}T12:00:00`);
   return ctx.locale.startsWith('en') ? text : text.charAt(0).toLowerCase() + text.slice(1);
+}
+
+/** Solo Complete: allergie (con consenso) e messaggio agli sposi. */
+function fullFields(ctx) {
+  return html`<div class="field rsvp__if-yes" data-field="allergies">
+          <label class="field__label" for="rsvp-allergies">${ctx.t('rsvp.allergies')}</label>
+          <input class="field__input" id="rsvp-allergies" name="allergies" type="text" maxlength="200" placeholder="${ctx.t('rsvp.allergiesPlaceholder')}">
+          <label class="rsvp__consent" hidden>
+            <input type="checkbox" name="allergiesConsent" aria-describedby="rsvp-consent-err">
+            <span>${ctx.t('rsvp.allergiesConsent')}</span>
+          </label>
+          <p class="field__err" id="rsvp-consent-err" hidden>${alert()}<span>${ctx.t('rsvp.errorConsent')}</span></p>
+        </div>
+
+        <div class="field" data-field="notes">
+          <label class="field__label" for="rsvp-notes">${ctx.t('rsvp.notes')}</label>
+          <textarea class="field__input field__input--area" id="rsvp-notes" name="notes" rows="3" maxlength="500" placeholder="${ctx.t('rsvp.notesPlaceholder')}"></textarea>
+        </div>`;
 }
 
 export function render(s, ctx) {
@@ -96,20 +121,7 @@ export function render(s, ctx) {
 
         ${counters(ctx)}
 
-        <div class="field rsvp__if-yes" data-field="allergies">
-          <label class="field__label" for="rsvp-allergies">${ctx.t('rsvp.allergies')}</label>
-          <input class="field__input" id="rsvp-allergies" name="allergies" type="text" maxlength="200" placeholder="${ctx.t('rsvp.allergiesPlaceholder')}">
-          <label class="rsvp__consent" hidden>
-            <input type="checkbox" name="allergiesConsent" aria-describedby="rsvp-consent-err">
-            <span>${ctx.t('rsvp.allergiesConsent')}</span>
-          </label>
-          <p class="field__err" id="rsvp-consent-err" hidden>${alert()}<span>${ctx.t('rsvp.errorConsent')}</span></p>
-        </div>
-
-        <div class="field" data-field="notes">
-          <label class="field__label" for="rsvp-notes">${ctx.t('rsvp.notes')}</label>
-          <textarea class="field__input field__input--area" id="rsvp-notes" name="notes" rows="3" maxlength="500" placeholder="${ctx.t('rsvp.notesPlaceholder')}"></textarea>
-        </div>
+        ${isSimpleRsvp(ctx.content) ? '' : fullFields(ctx)}
 
         <p class="rsvp__neterr" role="alert" hidden>${alert()}<span>${ctx.t('rsvp.errorNetwork')}</span></p>
 
@@ -154,8 +166,9 @@ export function enhance(el, s, ctx) {
   const summary = root.querySelector('.rsvp__summary');
   const done = root.querySelector('.rsvp__done');
   const consent = form.querySelector('.rsvp__consent');
-  const guest = personalGuest();
-  const max = guest?.max ?? ctx.content.rsvp?.maxCompanions ?? 4;
+  const simple = isSimpleRsvp(ctx.content);
+  const guest = simple ? null : personalGuest();
+  const max = simple ? SIMPLE_RSVP_PEOPLE - 1 : guest?.max ?? ctx.content.rsvp?.maxCompanions ?? 4;
   const endpoint = ctx.content.rsvp?.endpoint ?? null;
   const days = rsvpDays(ctx);
   const dayIds = days.map((d) => d.id);
@@ -174,16 +187,20 @@ export function enhance(el, s, ctx) {
     for (const el of form.querySelectorAll('[data-counter]')) {
       const key = el.dataset.counter;
       const out = el.querySelector('.stepper__val');
-      if (out.textContent !== String(state[key])) out.textContent = String(state[key]);
-      el.querySelector('[data-step="-1"]').disabled = state[key] === 0;
-      el.querySelector('[data-step="1"]').disabled = state[key] >= limit(key);
+      // Essential: un numero solo, le persone in tutto (chi risponde più gli altri).
+      const field = key === 'people' ? 'companions' : key;
+      const shown = String(state[field] + (key === 'people' ? 1 : 0));
+      if (out.textContent !== shown) out.textContent = shown;
+      el.querySelector('[data-step="-1"]').disabled = state[field] === 0;
+      el.querySelector('[data-step="1"]').disabled = state[field] >= limit(field);
     }
   };
   setCount('companions', 0);
   if (guest) form.querySelectorAll('[data-field="companions"], [data-field="children"]').forEach((f) => { f.hidden = max === 0; });
   form.querySelectorAll('[data-step]').forEach((b) =>
     b.addEventListener('click', () => {
-      const name = b.closest('[data-counter]').dataset.counter;
+      const key = b.closest('[data-counter]').dataset.counter;
+      const name = key === 'people' ? 'companions' : key;
       setCount(name, state[name] + Number(b.dataset.step));
     })
   );
@@ -197,9 +214,9 @@ export function enhance(el, s, ctx) {
 
   const syncAttending = () => {
     root.dataset.attending = anyYes() ? 'yes' : allNo() ? 'no' : '';
-    form.querySelectorAll('.rsvp__if-yes').forEach((f) => { f.hidden = allNo() || (max === 0 && ['companions', 'children'].includes(f.dataset.field)); });
+    form.querySelectorAll('.rsvp__if-yes').forEach((f) => { f.hidden = (simple ? !anyYes() : allNo()) || (max === 0 && ['companions', 'children'].includes(f.dataset.field)); });
   };
-  const syncConsent = () => { consent.hidden = !form.elements.allergies.value.trim(); };
+  const syncConsent = () => { if (consent) consent.hidden = !form.elements.allergies.value.trim(); };
   form.addEventListener('change', (e) => {
     if (e.target.name?.startsWith('day-')) {
       syncAttending();
@@ -207,7 +224,7 @@ export function enhance(el, s, ctx) {
     }
     if (e.target.name === 'allergiesConsent' && e.target.checked) setFieldError('allergies', null);
   });
-  form.elements.allergies.addEventListener('input', syncConsent);
+  form.elements.allergies?.addEventListener('input', syncConsent);
   form.elements.name.addEventListener('input', () => {
     if (form.elements.name.value.trim().length >= 2) setFieldError('name', null);
   });
@@ -223,7 +240,7 @@ export function enhance(el, s, ctx) {
 
   const read = () => {
     const attending = anyYes();
-    const allergies = attending ? form.elements.allergies.value.trim() : '';
+    const allergies = attending ? (form.elements.allergies?.value.trim() ?? '') : '';
     return {
       name: form.elements.name.value.trim(),
       days: Object.fromEntries(dayIds.map((id) => [id, dayValue(id)])),
@@ -232,7 +249,7 @@ export function enhance(el, s, ctx) {
       vegetarians: attending ? state.vegetarians : 0,
       allergies,
       allergiesConsent: !!allergies && form.elements.allergiesConsent.checked,
-      notes: form.elements.notes.value.trim(),
+      notes: form.elements.notes?.value.trim() ?? '',
       lang: ctx.locale,
     };
   };
@@ -246,9 +263,11 @@ export function enhance(el, s, ctx) {
     }
     state.companions = state.children = state.vegetarians = 0;
     for (const name of ['companions', 'children', 'vegetarians']) setCount(name, data[name]);
-    form.elements.allergies.value = data.allergies ?? '';
-    form.elements.allergiesConsent.checked = !!data.allergiesConsent;
-    form.elements.notes.value = data.notes ?? '';
+    if (!simple) {
+      form.elements.allergies.value = data.allergies ?? '';
+      form.elements.allergiesConsent.checked = !!data.allergiesConsent;
+      form.elements.notes.value = data.notes ?? '';
+    }
     syncAttending();
     syncConsent();
   };
@@ -267,7 +286,7 @@ export function enhance(el, s, ctx) {
     const errors = validateRsvp(data, dayIds);
     setFieldError('name', errors.name);
     setFieldError('attending', errors.attending);
-    setFieldError('allergies', errors.consent);
+    if (!simple) setFieldError('allergies', errors.consent);
     const count = Object.keys(errors).length;
     if (count) {
       summary.querySelector('span').textContent = ctx.t('rsvp.errorSummary', { count });
@@ -311,8 +330,9 @@ export function enhance(el, s, ctx) {
     const yesDays = days.filter((d) => data.days[d.id]).map((d) => d.short || d.label);
     const rows = days.length > 1
       ? [[ctx.t('rsvp.summaryDays'), yesDays.length ? yesDays.join(', ') : ctx.t('rsvp.none')]]
-      : [[ctx.t('rsvp.summaryAttending'), ctx.t(attending ? 'rsvp.yes' : 'rsvp.no')]];
-    if (attending) {
+      : [[ctx.t('rsvp.summaryAttending'), answerText(ctx, attending ? 'yes' : 'no')]];
+    if (attending && simple) rows.push([ctx.t('rsvp.people'), String(data.companions + 1)]);
+    else if (attending) {
       if (max > 0) rows.push([ctx.t('rsvp.companions'), String(data.companions)]);
       if (data.children) rows.push([ctx.t('rsvp.children'), String(data.children)]);
       if (data.vegetarians) rows.push([ctx.t('rsvp.vegetarians'), String(data.vegetarians)]);

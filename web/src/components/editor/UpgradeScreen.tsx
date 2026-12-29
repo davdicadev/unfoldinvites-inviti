@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button, ButtonLink, Icon } from "@/components/ui";
-import { formatPrice, PRICES, UPGRADE_PRICE } from "@/lib/pricing";
+import { formatPrice, PLAN_FEATURES, PRICES, UPGRADE_PRICE } from "@/lib/pricing";
 import styles from "./UpgradeScreen.module.css";
 
-export type UpgradeReason = { kind: "days" } | { kind: "languages" } | { kind: "music" } | { kind: "section"; name: string };
+export type UpgradeReason = { kind: "days" } | { kind: "languages" } | { kind: "music" } | { kind: "rsvp" } | { kind: "section"; name: string };
 
 type Props = {
   reason: UpgradeReason;
@@ -24,9 +24,9 @@ type Props = {
  * Confronta funzioni e prezzi delle due versioni, così la scelta è chiara:
  * "Passa a Complete" tiene la scelta, "Resto su Essential" la annulla.
  */
-type Row = { label: string; essential: string; complete: string };
 export function UpgradeScreen({ reason, onUpgrade, onStay, locked = false, upgradeHref }: Props) {
   const t = useTranslations("upgrade");
+  const tPlans = useTranslations("plans");
   const locale = useLocale();
   const essentialPrice = formatPrice(PRICES.invitation.essential, locale);
   const completePrice = formatPrice(PRICES.invitation.complete, locale);
@@ -42,26 +42,28 @@ export function UpgradeScreen({ reason, onUpgrade, onStay, locked = false, upgra
     return () => window.removeEventListener("keydown", onKey);
   }, [onStay]);
 
-  const rows = t.raw("rows") as Row[];
-  const cell = (v: string) =>
-    v === "yes" ? (
-      <>
-        <span className={styles.yes} aria-hidden="true">
-          <Icon name="check" size={14} />
-        </span>
-        <span className="sr-only">{t("included")}</span>
-      </>
-    ) : v === "no" ? (
-      <>
-        <span className={styles.no} aria-hidden="true">–</span>
-        <span className="sr-only">{t("notIncluded")}</span>
-      </>
-    ) : v.startsWith("extra:") ? (
-      // Save the Date e Pop-Up: con Essential si comprano a parte.
-      t("separately", { price: formatPrice(PRICES[v.slice(6) as "save_the_date" | "save_the_date_popup"], locale) })
-    ) : (
-      v
-    );
+  const cell = (f: (typeof PLAN_FEATURES)[number], tier: "essential" | "complete") => {
+    const v = f[tier];
+    if (v === true)
+      return (
+        <>
+          <span className={styles.yes} aria-hidden="true">
+            <Icon name="check" size={14} />
+          </span>
+          <span className="sr-only">{t("included")}</span>
+        </>
+      );
+    if (v === false)
+      return (
+        <>
+          <span className={styles.no} aria-hidden="true">–</span>
+          <span className="sr-only">{t("notIncluded")}</span>
+        </>
+      );
+    // Save the Date e Pop-Up: con Essential si comprano a parte.
+    if (typeof v === "object") return t("separately", { price: formatPrice(v.price, locale) });
+    return tPlans(`${f.key}.${tier}` as never);
+  };
   const lead = reason.kind === "section" ? t("lead.section", { name: reason.name }) : t(`lead.${reason.kind}`);
 
   return (
@@ -104,11 +106,11 @@ export function UpgradeScreen({ reason, onUpgrade, onStay, locked = false, upgra
               </tr>
             </thead>
             <tbody>
-              {rows.map((r) => (
-                <tr key={r.label}>
-                  <th scope="row">{r.label}</th>
-                  <td>{cell(r.essential)}</td>
-                  <td className={styles.highlight}>{cell(r.complete)}</td>
+              {PLAN_FEATURES.map((f) => (
+                <tr key={f.key}>
+                  <th scope="row">{tPlans(`${f.key}.label` as never)}</th>
+                  <td>{cell(f, "essential")}</td>
+                  <td className={styles.highlight}>{cell(f, "complete")}</td>
                 </tr>
               ))}
             </tbody>

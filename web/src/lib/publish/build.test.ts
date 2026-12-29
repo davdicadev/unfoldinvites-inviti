@@ -69,12 +69,23 @@ describe("planPublication", () => {
     expect(plan.pages[0].html).not.toContain("cf-turnstile");
   });
 
-  it("RSVP: spento con Essential, e un endpoint salvato nei contenuti non passa mai", () => {
-    const c = { ...content(), tier: "essential", rsvp: { endpoint: "https://altro.it/ruba", turnstileSiteKey: "finta" } } as unknown as InvitationContent;
+  it("RSVP semplice con Essential: grande giorno, fino a 10 persone, qualunque cosa dicano i contenuti", () => {
+    const c = { ...content(), tier: "essential", rsvp: { maxCompanions: 3, deadline: "2027-05-01" } } as unknown as InvitationContent;
+    const essential = planPublication({ template: madreperla, content: c, invitationId: INV, slug: "a-b", version: "v1", assetDir: "x", expiresAt: null, turnstileSiteKey: null });
+    const main = (madreperla.demo as { days: Array<{ id: string; main?: boolean }> }).days.find((d) => d.main)!.id;
+    expect(essential.rsvp).toMatchObject({ enabled: true, mode: "simple", days: [main], maxCompanions: 9, deadline: "2027-05-01" });
+    expect(essential.pages[0].html).toContain('data-counter="people"');
+    expect(essential.pages[0].html).not.toContain('name="allergies"');
+    expect(plan.rsvp).toMatchObject({ mode: "full" });
+  });
+
+  it("RSVP spento: niente indirizzo, e un endpoint salvato nei contenuti non passa mai", () => {
+    const base = content() as unknown as { sections: Array<{ type: string }> };
+    const c = { ...content(), sections: base.sections.map((s) => (s.type === "rsvp" ? { ...s, enabled: false } : s)), tier: "essential", rsvp: { endpoint: "https://altro.it/ruba", turnstileSiteKey: "finta" } } as unknown as InvitationContent;
     const off = planPublication({ template: madreperla, content: c, invitationId: INV, slug: "a-b", version: "v1", assetDir: "x", expiresAt: null, turnstileSiteKey: "0x4" });
     expect(off.rsvp).toEqual({ enabled: false });
     expect(off.pages[0].html).not.toMatch(/altro\.it|finta|_r\//);
-    const on = planPublication({ template: madreperla, content: { ...c, tier: "complete" } as unknown as InvitationContent, invitationId: INV, slug: "a-b", version: "v1", assetDir: "x", expiresAt: null, turnstileSiteKey: "0x4" });
+    const on = planPublication({ template: madreperla, content: { ...c, sections: base.sections, tier: "complete" } as unknown as InvitationContent, invitationId: INV, slug: "a-b", version: "v1", assetDir: "x", expiresAt: null, turnstileSiteKey: "0x4" });
     expect(on.pages[0].html).not.toContain("altro.it");
     expect(on.pages[0].html).toContain('data-sitekey="0x4"');
   });
