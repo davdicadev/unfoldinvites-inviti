@@ -85,6 +85,7 @@ describe('verifica anti-bot nel modulo RSVP', () => {
     expect(withKey).toContain('class="rsvp__captcha cf-turnstile" data-sitekey="0x4AAA"');
     const noKey = renderDocument({ template: madreperla, content: { ...c, rsvp: { ...c.rsvp, endpoint: '/r/x', turnstileSiteKey: null } }, lang: 'it', assetBase: '/t/x/' });
     expect(noKey).not.toContain('cf-turnstile');
+    expect(withKey).toContain('/app/informativa?lang=it#ospiti');
     const preview = renderDocument({ template: madreperla, content: { ...c, rsvp: { ...c.rsvp, endpoint: null, turnstileSiteKey: '0x4AAA' } }, lang: 'it', assetBase: '/t/x/' });
     expect(preview).not.toContain('class="rsvp__captcha');
   });

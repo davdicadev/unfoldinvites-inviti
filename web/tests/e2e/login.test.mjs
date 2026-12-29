@@ -148,3 +148,15 @@ test("un utente dei dati finti (seed.sql) entra con il codice", async () => {
   await page.getByText(`Siete entrati come ${email}.`).waitFor();
   await context.close();
 });
+
+test("l'informativa si apre senza accesso, anche in inglese, e il login la collega", async () => {
+  const { page, problems, context } = await newPage();
+  await page.goto(`${BASE}/app/accesso`);
+  await page.getByRole("link", { name: "privacy policy" }).click();
+  await page.waitForURL(`${BASE}/app/informativa`);
+  await page.getByRole("heading", { level: 1, name: "I dati nella piattaforma" }).waitFor();
+  await page.goto(`${BASE}/app/informativa?lang=en#ospiti`);
+  await page.getByRole("heading", { level: 2, name: "Guests' data" }).waitFor();
+  assert.deepEqual(problems, []);
+  await context.close();
+});

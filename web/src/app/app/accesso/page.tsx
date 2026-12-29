@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LanguageSwitch } from "@/components/auth/LanguageSwitch";
 import styles from "@/components/auth/AuthScreen.module.css";
@@ -74,7 +75,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/app/access
       <p className={`${styles.column} ${styles.legal}`}>
         {t.rich("legal", {
           terms: (c) => <a href={legal.terms}>{c}</a>,
-          privacy: (c) => <a href={legal.privacy}>{c}</a>,
+          privacy: (c) => <Link href="/app/informativa">{c}</Link>,
         })}
       </p>
     </div>

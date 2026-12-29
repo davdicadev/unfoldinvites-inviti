@@ -54,6 +54,8 @@
   "rsvp.allergiesPlaceholder": "Es. glutine, frutta secca",
   "rsvp.notes": "Un messaggio per gli sposi",
   "rsvp.notesPlaceholder": "Facoltativo",
+  "rsvp.privacy": "La tua risposta la leggono solo gli sposi e chi organizza la festa. Si cancella 90 giorni dopo.",
+  "rsvp.privacyLink": "Come usiamo i dati",
   "rsvp.submit": "Invia la risposta",
   "rsvp.sending": "Invio in corso",
   "rsvp.errorSummary.one": "Manca 1 informazione. L'abbiamo evidenziata qui sotto.",

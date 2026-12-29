@@ -73,6 +73,8 @@ export async function writeSection(id: string, index: number, note: string, expe
   if (JSON.stringify(data).length > MAX_DATA) return { ok: false, reason: "failed", remaining };
 
   const couple = (content.couple ?? { partner1: "", partner2: "" }) as InvitationContent["couple"];
+  // Tetto al giorno per persona, contato prima della chiamata: vale anche per richieste in parallelo.
+  if ((await supabase.rpc("claim_ai_attempt")).error) return { ok: false, reason: "unavailable", remaining };
   let written: Map<string, string>;
   try {
     written = await writeWithClaude({

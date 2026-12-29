@@ -41,6 +41,7 @@ const PAGES = () => ({
   musica: `/app/inviti/${id}/modifica/musica`,
   lingue: `/app/inviti/${id}/modifica/lingue`,
   link: `/app/inviti/${id}/modifica/link`,
+  informativa: "/app/informativa",
   nonTrovata: "/app/non-esiste",
 });
 

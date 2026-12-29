@@ -520,6 +520,9 @@ isOneToOne: false
               "source": Database["public"]['Enums']["gift_code_source"],"status": string,"tier": Database["public"]['Enums']["tier"]
             }[]
                            },
+"claim_ai_attempt":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "claim_auto_translation":
 { Args: { "p_invitation": string,"p_sources": Json }; Returns: number
                            },

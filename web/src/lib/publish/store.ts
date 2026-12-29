@@ -17,12 +17,18 @@ import "server-only";
  */
 export type PublishStore = {
   has(key: string): Promise<boolean>;
-  put(key: string, body: ArrayBuffer | Uint8Array | string, contentType: string, immutable?: boolean): Promise<void>;
+  /** deleteAfter (AAAA-MM-GG): dopo quel giorno il Worker degli inviti cancella il file, di notte. */
+  put(key: string, body: ArrayBuffer | Uint8Array | string, contentType: string, immutable?: boolean, deleteAfter?: string): Promise<void>;
+  /** Chiavi che iniziano con prefix (che finisce con "/"). */
+  list(prefix: string): Promise<string[]>;
+  remove(keys: string[]): Promise<void>;
 };
 
 type R2Like = {
   head(key: string): Promise<unknown>;
-  put(key: string, body: ArrayBuffer | Uint8Array | string, options?: { httpMetadata?: { contentType?: string; cacheControl?: string } }): Promise<unknown>;
+  put(key: string, body: ArrayBuffer | Uint8Array | string, options?: { httpMetadata?: { contentType?: string; cacheControl?: string }; customMetadata?: Record<string, string> }): Promise<unknown>;
+  list(options: { prefix: string; cursor?: string }): Promise<{ objects: Array<{ key: string }>; truncated: boolean; cursor?: string }>;
+  delete(keys: string[]): Promise<void>;
 };
 /** Il database D1 delle risposte (stesso del Worker degli inviti). */
 export type D1Like = { prepare(sql: string): D1Statement };
@@ -53,8 +59,21 @@ function r2Store(bucket: R2Like): PublishStore {
     async has(key) {
       return (await bucket.head(key)) !== null;
     },
-    async put(key, body, contentType, immutable = false) {
-      await bucket.put(key, body, { httpMetadata: { contentType, cacheControl: immutable ? CACHE_IMMUTABLE : CACHE_SHORT } });
+    async put(key, body, contentType, immutable = false, deleteAfter) {
+      await bucket.put(key, body, { httpMetadata: { contentType, cacheControl: immutable ? CACHE_IMMUTABLE : CACHE_SHORT }, ...(deleteAfter && { customMetadata: { deleteAfter } }) });
+    },
+    async list(prefix) {
+      const keys: string[] = [];
+      let cursor: string | undefined;
+      do {
+        const page = await bucket.list({ prefix, cursor });
+        keys.push(...page.objects.map((o) => o.key));
+        cursor = page.truncated ? page.cursor : undefined;
+      } while (cursor);
+      return keys;
+    },
+    async remove(keys) {
+      for (let i = 0; i < keys.length; i += 1000) await bucket.delete(keys.slice(i, i + 1000));
     },
   };
 }
@@ -80,6 +99,13 @@ async function diskStore(root: string): Promise<PublishStore> {
       const f = file(key);
       await fs.mkdir(path.dirname(f), { recursive: true });
       await fs.writeFile(f, typeof body === "string" ? body : new Uint8Array(body as ArrayBuffer));
+    },
+    async list(prefix) {
+      const names = await fs.readdir(file(prefix), { recursive: true, withFileTypes: true }).catch(() => []);
+      return names.filter((n) => n.isFile()).map((n) => path.relative(root, path.join(n.parentPath, n.name)));
+    },
+    async remove(keys) {
+      await Promise.all(keys.map((k) => fs.rm(file(k), { force: true })));
     },
   };
 }

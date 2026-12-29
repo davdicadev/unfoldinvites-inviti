@@ -7,6 +7,7 @@
 import { sha256 } from "./guests.js";
 
 export const PIN_TRIES = 10; // PIN sbagliati all'ora per indirizzo e invito
+export const PIN_TRIES_ALL = 100; // e per invito in tutto: chi prova da tanti indirizzi ci metterebbe giorni
 
 const cookieName = (invitation) => `unfold_pin_${invitation.slice(0, 8)}`;
 
@@ -19,16 +20,27 @@ export async function pinCookie(invitation, lock) {
   return `${cookieName(invitation)}=${await sha256(`aperto:${lock.key}`)}; Path=/; Max-Age=15552000; HttpOnly; Secure; SameSite=Lax`;
 }
 
-/** "ok", "wrong" o "limit". Si contano solo gli errori. */
+/**
+ * "ok", "wrong" o "limit". Il tentativo si conta prima di controllare il PIN, così mandarne tanti
+ * insieme non aggira il limite; se il PIN è giusto si restituisce.
+ */
 export async function checkPin(env, request, invitation, lock, pin) {
   const ip = request.headers.get("CF-Connecting-IP") ?? "local";
   const addr = ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip;
   const hour = Math.floor(Date.now() / 3_600_000);
-  const key = await sha256(`${env.RATE_SECRET ?? ""}:pin:${hour}:${invitation}:${addr}`);
-  const row = await env.RSVP.prepare("SELECT count FROM rsvp_rate WHERE key = ?").bind(key).first();
-  if (row && row.count >= PIN_TRIES) return "limit";
-  if (/^\d{4}$/.test(pin) && (await sha256(`${lock.key}:${pin}`)) === lock.pin) return "ok";
-  await env.RSVP.prepare("INSERT INTO rsvp_rate (key, count, hour) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET count = count + 1").bind(key, hour).run();
+  const take = async (who, max) => {
+    const key = await sha256(`${env.RATE_SECRET ?? ""}:pin:${hour}:${invitation}:${who}`);
+    const row = await env.RSVP.prepare("INSERT INTO rsvp_rate (key, count, hour) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET count = count + 1 RETURNING count").bind(key, hour).first();
+    return { over: row.count > max, back: () => env.RSVP.prepare("UPDATE rsvp_rate SET count = count - 1 WHERE key = ?").bind(key).run() };
+  };
+  const mine = await take(addr, PIN_TRIES);
+  if (mine.over) return "limit";
+  const all = await take("tutti", PIN_TRIES_ALL);
+  if (all.over) return "limit";
+  if (/^\d{4}$/.test(pin) && (await sha256(`${lock.key}:${pin}`)) === lock.pin) {
+    await Promise.all([mine.back(), all.back()]);
+    return "ok";
+  }
   return "wrong";
 }
 

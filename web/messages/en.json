@@ -907,8 +907,13 @@
       "duration": {
         "q": "How long does it stay online?",
         "a": "Up to 12 months after the wedding. You can download the offline version and keep it forever."
+      },
+      "delete": {
+        "q": "How do I delete my account or an invitation?",
+        "a": "Write to ciao@unfoldinvites.com from the address you sign in with. We delete photos, texts, guest list and replies, and the invitation goes offline."
       }
-    }
+    },
+    "dataLink": "Data and cookies"
   },
   "gift": {
     "eyebrow": "Gift an invitation",
@@ -960,6 +965,9 @@
       "closed": "Changing envelope was free for 7 days after publishing. If you still need it, write to ciao@unfoldinvites.com.",
       "failed": "We couldn't change the envelope. Please try again shortly."
     }
+  },
+  "platformPrivacy": {
+    "site": "website privacy policy"
   },
   "notFound": {
     "title": "This page isn't here",

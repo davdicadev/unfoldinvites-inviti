@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker, { handle } from "./index.js";
 import { sha256 } from "./guests.js";
-import { RATE_LIMIT, today } from "./rsvp.js";
+import { checkPin } from "./pin.js";
+import { purge, RATE_LIMIT, today } from "./rsvp.js";
 import { fakeD1 } from "../test/d1.js";
 
 const INV = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb";
@@ -230,4 +231,24 @@ test("avvisi agli sposi: un'email con il solo numero, poi non prima del giorno d
   files[`n/${INV}.json`] = { off: true };
   await run(30);
   assert.equal(sent.length, 2);
+});
+
+test("PIN: tentativi in parallelo e da tanti indirizzi non aggirano i limiti", async () => {
+  const lock = { pin: await sha256("k:4821"), key: "k" };
+  const e = { RSVP: fakeD1(), RATE_SECRET: "x" };
+  const tryPin = (pin, ip) => checkPin(e, new Request("https://unfoldinvites.com/a", { headers: { "CF-Connecting-IP": ip } }), INV, lock, pin);
+  const burst = await Promise.all(Array.from({ length: 50 }, () => tryPin("0000", "3.3.3.3")));
+  assert.equal(burst.filter((r) => r === "wrong").length, 10);
+  // Il PIN giusto non consuma tentativi
+  for (let i = 0; i < 20; i++) assert.equal(await tryPin("4821", "4.4.4.4"), "ok");
+  for (let i = 0; i < 90; i++) assert.equal(await tryPin("0000", `5.5.5.${i}`), "wrong");
+  assert.equal(await tryPin("0000", "6.6.6.6"), "limit", "cento errori all'ora per invito, da qualunque indirizzo");
+});
+
+test("pulizia: le liste invitati scadute si cancellano da R2", async () => {
+  const deleted = [];
+  const list = [["g/a.json", "2027-01-01"], ["g/b.json", "2027-12-31"], ["g/c.json", undefined]].map(([key, deleteAfter]) => ({ key, customMetadata: { deleteAfter } }));
+  const INVITI = { list: async () => ({ objects: list, truncated: false }), delete: async (k) => deleted.push(...[k].flat()) };
+  await purge({ RSVP: fakeD1(), INVITI }, async () => null, new Date("2027-06-01T03:00:00Z"));
+  assert.deepEqual(deleted, ["g/a.json"]);
 });

@@ -79,6 +79,8 @@ export async function writePublication(p: {
   expiresAt: string | null;
   /** Il backoffice ripubblica senza vedere gli ospiti: la lista già online resta com'è. */
   keepGuests?: boolean;
+  /** Foto della pubblicazione precedente: quelle non più nell'invito si cancellano. */
+  oldPhotos?: string[];
 }): Promise<void> {
   const store = await publishStore();
   const dir = assetDir(p.template);
@@ -97,5 +99,17 @@ export async function writePublication(p: {
   if (p.previousSlug && p.previousSlug !== p.slug) {
     const redirect: PublishedPointer = { redirect: p.slug };
     await store.put(pointerKey(p.previousSlug), JSON.stringify(redirect), "application/json");
+  }
+
+  // Pulizia: foto tolte dagli sposi e versioni vecchie delle pagine (resta la precedente, per chi la
+  // sta aprendo ora). Se non riesce, l'invito è comunque online: si riprova alla prossima pubblicazione.
+  try {
+    const removed = (p.oldPhotos ?? []).filter((x) => !plan.photos.includes(x)).map((x) => `p/${x}`);
+    const pages = await store.list(`i/${p.invitationId}/`);
+    const versions = [...new Set(pages.map((k) => k.split("/")[2]))].sort((a, b) => parseInt(b, 36) - parseInt(a, 36));
+    const keep = new Set(versions.slice(0, 2));
+    await store.remove([...removed, ...pages.filter((k) => !keep.has(k.split("/")[2]))]);
+  } catch (e) {
+    console.error("Pulizia dopo la pubblicazione non riuscita", p.invitationId, e instanceof Error ? e.message : e);
   }
 }

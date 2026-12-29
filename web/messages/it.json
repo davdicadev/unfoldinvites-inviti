@@ -907,8 +907,13 @@
       "duration": {
         "q": "Per quanto resta online?",
         "a": "Fino a 12 mesi dopo il matrimonio. Potete scaricare la versione offline e tenerla per sempre."
+      },
+      "delete": {
+        "q": "Come cancello l'account o un invito?",
+        "a": "Scriveteci a ciao@unfoldinvites.com dall'indirizzo con cui entrate. Cancelliamo foto, testi, lista invitati e risposte, e l'invito va offline."
       }
-    }
+    },
+    "dataLink": "Dati e cookie"
   },
   "gift": {
     "eyebrow": "Regalate un invito",
@@ -960,6 +965,9 @@
       "closed": "Il cambio busta era gratis per 7 giorni dalla pubblicazione. Se vi serve ancora, scriveteci a ciao@unfoldinvites.com.",
       "failed": "Non siamo riusciti a cambiare la busta. Riprovate tra poco."
     }
+  },
+  "platformPrivacy": {
+    "site": "informativa del sito"
   },
   "notFound": {
     "title": "Questa pagina non c'è",

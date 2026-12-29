@@ -114,6 +114,7 @@ export function render(s, ctx) {
         <p class="rsvp__neterr" role="alert" hidden>${alert()}<span>${ctx.t('rsvp.errorNetwork')}</span></p>
 
         ${ctx.content.rsvp?.endpoint && ctx.content.rsvp?.turnstileSiteKey ? html`<div class="rsvp__captcha cf-turnstile" data-sitekey="${ctx.content.rsvp.turnstileSiteKey}" data-size="flexible" data-language="auto"></div>` : ''}
+        ${ctx.content.rsvp?.endpoint ? html`<p class="rsvp__privacy">${ctx.t('rsvp.privacy')} <a href="/app/informativa?lang=${ctx.locale.startsWith('en') ? 'en' : 'it'}#ospiti" target="_blank" rel="noopener">${ctx.t('rsvp.privacyLink')}</a></p>` : ''}
         <button type="submit" class="rsvp__submit"><span class="rsvp__submit-txt">${ctx.t('rsvp.submit')}</span><span class="rsvp__spinner" aria-hidden="true"></span></button>
       </form>
 

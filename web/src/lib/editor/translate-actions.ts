@@ -40,6 +40,8 @@ export async function autoTranslate(id: string, expectedUpdatedAt: string): Prom
   if (!todo.length) return { ok: false, reason: "nothing", remaining };
   if (todo.length > MAX_ITEMS) return { ok: false, reason: "failed", remaining };
 
+  // Tetto al giorno per persona, contato prima della chiamata: vale anche per richieste in parallelo.
+  if ((await supabase.rpc("claim_ai_attempt")).error) return { ok: false, reason: "unavailable", remaining };
   let translated: Map<string, string>;
   try {
     translated = await translateWithClaude(todo.map((f, i) => ({ id: String(i), text: f.source, maxLength: f.maxLength, label: f.label })));

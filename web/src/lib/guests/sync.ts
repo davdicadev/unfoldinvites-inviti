@@ -16,5 +16,5 @@ export async function syncGuests(invitationId: string, content: InvitationConten
   const guests = await loadGuests(await createClient(), invitationId);
   const code = await guestCoder(invitationId);
   const list = Object.fromEntries(guests.map((g) => [codeHash(code(g.id)), { id: g.id, name: g.name, people: g.people, days: g.days }]));
-  await (await publishStore()).put(`g/${invitationId}.json`, JSON.stringify({ deleteAfter: keep.deleteAfter, guests: list }), "application/json");
+  await (await publishStore()).put(`g/${invitationId}.json`, JSON.stringify({ deleteAfter: keep.deleteAfter, guests: list }), "application/json", false, keep.deleteAfter);
 }

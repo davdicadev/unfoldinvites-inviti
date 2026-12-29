@@ -1,9 +1,12 @@
 "use server";
 
+import type { InvitationContent } from "@unfold/templates";
 import { getLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 import { loadInvitation, validatorFor } from "@/lib/editor/server";
+import { mediaProblems, uploadRefs } from "@/lib/editor/media-check";
+import { checkedMusic } from "@/lib/editor/music-check";
 import { UUID } from "@/lib/editor/steps";
 import { createIncluded } from "@/lib/invitations/included";
 import { writeNotice } from "@/lib/invitations/notice";
@@ -66,7 +69,7 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
   if (!inv.slug) return { ok: false, reason: "noSlug" };
   if (validatorFor(inv.template)(inv.content).errors.length) return { ok: false, reason: "invalid" };
 
-  const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug, event_date, owner_id, notify_replies").eq("id", id).maybeSingle();
+  const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug, published_content, event_date, owner_id, notify_replies").eq("id", id).maybeSingle();
   if (!row) return { ok: false, reason: "notFound" };
   if (!row.unlocked_at) {
     const code = rawCode ? normalize(rawCode) : "";
@@ -85,8 +88,16 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
     if (!inv?.slug) return { ok: false, reason: "failed" };
   }
 
+  // I contenuti possono essere arrivati al database senza passare dall'editor: foto e musica si ricontrollano.
+  if (mediaProblems(inv.content, id).length) return { ok: false, reason: "invalid" };
+  const music = await checkedMusic(supabase, inv.content, inv.template.product === "invitation" ? inv.tier : undefined);
+  // Un brano ritirato dalla libreria non blocca chi ripubblica: resta quello già online, scelto quando si poteva.
+  const content = "content" in music ? music.content : row.published_content && JSON.stringify((row.published_content as { music?: unknown }).music) === JSON.stringify(inv.content.music) ? inv.content : null;
+  if (!content) return { ok: false, reason: "invalid" };
+  const oldPhotos = row.published_content ? [...uploadRefs(row.published_content as unknown as InvitationContent, id)] : [];
+
   try {
-    await writePublication({ template: inv.template, content: inv.content, invitationId: id, slug: inv.slug, previousSlug: row.published_slug, expiresAt: expiryOf(row.event_date) });
+    await writePublication({ template: inv.template, content, invitationId: id, slug: inv.slug, previousSlug: row.published_slug, expiresAt: expiryOf(row.event_date), oldPhotos });
   } catch (e) {
     console.error("Pubblicazione non riuscita", id, e instanceof Error ? e.message : e);
     return { ok: false, reason: "upload" };

@@ -3,7 +3,10 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { BASE, chromium, newPage, signIn } from "./helpers.mjs";
+import { existsSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { BASE, chromium, newPage, signIn, sql } from "./helpers.mjs";
+import { rand, STORE } from "./inviti.mjs";
 
 const require = createRequire(import.meta.url);
 const sharp = require("sharp");
@@ -166,5 +169,40 @@ test("sezione libera: la foto si carica dentro la sezione, niente campo di testo
   await free.locator('li img[src^="/frame/media/"]').waitFor();
   await saved(page);
   assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test("pubblica e ripubblica: la foto va online e, tolta dall'invito, si cancella anche dalle copie pubblicate", async () => {
+  const { page, context } = await newPage(browser);
+  const id = await draftOnPhotos(page);
+  const story = await openPhotos(page, "La nostra storia");
+  const chooser = page.waitForEvent("filechooser");
+  await story.getByRole("button", { name: "Sostituisci la foto 1" }).click();
+  await (await chooser).setFiles({ name: "a.jpg", mimeType: "image/jpeg", buffer: photo });
+  const img = story.locator('li img[src^="/frame/media/"]').first();
+  await img.waitFor();
+  await saved(page);
+  const file = path.join(STORE, "p", (await img.getAttribute("src")).replace("/frame/media/", ""));
+  sql(`update invitations set slug = 'foto-${rand()}', unlocked_at = now() where id = '${id}'`);
+  const publish = async (name) => {
+    await page.goto(`${BASE}/app/inviti/${id}/pubblica`);
+    await page.getByRole("button", { name }).click();
+    await page.waitForURL(`${BASE}/app/inviti/${id}/pubblicato`);
+  };
+  await publish("Pubblica il nostro invito");
+  assert.ok(existsSync(file), "copia pubblicata");
+  // Foto di un altro invito nei contenuti, scritta senza passare dall'editor: non si pubblica
+  const src = `upload://${path.relative(path.join(STORE, "p"), file)}`;
+  sql(`update invitations set content = replace(content::text, '${src}', '${src.replace(id, "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb")}')::jsonb where id = '${id}'`);
+  await page.goto(`${BASE}/app/inviti/${id}/pubblica`);
+  await page.getByRole("button", { name: "Ripubblica l'invito" }).click();
+  await page.locator('[role="alert"]').filter({ hasText: /\S/ }).first().waitFor();
+  assert.ok(existsSync(file), "l'invito online non cambia");
+  // Tolta la foto
+  sql(`update invitations set content = replace(content::text, '${src.replace(id, "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb")}', 'assets/demo/storia-1.webp')::jsonb where id = '${id}'`);
+  await publish("Ripubblica l'invito");
+  await publish("Ripubblica l'invito");
+  assert.ok(!existsSync(file), "foto cancellata");
+  assert.equal(readdirSync(path.join(STORE, "i", id)).filter((v) => readdirSync(path.join(STORE, "i", id, v)).length).length, 2, "restano solo le ultime due versioni delle pagine");
   await context.close();
 });

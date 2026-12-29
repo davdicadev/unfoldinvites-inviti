@@ -830,6 +830,8 @@ fieldset.field > legend { margin-block-end: 7px; }
 .stepper-row .stepper { flex: 1 0 100%; }
 .stepper__max { font-size: 14px; color: var(--color-slate); }
 .stepper__val { font-family: var(--font-display); font-size: 26px; font-weight: 500; color: var(--color-slate); }
+.rsvp__privacy { font-size: 15px; line-height: 1.45; color: var(--color-ink-soft); }
+.rsvp__privacy a { display: inline-block; padding-block: 11px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .rsvp__submit {
   position: relative;
   margin-block-start: 4px;

@@ -194,6 +194,14 @@ export async function purge(env, readConfig, now = new Date()) {
       await env.INVITI?.delete?.(`n/${invitation}.json`);
     }
   }
+  // Liste invitati copiate su R2 (g/): la data è nei metadati del file (web/src/lib/publish/store.ts).
+  let cursor;
+  do {
+    const page = await env.INVITI?.list?.({ prefix: "g/", include: ["customMetadata"], cursor });
+    const old = (page?.objects ?? []).filter((o) => DATE.test(o.customMetadata?.deleteAfter ?? "") && o.customMetadata.deleteAfter < day).map((o) => o.key);
+    if (old.length) await env.INVITI.delete(old);
+    cursor = page?.truncated ? page.cursor : undefined;
+  } while (cursor);
   await env.RSVP.prepare("DELETE FROM invite_opens WHERE delete_after < ?").bind(day).run();
   await env.RSVP.prepare("DELETE FROM rsvp_rate WHERE hour < ?").bind(Math.floor(now.getTime() / 3_600_000) - 1).run();
 }

@@ -69,6 +69,7 @@ export function render(s, ctx) {
         <p class="rsvp__neterr" role="alert" hidden>${alert()}<span>${ctx.t('rsvp.errorNetwork')}</span></p>
 
         ${r.endpoint && r.turnstileSiteKey ? html`<div class="rsvp__captcha cf-turnstile" data-sitekey="${r.turnstileSiteKey}" data-size="flexible" data-language="auto"></div>` : ''}
+        ${r.endpoint ? html`<p class="rsvp__privacy">${ctx.t('rsvp.privacy')} <a href="/app/informativa?lang=${ctx.locale.startsWith('en') ? 'en' : 'it'}#ospiti" target="_blank" rel="noopener">${ctx.t('rsvp.privacyLink')}</a></p>` : ''}
         <button type="submit" class="btn btn--solid btn--block rsvp__submit">
           <span class="rsvp__submit-txt">${icon('send', 17)}${ctx.t('rsvp.submit')}</span>
           <span class="rsvp__sending" aria-hidden="true"><span class="rsvp__spinner"></span>${ctx.t('rsvp.sending')}…</span>

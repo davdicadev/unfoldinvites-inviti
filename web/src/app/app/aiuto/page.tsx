@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Button, Card } from "@/components/ui";
 import { signOut } from "@/lib/auth/actions";
@@ -29,7 +30,7 @@ export default async function HelpPage() {
       <main className={cn(styles.body, styles.help)}>
         <h1 className="title">{t("title")}</h1>
         <Card>
-          {(["change", "guests", "pin", "envelope", "duration"] as const).map((k) => (
+          {(["change", "guests", "pin", "envelope", "duration", "delete"] as const).map((k) => (
             <details key={k} className={styles.faq}>
               <summary>{t(`faq.${k}.q`)}</summary>
               <p>{t(`faq.${k}.a`)}</p>
@@ -44,6 +45,9 @@ export default async function HelpPage() {
             {EMAIL}
           </a>
         </Card>
+        <Link className={styles.codeLink} href="/app/informativa">
+          {t("dataLink")}
+        </Link>
         <p className={styles.meta}>{t("signedInAs", { email: user.email ?? "" })}</p>
         <form action={signOut}>
           <Button type="submit" variant="secondary" block>

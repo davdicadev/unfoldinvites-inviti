@@ -54,6 +54,8 @@
   "rsvp.allergiesPlaceholder": "E.g. gluten, nuts",
   "rsvp.notes": "A message for the couple",
   "rsvp.notesPlaceholder": "Optional",
+  "rsvp.privacy": "Only the couple and whoever is organising the wedding can read your reply. It is deleted 90 days after the celebration.",
+  "rsvp.privacyLink": "How we use your data",
   "rsvp.submit": "Send your reply",
   "rsvp.sending": "Sending",
   "rsvp.errorSummary.one": "1 detail is missing. We've highlighted it below.",

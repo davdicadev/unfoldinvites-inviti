@@ -289,6 +289,8 @@
 .stepper__max { font-size: 17px; color: var(--testo-2); }
 .rsvp__consent { display: flex; align-items: flex-start; gap: 10px; margin-block-start: 6px; font-size: 17px; line-height: 1.35; color: var(--testo-2); cursor: pointer; }
 .rsvp__consent input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--cobalto); }
+.rsvp__privacy { font-size: 16px; line-height: 1.45; color: var(--testo-2); }
+.rsvp__privacy a { display: inline-block; padding-block: 11px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .rsvp__submit { position: relative; margin-block-start: 6px; }
 .rsvp__submit-txt, .rsvp__sending { display: inline-flex; align-items: center; gap: 10px; }
 .rsvp__sending { display: none; }
