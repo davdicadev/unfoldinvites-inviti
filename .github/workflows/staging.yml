@@ -89,17 +89,9 @@ jobs:
           npm run cf:build
       - name: Spazio R2 per gli inviti pubblicati
         run: npx wrangler r2 bucket info unfold-inviti-staging >/dev/null 2>&1 || npx wrangler r2 bucket create unfold-inviti-staging
-      - name: Database D1 delle risposte (creato in UE se manca) e migrazioni
+      - name: Migrazioni del database D1 delle risposte
         working-directory: workers/inviti
-        run: |
-          npx wrangler d1 info unfold-rsvp-staging --json > /tmp/d1.json 2>/dev/null || npx wrangler d1 create unfold-rsvp-staging --jurisdiction eu
-          npx wrangler d1 info unfold-rsvp-staging --json > /tmp/d1.json
-          node -e '
-            const fs = require("fs");
-            const id = JSON.parse(fs.readFileSync("/tmp/d1.json", "utf8")).uuid;
-            if (!/^[0-9a-f-]{36}$/.test(id ?? "")) throw new Error("id del database D1 non trovato");
-            fs.writeFileSync("wrangler.jsonc", fs.readFileSync("wrangler.jsonc", "utf8").replace("00000000-0000-0000-0000-000000000000", id));'
-          npx wrangler d1 migrations apply RSVP --remote
+        run: npx wrangler d1 migrations apply RSVP --remote
       - name: Pubblicazione dell'app su Workers
         run: npx wrangler deploy
       - name: Worker degli inviti (davanti a staging.unfoldinvites.com)
