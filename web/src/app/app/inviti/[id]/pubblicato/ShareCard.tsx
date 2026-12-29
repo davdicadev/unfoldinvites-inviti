@@ -7,10 +7,10 @@ import { Icon } from "@/components/ui";
 import { QrCode } from "./QrCode";
 import styles from "./page.module.css";
 
-export function ShareCard({ id, url, label, pin }: { id: string; url: string; label: string; pin: string | null }) {
+export function ShareCard({ id, product, url, label, pin }: { id: string; /** Nome del prodotto, se non è l'invito. */ product: string | null; url: string; label: string; pin: string | null }) {
   const t = useTranslations("published");
   const [copied, setCopied] = useState(false);
-  const text = pin ? t("shareTextPin", { url, pin }) : t("shareText", { url });
+  const text = pin ? t(product ? "extraShareTextPin" : "shareTextPin", { url, pin, product: product ?? "" }) : t(product ? "extraShareText" : "shareText", { url, product: product ?? "" });
 
   const copy = async () => {
     try {
@@ -45,7 +45,7 @@ export function ShareCard({ id, url, label, pin }: { id: string; url: string; la
           </a>
         </li>
         <li>
-          <a href={`mailto:?subject=${encodeURIComponent(t("emailSubject"))}&body=${encodeURIComponent(text)}`}>
+          <a href={`mailto:?subject=${encodeURIComponent(product ?? t("emailSubject"))}&body=${encodeURIComponent(text)}`}>
             <span className={styles.shareIcon}>
               <Icon name="mail" size={20} />
             </span>

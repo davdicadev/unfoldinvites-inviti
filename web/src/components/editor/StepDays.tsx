@@ -2,10 +2,10 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import type { InvitationContent, Locale } from "@unfold/templates";
-import { moveDay, setDayCount } from "@unfold/templates/client";
+import { moveDay, setDayCount, zonedIso } from "@unfold/templates/client";
 import { Field, Segmented } from "@/components/ui";
 import { useEditor } from "./EditorContext";
-import { primaryText } from "./SchemaFields";
+import { ObjectFields, primaryText } from "./SchemaFields";
 import styles from "./Steps.module.css";
 
 type Day = InvitationContent["days"][number];
@@ -14,8 +14,36 @@ const LABELS = {
   en: { before: "Welcome party", main: "The big day", after: "Brunch" },
 };
 
-/** Passo 1: quanti giorni dura la festa, con data e nome di ciascuno. */
+/** Passo 1: i giorni di festa dell'invito, o data, ora e luogo di Save the Date e Pop-Up. */
 export function StepDays() {
+  return useEditor().schema.properties.days?.maxItems === 1 ? <StepEvent /> : <StepFeastDays />;
+}
+
+/** Save the Date e Pop-Up: un giorno solo. L'ora serve al conto alla rovescia e al calendario degli ospiti. */
+function StepEvent() {
+  const t = useTranslations("editor.days");
+  const { content, update, schema, invalidPaths } = useEditor();
+  const day = content.days[0];
+  const start = String((content.event as { start?: string } | undefined)?.start ?? "");
+  const setTime = (time: string) =>
+    update((c) => ({ ...c, event: { ...(c.event as object), start: zonedIso(c.days[0].date, time, (c.meta as { timeZone?: string } | undefined)?.timeZone) } }) as InvitationContent);
+  return (
+    <section className={styles.card} aria-label={t("event")}>
+      <Field label={t("date")} type="date" value={day.date} onChange={(e) => e.target.value && update((c) => moveDay(c, day.id, e.target.value))} error={invalidPaths.some((p) => p.startsWith("/days")) ? t("dateInvalid") : undefined} />
+      <Field label={t("time")} type="time" value={start.slice(11, 16)} onChange={(e) => e.target.value && setTime(e.target.value)} />
+      <ObjectFields
+        node={schema.properties.event}
+        value={content.event as Record<string, unknown>}
+        path="/event"
+        skip={["start"]}
+        onChange={(v) => update((c) => ({ ...c, event: { ...(c.event as object), ...v } }))}
+      />
+    </section>
+  );
+}
+
+/** Quanti giorni dura la festa, con data e nome di ciascuno. */
+function StepFeastDays() {
   const t = useTranslations("editor.days");
   const tStart = useTranslations("start");
   const format = useFormatter();

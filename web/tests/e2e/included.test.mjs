@@ -57,17 +57,12 @@ test("Complete: codice usato prima di pubblicare, Save the Date e Pop-Up pronti 
   // L'invito resta da pubblicare: il codice non va chiesto di nuovo
   assert.equal(sql(`select published_at is null from invitations where id = '${id}'`), "t");
 
-  // Anteprima del Save the Date, senza "pubblica" (arriva più avanti)
-  await card.getByRole("link", { name: "Anteprima del Save the Date", exact: true }).click();
-  await page.waitForURL(/\/anteprima$/);
+  // Il Save the Date si modifica come l'invito (giro completo in extra.test.mjs)
+  await card.getByRole("link", { name: "Modifica il Save the Date", exact: true }).click();
+  await page.waitForURL(/\/modifica\/giorni$/);
   const std = page.url().match(/inviti\/([0-9a-f-]{36})/)[1];
   assert.notEqual(std, id);
-  await page.frameLocator("iframe").first().getByText("Elena", { exact: false }).first().waitFor();
-  assert.equal(await page.getByRole("link", { name: /Mi piace, pubblica/ }).count(), 0);
-  await page.getByRole("link", { name: /Torna all'area sposi/ }).first().waitFor();
-  // L'editor e la pubblicazione del Save the Date portano all'anteprima
-  await page.goto(`${BASE}/app/inviti/${std}/modifica/giorni`);
-  await page.waitForURL(`${BASE}/app/inviti/${std}/anteprima`);
+  await page.getByRole("heading", { name: "Quando e dove" }).waitFor();
 
   // Nella pagina Pubblica: già sbloccato, nessun codice
   await page.goto(`${BASE}/app/inviti/${id}/pubblica`);
@@ -77,7 +72,7 @@ test("Complete: codice usato prima di pubblicare, Save the Date e Pop-Up pronti 
   await context.close();
 });
 
-test("Santorini: inclusi in arrivo; Essential sbloccato: riquadro discreto e passaggio a Complete con la differenza", async () => {
+test("Santorini: Save the Date pronto, Pop-Up in arrivo; Essential sbloccato: riquadro discreto e passaggio a Complete con la differenza", async () => {
   const { page, problems, context } = await newPage(browser);
   const id = await draft(page, { envelope: "Santorini" });
   const code = `UNFOLD-${rand()}`;
@@ -88,8 +83,8 @@ test("Santorini: inclusi in arrivo; Essential sbloccato: riquadro discreto e pas
   await page.getByRole("button", { name: "Usa il codice" }).click();
   await page.waitForURL(/\/app\?sbloccato=/);
   const card = page.getByRole("article", { name: "Elena & Tommaso" });
-  assert.equal(await card.getByText("In arrivo per questa collezione").count(), 2);
-  assert.equal(sql(`select count(*) from invitations where parent_invitation_id = '${id}'`), "0");
+  assert.equal(await card.getByText("In arrivo per questa collezione").count(), 1);
+  assert.equal(sql(`select template_id from invitations where parent_invitation_id = '${id}'`), "santorini-std");
   await context.close();
 
   const other = await newPage(browser);

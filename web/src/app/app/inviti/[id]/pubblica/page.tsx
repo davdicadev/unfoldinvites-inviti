@@ -21,8 +21,9 @@ export default async function PublishPage({ params }: PageProps<"/app/inviti/[id
   if (!user) redirect(`/app/accesso?next=/app/inviti/${id}/pubblica`);
   const inv = await loadInvitation(id);
   if (!inv) notFound();
-  if (inv.template.product !== "invitation") redirect(`/app/inviti/${id}/anteprima`);
-  await trackStep(id, "publish.open");
+  const { product } = inv.template;
+  if (product === "proposal") notFound();
+  if (product === "invitation") await trackStep(id, "publish.open");
   const supabase = await createClient();
   const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug").eq("id", id).maybeSingle();
   const locale = (await getLocale()) as Locale;
@@ -31,6 +32,7 @@ export default async function PublishPage({ params }: PageProps<"/app/inviti/[id
   return (
     <PublishForm
       id={inv.id}
+      product={product}
       tier={inv.tier}
       url={inv.slug ? inviteLabel(inv.slug) : null}
       state={row?.published_slug ? "published" : row?.unlocked_at ? "unlocked" : "locked"}

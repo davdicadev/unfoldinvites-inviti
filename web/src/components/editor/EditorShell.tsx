@@ -35,10 +35,12 @@ export function EditorShell({ children }: { children: ReactNode }) {
   const segment = useSelectedLayoutSegment();
   const step: Step = segment && isStep(segment) ? segment : "giorni";
   const n = STEPS.indexOf(step);
-  const { id, content, templateName, status, savedAt, pendingUpgrade, resolveUpgrade, unlocked } = useEditor();
+  const { id, content, product, templateName, status, savedAt, pendingUpgrade, resolveUpgrade, unlocked } = useEditor();
   const format = useFormatter();
   const desktop = useDesktop();
   const base = `/app/inviti/${id}/modifica`;
+  // Save the Date e Pop-Up: un giorno solo, quindi il primo passo è "Quando e dove".
+  const label = (s: Step, k: "nav" | "title" | "intro") => t(product !== "invitation" && t.has(`stepsExtra.${s}.${k}`) ? `stepsExtra.${s}.${k}` : `steps.${s}.${k}`);
   const current = useRef<HTMLAnchorElement>(null);
 
   // La bozza ora è sul server: il promemoria di "Si comincia" non serve più.
@@ -119,7 +121,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
                       <span className={cn(styles.num, done && styles.numDone)} aria-hidden="true">
                         {done ? <Icon name="check" size={12} /> : i + 1}
                       </span>
-                      {t(`steps.${s}.nav`)}
+                      {label(s, "nav")}
                       {done && <span className="sr-only">{t("doneSuffix")}</span>}
                     </Link>
                   </li>
@@ -143,7 +145,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
                     <span className={cn(styles.sideNum, done && styles.sideNumDone)} aria-hidden="true">
                       {done ? <Icon name="check" size={12} /> : i + 1}
                     </span>
-                    {t(`steps.${s}.nav`)}
+                    {label(s, "nav")}
                     {done && <span className="sr-only">{t("doneSuffix")}</span>}
                   </Link>
                 </li>
@@ -155,9 +157,9 @@ export function EditorShell({ children }: { children: ReactNode }) {
         <main className={styles.column}>
           <div className={styles.head}>
             <p className="eyebrow">{t("stepOf", { n: n + 1, total: STEPS.length })}</p>
-            <h1 className={`title ${styles.title}`}>{t(`steps.${step}.title`)}</h1>
+            <h1 className={`title ${styles.title}`}>{label(step, "title")}</h1>
             <p className="text">
-              {t(`steps.${step}.intro`)}
+              {label(step, "intro")}
               {desktop && <span className={styles.liveHint}> {t("desktop.liveHint")}</span>}
             </p>
           </div>
@@ -183,7 +185,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
           )}
           {next ? (
             <Link href={next} className={styles.next}>
-              {t("next", { step: t(`steps.${STEPS[n + 1]}.nav`) })} <Icon name="arrowRight" size={16} />
+              {t("next", { step: label(STEPS[n + 1], "nav") })} <Icon name="arrowRight" size={16} />
             </Link>
           ) : (
             <Link href={previewHref} className={styles.next}>

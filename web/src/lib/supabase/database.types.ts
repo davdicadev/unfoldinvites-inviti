@@ -503,7 +503,7 @@ isOneToOne: false
             }[]
                            },
 "change_envelope":
-{ Args: { "p_content": Json,"p_invitation": string,"p_template": string }; Returns: undefined
+{ Args: { "p_content": Json,"p_included"?: Json,"p_invitation": string,"p_template": string }; Returns: undefined
                            },
 "check_gift_code":
 { Args: { "p_code": string,"p_invitation": string }; Returns: {

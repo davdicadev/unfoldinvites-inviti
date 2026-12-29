@@ -40,7 +40,9 @@ export async function InvitationList() {
   });
   if (missing.length) {
     for (const r of missing) await createIncluded(r.id);
-    ({ data } = await supabase.from("invitations").select(select).eq("owner_id", user.id).order("created_at", { ascending: false }));
+    // Con un segnale React non riusa la risposta della stessa lettura fatta poco sopra.
+    const again = AbortSignal.timeout(10_000);
+    ({ data } = await supabase.from("invitations").select(select).eq("owner_id", user.id).order("created_at", { ascending: false }).abortSignal(again));
     rows = (data ?? []) as Row[];
   }
   const invitations = rows.filter((r) => r.product === "invitation");
@@ -101,7 +103,7 @@ export async function InvitationList() {
                           const available = parent ? includedTemplate(templates, parent, p) : null;
                           let status: string;
                           if (inv.tier !== "complete") status = t("extraStatus");
-                          else if (child) status = t("readyStatus");
+                          else if (child) status = child.published_slug ? t("state.online") : t("readyStatus");
                           else if (!available) status = t("comingStatus");
                           else status = t("afterCodeStatus");
                           return (
@@ -111,15 +113,14 @@ export async function InvitationList() {
                                 <span className={styles.includedStatus}>{status}</span>
                               </span>
                               {child && (
-                                <Link className={styles.previewLink} href={`/app/inviti/${child.id}/anteprima`} aria-label={t("previewOf", { product: t(`products.${p}`) })}>
-                                  {t("preview")}
+                                <Link className={styles.previewLink} href={`/app/inviti/${child.id}/modifica/giorni`} aria-label={t("editOf", { product: t(`products.${p}`) })}>
+                                  {t("edit")}
                                 </Link>
                               )}
                             </li>
                           );
                         })}
                       </ul>
-                      {inv.tier === "complete" && rows.some((r) => r.parent_invitation_id === inv.id) && <p className={styles.includedNote}>{t("editSoon")}</p>}
                     </div>
                   </article>
                 </Card>

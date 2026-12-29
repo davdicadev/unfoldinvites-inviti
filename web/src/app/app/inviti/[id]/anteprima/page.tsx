@@ -20,7 +20,5 @@ export default async function PreviewPage({ params, searchParams }: PageProps<"/
   if (!inv) notFound();
   const from = (await searchParams).da;
   const step = typeof from === "string" && isStep(from) ? from : "giorni";
-  // Save the Date e Pop-Up inclusi: per ora solo l'anteprima, dall'area sposi.
-  if (inv.template.product !== "invitation") return <PreviewScreen id={inv.id} languages={inv.content.languages} backHref="/app" included />;
   return <PreviewScreen id={inv.id} languages={inv.content.languages} backHref={`/app/inviti/${inv.id}/modifica/${step}`} />;
 }

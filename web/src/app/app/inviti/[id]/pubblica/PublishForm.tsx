@@ -11,6 +11,7 @@ import styles from "./PublishForm.module.css";
 
 type Props = {
   id: string;
+  product: "invitation" | "save_the_date" | "save_the_date_popup";
   tier: "essential" | "complete";
   url: string | null;
   /** locked: serve un codice. unlocked: sbloccato ma mai pubblicato. published: già online (Ripubblica). */
@@ -22,7 +23,7 @@ type Props = {
 const CODE = /^UNFOLD-[A-Z0-9]{4,12}$/;
 type ErrorReason = Exclude<PublishResult, { ok: true }>["reason"];
 
-export function PublishForm({ id, tier, url, state, termsUrl, waitlist }: Props) {
+export function PublishForm({ id, product, tier, url, state, termsUrl, waitlist }: Props) {
   const t = useTranslations("publish");
   const router = useRouter();
   const [tab, setTab] = useState<"code" | "none">("code");
@@ -76,6 +77,8 @@ export function PublishForm({ id, tier, url, state, termsUrl, waitlist }: Props)
     });
   };
 
+  // Save the Date e Pop-Up: già sbloccati con il Complete, cambiano solo i testi.
+  const extra = product === "invitation" ? null : { product: t(`products.${product}`) };
   const valid = check?.status === "valid";
   const codeMessage = check && check.status !== "valid" ? t(`codeStatus.${check.status}`) : undefined;
   const intro = state === "published" ? "introRepublish" : state === "unlocked" ? "introUnlocked" : "intro";
@@ -94,7 +97,7 @@ export function PublishForm({ id, tier, url, state, termsUrl, waitlist }: Props)
           <h1 className={`title ${styles.title}`}>
             {t("titleStart")} <em>{t("titleEmphasis")}</em>
           </h1>
-          {url && <p className={styles.intro}>{t(intro, { url })}</p>}
+          {url && <p className={styles.intro}>{extra ? t(`extra.${intro}`, { ...extra, url }) : t(intro, { url })}</p>}
         </div>
 
         {needsCode && (
@@ -182,7 +185,7 @@ export function PublishForm({ id, tier, url, state, termsUrl, waitlist }: Props)
         {(!needsCode || tab === "code") && (
           <div className={styles.actions}>
             <Button type="submit" block loading={publishing}>
-              {publishing ? t("publishing") : state === "published" ? t("republish") : t("submit")}
+              {publishing ? t("publishing") : state === "published" ? t("republish") : extra ? t("extra.submit", extra) : t("submit")}
             </Button>
             {needsCode && (
               <p className={styles.foot}>

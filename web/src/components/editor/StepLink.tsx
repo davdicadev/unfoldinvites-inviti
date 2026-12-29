@@ -6,7 +6,7 @@ import { mainDay } from "@unfold/templates";
 import { Icon } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { checkSlugs, saveSlug } from "@/lib/editor/link-actions";
-import { isValidSlug, PUBLIC_HOST, SLUG_MIN, slugify, suggestSlugs, typingSlug, type SlugStatus } from "@/lib/editor/slug";
+import { isValidSlug, PUBLIC_HOST, SLUG_MIN, slugify, suggestExtraSlugs, suggestSlugs, typingSlug, type SlugStatus } from "@/lib/editor/slug";
 import { useEditor } from "./EditorContext";
 import styles from "./Steps.module.css";
 
@@ -18,10 +18,13 @@ const CHECK_DELAY_MS = 400;
 /** Passo 6 (D4-Editor, "Il vostro indirizzo"): unfoldinvites.com/<slug>, unico e non riservato. */
 export function StepLink() {
   const t = useTranslations("editor.link");
-  const { id, content, slug, setSlug, withVersion } = useEditor();
+  const { id, product, content, slug, setSlug, withVersion } = useEditor();
   const couple = content.couple ?? { partner1: "", partner2: "" };
   const date = mainDay(content)?.date ?? null;
-  const ideas = useMemo(() => suggestSlugs(couple.partner1, couple.partner2, date), [couple.partner1, couple.partner2, date]);
+  const ideas = useMemo(
+    () => (product === "invitation" ? suggestSlugs(couple.partner1, couple.partner2, date) : suggestExtraSlugs(product, couple.partner1, couple.partner2, date)),
+    [product, couple.partner1, couple.partner2, date],
+  );
 
   const [value, setValue] = useState(slug ?? "");
   // Risposte del server, per indirizzo (le altre verifiche si fanno qui, senza chiedere).

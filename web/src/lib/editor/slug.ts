@@ -43,6 +43,12 @@ export function slugify(text: string): string {
   return typingSlug(text).replace(/-+$/, "");
 }
 
+/** Per Save the Date e Pop-Up: l'indirizzo dell'invito resta libero per l'invito. */
+export function suggestExtraSlugs(product: string, partner1: string, partner2: string, mainDate?: string | null): string[] {
+  const prefix = product === "save_the_date_popup" ? "pop-up" : "save-the-date";
+  return suggestSlugs(partner1, partner2, mainDate).map((s) => `${prefix}-${s}`.slice(0, SLUG_MAX).replace(/-+$/, ""));
+}
+
 /** Proposte dai nomi della coppia e dall'anno del giorno principale, nell'ordine. */
 export function suggestSlugs(partner1: string, partner2: string, mainDate?: string | null): string[] {
   const a = slugify(partner1);

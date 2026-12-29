@@ -61,3 +61,6 @@ Decisioni non coperte da CLAUDE.md o dal documento di progetto, approvate dal ti
 | 29/12/2026 | Ripubblica dal backoffice | Usa i contenuti dell'ultima pubblicazione, mai la bozza degli sposi, e non tocca ospiti e avvisi. Per gli inviti online prima di oggi serve una nuova pubblicazione degli sposi. |
 | 29/12/2026 | Pubblicazione e ordine del catalogo | Li decide l'admin dal backoffice: `catalog.sql` non li sovrascrive più. |
 | 29/12/2026 | Richieste dei planner e crediti partner | Nel backoffice con la Fase 6, insieme all'area Unfold Pro che le genera. |
+| 29/12/2026 | Save the Date e Pop-Up inclusi | Si modificano nello stesso editor dell'invito (primo passo "Quando e dove") e si pubblicano senza altri codici, con un indirizzo proprio (proposta: `save-the-date-…`, `pop-up-…`). Niente risposte né avvisi. I dati partono dall'invito ma poi sono indipendenti: se cambia la data dell'invito, va cambiata anche qui. |
+| 29/12/2026 | Cambio busta e prodotti inclusi | Quelli non ancora online passano alla nuova collezione con le loro modifiche; se la nuova collezione non ha quel prodotto, si toglie. |
+| 29/12/2026 | Save the Date Santorini | Provvisorio come quello di Madreperla: stile, porta e sezioni dell'invito, un giorno, niente RSVP. Il Pop-Up di Santorini arriva con la Fase 7. |

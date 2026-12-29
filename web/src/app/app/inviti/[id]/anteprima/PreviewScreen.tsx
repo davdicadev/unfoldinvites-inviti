@@ -13,8 +13,7 @@ const PHONE_WIDTH = 390;
 
 type Send = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; to: string } | { kind: "error"; reason: string };
 
-/** included: Save the Date o Pop-Up incluso nel Complete (modifica e pubblicazione arrivano dopo). */
-export function PreviewScreen({ id, languages, backHref, included = false }: { id: string; languages: string[]; backHref: string; included?: boolean }) {
+export function PreviewScreen({ id, languages, backHref }: { id: string; languages: string[]; backHref: string }) {
   const t = useTranslations("preview");
   const [lang, setLang] = useState(languages[0] ?? "it");
   const [send, setSend] = useState<Send>({ kind: "idle" });
@@ -79,15 +78,9 @@ export function PreviewScreen({ id, languages, backHref, included = false }: { i
             {send.kind === "sending" ? <span className={styles.spinner} aria-hidden="true" /> : null}
             {t("sendToMe")}
           </button>
-          {included ? (
-            <Link href="/app" className={styles.primary}>
-              {t("backHome")} <Icon name="arrowRight" size={16} />
-            </Link>
-          ) : (
-            <Link href={`/app/inviti/${id}/pubblica`} className={styles.primary}>
-              {t("publish")} <Icon name="arrowRight" size={16} />
-            </Link>
-          )}
+          <Link href={`/app/inviti/${id}/pubblica`} className={styles.primary}>
+            {t("publish")} <Icon name="arrowRight" size={16} />
+          </Link>
         </div>
       </footer>
     </div>

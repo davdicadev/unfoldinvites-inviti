@@ -17,8 +17,6 @@ export default async function EditorLayout({ children, params }: LayoutProps<"/a
   if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/modifica/giorni`);
   const inv = await loadInvitation(id);
   if (!inv) notFound();
-  // Save the Date e Pop-Up inclusi: il loro editor arriva con la Fase 5; per ora l'anteprima.
-  if (inv.template.product !== "invitation") redirect(`/app/inviti/${id}/anteprima`);
   return (
     <EditorProvider
       id={inv.id}

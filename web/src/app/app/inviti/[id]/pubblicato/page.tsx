@@ -26,11 +26,13 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
   if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/pubblicato`);
   if (!UUID.test(id)) notFound();
   const supabase = await createClient();
-  const { data } = await supabase.from("invitations").select("id, published_slug, tier, pin_version").eq("id", id).maybeSingle();
+  const { data } = await supabase.from("invitations").select("id, product, published_slug, tier, pin_version").eq("id", id).maybeSingle();
   if (!data) notFound();
   if (!data.published_slug) redirect(`/app/inviti/${id}/pubblica`);
   const t = await getTranslations("published");
-  const gift = await myGiftLink(supabase, (await getLocale()) as Locale);
+  const invitation = data.product === "invitation";
+  const product = t(`products.${data.product}`);
+  const gift = invitation ? await myGiftLink(supabase, (await getLocale()) as Locale) : null;
   return (
     <div className={styles.page}>
       <header className={styles.band}>
@@ -40,13 +42,13 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
         <h1 className={`title ${styles.title}`}>
           {t("titleStart")} <em>{t("titleEmphasis")}</em>
         </h1>
-        <p className={styles.intro}>{t("intro")}</p>
+        <p className={styles.intro}>{invitation ? t("intro") : t("extraIntro", { product })}</p>
       </header>
       <main className={styles.column}>
-        <ShareCard id={id} pin={await invitationPin(id, data.pin_version)} url={inviteUrl(data.published_slug)} label={inviteLabel(data.published_slug)} />
+        <ShareCard id={id} product={invitation ? null : product} pin={await invitationPin(id, data.pin_version)} url={inviteUrl(data.published_slug)} label={inviteLabel(data.published_slug)} />
         {gift && <GiftBlock url={gift.url} friends={gift.friends} />}
         {/* Proposta Save the Date e Pop-Up (D4-Pubblicato): inclusi nel Complete, a parte con Essential. */}
-        <section className={styles.extra} aria-labelledby="pubblicato-extra">
+        {invitation && <section className={styles.extra} aria-labelledby="pubblicato-extra">
           <h2 id="pubblicato-extra" className={styles.extraTitle}>
             {data.tier === "complete" ? t("includedTitle") : t("extraTitle")}
           </h2>
@@ -56,8 +58,8 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
               {t("includedLink")} <Icon name="arrowRight" size={16} />
             </Link>
           )}
-        </section>
-        {data.tier === "complete" && (
+        </section>}
+        {invitation && data.tier === "complete" && (
           <Link href={`/app/inviti/${id}/ospiti`} className={styles.home}>
             {t("guests")} <Icon name="arrowRight" size={16} />
           </Link>

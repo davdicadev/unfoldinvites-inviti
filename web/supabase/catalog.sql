@@ -7,6 +7,7 @@ insert into public.templates (id, collection, product, name, is_published, sort_
   ('zagara', 'zagara', 'invitation', 'Zagara', true, 3),
   ('madreperla-std', 'madreperla', 'save_the_date', 'Madreperla · Save the Date', false, 4),
   ('madreperla-popup', 'madreperla', 'save_the_date_popup', 'Madreperla · Save the Date 3D Pop-Up', false, 5),
+  ('santorini-std', 'santorini', 'save_the_date', 'Santorini · Save the Date', false, 8),
   ('zagara-std', 'zagara', 'save_the_date', 'Zagara · Save the Date', false, 6),
   ('zagara-popup', 'zagara', 'save_the_date_popup', 'Zagara · Save the Date 3D Pop-Up', false, 7)
 on conflict (id) do update set collection = excluded.collection, product = excluded.product, name = excluded.name; -- pubblicazione e ordine li decide l'admin

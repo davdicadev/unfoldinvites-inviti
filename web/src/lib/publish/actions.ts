@@ -91,8 +91,8 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
     console.error("Pubblicazione non riuscita", id, e instanceof Error ? e.message : e);
     return { ok: false, reason: "upload" };
   }
-  // Gli avvisi vanno a chi possiede l'invito, non a chi eventualmente lo ripubblica al suo posto.
-  if (row.owner_id === claims.claims.sub && claims.claims.email) {
+  // Save the Date e Pop-Up non hanno risposte. Gli avvisi vanno a chi possiede l'invito, non a chi eventualmente lo ripubblica al suo posto.
+  if (inv.template.product === "invitation" && row.owner_id === claims.claims.sub && claims.claims.email) {
     await writeNotice(id, row.notify_replies ? { email: claims.claims.email, lang: (await getLocale()) as Locale } : null).catch(() => console.error("Avvisi non scritti", id));
   }
   const { error } = await supabase.rpc("mark_published", { p_invitation: id, p_slug: inv.slug });

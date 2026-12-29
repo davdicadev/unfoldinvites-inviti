@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(18);
+select plan(19);
 
 create function pg_temp.as_user(p_id uuid) returns void language plpgsql as $$
 begin
@@ -42,8 +42,16 @@ select is((select friends from my_gift_link()), 1, 'link regalo: contano solo le
 
 -- Cambio busta
 select throws_ok($$update invitations set template_id = 'santorini' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$, '42501', null, 'busta: non si cambia direttamente');
+select pg_temp.reset();
+insert into invitations (id, owner_id, product, tier, template_id, content, languages, parent_invitation_id) values
+  ('dddddddd-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'save_the_date', 'complete', 'madreperla-std', '{"template":"madreperla-std"}', '{it}', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'),
+  ('dddddddd-0000-0000-0000-000000000002', '11111111-1111-1111-1111-111111111111', 'save_the_date_popup', 'complete', 'madreperla-popup', '{"template":"madreperla-popup"}', '{it}', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb');
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select throws_ok($$select change_envelope('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'santorini', '{"template":"zagara"}')$$, '22023', 'envelope_mismatch', 'busta: i contenuti sono della collezione scelta');
-select lives_ok($$select change_envelope('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'santorini', '{"template":"santorini"}')$$, 'busta: libera in bozza');
+select lives_ok($$select change_envelope('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'santorini', '{"template":"santorini"}',
+  '[{"id":"dddddddd-0000-0000-0000-000000000001","template":"santorini-std","content":{"template":"santorini-std","mio":1}}]')$$, 'busta: libera in bozza');
+select results_eq($$select template_id, content ->> 'mio' from invitations where parent_invitation_id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'$$,
+  $$values ('santorini-std', '1')$$, 'busta: il Save the Date segue con le sue modifiche, il Pop-Up che non c''è si toglie');
 select pg_temp.reset();
 update invitations set published_at = now() - interval '6 days' where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');

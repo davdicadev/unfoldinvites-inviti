@@ -58,9 +58,6 @@
     "afterCodeStatus": "Arriva quando usate il codice regalo",
     "comingStatus": "In arrivo per questa collezione",
     "extraStatus": "Presto disponibile a parte",
-    "preview": "Anteprima",
-    "previewOf": "Anteprima del {product}",
-    "editSoon": "Modifica e pubblicazione del Save the Date e del Pop-Up arrivano a breve: intanto potete vederli in anteprima.",
     "guests": "Ospiti e risposte",
     "nav": {
       "label": "Area sposi",
@@ -69,7 +66,9 @@
       "invitations": "Inviti",
       "help": "Aiuto"
     },
-    "changeEnvelope": "Cambia busta"
+    "changeEnvelope": "Cambia busta",
+    "edit": "Modifica",
+    "editOf": "Modifica il {product}"
   },
   "start": {
     "metaTitle": "Si comincia",
@@ -274,7 +273,10 @@
       "dateError": "Due giorni non possono avere la stessa data.",
       "name": "Nome del giorno",
       "namePlaceholder": "Welcome party",
-      "countTitle": "Quanto dura la festa"
+      "countTitle": "Quanto dura la festa",
+      "event": "Quando e dove",
+      "time": "Ora",
+      "dateInvalid": "Controllate la data."
     },
     "sections": {
       "daysTabs": "Giorni di festa",
@@ -520,6 +522,17 @@
       "text": "Volete di più? Con Complete: più giorni, RSVP, galleria e regali, con Save the Date e 3D Pop-Up inclusi.",
       "link": "Scoprite Complete",
       "close": "Chiudi la proposta"
+    },
+    "stepsExtra": {
+      "giorni": {
+        "nav": "Quando e dove",
+        "title": "Quando e dove",
+        "intro": "La data da segnare, l'ora e il luogo. Li abbiamo presi dal vostro invito: qui potete cambiarli."
+      },
+      "sezioni": {
+        "title": "Cosa raccontare",
+        "intro": "Poche sezioni, giusto il necessario: accendete quelle che servono e ordinatele come volete."
+      }
     }
   },
   "preview": {
@@ -543,8 +556,7 @@
       "button": "Apri l'anteprima",
       "login": "Per aprirla entrate con questa email: vi mandiamo un codice. Se non l'avete chiesta voi, ignorate questo messaggio.",
       "signoff": "A presto, Unfold"
-    },
-    "backHome": "Torna all'area sposi"
+    }
   },
   "publish": {
     "metaTitle": "Pubblica",
@@ -608,6 +620,16 @@
       "slugChanged": "L'indirizzo è cambiato mentre pubblicavate. Riprovate.",
       "failed": "Qualcosa non ha funzionato. Riprovate tra poco.",
       "notFound": "Invito non trovato."
+    },
+    "products": {
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "3D Pop-Up"
+    },
+    "extra": {
+      "intro": "Pubblicando, il {product} va online su {url} e potete mandarlo a tutti.",
+      "introUnlocked": "Il {product} è compreso nel vostro Complete: pubblicandolo va online su {url}.",
+      "introRepublish": "Il {product} è già online su {url}. Ripubblicando, gli ospiti vedono le ultime modifiche con lo stesso link.",
+      "submit": "Pubblica il {product}"
     }
   },
   "published": {
@@ -635,7 +657,15 @@
     "qrTitle": "QR dell'invito",
     "qrText": "Da inquadrare con la fotocamera, o da stampare su un biglietto.",
     "qrDownload": "Scarica in PNG",
-    "qrClose": "Chiudi"
+    "qrClose": "Chiudi",
+    "products": {
+      "invitation": "Invito",
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "3D Pop-Up"
+    },
+    "extraIntro": "Il vostro {product} è online. Adesso il bello: vederlo aprire.",
+    "extraShareText": "Segnatevi la data! {url}",
+    "extraShareTextPin": "Segnatevi la data! {url}\nIl PIN per aprirlo è {pin}"
   },
   "unlock": {
     "metaTitle": "Codice regalo",

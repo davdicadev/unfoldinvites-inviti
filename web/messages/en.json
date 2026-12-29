@@ -58,9 +58,6 @@
     "afterCodeStatus": "Arrives when you use your gift code",
     "comingStatus": "Coming soon for this collection",
     "extraStatus": "Soon available separately",
-    "preview": "Preview",
-    "previewOf": "Preview of the {product}",
-    "editSoon": "Editing and publishing the Save the Date and Pop-Up are coming soon: for now you can preview them.",
     "guests": "Guests and replies",
     "nav": {
       "label": "Your area",
@@ -69,7 +66,9 @@
       "invitations": "Invitations",
       "help": "Help"
     },
-    "changeEnvelope": "Change envelope"
+    "changeEnvelope": "Change envelope",
+    "edit": "Edit",
+    "editOf": "Edit the {product}"
   },
   "start": {
     "metaTitle": "Let's begin",
@@ -274,7 +273,10 @@
       "dateError": "Two days cannot have the same date.",
       "name": "Name of the day",
       "namePlaceholder": "Welcome party",
-      "countTitle": "How long is the celebration"
+      "countTitle": "How long is the celebration",
+      "event": "When and where",
+      "time": "Time",
+      "dateInvalid": "Check the date."
     },
     "sections": {
       "daysTabs": "Celebration days",
@@ -520,6 +522,17 @@
       "text": "Want more? With Complete: more days, RSVP, gallery and gifts, with Save the Date and 3D Pop-Up included.",
       "link": "Discover Complete",
       "close": "Close this suggestion"
+    },
+    "stepsExtra": {
+      "giorni": {
+        "nav": "When and where",
+        "title": "When and where",
+        "intro": "The date to save, the time and the place. We took them from your invitation: you can change them here."
+      },
+      "sezioni": {
+        "title": "What to share",
+        "intro": "Just a few sections: turn on the ones you need and put them in any order."
+      }
     }
   },
   "preview": {
@@ -543,8 +556,7 @@
       "button": "Open the preview",
       "login": "To open it, sign in with this email: we'll send you a code. If you didn't ask for it, ignore this message.",
       "signoff": "See you soon, Unfold"
-    },
-    "backHome": "Back to your area"
+    }
   },
   "publish": {
     "metaTitle": "Publish",
@@ -608,6 +620,16 @@
       "slugChanged": "The address changed while you were publishing. Try again.",
       "failed": "Something went wrong. Try again shortly.",
       "notFound": "Invitation not found."
+    },
+    "products": {
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "3D Pop-Up"
+    },
+    "extra": {
+      "intro": "Once published, the {product} goes online at {url} and you can send it to everyone.",
+      "introUnlocked": "The {product} is included in your Complete: publish it and it goes online at {url}.",
+      "introRepublish": "The {product} is already online at {url}. Publish again and guests see your latest changes at the same link.",
+      "submit": "Publish the {product}"
     }
   },
   "published": {
@@ -635,7 +657,15 @@
     "qrTitle": "Invitation QR code",
     "qrText": "Scan it with a camera, or print it on a card.",
     "qrDownload": "Download as PNG",
-    "qrClose": "Close"
+    "qrClose": "Close",
+    "products": {
+      "invitation": "Invitation",
+      "save_the_date": "Save the Date",
+      "save_the_date_popup": "3D Pop-Up"
+    },
+    "extraIntro": "Your {product} is online. Now the best part: watching it being opened.",
+    "extraShareText": "Save the date! {url}",
+    "extraShareTextPin": "Save the date! {url}\nThe PIN to open it is {pin}"
   },
   "unlock": {
     "metaTitle": "Gift code",
