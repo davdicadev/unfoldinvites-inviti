@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { includedTemplate, INCLUDED_PRODUCTS, templates } from "@unfold/templates";
-import { Button, ButtonLink, Card, Icon, Logo } from "@/components/ui";
-import { signOut } from "@/lib/auth/actions";
-import { createIncluded } from "@/lib/invitations/included";
+import { redirect } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getTemplate } from "@unfold/templates";
+import { ButtonLink, Icon, Logo, type IconName } from "@/components/ui";
+import { cn } from "@/lib/cn";
+import { dayKeys, entries, statusOn, totals, type DayKey, type Entry } from "@/lib/guests/rules";
+import { loadGuests, loadOpens, loadReplies, rsvpDb } from "@/lib/guests/server";
+import { invitationPin } from "@/lib/invitations/pin";
+import { todayInRome } from "@/lib/invitations/start-rules";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { AreaNav } from "./AreaNav";
+import { InvitationList } from "./InvitationList";
 import styles from "./page.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,130 +19,163 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("metaTitle") };
 }
 
-type Row = {
-  id: string;
-  product: string;
-  tier: "essential" | "complete";
-  template_id: string;
-  unlocked_at: string | null;
-  published_slug: string | null;
-  parent_invitation_id: string | null;
-  content: unknown;
-};
+type Content = { couple?: { partner1?: string; partner2?: string }; days?: Array<{ date: string }>; languages?: string[] };
 
-// Provvisoria: l'area sposi (D4-Dashboard) arriva nella Fase 3. Intanto mostra gli inviti con
-// il loro stato e, sotto, Save the Date e 3D Pop-Up (inclusi nel Complete, a parte con Essential).
+/** D4-Dashboard: la Home degli sposi quando l'invito è online. Prima mostra l'elenco degli inviti. */
 export default async function CoupleHome() {
   const user = await getCurrentUser();
   if (!user) redirect("/app/accesso");
-  const t = await getTranslations("home");
   const supabase = await createClient();
-  const select = "id, product, tier, template_id, unlocked_at, published_slug, parent_invitation_id, content";
-  let { data } = await supabase.from("invitations").select(select).eq("owner_id", user.id).order("created_at", { ascending: false });
-  let rows = (data ?? []) as Row[];
+  const { data: inv } = await supabase
+    .from("invitations")
+    .select("id, tier, template_id, event_date, pin_version, content")
+    .eq("owner_id", user.id)
+    .eq("product", "invitation")
+    .not("published_slug", "is", null)
+    .order("published_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!inv) return <InvitationList />;
 
-  // Complete sbloccati a cui manca un prodotto incluso (per esempio arrivato dopo): si crea ora.
-  const missing = rows.filter((r) => {
-    if (r.product !== "invitation" || r.tier !== "complete" || !r.unlocked_at) return false;
-    const parent = templates[r.template_id as keyof typeof templates];
-    return parent && INCLUDED_PRODUCTS.some((p) => includedTemplate(templates, parent, p) && !rows.some((c) => c.parent_invitation_id === r.id && c.product === p));
-  });
-  if (missing.length) {
-    for (const r of missing) await createIncluded(r.id);
-    ({ data } = await supabase.from("invitations").select(select).eq("owner_id", user.id).order("created_at", { ascending: false }));
-    rows = (data ?? []) as Row[];
-  }
-  const invitations = rows.filter((r) => r.product === "invitation");
+  const t = await getTranslations("dashboard");
+  const locale = await getLocale();
+  const complete = inv.tier === "complete";
+  const db = await rsvpDb();
+  const [guests, replies, opens, pin] = await Promise.all([
+    complete ? loadGuests(supabase, inv.id) : [],
+    complete ? loadReplies(db, inv.id) : [],
+    loadOpens(db, inv.id),
+    invitationPin(inv.id, inv.pin_version),
+  ]);
+  const content = inv.content as unknown as Content;
+  const dates = (content.days ?? []).map((d) => d.date);
+  const keys = dayKeys(dates.length);
+  const list = entries(guests, replies);
+  const sum = totals(list, "main");
+  const latest = list.filter((e) => e.reply).slice(0, 3);
+  const days = inv.event_date ? Math.round((Date.parse(inv.event_date) - Date.parse(todayInRome())) / 86_400_000) : null;
+  const utc = (d: string) => new Date(`${d}T12:00:00Z`);
+  const when = dates.length ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).formatRange(utc(dates[0]), utc(dates[dates.length - 1])) : "";
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" });
+  const dayName = (k: DayKey) => weekday.format(utc(dates[keys.indexOf(k)]));
+
+  const detail = (e: Entry) => {
+    const invited = keys.filter((k) => statusOn(e, k));
+    const yes = invited.filter((k) => statusOn(e, k) === "yes");
+    const attendance = !yes.length ? t("no") : yes.length === invited.length ? t(invited.length > 1 ? "allDays" : "yes", { n: invited.length }) : t("onlyDays", { days: yes.map(dayName).join(", ") });
+    return [attendance, yes.length > 0 && e.reply!.vegetarians > 0 && t("vegetarians", { n: e.reply!.vegetarians }), e.reply!.lang !== "it" && e.reply!.lang.toUpperCase()].filter(Boolean).join(" · ");
+  };
+
+  const rows: Array<{ href: string; icon: IconName; label: string; side?: string | null }> = [
+    { href: `/app/inviti/${inv.id}/modifica/giorni`, icon: "pencil", label: t("edit") },
+    { href: `/app/inviti/${inv.id}/privacy`, icon: "lock", label: t("pin"), side: pin },
+    { href: `/app/inviti/${inv.id}/scarica`, icon: "download", label: t("offline") },
+  ];
 
   return (
     <div className={styles.page}>
-      <header className={styles.band}>
-        <Logo onDark />
-        <p className="eyebrow eyebrow-light">{t("eyebrow")}</p>
-        <h1 className={`title ${styles.heroTitle}`}>{t("title")}</h1>
+      <header className={styles.head}>
+        <Logo />
+        <Link href="/app/aiuto" className={styles.avatar} aria-label={t("account")}>
+          {(content.couple?.partner1 ?? user.email ?? "U").charAt(0).toUpperCase()}
+        </Link>
       </header>
-      <main className={styles.body}>
-        <Card>
-          <p className="text">{t("signedInAs", { email: user.email ?? "" })}</p>
-          <p className="text">{t("soon")}</p>
-        </Card>
-        {invitations.length > 0 && (
-          <section aria-labelledby="home-invitations" className={styles.list}>
-            <h2 id="home-invitations" className="eyebrow">
-              {t("invitations")}
-            </h2>
-            {invitations.map((inv) => {
-              const c = inv.content as { couple?: { partner1?: string; partner2?: string } };
-              const name = `${c.couple?.partner1 ?? ""} & ${c.couple?.partner2 ?? ""}`;
-              const state = inv.published_slug ? "online" : inv.unlocked_at ? "unlocked" : "draft";
-              const parent = templates[inv.template_id as keyof typeof templates];
-              return (
-                <Card key={inv.id}>
-                  <article className={styles.invitation} aria-label={name}>
-                    <div className={styles.invitationHead}>
-                      <Link className={styles.draftLink} href={`/app/inviti/${inv.id}/modifica/giorni`}>
-                        {name}
-                        <Icon name="arrowRight" size={16} />
-                      </Link>
-                      <p className={styles.meta}>
-                        {inv.tier === "complete" ? "Complete" : "Essential"} · {t(`state.${state}`)}
-                      </p>
-                    </div>
-                    {state === "draft" && (
-                      <Link className={styles.codeLink} href={`/app/inviti/${inv.id}/codice`}>
-                        {t("haveCode")}
-                      </Link>
-                    )}
+      <main className={styles.main}>
+        <section className={styles.hero} aria-labelledby="sposi">
+          <div className={styles.heroTop}>
+            <span className={styles.online}>{t("online")}</span>
+            <span>{[getTemplate(inv.template_id)?.name, content.languages?.map((l) => l.toUpperCase()).join(" + ")].filter(Boolean).join(" · ")}</span>
+          </div>
+          <h1 id="sposi" className={`title ${styles.names}`}>
+            {content.couple?.partner1} <em>&amp;</em> {content.couple?.partner2}
+          </h1>
+          <p className={styles.when}>{[days !== null && days >= 0 && (days === 0 ? t("today") : t("daysLeft", { n: days })), when].filter(Boolean).join(" · ")}</p>
+          <ul className={styles.numbers}>
+            <Num n={opens.total} label={t("opens", { n: opens.total })} />
+            {complete && <Num n={sum.yes} label={t("coming", { n: sum.yes })} />}
+            {complete && <Num n={sum.no} label={t("notComing", { n: sum.no })} />}
+          </ul>
+          <div className={styles.heroActions}>
+            <ButtonLink href={`/app/inviti/${inv.id}/pubblicato`} variant="light">
+              {t("share")}
+            </ButtonLink>
+            <ButtonLink href={`/app/inviti/${inv.id}/modifica/giorni`} variant="ghostLight">
+              {t("modify")}
+            </ButtonLink>
+          </div>
+        </section>
 
-                    {inv.tier === "complete" && (
-                      <Link className={styles.codeLink} href={`/app/inviti/${inv.id}/ospiti`}>
-                        {t("guests")}
-                      </Link>
-                    )}
-
-                    <div className={styles.included}>
-                      <h3 className={styles.includedTitle}>{inv.tier === "complete" ? t("includedTitle") : t("extraTitle")}</h3>
-                      <ul className={styles.includedList}>
-                        {INCLUDED_PRODUCTS.map((p) => {
-                          const child = rows.find((r) => r.parent_invitation_id === inv.id && r.product === p);
-                          const available = parent ? includedTemplate(templates, parent, p) : null;
-                          let status: string;
-                          if (inv.tier !== "complete") status = t("extraStatus");
-                          else if (child) status = t("readyStatus");
-                          else if (!available) status = t("comingStatus");
-                          else status = t("afterCodeStatus");
-                          return (
-                            <li key={p} className={styles.includedItem}>
-                              <span>
-                                <span className={styles.includedName}>{t(`products.${p}`)}</span>
-                                <span className={styles.includedStatus}>{status}</span>
-                              </span>
-                              {child && (
-                                <Link className={styles.previewLink} href={`/app/inviti/${child.id}/anteprima`} aria-label={t("previewOf", { product: t(`products.${p}`) })}>
-                                  {t("preview")}
-                                </Link>
-                              )}
-                            </li>
-                          );
-                        })}
-                      </ul>
-                      {inv.tier === "complete" && rows.some((r) => r.parent_invitation_id === inv.id) && <p className={styles.includedNote}>{t("editSoon")}</p>}
-                    </div>
-                  </article>
-                </Card>
-              );
-            })}
+        {complete && (
+          <section aria-labelledby="ultime">
+            <div className={styles.sectionHead}>
+              <h2 id="ultime">{t("latest")}</h2>
+              <Link href={`/app/inviti/${inv.id}/ospiti`}>{t("all")}</Link>
+            </div>
+            {latest.length ? (
+              <ul className={styles.card}>
+                {latest.map((e) => {
+                  const coming = keys.some((k) => statusOn(e, k) === "yes");
+                  const extra = e.reply!.companions + e.reply!.children;
+                  return (
+                    <li key={e.key} className={styles.reply}>
+                      <span className={cn(styles.initials, !coming && styles.off)} aria-hidden="true">
+                        {e.name.split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join("")}
+                      </span>
+                      <span className={styles.replyText}>
+                        <strong>
+                          {e.name}
+                          {extra > 0 && ` + ${extra}`}
+                        </strong>
+                        {detail(e)}
+                      </span>
+                      <span className={styles.side}>{ago(e.reply!.updatedAt, locale)}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className={`${styles.card} ${styles.empty}`}>{t("noReplies")}</p>
+            )}
           </section>
         )}
-        <ButtonLink href="/app/inizia" block>
-          {t("create")}
-        </ButtonLink>
-        <form action={signOut}>
-          <Button type="submit" variant="secondary" block>
-            {t("signOut")}
-          </Button>
-        </form>
+
+        <section aria-labelledby="invito">
+          <div className={styles.sectionHead}>
+            <h2 id="invito">{t("yours")}</h2>
+          </div>
+          <nav className={styles.card} aria-labelledby="invito">
+            {rows.map((r) => (
+              <Link key={r.href} href={r.href} className={styles.action}>
+                <span className={styles.icon}>
+                  <Icon name={r.icon} size={16} />
+                </span>
+                {r.label}
+                {r.side && <span className={styles.side}>{r.side}</span>}
+              </Link>
+            ))}
+          </nav>
+        </section>
       </main>
+      <AreaNav guestsOf={complete ? inv.id : null} />
     </div>
   );
+}
+
+function Num({ n, label }: { n: number; label: string }) {
+  return (
+    <li>
+      <strong>{n}</strong>
+      {label}
+    </li>
+  );
+}
+
+/** "2 h fa", "ieri", "3 giorni fa". */
+function ago(iso: string, locale: string): string {
+  const minutes = Math.round((Date.parse(iso) - Date.now()) / 60_000);
+  const f = new Intl.RelativeTimeFormat(locale, { numeric: "auto", style: "short" });
+  if (minutes > -1) return f.format(0, "second");
+  if (minutes > -60) return f.format(minutes, "minute");
+  if (minutes > -1440) return f.format(Math.round(minutes / 60), "hour");
+  return f.format(Math.round(minutes / 1440), "day");
 }

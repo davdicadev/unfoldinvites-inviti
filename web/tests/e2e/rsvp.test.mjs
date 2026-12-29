@@ -171,6 +171,15 @@ test("lista invitati: link personale con i soli giorni del nucleo, risposta abbi
   assert.match(csv, /Totale;5;1;1;1;/);
   assert.deepEqual(problems, []);
 
+  // Home degli sposi: aperture e ultime risposte
+  await page.getByRole("link", { name: "Home" }).click();
+  await page.getByRole("heading", { level: 1, name: "Nora & Elia" }).waitFor();
+  assert.match(await page.locator("li", { hasText: "Famiglia Ferri" }).innerText(), /\+ 4\s+Ci sarà/);
+  assert.match(await page.locator("li", { hasText: "apertura" }).innerText(), /^1/);
+  await page.getByText("Solo sabato, domenica · vegetariano").waitFor();
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/home.png`, fullPage: true });
+  assert.deepEqual(problems, []);
+
   // Un'altra coppia non vede niente
   const other = await newPage(browser);
   await signIn(other.page, `rsvp-altri-${rand()}@unfold.test`, "/app");

@@ -40,9 +40,6 @@
     "metaTitle": "Area sposi",
     "eyebrow": "Area sposi",
     "title": "Benvenuti",
-    "signedInAs": "Siete entrati come {email}.",
-    "soon": "Qui arriveranno il vostro invito, gli ospiti e le risposte.",
-    "signOut": "Esci",
     "create": "Create il vostro invito",
     "invitations": "I vostri inviti",
     "state": {
@@ -64,7 +61,14 @@
     "preview": "Anteprima",
     "previewOf": "Anteprima del {product}",
     "editSoon": "Modifica e pubblicazione del Save the Date e del Pop-Up arrivano a breve: intanto potete vederli in anteprima.",
-    "guests": "Ospiti e risposte"
+    "guests": "Ospiti e risposte",
+    "nav": {
+      "label": "Area sposi",
+      "home": "Home",
+      "guests": "Ospiti",
+      "invitations": "Inviti",
+      "help": "Aiuto"
+    }
   },
   "start": {
     "metaTitle": "Si comincia",
@@ -810,5 +814,57 @@
     "lockedCta": "Pubblica",
     "readmeName": "LEGGIMI.txt",
     "readme": "Il vostro invito Unfold\r\n\r\n1. Estraete tutto il contenuto dello ZIP in una cartella.\r\n2. Fate doppio clic su index.html: si apre nel browser.\r\n\r\nFunziona senza internet. Conservate insieme tutti i file della cartella.\r\n"
+  },
+  "dashboard": {
+    "account": "Account e aiuto",
+    "online": "Online",
+    "daysLeft": "{n, plural, one {Manca un giorno} other {Mancano # giorni}}",
+    "today": "È oggi!",
+    "opens": "{n, plural, one {apertura} other {aperture}}",
+    "coming": "{n, plural, one {ci sarà} other {ci saranno}}",
+    "notComing": "{n, plural, one {non viene} other {non vengono}}",
+    "share": "Condividi",
+    "modify": "Modifica",
+    "latest": "Ultime risposte",
+    "all": "Tutte",
+    "noReplies": "Ancora nessuna risposta. Appena un ospite risponde, lo vedete qui.",
+    "yours": "Il vostro invito",
+    "edit": "Modifica e ripubblica",
+    "pin": "PIN e privacy",
+    "offline": "Scarica versione offline",
+    "yes": "Ci sarà",
+    "no": "Non può venire",
+    "allDays": "{n, plural, =2 {Ci sarà tutti e due i giorni} other {Ci sarà tutti e tre i giorni}}",
+    "onlyDays": "Solo {days}",
+    "vegetarians": "{n, plural, one {vegetariano} other {# vegetariani}}"
+  },
+  "help": {
+    "title": "Aiuto",
+    "writeTitle": "Scriveteci",
+    "writeText": "Non trovate la risposta? Mandateci un'email, vi rispondiamo noi.",
+    "signedInAs": "Siete entrati come {email}.",
+    "signOut": "Esci",
+    "faq": {
+      "change": {
+        "q": "Posso cambiare l'invito dopo averlo pubblicato?",
+        "a": "Sì. Modificatelo e premete \"Ripubblica\": il link resta lo stesso e gli ospiti vedono subito la versione nuova."
+      },
+      "guests": {
+        "q": "Come rispondono gli ospiti?",
+        "a": "Dalla pagina dell'invito, senza registrarsi. Con il Complete trovate le risposte in \"Ospiti\", giorno per giorno. Se aggiungete la lista degli invitati, ognuno ha il suo link personale."
+      },
+      "pin": {
+        "q": "Chi può vedere l'invito?",
+        "a": "Solo chi ha il link: non compare su Google. Se volete più riservatezza, accendete il PIN in \"PIN e privacy\"."
+      },
+      "envelope": {
+        "q": "Gli ospiti devono installare qualcosa?",
+        "a": "No, l'invito si apre nel browser del telefono."
+      },
+      "duration": {
+        "q": "Per quanto resta online?",
+        "a": "Fino a 12 mesi dopo il matrimonio. Potete scaricare la versione offline e tenerla per sempre."
+      }
+    }
   }
 }

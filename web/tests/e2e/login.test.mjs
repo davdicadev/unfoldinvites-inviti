@@ -82,10 +82,12 @@ test("accesso completo: email, codice sbagliato, codice giusto, uscita", async (
   // Codice giusto (incollato nella prima casella, come il riempimento automatico)
   await page.getByLabel("Cifra 1 di 6").fill(code);
   await page.waitForURL(`${BASE}/app`);
+  await page.goto(`${BASE}/app/aiuto`);
   await page.getByText(`Siete entrati come ${email}.`).waitFor();
 
   // Ricaricando si resta dentro
   await page.reload();
+  await page.goto(`${BASE}/app/aiuto`);
   await page.getByText(`Siete entrati come ${email}.`).waitFor();
 
   // Uscita
@@ -142,6 +144,7 @@ test("un utente dei dati finti (seed.sql) entra con il codice", async () => {
   await page.getByRole("heading", { name: "Controllate la posta" }).waitFor();
   await page.getByLabel("Cifra 1 di 6").fill(await readCode(email, { after: sentAt }));
   await page.waitForURL(`${BASE}/app`);
+  await page.goto(`${BASE}/app/aiuto`);
   await page.getByText(`Siete entrati come ${email}.`).waitFor();
   await context.close();
 });

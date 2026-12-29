@@ -7,6 +7,7 @@ import { dayKeys, type Guest } from "@/lib/guests/rules";
 import { loadGuests, loadOpens, loadReplies, ownInvitation, rsvpDb } from "@/lib/guests/server";
 import { inviteUrl } from "@/lib/publish/url";
 import { getCurrentUser } from "@/lib/supabase/server";
+import { AreaNav } from "../../../AreaNav";
 import { GuestsScreen } from "./GuestsScreen";
 import styles from "./page.module.css";
 
@@ -65,6 +66,7 @@ export default async function GuestsPage({ params }: PageProps<"/app/inviti/[id]
       published={!!inv.published_slug}
       rsvpOn={!!content.sections?.some((s) => s.type === "rsvp" && s.enabled !== false)}
       />
+      <AreaNav guestsOf={id} />
     </ToastProvider>
   );
 }

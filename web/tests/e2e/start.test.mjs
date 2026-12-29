@@ -151,7 +151,7 @@ test("Due account sullo stesso browser: il secondo non vede le scelte del primo"
   assert.equal(await page.getByLabel("Primo nome").inputValue(), "Sara");
 
   // Un altro account: modulo vuoto e nessuna traccia del primo
-  await page.goto(`${BASE}/app`);
+  await page.goto(`${BASE}/app/aiuto`);
   await page.getByRole("button", { name: "Esci" }).click();
   await page.waitForURL(/\/app\/accesso/);
   await signIn(page, `secondo-${Date.now()}@unfold.test`, "/app/inizia");

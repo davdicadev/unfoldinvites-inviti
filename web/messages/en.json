@@ -40,9 +40,6 @@
     "metaTitle": "Couples' area",
     "eyebrow": "Couples' area",
     "title": "Welcome",
-    "signedInAs": "You're signed in as {email}.",
-    "soon": "Your invitation, guests and replies will appear here.",
-    "signOut": "Sign out",
     "create": "Create your invitation",
     "invitations": "Your invitations",
     "state": {
@@ -64,7 +61,14 @@
     "preview": "Preview",
     "previewOf": "Preview of the {product}",
     "editSoon": "Editing and publishing the Save the Date and Pop-Up are coming soon: for now you can preview them.",
-    "guests": "Guests and replies"
+    "guests": "Guests and replies",
+    "nav": {
+      "label": "Your area",
+      "home": "Home",
+      "guests": "Guests",
+      "invitations": "Invitations",
+      "help": "Help"
+    }
   },
   "start": {
     "metaTitle": "Let's begin",
@@ -810,5 +814,57 @@
     "lockedCta": "Publish",
     "readmeName": "README.txt",
     "readme": "Your Unfold invitation\r\n\r\n1. Extract the whole ZIP into a folder.\r\n2. Double-click index.html: it opens in your browser.\r\n\r\nIt works without internet. Keep all the files in the folder together.\r\n"
+  },
+  "dashboard": {
+    "account": "Account and help",
+    "online": "Online",
+    "daysLeft": "{n, plural, one {1 day to go} other {# days to go}}",
+    "today": "It's today!",
+    "opens": "{n, plural, one {open} other {opens}}",
+    "coming": "coming",
+    "notComing": "not coming",
+    "share": "Share",
+    "modify": "Edit",
+    "latest": "Latest replies",
+    "all": "All",
+    "noReplies": "No replies yet. As soon as a guest replies, you'll see it here.",
+    "yours": "Your invitation",
+    "edit": "Edit and republish",
+    "pin": "PIN and privacy",
+    "offline": "Download offline version",
+    "yes": "Coming",
+    "no": "Can't come",
+    "allDays": "{n, plural, =2 {Coming both days} other {Coming all three days}}",
+    "onlyDays": "Only {days}",
+    "vegetarians": "{n, plural, one {vegetarian} other {# vegetarians}}"
+  },
+  "help": {
+    "title": "Help",
+    "writeTitle": "Write to us",
+    "writeText": "Can't find the answer? Send us an email and we'll get back to you.",
+    "signedInAs": "You are signed in as {email}.",
+    "signOut": "Sign out",
+    "faq": {
+      "change": {
+        "q": "Can I change the invitation after publishing it?",
+        "a": "Yes. Edit it and press \"Republish\": the link stays the same and guests see the new version right away."
+      },
+      "guests": {
+        "q": "How do guests reply?",
+        "a": "From the invitation page, without signing up. With Complete you'll find replies under \"Guests\", day by day. If you add your guest list, everyone gets a personal link."
+      },
+      "pin": {
+        "q": "Who can see the invitation?",
+        "a": "Only people with the link: it doesn't appear on Google. For more privacy, turn on the PIN in \"PIN and privacy\"."
+      },
+      "envelope": {
+        "q": "Do guests need to install anything?",
+        "a": "No, the invitation opens in the phone's browser."
+      },
+      "duration": {
+        "q": "How long does it stay online?",
+        "a": "Up to 12 months after the wedding. You can download the offline version and keep it forever."
+      }
+    }
   }
 }
