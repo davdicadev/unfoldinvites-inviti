@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
+import { homeOf, invitationContext } from "@/lib/invitations/context";
 import { trackStep } from "@/lib/launch/funnel";
 import { loadInvitation } from "@/lib/editor/server";
 import { inviteLabel } from "@/lib/publish/url";
@@ -22,6 +23,9 @@ export default async function PublishPage({ params }: PageProps<"/app/inviti/[id
   if (!user) redirect(`/app/accesso?next=/app/inviti/${id}/pubblica`);
   const inv = await loadInvitation(id);
   if (!inv) notFound();
+  // Gli inviti di uno studio si pubblicano dalla scheda del matrimonio.
+  const ctx = await invitationContext(id);
+  if (ctx?.studio) redirect(homeOf(ctx, id));
   const { product } = inv.template;
   if (product === "proposal") notFound();
   if (product === "invitation") await trackStep(id, "publish.open");

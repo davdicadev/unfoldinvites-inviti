@@ -38,7 +38,7 @@ export async function serveInvites(port) {
     if (headers["set-cookie"]) headers["set-cookie"] = headers["set-cookie"].replace("; Secure", "");
     res.writeHead(r.status, headers).end(Buffer.from(await r.arrayBuffer()));
   });
-  await new Promise((r) => server.listen(port, r));
+  await new Promise((resolve, reject) => server.once("error", reject).listen(port, resolve));
   return { origin, db, close: () => (server.close(), server.closeAllConnections()) };
 }
 

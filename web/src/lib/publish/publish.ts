@@ -1,8 +1,9 @@
 import "server-only";
-import type { InvitationContent, TemplateDefinition } from "@unfold/templates";
+import type { Brand, InvitationContent, TemplateDefinition } from "@unfold/templates";
 import { PHOTO_BUCKET } from "@/lib/editor/media-check";
 import { libraryUrl } from "@/lib/editor/music";
 import { syncGuests } from "@/lib/guests/sync";
+import { logoUrl } from "@/lib/invitations/context";
 import { createClient } from "@/lib/supabase/server";
 import { assetDir } from "@/lib/templates/assets";
 import templateFiles from "../../../public/t/files.json";
@@ -63,6 +64,14 @@ async function copyTracks(store: PublishStore, tracks: string[]) {
   }
 }
 
+/** Logo dello studio: `brand.logo` arriva come percorso nello storage. */
+async function copyLogo(store: PublishStore, path: string | null | undefined) {
+  if (!path || (await store.has(`b/${path}`))) return;
+  const res = await fetch(logoUrl(path));
+  if (!res.ok) throw new Error("Logo dello studio non disponibile");
+  await store.put(`b/${path}`, await res.arrayBuffer(), "image/webp", true);
+}
+
 const pointerKey = (slug: string) => `s/${slug}.json`;
 
 /**
@@ -81,6 +90,8 @@ export async function writePublication(p: {
   keepGuests?: boolean;
   /** Foto della pubblicazione precedente: quelle non più nell'invito si cancellano. */
   oldPhotos?: string[];
+  /** Marchio dello studio; il logo è un percorso nello storage "studio-logos". */
+  brand?: Brand | null;
 }): Promise<void> {
   const store = await publishStore();
   const dir = assetDir(p.template);
@@ -90,6 +101,7 @@ export async function writePublication(p: {
   await copyTemplate(store, p.template, dir);
   await copyPhotos(store, plan.photos);
   await copyTracks(store, plan.tracks);
+  await copyLogo(store, p.brand?.logo);
   await Promise.all(plan.pages.map((page) => store.put(page.key, page.html, "text/html; charset=utf-8", true)));
 
   await store.put(`r/${p.invitationId}.json`, JSON.stringify(plan.rsvp), "application/json");

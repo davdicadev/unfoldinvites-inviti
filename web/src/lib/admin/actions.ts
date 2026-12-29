@@ -2,8 +2,11 @@
 
 import { getTemplate, type InvitationContent } from "@unfold/templates";
 import { revalidatePath } from "next/cache";
+import { actionEmail } from "@/lib/email/action-email";
 import { sendEmail } from "@/lib/email/send";
+import { registerCode } from "@/lib/launch/gift-link";
 import { brevoContacts } from "@/lib/launch/brevo";
+import { brandOf, invitationContext } from "@/lib/invitations/context";
 import { writePublication } from "@/lib/publish/publish";
 import { giftCodeEmail } from "./emails";
 import { adminSession } from "./server";
@@ -110,6 +113,7 @@ export async function republish(id: string): Promise<AdminResult> {
   const { data: inv } = await s.supabase.from("invitations").select("published_slug, published_content, published_template, expires_at").eq("id", id).maybeSingle();
   const template = getTemplate(inv?.published_template ?? "");
   if (!inv?.published_slug || !inv.published_content || !template) return failed("Serve una nuova pubblicazione degli sposi.");
+  const ctx = await invitationContext(id);
   try {
     await writePublication({
       template,
@@ -119,6 +123,7 @@ export async function republish(id: string): Promise<AdminResult> {
       previousSlug: null,
       expiresAt: inv.expires_at,
       keepGuests: true,
+      brand: brandOf(ctx?.studio, !!ctx?.showBrand, (path) => path),
     });
   } catch (e) {
     console.error("[admin] ripubblicazione non riuscita", id, e instanceof Error ? e.message : e);
@@ -184,4 +189,51 @@ export async function addTrack(p: { file: string; title: string; mood: string; s
   if (error) return failed("Brano non salvato.");
   await s.supabase.rpc("log_admin_action", { p_action: "music.add", p_target_table: "music_tracks", p_target_id: p.file });
   return done("Brano caricato: pubblicatelo quando siete pronti.");
+}
+
+// ---------- wedding planner ----------
+
+/** Approva uno studio come partner: inviti di partenza, codice per le coppie, email. */
+export async function approveStudio(id: string, form: FormData): Promise<AdminResult> {
+  const s = await adminSession();
+  if (!s) return DENIED;
+  const code = String(form.get("code") ?? "").trim().toUpperCase();
+  const credits = Number(form.get("credits"));
+  const { data: email, error } = await s.supabase.rpc("admin_approve_studio", { p_studio: id, p_credits: credits, p_code: code });
+  if (error) return failed(error.code === "23505" ? "Codice già usato: sceglietene un altro." : error.code === "22023" ? "Codice di 4-20 lettere o numeri e da 0 a 100 inviti." : "Studio non approvato.");
+  const problems: string[] = [];
+  await registerCode(code.toLowerCase()).catch(() => problems.push("il codice non è ancora attivo sulla landing"));
+  try {
+    await sendEmail(
+      actionEmail({
+        to: email,
+        lang: "it",
+        title: "Benvenuti in Unfold Pro",
+        body: [
+          "La vostra richiesta è approvata: da oggi potete preparare gli inviti per le vostre coppie.",
+          ...(credits > 0 ? [`Avete ${credits} inviti partner. Se ne usa uno solo quando un invito va online.`] : []),
+          `Il vostro codice partner è ${code}: per ogni coppia che si iscrive con il vostro link ricevete un invito in più.`,
+        ],
+        cta: "Entrate in Unfold Pro",
+        url: `${process.env.APP_ORIGIN ?? "https://unfoldinvites.com"}/pro`,
+      }),
+    );
+  } catch {
+    problems.push("l'email non è partita");
+  }
+  return { ...done(problems.length ? `Studio approvato, ma ${problems.join(" e ")}.` : "Studio approvato, email inviata."), ok: !problems.length };
+}
+
+export async function addStudioCredits(id: string, form: FormData): Promise<AdminResult> {
+  const s = await adminSession();
+  if (!s) return DENIED;
+  const { error } = await s.supabase.rpc("admin_add_credits", { p_studio: id, p_credits: Number(form.get("credits")) });
+  return error ? failed("Numero non valido: il totale non può scendere sotto zero.") : done("Inviti aggiornati.");
+}
+
+export async function suspendStudio(id: string): Promise<AdminResult> {
+  const s = await adminSession();
+  if (!s) return DENIED;
+  const { error } = await s.supabase.rpc("admin_suspend_studio", { p_studio: id });
+  return error ? failed("Studio non sospeso.") : done("Studio sospeso: vede i matrimoni ma non li modifica.");
 }

@@ -181,3 +181,51 @@
     font-size: 12px;
   }
 }
+
+/* Unfold Pro (WP-Benvenuto): fascia verde scuro con i tre vantaggi. */
+.pro .band {
+  background: var(--sage-800);
+}
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0 0 12px;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sage-100);
+}
+.points li {
+  display: flex;
+  gap: 12px;
+}
+.points svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--cream);
+}
+.other {
+  margin: 20px 24px 0;
+  text-align: center;
+  font-size: 13px;
+}
+.other a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--sage-800);
+  font-weight: 600;
+}
+@media (min-width: 960px) {
+  .pro .band .column {
+    justify-content: flex-start;
+    gap: 14vh;
+  }
+  .points {
+    max-width: 440px;
+    margin-top: 16px;
+    font-size: 16px;
+  }
+}

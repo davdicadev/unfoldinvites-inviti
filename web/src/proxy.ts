@@ -3,8 +3,8 @@ import { isLocale, LOCALE_COOKIE, LOCALE_HEADER } from "@/i18n/config";
 import { buildCsp, createNonce } from "@/lib/security/csp";
 import { readSession } from "@/lib/supabase/proxy";
 
-// Pagine accessibili senza login, per area (l'informativa la aprono anche gli ospiti).
-const PUBLIC_PATHS = ["/app/accesso", "/app/informativa", "/pro/accesso", "/admin/accesso"];
+// Pagine accessibili senza login, per area: l'informativa la aprono anche gli ospiti, l'approvazione gli sposi con il link dello studio.
+const PUBLIC_PATHS = ["/app/accesso", "/app/informativa", "/app/approva", "/pro/accesso", "/admin/accesso"];
 const PROTECTED_AREAS = ["/app", "/pro", "/admin"] as const;
 
 function areaOf(pathname: string) {
@@ -23,6 +23,7 @@ export async function proxy(request: NextRequest) {
     nonce,
     isDev: process.env.NODE_ENV === "development",
     connectSrc: supabaseUrl ? [supabaseUrl] : [],
+    imgSrc: supabaseUrl ? [supabaseUrl] : [],
     mediaSrc: supabaseUrl ? [supabaseUrl] : [],
   });
 

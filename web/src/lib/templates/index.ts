@@ -1,5 +1,5 @@
 import "server-only";
-import { getTemplate, renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
+import { getTemplate, renderDocument, type Brand, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
 import { buildFrameCsp } from "@/lib/security/csp";
 import { assetDir } from "./assets";
 import { resolveLibraryMusic } from "@/lib/editor/music";
@@ -15,10 +15,10 @@ const WATERMARK: Record<string, string> = { it: "Anteprima · Unfold", en: "Prev
 export const MEDIA_BASE = "/frame/media/";
 
 /** Pagina dell'invito in anteprima: la filigrana c'è sempre. */
-export function previewHtml(t: TemplateDefinition, content: InvitationContent, opts: { lang?: string | null; open?: boolean }): string {
+export function previewHtml(t: TemplateDefinition, content: InvitationContent, opts: { lang?: string | null; open?: boolean; brand?: Brand | null; mediaBase?: string }): string {
   const languages = content.languages?.length ? content.languages : ["it"];
   const lang = opts.lang && (languages as string[]).includes(opts.lang) ? opts.lang : languages[0];
-  return renderDocument({ template: t, content: resolveLibraryMusic(content), lang, assetBase: assetBase(t), mediaBase: MEDIA_BASE, open: opts.open, watermark: WATERMARK[lang] ?? WATERMARK.it });
+  return renderDocument({ template: t, content: resolveLibraryMusic(content), lang, assetBase: assetBase(t), mediaBase: opts.mediaBase ?? MEDIA_BASE, open: opts.open, brand: opts.brand, watermark: WATERMARK[lang] ?? WATERMARK.it });
 }
 
 export function frameResponse(html: string, status = 200): Response {

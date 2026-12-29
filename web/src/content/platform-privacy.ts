@@ -27,6 +27,12 @@ export const platformPrivacy: Record<"it" | "en", LegalDoc> = {
         "Allergie e intolleranze: sono dati sulla salute. Si inviano solo con il consenso esplicito e servono solo a preparare il menù.",
         "Numero di aperture dell'invito: un semplice conteggio, senza dati sul dispositivo.",
       ], after: ["Queste informazioni le vedono solo gli sposi (e chi organizza il matrimonio per loro). Il personale di Unfold che gestisce la piattaforma non le vede.", "Gli ospiti possono correggere la risposta dallo stesso telefono o dal loro link personale. Per cancellarla possono chiedere agli sposi o scrivere a {email}."] },
+      { id: "planner", h: "Se c'è un wedding planner", list: [
+        "Dello studio conserviamo nome, email di lavoro, zona, logo, firma, sito, collaboratori e movimenti degli inviti partner.",
+        "Quando un planner prepara l'invito ci dà lui nomi, data, luogo ed email degli sposi: li usiamo per mandare il link di approvazione e gli avvisi di quel matrimonio.",
+        "Studio e sposi vedono lista invitati e risposte, salvo che gli sposi abbiano lasciato le risposte solo al planner. Delle allergie lo studio vede solo i totali per la cucina, mai il nome di chi le ha scritte.",
+        "Il link di approvazione è personale e scade dopo 30 giorni. Commenti e approvazione restano collegati all'invito.",
+      ] },
       { id: "fornitori", h: "A chi li affidiamo", p: ["Usiamo fornitori che trattano i dati per nostro conto:"], list: [
         "Supabase: accessi, bozze, lista invitati e foto.",
         "Cloudflare: ospita la piattaforma e gli inviti pubblicati, e conserva le risposte degli ospiti in un archivio nell'Unione Europea.",
@@ -69,6 +75,12 @@ export const platformPrivacy: Record<"it" | "en", LegalDoc> = {
         "Allergies and intolerances: this is health data. It is sent only with explicit consent and used only to prepare the menu.",
         "How many times the invitation was opened: a simple count, with no data about the device.",
       ], after: ["Only the couple (and whoever is organising the wedding for them) can see this information. Unfold staff who run the platform cannot.", "Guests can correct their reply from the same phone or from their personal link. To delete it, they can ask the couple or write to {email}."] },
+      { id: "planner", h: "If there is a wedding planner", list: [
+        "For the studio we keep its name, work email, area, logo, signature, website, team members and partner invitation movements.",
+        "When a planner prepares the invitation, they give us the couple's names, date, place and email: we use them to send the approval link and that wedding's notices.",
+        "Both studio and couple see the guest list and replies, unless the couple left the replies to the planner only. For allergies the studio only sees totals for the kitchen, never the name of who wrote them.",
+        "The approval link is personal and expires after 30 days. Comments and approval stay with the invitation.",
+      ] },
       { id: "fornitori", h: "Who we rely on", p: ["We use suppliers who process data on our behalf:"], list: [
         "Supabase: sign-in, drafts, guest list and photos.",
         "Cloudflare: hosts the platform and published invitations, and stores guests' replies in a database in the European Union.",

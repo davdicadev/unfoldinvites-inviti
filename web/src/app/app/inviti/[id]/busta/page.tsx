@@ -18,14 +18,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function EnvelopePage({ params }: PageProps<"/app/inviti/[id]/busta">) {
   const { id } = await params;
   if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/busta`);
-  const inv = await ownInvitation(id);
+  const inv = await ownInvitation(id, true);
   if (!inv) notFound();
   const t = await getTranslations("envelope");
   const until = envelopeUntil(inv.published_at);
   const date = until && new Intl.DateTimeFormat(await getLocale(), { day: "numeric", month: "long", timeZone: "Europe/Rome" }).format(until);
   const open = canChangeEnvelope(inv.published_at);
   return (
-    <TaskPage invitation={{ id, tier: inv.tier }} title={t("title")} back={t("back")} intro={open ? <><p className={styles.text}>{t("intro")}</p>{date && <p className={styles.text}>{t("until", { date })}</p>}</> : <p className={styles.text}>{t("errors.closed")}</p>}>
+    <TaskPage invitation={{ id, tier: inv.tier, role: inv.role }} title={t("title")} back={t("back")} intro={open ? <><p className={styles.text}>{t("intro")}</p>{date && <p className={styles.text}>{t("until", { date })}</p>}</> : <p className={styles.text}>{t("errors.closed")}</p>}>
       {open && <EnvelopeForm id={id} current={inv.template_id} catalog={await envelopeCatalog(inv.supabase)} online={!!inv.published_slug} />}
     </TaskPage>
   );

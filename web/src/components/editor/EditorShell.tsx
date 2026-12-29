@@ -24,7 +24,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
   const segment = useSelectedLayoutSegment();
   const step: Step = segment && isStep(segment) ? segment : "giorni";
   const n = STEPS.indexOf(step);
-  const { id, content, product, templateName, status, savedAt, pendingUpgrade, resolveUpgrade, unlocked } = useEditor();
+  const { id, content, product, templateName, status, savedAt, pendingUpgrade, resolveUpgrade, unlocked, exitHref, publishHref } = useEditor();
   const format = useFormatter();
   const desktop = useIsDesktop();
   const base = `/app/inviti/${id}/modifica`;
@@ -61,7 +61,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
   return (
     <div className={styles.editor}>
       <header className={styles.deskBar}>
-        <Link href="/app" className={styles.deskLogo} aria-label={t("exit")}>
+        <Link href={exitHref} className={styles.deskLogo} aria-label={t("exit")}>
           <Logo />
         </Link>
         <p className={styles.deskNames}>
@@ -71,15 +71,17 @@ export function EditorShell({ children }: { children: ReactNode }) {
         <Link href={previewHref} className={styles.deskPreview}>
           {t("desktop.fullPreview")}
         </Link>
-        <Link href={`/app/inviti/${id}/pubblica`} className={styles.deskPublish}>
-          {t("desktop.publish")} <Icon name="arrowRight" size={16} />
-        </Link>
+        {publishHref && (
+          <Link href={publishHref} className={styles.deskPublish}>
+            {t("desktop.publish")} <Icon name="arrowRight" size={16} />
+          </Link>
+        )}
       </header>
 
       <header className={styles.band}>
         <div className={styles.column}>
           <div className={styles.top}>
-            <Link href="/app" className={styles.close} aria-label={t("exit")}>
+            <Link href={exitHref} className={styles.close} aria-label={t("exit")}>
               <Icon name="close" size={18} />
             </Link>
             <div className={styles.who}>
@@ -168,7 +170,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
               {t("back")}
             </Link>
           ) : (
-            <Link href="/app" className={styles.back}>
+            <Link href={exitHref} className={styles.back}>
               {t("back")}
             </Link>
           )}

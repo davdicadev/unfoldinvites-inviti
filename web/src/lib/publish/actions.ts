@@ -9,7 +9,8 @@ import { mediaProblems, uploadRefs } from "@/lib/editor/media-check";
 import { checkedMusic } from "@/lib/editor/music-check";
 import { UUID } from "@/lib/editor/steps";
 import { createIncluded } from "@/lib/invitations/included";
-import { writeNotice } from "@/lib/invitations/notice";
+import { brandOf, invitationContext } from "@/lib/invitations/context";
+import { coupleNames, noticeTargets, writeNotice } from "@/lib/invitations/notice";
 import { writePublication } from "./publish";
 
 export type GiftCodeStatus = "valid" | "unknown" | "used" | "expired" | "wrong_product" | "tier_too_low";
@@ -49,7 +50,7 @@ export async function checkGiftCode(id: string, rawCode: string): Promise<GiftCo
 
 export type PublishResult =
   | { ok: true }
-  | { ok: false; reason: "notFound" | "noSlug" | "invalid" | "needCode" | "upload" | "failed" | "slugChanged" }
+  | { ok: false; reason: "notFound" | "noSlug" | "invalid" | "needCode" | "notApproved" | "noCredits" | "notPartner" | "upload" | "failed" | "slugChanged" }
   | { ok: false; reason: "code"; code: GiftCodeCheck };
 
 /**
@@ -69,9 +70,18 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
   if (!inv.slug) return { ok: false, reason: "noSlug" };
   if (validatorFor(inv.template)(inv.content).errors.length) return { ok: false, reason: "invalid" };
 
-  const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug, published_content, event_date, owner_id, notify_replies").eq("id", id).maybeSingle();
-  if (!row) return { ok: false, reason: "notFound" };
-  if (!row.unlocked_at) {
+  const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug, published_content, event_date").eq("id", id).maybeSingle();
+  const ctx = await invitationContext(id);
+  if (!row || !ctx) return { ok: false, reason: "notFound" };
+  // Un invito preparato da uno studio lo pubblica lo studio: serve l'approvazione degli sposi e un invito partner.
+  if (ctx.studio && ctx.role !== "studio") return { ok: false, reason: "notFound" };
+  if (!row.unlocked_at && ctx.studio) {
+    const { error } = await supabase.rpc("studio_unlock", { p_invitation: id });
+    if (error) {
+      const reason = ({ not_approved: "notApproved", no_credits: "noCredits", studio_not_partner: "notPartner" } as const)[error.message];
+      return { ok: false, reason: reason ?? "failed" };
+    }
+  } else if (!row.unlocked_at) {
     const code = rawCode ? normalize(rawCode) : "";
     if (!CODE.test(code)) return { ok: false, reason: "needCode" };
     const { data: status, error } = await supabase.rpc("redeem_gift_code", { p_invitation: id, p_code: code });
@@ -97,14 +107,15 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
   const oldPhotos = row.published_content ? [...uploadRefs(row.published_content as unknown as InvitationContent, id)] : [];
 
   try {
-    await writePublication({ template: inv.template, content, invitationId: id, slug: inv.slug, previousSlug: row.published_slug, expiresAt: expiryOf(row.event_date), oldPhotos });
+    await writePublication({ template: inv.template, content, invitationId: id, slug: inv.slug, previousSlug: row.published_slug, expiresAt: expiryOf(row.event_date), oldPhotos, brand: brandOf(ctx.studio, ctx.showBrand, (path) => path) });
   } catch (e) {
     console.error("Pubblicazione non riuscita", id, e instanceof Error ? e.message : e);
     return { ok: false, reason: "upload" };
   }
-  // Save the Date e Pop-Up non hanno risposte. Gli avvisi vanno a chi possiede l'invito, non a chi eventualmente lo ripubblica al suo posto.
-  if (inv.template.product === "invitation" && row.owner_id === claims.claims.sub && claims.claims.email) {
-    await writeNotice(id, row.notify_replies ? { email: claims.claims.email, lang: (await getLocale()) as Locale } : null).catch(() => console.error("Avvisi non scritti", id));
+  // Save the Date e Pop-Up non hanno risposte.
+  if (inv.template.product === "invitation") {
+    const targets = noticeTargets(id, ctx, { email: claims.claims.email ?? null }, (await getLocale()) as Locale, coupleNames(content));
+    await writeNotice(id, targets).catch(() => console.error("Avvisi non scritti", id));
   }
   const { error } = await supabase.rpc("mark_published", { p_invitation: id, p_slug: inv.slug });
   if (error) return { ok: false, reason: error.message.includes("publish_slug_changed") ? "slugChanged" : "failed" };

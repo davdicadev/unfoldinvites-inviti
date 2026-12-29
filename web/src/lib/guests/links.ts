@@ -20,8 +20,8 @@ export async function guestCoder(invitationId: string): Promise<(guestId: string
 
 export const codeHash = (code: string) => createHash("sha256").update(code).digest("hex");
 
-/** 80 bit in 16 caratteri minuscoli, senza segni ambigui per un link. */
-function base32(bytes: Uint8Array): string {
+/** 5 bit per carattere, minuscoli, senza segni ambigui per un link (10 byte: 16 caratteri). */
+export function base32(bytes: Uint8Array): string {
   const abc = "abcdefghijklmnopqrstuvwxyz234567";
   const bits = [...bytes].map((b) => b.toString(2).padStart(8, "0")).join("");
   return bits.match(/.{5}/g)!.map((b) => abc[parseInt(b, 2)]).join("");

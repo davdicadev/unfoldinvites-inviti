@@ -7,18 +7,23 @@ import { DAY_KEYS, type DayKey, type Guest, type Reply } from "./rules";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
+export type GuestRole = "owner" | "studio" | "studio_view" | "couple" | "couple_view";
+
 /**
- * L'invito di cui si possono vedere le risposte: solo il proprio. Si controlla il proprietario
- * oltre alla RLS, perché l'admin può leggere gli inviti ma mai le risposte degli ospiti.
+ * L'invito di cui si possono vedere le risposte: il proprio, quelli del proprio studio e, per gli
+ * sposi, quello del planner (se lo studio condivide le risposte). Lo decide guest_access nel
+ * database, non la sola RLS degli inviti: l'admin legge gli inviti ma mai le risposte.
  */
-export async function ownInvitation(id: string) {
+export async function ownInvitation(id: string, write = false) {
   if (!UUID.test(id)) return null;
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
   if (!userId) return null;
-  const { data } = await supabase.from("invitations").select("id, tier, product, published_slug, unlocked_at, template_id, pin_version, published_at, notify_replies, content").eq("id", id).eq("owner_id", userId).eq("product", "invitation").maybeSingle();
-  return data && { ...data, content: data.content as unknown as InvitationContent, supabase };
+  const role = (await supabase.rpc("guest_access", { p_invitation: id })).data as GuestRole | null;
+  if (!role || (write && role.endsWith("_view"))) return null;
+  const { data } = await supabase.from("invitations").select("id, tier, product, published_slug, unlocked_at, template_id, pin_version, published_at, notify_replies, content").eq("id", id).eq("product", "invitation").maybeSingle();
+  return data && { ...data, role, content: data.content as unknown as InvitationContent, supabase };
 }
 
 export async function loadGuests(supabase: Supabase, invitationId: string): Promise<Guest[]> {
@@ -75,6 +80,7 @@ export async function loadReplies(db: D1Like, invitationId: string): Promise<Rep
     children: r.children,
     vegetarians: r.vegetarians,
     allergies: r.allergies,
+    kitchen: !!r.allergies,
     notes: r.notes,
     lang: r.lang,
     late: !!r.late,

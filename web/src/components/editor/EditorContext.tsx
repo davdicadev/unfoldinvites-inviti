@@ -42,6 +42,9 @@ type EditorValue = {
   /** Indirizzo dell'invito (unfoldinvites.com/<slug>), null finché non è scelto. */
   slug: string | null;
   setSlug: (slug: string | null) => void;
+  /** Dove si torna uscendo, e dove si pubblica (null: lo fa lo studio, non gli sposi). */
+  exitHref: string;
+  publishHref: string | null;
   /** Cresce a ogni salvataggio riuscito: l'anteprima dal vivo si ricarica. */
   savedVersion: number;
   /** Sezione su cui sta lavorando chi modifica (id nell'HTML dell'invito): l'anteprima ci scorre. */
@@ -72,6 +75,8 @@ export function EditorProvider(props: {
   initialContent: InvitationContent;
   initialUpdatedAt: string;
   initialSlug: string | null;
+  exitHref: string;
+  publishHref: string | null;
   children: ReactNode;
 }) {
   const [content, setContent] = useState(props.initialContent);
@@ -224,11 +229,13 @@ export function EditorProvider(props: {
       withVersion,
       slug,
       setSlug,
+      exitHref: props.exitHref,
+      publishHref: props.publishHref,
       savedVersion,
       previewFocus,
       setPreviewFocus,
     }),
-    [props.id, props.assetBase, props.templateName, props.product, props.unlocked, props.schema, props.catalog, props.sectionDefaults, props.icons, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow, withVersion, slug, savedVersion, previewFocus],
+    [props.id, props.assetBase, props.templateName, props.product, props.unlocked, props.schema, props.catalog, props.sectionDefaults, props.icons, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow, withVersion, slug, props.exitHref, props.publishHref, savedVersion, previewFocus],
   );
 
   return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;

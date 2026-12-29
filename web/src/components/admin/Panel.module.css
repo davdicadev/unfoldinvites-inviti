@@ -317,6 +317,23 @@
   overflow-wrap: anywhere;
 }
 
+.request {
+  display: grid;
+  gap: 14px;
+  padding: 18px 0;
+}
+.request + .request {
+  border-top: 1px solid var(--line);
+}
+.request p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.inline {
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
 /* Tablet e telefono: menu in alto, una riga sola che scorre. */
 @media (max-width: 1180px) {
   .shell {
@@ -434,4 +451,13 @@
   .form select {
     width: 100%;
   }
+}
+
+.inline button {
+  flex: none;
+  width: auto;
+  min-height: 48px;
+  padding-inline: 18px;
+  font-size: 13px;
+  white-space: nowrap;
 }

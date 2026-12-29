@@ -1,4 +1,4 @@
-import { renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
+import { renderDocument, type Brand, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
 import { uploadRefs } from "@/lib/editor/media-check";
 
 /** Cosa mettere nello ZIP offline: le pagine già pronte e da dove il browser scarica gli altri file. */
@@ -22,8 +22,12 @@ export function planOffline(p: {
   assets: string[];
   mediaBase: string;
   trackUrl: (file: string) => string;
+  /** Marchio dello studio, con l'indirizzo completo del logo. */
+  brand?: Brand | null;
 }): OfflinePlan {
   const files: OfflinePlan["files"] = [];
+  if (p.brand?.logo) files.push({ path: "foto/marchio.webp", url: p.brand.logo });
+  const brand = p.brand ? { ...p.brand, logo: p.brand.logo && "foto/marchio.webp" } : null;
   const c = p.content as InvitationContent & { sections?: Array<{ type: string }>; music?: { src?: string } | null };
   let music = c.music;
   if (music?.src?.startsWith(LIBRARY)) {
@@ -45,6 +49,7 @@ export function planOffline(p: {
       assetBase: "file/",
       mediaBase: (path: string) => `foto/${path.split("/").pop()}`,
       watermark: null,
+      brand,
       languageHref: file,
       offline: true,
     }),

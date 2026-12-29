@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "approvals": {
                   Row: {
-                    "access_id": string | null,"approved_at": string,"approved_by_email": string,"id": string,"invitation_id": string
+                    "access_id": string | null,"approved_at": string,"approved_by_email": string,"content_hash": string | null,"id": string,"invitation_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "access_id"?: string | null,"approved_at"?: string,"approved_by_email": string,"id"?: string,"invitation_id": string
+                    "access_id"?: string | null,"approved_at"?: string,"approved_by_email": string,"content_hash"?: string | null,"id"?: string,"invitation_id": string
                   }
                   Update: {
-                    "access_id"?: string | null,"approved_at"?: string,"approved_by_email"?: string,"id"?: string,"invitation_id"?: string
+                    "access_id"?: string | null,"approved_at"?: string,"approved_by_email"?: string,"content_hash"?: string | null,"id"?: string,"invitation_id"?: string
                   }
                   Relationships: [
                     {
@@ -105,14 +105,14 @@ isOneToOne: false
                   ]
                 },"gift_codes": {
                   Row: {
-                    "code": string,"created_at": string,"created_by": string | null,"expires_at": string,"id": string,"invitation_id": string | null,"note": string | null,"product": Database["public"]['Enums']["product"],"revoked_at": string | null,"source": Database["public"]['Enums']["gift_code_source"],"tier": Database["public"]['Enums']["tier"],"used_at": string | null,"used_by": string | null
+                    "code": string,"created_at": string,"created_by": string | null,"expires_at": string,"id": string,"invitation_id": string | null,"note": string | null,"product": Database["public"]['Enums']["product"],"revoked_at": string | null,"source": Database["public"]['Enums']["gift_code_source"],"studio_id": string | null,"tier": Database["public"]['Enums']["tier"],"used_at": string | null,"used_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "code": string,"created_at"?: string,"created_by"?: string | null,"expires_at": string,"id"?: string,"invitation_id"?: string | null,"note"?: string | null,"product"?: Database["public"]['Enums']["product"],"revoked_at"?: string | null,"source": Database["public"]['Enums']["gift_code_source"],"tier"?: Database["public"]['Enums']["tier"],"used_at"?: string | null,"used_by"?: string | null
+                    "code": string,"created_at"?: string,"created_by"?: string | null,"expires_at": string,"id"?: string,"invitation_id"?: string | null,"note"?: string | null,"product"?: Database["public"]['Enums']["product"],"revoked_at"?: string | null,"source": Database["public"]['Enums']["gift_code_source"],"studio_id"?: string | null,"tier"?: Database["public"]['Enums']["tier"],"used_at"?: string | null,"used_by"?: string | null
                   }
                   Update: {
-                    "code"?: string,"created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"id"?: string,"invitation_id"?: string | null,"note"?: string | null,"product"?: Database["public"]['Enums']["product"],"revoked_at"?: string | null,"source"?: Database["public"]['Enums']["gift_code_source"],"tier"?: Database["public"]['Enums']["tier"],"used_at"?: string | null,"used_by"?: string | null
+                    "code"?: string,"created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"id"?: string,"invitation_id"?: string | null,"note"?: string | null,"product"?: Database["public"]['Enums']["product"],"revoked_at"?: string | null,"source"?: Database["public"]['Enums']["gift_code_source"],"studio_id"?: string | null,"tier"?: Database["public"]['Enums']["tier"],"used_at"?: string | null,"used_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -120,6 +120,12 @@ isOneToOne: false
       columns: ["invitation_id"]
 isOneToOne: false
       referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "gift_codes_studio_id_fkey"
+      columns: ["studio_id"]
+isOneToOne: false
+      referencedRelation: "studios"
       referencedColumns: ["id"]
     }
                   ]
@@ -145,14 +151,14 @@ isOneToOne: false
                   ]
                 },"invitation_access": {
                   Row: {
-                    "created_at": string,"created_by": string | null,"email": string,"id": string,"invitation_id": string,"mode": Database["public"]['Enums']["access_mode"],"token_expires_at": string | null,"token_hash": string | null,"token_used_at": string | null,"user_id": string | null
+                    "created_at": string,"created_by": string | null,"email": string,"id": string,"invitation_id": string,"last_opened_at": string | null,"mode": Database["public"]['Enums']["access_mode"],"notified_at": string | null,"opened_count": number,"sent_at": string | null,"sent_by": string | null,"token_expires_at": string | null,"token_hash": string | null,"token_used_at": string | null,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"email": string,"id"?: string,"invitation_id": string,"mode"?: Database["public"]['Enums']["access_mode"],"token_expires_at"?: string | null,"token_hash"?: string | null,"token_used_at"?: string | null,"user_id"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"email": string,"id"?: string,"invitation_id": string,"last_opened_at"?: string | null,"mode"?: Database["public"]['Enums']["access_mode"],"notified_at"?: string | null,"opened_count"?: number,"sent_at"?: string | null,"sent_by"?: string | null,"token_expires_at"?: string | null,"token_hash"?: string | null,"token_used_at"?: string | null,"user_id"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"email"?: string,"id"?: string,"invitation_id"?: string,"mode"?: Database["public"]['Enums']["access_mode"],"token_expires_at"?: string | null,"token_hash"?: string | null,"token_used_at"?: string | null,"user_id"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"email"?: string,"id"?: string,"invitation_id"?: string,"last_opened_at"?: string | null,"mode"?: Database["public"]['Enums']["access_mode"],"notified_at"?: string | null,"opened_count"?: number,"sent_at"?: string | null,"sent_by"?: string | null,"token_expires_at"?: string | null,"token_hash"?: string | null,"token_used_at"?: string | null,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -225,14 +231,14 @@ isOneToOne: true
                   ]
                 },"invitations": {
                   Row: {
-                    "content": NonNullable<Json>,"created_at": string,"days": NonNullable<Json>,"event_date": string | null,"expires_at": string | null,"id": string,"languages": (string)[],"notify_replies": boolean,"owner_id": string | null,"parent_invitation_id": string | null,"pin_last": number,"pin_version": number | null,"product": Database["public"]['Enums']["product"],"publish_count": number,"published_at": string | null,"published_content": Json | null,"published_slug": string | null,"published_template": string | null,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"studio_id": string | null,"template_id": string,"tier": Database["public"]['Enums']["tier"],"unlocked_at": string | null,"updated_at": string
+                    "content": NonNullable<Json>,"created_at": string,"days": NonNullable<Json>,"event_date": string | null,"expires_at": string | null,"id": string,"languages": (string)[],"notify_replies": boolean,"owner_id": string | null,"parent_invitation_id": string | null,"pin_last": number,"pin_version": number | null,"product": Database["public"]['Enums']["product"],"publish_count": number,"published_at": string | null,"published_content": Json | null,"published_slug": string | null,"published_template": string | null,"replies_to": string,"show_brand": boolean,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"studio_id": string | null,"template_id": string,"tier": Database["public"]['Enums']["tier"],"unlocked_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"notify_replies"?: boolean,"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_content"?: Json | null,"published_slug"?: string | null,"published_template"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id": string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
+                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"notify_replies"?: boolean,"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_content"?: Json | null,"published_slug"?: string | null,"published_template"?: string | null,"replies_to"?: string,"show_brand"?: boolean,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id": string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"notify_replies"?: boolean,"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_content"?: Json | null,"published_slug"?: string | null,"published_template"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id"?: string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
+                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"notify_replies"?: boolean,"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_content"?: Json | null,"published_slug"?: string | null,"published_template"?: string | null,"replies_to"?: string,"show_brand"?: boolean,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id"?: string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -391,6 +397,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"studio_credits": {
+                  Row: {
+                    "created_at": string,"delta": number,"id": number,"invitation_id": string | null,"reason": string,"studio_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"delta": number,"id"?: never,"invitation_id"?: string | null,"reason": string,"studio_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"delta"?: number,"id"?: never,"invitation_id"?: string | null,"reason"?: string,"studio_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "studio_credits_invitation_id_fkey"
+      columns: ["invitation_id"]
+isOneToOne: false
+      referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "studio_credits_studio_id_fkey"
+      columns: ["studio_id"]
+isOneToOne: false
+      referencedRelation: "studios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"studio_invites": {
+                  Row: {
+                    "created_at": string,"email": string,"role": Database["public"]['Enums']["studio_member_role"],"studio_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"email": string,"role": Database["public"]['Enums']["studio_member_role"],"studio_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"email"?: string,"role"?: Database["public"]['Enums']["studio_member_role"],"studio_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "studio_invites_studio_id_fkey"
+      columns: ["studio_id"]
+isOneToOne: false
+      referencedRelation: "studios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"studio_members": {
                   Row: {
                     "created_at": string,"role": Database["public"]['Enums']["studio_member_role"],"studio_id": string,"user_id": string
@@ -413,14 +465,14 @@ isOneToOne: false
                   ]
                 },"studios": {
                   Row: {
-                    "contact_email": string,"created_at": string,"created_by": string | null,"id": string,"logo_path": string | null,"name": string,"partner_code": string | null,"partner_credits": number,"signature": string | null,"status": Database["public"]['Enums']["studio_status"],"updated_at": string,"weddings_per_year": string | null,"zone": string | null
+                    "contact_email": string,"created_at": string,"created_by": string | null,"id": string,"logo_path": string | null,"name": string,"partner_code": string | null,"partner_credits": number,"signature": string | null,"status": Database["public"]['Enums']["studio_status"],"updated_at": string,"website": string | null,"weddings_per_year": string | null,"zone": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "contact_email": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"logo_path"?: string | null,"name": string,"partner_code"?: string | null,"partner_credits"?: number,"signature"?: string | null,"status"?: Database["public"]['Enums']["studio_status"],"updated_at"?: string,"weddings_per_year"?: string | null,"zone"?: string | null
+                    "contact_email": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"logo_path"?: string | null,"name": string,"partner_code"?: string | null,"partner_credits"?: number,"signature"?: string | null,"status"?: Database["public"]['Enums']["studio_status"],"updated_at"?: string,"website"?: string | null,"weddings_per_year"?: string | null,"zone"?: string | null
                   }
                   Update: {
-                    "contact_email"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"logo_path"?: string | null,"name"?: string,"partner_code"?: string | null,"partner_credits"?: number,"signature"?: string | null,"status"?: Database["public"]['Enums']["studio_status"],"updated_at"?: string,"weddings_per_year"?: string | null,"zone"?: string | null
+                    "contact_email"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"logo_path"?: string | null,"name"?: string,"partner_code"?: string | null,"partner_credits"?: number,"signature"?: string | null,"status"?: Database["public"]['Enums']["studio_status"],"updated_at"?: string,"website"?: string | null,"weddings_per_year"?: string | null,"zone"?: string | null
                   }
                   Relationships: [
                     
@@ -465,7 +517,16 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "admin_assign_code":
+            "accept_studio_invites":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"admin_add_credits":
+{ Args: { "p_credits": number,"p_studio": string }; Returns: undefined
+                           },
+"admin_approve_studio":
+{ Args: { "p_code": string,"p_credits": number,"p_studio": string }; Returns: string
+                           },
+"admin_assign_code":
 { Args: { "p_entry": string }; Returns: {
               "code": string,"email": string,"expires_at": string,"locale": string,"name": string
             }[]
@@ -493,6 +554,14 @@ isOneToOne: false
                            },
 "admin_revoke_code":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"admin_studios":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "contact_email": string,"created_at": string,"credits": number,"granted": number,"id": string,"invitations": number,"name": string,"online": number,"owner": string,"partner_code": string,"status": Database["public"]['Enums']["studio_status"],"website": string,"weddings_per_year": string,"zone": string
+            }[]
+                           },
+"admin_suspend_studio":
+{ Args: { "p_studio": string }; Returns: undefined
                            },
 "admin_sync_waitlist":
 { Args: { "p_rows": Json }; Returns: number
@@ -538,6 +607,12 @@ isOneToOne: false
 "create_included_product":
 { Args: { "p_content": Json,"p_parent": string,"p_template": string }; Returns: string
                            },
+"guest_access":
+{ Args: { "p_invitation": string }; Returns: string
+                           },
+"invitation_context":
+{ Args: { "p_invitation": string }; Returns: Json
+                           },
 "join_waitlist":
 { Args: { "p_consent": boolean,"p_locale": string,"p_month": number,"p_name": string,"p_year": number }; Returns: string
                            },
@@ -552,11 +627,47 @@ isOneToOne: false
               "code": string,"friends": number,"waitlisted": boolean
             }[]
                            },
+"my_studio_invitations":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "access_id": string,"approved": boolean,"invitation_id": string,"mode": Database["public"]['Enums']["access_mode"],"replies": boolean,"sent": boolean,"studio": string
+            }[]
+                           },
 "redeem_gift_code":
 { Args: { "p_code": string,"p_invitation": string }; Returns: string
                            },
+"review_approve":
+{ Args: { "p_token": string }; Returns: string
+                           },
+"review_comment":
+{ Args: { "p_author": string,"p_body": string,"p_section": string,"p_token": string }; Returns: string
+                           },
+"review_open":
+{ Args: { "p_count"?: boolean,"p_token": string }; Returns: Json
+                           },
 "set_auto_translate":
 { Args: { "p_invitation": string,"p_wanted": boolean }; Returns: boolean
+                           },
+"studio_create_code":
+{ Args: { "p_studio": string }; Returns: string
+                           },
+"studio_invite":
+{ Args: { "p_email": string,"p_role": Database["public"]['Enums']["studio_member_role"],"p_studio": string }; Returns: undefined
+                           },
+"studio_send_review":
+{ Args: { "p_access": string,"p_again": boolean,"p_token_hash": string }; Returns: {
+              "email": string,"mode": Database["public"]['Enums']["access_mode"]
+            }[]
+                           },
+"studio_set_couple":
+{ Args: { "p_email": string,"p_invitation": string,"p_mode": Database["public"]['Enums']["access_mode"] }; Returns: string
+                           },
+"studio_team":
+{ Args: { "p_studio": string }; Returns: {
+              "email": string,"name": string,"role": Database["public"]['Enums']["studio_member_role"],"user_id": string
+            }[]
+                           },
+"studio_unlock":
+{ Args: { "p_invitation": string }; Returns: undefined
                            },
 "upgrade_with_gift_code":
 { Args: { "p_code": string,"p_invitation": string }; Returns: string

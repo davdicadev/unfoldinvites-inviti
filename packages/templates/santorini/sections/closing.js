@@ -1,5 +1,5 @@
 // Chiusura e firma: anelli, messaggio, saluto, nomi; in fondo il mare.
-import { html } from '../../madreperla/lib/html.js';
+import { html, raw } from '../../madreperla/lib/html.js';
 import { ornament } from '../lib/ornaments.js';
 
 export const meta = { surface: 'lime' };
@@ -12,6 +12,7 @@ export function render(s, ctx) {
       <p class="closing__msg">${s.message}</p>
       ${s.signoff ? html`<p class="lbl closing__signoff">${s.signoff}</p>` : ''}
       <p class="closing__names">${couple.partner1} <span class="names__and">&amp;</span> ${couple.partner2}</p>
+      ${raw(ctx.brandMarkup ?? '')}
       <a class="closing__signature" href="https://unfoldinvites.com" target="_blank" rel="noopener" aria-label="${ctx.t('signatureLabel')}">${ctx.t('closing.signature')}</a>
     </div>`;
 }

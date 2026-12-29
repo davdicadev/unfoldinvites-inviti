@@ -17,11 +17,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PrivacyPage({ params }: PageProps<"/app/inviti/[id]/privacy">) {
   const { id } = await params;
   if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/privacy`);
-  const inv = await ownInvitation(id);
+  const inv = await ownInvitation(id, true);
   if (!inv) notFound();
   const t = await getTranslations("privacy");
   return (
-    <TaskPage invitation={{ id, tier: inv.tier }} title={t("title")} back={t("back")}>
+    <TaskPage invitation={{ id, tier: inv.tier, role: inv.role }} title={t("title")} back={t("back")}>
       <PinCard id={id} initial={await invitationPin(id, inv.pin_version)} />
       <section className={styles.card}>
         <h2 className={styles.cardTitle}>{t("alwaysTitle")}</h2>

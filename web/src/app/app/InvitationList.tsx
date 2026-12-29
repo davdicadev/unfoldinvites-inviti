@@ -4,6 +4,9 @@ import Link from "next/link";
 import { includedTemplate, INCLUDED_PRODUCTS, templates } from "@unfold/templates";
 import { ButtonLink, Card, Icon, Logo } from "@/components/ui";
 import { createIncluded } from "@/lib/invitations/included";
+import { coupleNames } from "@/lib/invitations/notice";
+import { reviewUrl } from "@/lib/pro/review-link";
+import { studioSession } from "@/lib/pro/server";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { AreaFrame } from "./AreaFrame";
 import styles from "./InvitationList.module.css";
@@ -47,6 +50,17 @@ export async function InvitationList() {
   }
   const invitations = rows.filter((r) => r.product === "invitation");
 
+  // Inviti preparati da un wedding planner per questa email.
+  const { data: shared } = await supabase.rpc("my_studio_invitations");
+  if (!rows.length && !shared?.length && (await studioSession())) redirect("/pro");
+  const { data: sharedRows } = shared?.length ? await supabase.from("invitations").select("id, content, published_slug").in("id", shared.map((s) => s.invitation_id)) : { data: [] };
+  const byStudio = await Promise.all(
+    (shared ?? []).map(async (s) => {
+      const row = sharedRows?.find((r) => r.id === s.invitation_id);
+      return { ...s, name: coupleNames(row?.content), online: !!row?.published_slug, url: s.sent ? new URL(await reviewUrl(s.access_id)).pathname : null };
+    }),
+  );
+
   const guestsOf = invitations.find((i) => i.tier === "complete" && i.published_slug)?.id ?? invitations.find((i) => i.tier === "complete")?.id ?? null;
 
   return (
@@ -60,6 +74,37 @@ export async function InvitationList() {
         <h1 className={`title ${styles.heroTitle}`}>{t("title")}</h1>
       </header>
       <main className={styles.body}>
+        {byStudio.length > 0 && (
+          <section aria-label={t("invitations")} className={styles.list}>
+            {byStudio.map((s) => (
+              <Card key={s.invitation_id}>
+                <article className={styles.invitation} aria-label={s.name}>
+                  <div className={styles.invitationHead}>
+                    <Link className={styles.draftLink} href={s.mode === "edit" ? `/app/inviti/${s.invitation_id}/modifica/giorni` : (s.url ?? `/app/inviti/${s.invitation_id}/anteprima`)}>
+                      {s.name}
+                      <Icon name="arrowRight" size={16} />
+                    </Link>
+                    <p className={styles.meta}>
+                      {t("byStudio", { studio: s.studio })} · {s.online ? t("state.online") : t(s.approved ? "approvedState" : "draftState")}
+                    </p>
+                  </div>
+                  <div className={styles.links}>
+                    {s.url && !s.online && (
+                      <Link className={styles.codeLink} href={s.url}>
+                        {t("reviewInvite")}
+                      </Link>
+                    )}
+                    {s.replies && (
+                      <Link className={styles.codeLink} href={`/app/inviti/${s.invitation_id}/ospiti`}>
+                        {t("guests")}
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              </Card>
+            ))}
+          </section>
+        )}
         {invitations.length > 0 && (
           <section aria-labelledby="home-invitations" className={styles.list}>
             <h2 id="home-invitations" className="eyebrow">

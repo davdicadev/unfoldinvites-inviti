@@ -18,6 +18,8 @@ export type Reply = {
   children: number;
   vegetarians: number;
   allergies: string | null;
+  /** Ha scritto un'esigenza per la cucina (il testo può non esserci: allo studio non si mostra). */
+  kitchen: boolean;
   notes: string | null;
   lang: string;
   late: boolean;
@@ -64,7 +66,7 @@ export function totals(list: Entry[], day: DayKey): DayTotals {
       t.no += Math.max(0, people - coming);
       t.vegetarians += r.vegetarians;
       t.children += r.children;
-      if (r.allergies) t.kitchenNotes += 1;
+      if (r.kitchen) t.kitchenNotes += 1;
     } else if (status === "no") {
       t.no += people;
     } else {
@@ -112,4 +114,22 @@ export function cateringCsv(list: Entry[], day: DayKey, head: { name: string; ad
     [head.total, t.yes - t.children, t.children, t.vegetarians, t.kitchenNotes, ""],
   ];
   return csv(rows);
+}
+
+/** Una risposta come la vede lo studio: niente esigenze alimentari per persona; il messaggio solo se non lo leggono gli sposi. */
+export const forStudio = (r: Reply, shared: boolean): Reply => ({ ...r, vegetarians: 0, allergies: null, kitchen: false, notes: shared ? null : r.notes });
+
+/** File dello studio per catering e tavoli: chi viene e dove siede; per la cucina solo totali ed elenco senza nomi. */
+export function cateringStudioCsv(list: Entry[], day: DayKey, head: { name: string; adults: string; children: string; vegetarians: string; table: string; total: string; needs: string }): string {
+  const coming = list.filter((e) => statusOn(e, day) === "yes").sort((a, b) => (a.guest?.table ?? "").localeCompare(b.guest?.table ?? "", "it", { numeric: true }) || a.name.localeCompare(b.name, "it"));
+  const t = totals(list, day);
+  const needs = coming.flatMap((e) => e.reply!.allergies ?? []).sort((a, b) => a.localeCompare(b, "it"));
+  return csv([
+    [head.table, head.name, head.adults, head.children],
+    ...coming.map((e) => [e.guest?.table ?? "", e.name, 1 + e.reply!.companions, e.reply!.children]),
+    ["", head.total, t.yes - t.children, t.children],
+    [],
+    [head.vegetarians, t.vegetarians],
+    ...(needs.length ? [[head.needs, needs.length], ...needs.map((n) => ["", n])] : []),
+  ]);
 }

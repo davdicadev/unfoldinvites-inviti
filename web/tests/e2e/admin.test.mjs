@@ -24,8 +24,8 @@ const shot = (name) => process.env.SHOT && page.screenshot({ path: path.join(pro
 const section = (name) => page.getByRole("navigation", { name: "Backoffice" }).getByRole("link", { name }).click();
 
 before(async () => {
-  browser = await chromium.launch();
   invites = await serveInvites(54394);
+  browser = await chromium.launch();
   sql(`insert into waitlist_entries (email, name, wedding_month, wedding_year, source, confirmed_at) values ('${WAITING}', 'Prima della Coda', 1, 2025, 'instagram', now())`);
   ({ page, problems } = await newPage(browser, { viewport: { width: 1440, height: 900 }, acceptDownloads: true }));
 });
@@ -90,6 +90,31 @@ test("coda: il codice parte per email e la coppia esce dall'attesa", async () =>
   await page.getByRole("button", { name: "Aggiorna da Brevo" }).click();
   await page.getByText("Lista Brevo non collegata in questo ambiente.").waitFor();
   await shot("lista");
+});
+
+test("wedding planner: approvazione con codice e inviti partner, aggiunta, sospensione", async () => {
+  const name = `Studio Prova ${rand()}`;
+  const mail = `planner.${rand()}@unfold.test`;
+  const code = `PROVA${rand().toUpperCase()}`;
+  sql(`insert into studios (name, contact_email, zone, created_by) select '${name}', '${mail}', 'Umbria', id from profiles where role = 'couple' limit 1`);
+  const state = () => sql(`select status || ' ' || coalesce(partner_code, '-') || ' ' || partner_credits from studios where name = '${name}'`);
+  await page.goto(`${BASE}/admin/planner`);
+  const request = page.getByRole("article").filter({ hasText: name });
+  await request.getByLabel("Codice partner").fill(code);
+  await request.getByLabel("Inviti partner").fill("4");
+  await request.getByRole("button", { name: "Approva come partner" }).click();
+  const row = page.getByRole("row", { name: new RegExp(name) });
+  await row.getByText(code).waitFor();
+  assert.equal(state(), `partner ${code} 4`);
+  await row.getByLabel(/Inviti da aggiungere/).fill("3");
+  await row.getByRole("button", { name: "Aggiungi" }).click();
+  await row.getByText("7 di 7").waitFor();
+  await shot("planner");
+  await row.getByRole("button", { name: "Sospendi" }).click();
+  await row.getByRole("button", { name: "Conferma" }).click();
+  await row.getByText("Sospeso").waitFor();
+  assert.equal(state(), `suspended ${code} 7`);
+  assert.ok(Number(sql(`select count(*) from audit_log where target_id = (select id::text from studios where name = '${name}')`)) >= 3);
 });
 
 test("codici: genera, esporta e revoca", async () => {
@@ -171,7 +196,7 @@ test("backoffice: nessuna pagina sborda, dal telefono al computer", async () => 
   const wide = [];
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const name of ["", "lista", "codici", "referral", "inviti", "pareri", "catalogo", "funnel"]) {
+    for (const name of ["", "lista", "codici", "referral", "inviti", "pareri", "catalogo", "funnel", "planner"]) {
       await page.goto(`${BASE}/admin/${name}`);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (over > 0) wide.push(`/admin/${name} a ${width}px: ${over}px di troppo`);

@@ -21,7 +21,7 @@ export default async function OfflinePage({ params }: PageProps<"/app/inviti/[id
   if (!inv) notFound();
   const t = await getTranslations("offline");
   return (
-    <TaskPage invitation={{ id, tier: inv.tier }} title={t("title")} back={t("back")} intro={<p className={styles.text}>{t("intro")}</p>}>
+    <TaskPage invitation={{ id, tier: inv.tier, role: inv.role }} title={t("title")} back={t("back")} intro={<p className={styles.text}>{t("intro")}</p>}>
       <ul className={styles.points}>
         <li>{t("point1")}</li>
         <li>{t("point2")}</li>

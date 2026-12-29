@@ -11,7 +11,7 @@ import styles from "./Preview.module.css";
 
 type Send = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; to: string } | { kind: "error"; reason: string };
 
-export function PreviewScreen({ id, languages, backHref }: { id: string; languages: string[]; backHref: string }) {
+export function PreviewScreen({ id, languages, backHref, editing, next }: { id: string; languages: string[]; backHref: string; editing: boolean; next: { href: string; studio: boolean } | null }) {
   const t = useTranslations("preview");
   const [lang, setLang] = useState(languages[0] ?? "it");
   const [send, setSend] = useState<Send>({ kind: "idle" });
@@ -26,7 +26,7 @@ export function PreviewScreen({ id, languages, backHref }: { id: string; languag
     <div className={styles.page}>
       <header className={styles.top}>
         <Link href={backHref} className={styles.back}>
-          <Icon name="arrowLeft" size={16} /> {t("edit")}
+          <Icon name="arrowLeft" size={16} /> {t(editing ? "edit" : "back")}
         </Link>
         {languages.length > 1 && (
           <div role="group" aria-label={t("language")} className={styles.langs}>
@@ -56,9 +56,11 @@ export function PreviewScreen({ id, languages, backHref }: { id: string; languag
             {send.kind === "sending" ? <span className={styles.spinner} aria-hidden="true" /> : null}
             {t("sendToMe")}
           </button>
-          <Link href={`/app/inviti/${id}/pubblica`} className={styles.primary}>
-            {t("publish")} <Icon name="arrowRight" size={16} />
-          </Link>
+          {next && (
+            <Link href={next.href} className={styles.primary}>
+              {t(next.studio ? "toStudio" : "publish")} <Icon name="arrowRight" size={16} />
+            </Link>
+          )}
         </div>
       </footer>
     </div>

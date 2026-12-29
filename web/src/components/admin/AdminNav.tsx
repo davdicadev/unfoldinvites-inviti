@@ -11,6 +11,7 @@ const ITEMS = [
   ["/admin/codici", "Codici regalo"],
   ["/admin/referral", "Referral"],
   ["/admin/inviti", "Inviti pubblicati"],
+  ["/admin/planner", "Wedding planner"],
   ["/admin/pareri", "Pareri"],
   ["/admin/catalogo", "Template e musica"],
   ["/admin/funnel", "Funnel dell'editor"],

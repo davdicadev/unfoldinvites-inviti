@@ -4,10 +4,9 @@
 
 import { resolveAssets, resolveLanguage } from './l10n.js';
 import { sectionTiers } from './schema.js';
+import { BRAND_STYLE, brandClosing, brandSeal } from './brand.js';
+import { esc } from './escape.js';
 
-const esc = (v) => String(v ?? '')
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 /** JSON dentro <script>: niente "</script>" né separatori di riga che rompono il parser. */
 export function safeJson(data) {
@@ -26,6 +25,7 @@ export function safeJson(data) {
  * @param {boolean} [p.open]       salta la busta (anteprima dentro il wizard)
  * @param {string|null} [p.watermark] testo della filigrana, null per la pagina pubblicata
  * @param {((lang: string) => string)|null} [p.languageHref] link alle altre lingue (selettore per gli ospiti)
+ * @param {{name: string, line?: string|null, logo?: string|null, href?: string|null}|null} [p.brand] marchio dello studio che ha preparato l'invito
  * @param {boolean} [p.offline] versione da aprire con un doppio clic (ZIP): script classico in un solo file
  */
 /**
@@ -38,13 +38,14 @@ export function runtimePath(template) {
   return `bundle/${template.runtime}`;
 }
 
-export function renderDocument({ template, content, lang, assetBase, mediaBase = null, open = false, watermark = null, languageHref = null, offline = false }) {
+export function renderDocument({ template, content, lang, assetBase, mediaBase = null, open = false, watermark = null, languageHref = null, offline = false, brand = null }) {
   const languages = content.languages?.length ? content.languages : ['it'];
   const pageLang = languages.includes(lang) ? lang : languages[0];
   const base = assetBase.endsWith('/') ? assetBase : `${assetBase}/`;
   const resolved = resolveAssets(resolveLanguage(content, pageLang), base, mediaBase);
   const strings = template.strings[pageLang] ?? template.strings.it;
   const ctx = template.createContext(resolved, strings);
+  ctx.brandMarkup = brand ? brandClosing(brand, pageLang) : '';
   const tiers = sectionTiers(template.schema);
   const sections = template.renderSections(ctx, { sectionTiers: tiers });
   const dir = resolved.meta.dir;
@@ -67,12 +68,14 @@ ${offline
     : `<link rel="modulepreload" href="${esc(base + runtimePath(template))}">\n<script type="module" src="${esc(base + runtimePath(template))}"></script>`}
 ${watermark ? WATERMARK_STYLE : ''}
 ${languageHref && languages.length > 1 ? LANG_STYLE : ''}
+${brand ? BRAND_STYLE : ''}
 </head>
 <body${open ? ' class="is-open"' : ''}>
 ${template.sprite}
 <div id="app"><a class="skip-link" href="#invito">${esc(strings.skipToContent)}</a><main id="invito" class="invite">${sections.map((s) => s.markup).join('')}</main></div>
 <script type="application/json" id="unfold-data">${safeJson(data)}</script>
 ${languageHref && languages.length > 1 ? languageSwitch(languages, pageLang, languageHref) : ''}
+${brand && !open ? brandSeal(brand) : ''}
 ${watermark ? watermarkMarkup(watermark) : ''}
 </body>
 </html>`;

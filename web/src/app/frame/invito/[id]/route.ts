@@ -1,5 +1,6 @@
 import type { InvitationContent } from "@unfold/templates";
 import type { NextRequest } from "next/server";
+import { brandOf, invitationContext } from "@/lib/invitations/context";
 import { createClient } from "@/lib/supabase/server";
 import { frameResponse, getTemplate, previewHtml } from "@/lib/templates";
 
@@ -17,6 +18,7 @@ export async function GET(request: NextRequest, { params }: RouteContext<"/frame
   const template = data ? getTemplate(data.template_id) : null;
   if (!data || !template) return frameResponse("Invito non trovato", 404);
 
+  const ctx = await invitationContext(id);
   const sp = request.nextUrl.searchParams;
-  return frameResponse(previewHtml(template, data.content as unknown as InvitationContent, { lang: sp.get("lang"), open: sp.get("open") === "1" }));
+  return frameResponse(previewHtml(template, data.content as unknown as InvitationContent, { lang: sp.get("lang"), open: sp.get("open") === "1", brand: brandOf(ctx?.studio, !!ctx?.showBrand) }));
 }

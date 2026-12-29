@@ -21,7 +21,7 @@ const APP_PREFIXES = new Set(["app", "pro", "admin", "api", "frame", "_next", "t
 const SLUG = /^[a-z0-9](?:[a-z0-9-]{1,58}[a-z0-9])$/;
 const LANG = /^[a-z]{2}$/;
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-const PUBLIC_FILE = /^(t|p|m)\/[A-Za-z0-9._/-]+$/;
+const PUBLIC_FILE = /^(t|p|m|b)\/[A-Za-z0-9._/-]+$/;
 
 /** Turnstile (controllo anti-robot dell'RSVP) solo dove è attivo. */
 const TURNSTILE = "https://challenges.cloudflare.com";

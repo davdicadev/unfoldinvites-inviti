@@ -19,11 +19,16 @@ type Props = {
   links: Record<string, string | null>;
   published: boolean;
   rsvpOn: boolean;
+  /** Wedding planner: nomi degli sposi per i messaggi e totali per la cucina (senza dire di chi). */
+  studio: { names: string; kitchen: Record<DayKey, { vegetarians: number; kitchenNotes: number }> } | null;
+  /** false: guarda soltanto (sposi in revisione, collaboratori in sola lettura). */
+  canWrite: boolean;
+  importer: ReactNode;
   /** Interruttore degli avvisi via email. */
   notice: ReactNode;
 };
 
-export function GuestsScreen({ invitationId, days, guests, replies, opens, links, published, rsvpOn, notice }: Props) {
+export function GuestsScreen({ invitationId, days, guests, replies, opens, links, published, rsvpOn, studio, canWrite, importer, notice }: Props) {
   const t = useTranslations("guests");
   const [day, setDay] = useState<DayKey>("main");
   const [query, setQuery] = useState("");
@@ -32,7 +37,8 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
   const [editing, setEditing] = useState<Guest | "new" | null>(null);
 
   const all = useMemo(() => entries(guests, replies), [guests, replies]);
-  const sum = totals(all, day);
+  const sum = { ...totals(all, day), ...studio?.kitchen[day] };
+  const home = studio ? `/pro/matrimoni/${invitationId}` : "/app";
   const q = query.trim().toLocaleLowerCase();
   const shown = all.filter((e) => {
     const s = statusOn(e, day);
@@ -44,12 +50,12 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <Link href="/app" className={styles.back} aria-label={t("back")}>
+        <Link href={home} className={styles.back} aria-label={t(studio ? "backStudio" : "back")}>
           <Icon name="arrowLeft" size={18} />
         </Link>
         {sum.yes > 0 && (
           <a className={styles.export} href={`/api/inviti/${invitationId}/catering?giorno=${day}`} download>
-            {t("exportCta")}
+            {t(studio ? "exportStudioCta" : "exportCta")}
           </a>
         )}
       </header>
@@ -59,7 +65,7 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
         {(!published || !rsvpOn) && (
           <p className={styles.notice}>
             {t(published ? "rsvpOff" : "notPublished")}{" "}
-            <Link href={published ? `/app/inviti/${invitationId}/modifica/sezioni` : `/app/inviti/${invitationId}/pubblica`}>{t(published ? "rsvpOffCta" : "notPublishedCta")}</Link>
+            {canWrite && <Link href={published ? `/app/inviti/${invitationId}/modifica/sezioni` : studio ? home : `/app/inviti/${invitationId}/pubblica`}>{t(published ? "rsvpOffCta" : "notPublishedCta")}</Link>}
           </p>
         )}
 
@@ -120,7 +126,7 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
         </div>
 
         <div className={styles.people}>
-        {editing ? (
+        {!canWrite ? null : editing ? (
           <GuestForm
             key={editing === "new" ? "new" : editing.id}
             invitationId={invitationId}
@@ -133,6 +139,7 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
             <Icon name="plus" size={18} /> {t("add")}
           </Button>
         )}
+        {importer}
         {!guests.length && !editing && <p className={styles.tip}>{t("listTip")}</p>}
 
         {all.length > 0 && (
@@ -150,6 +157,8 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
                     day={day}
                     days={days}
                     invitationId={invitationId}
+                    names={studio?.names ?? null}
+                    canWrite={canWrite}
                     opens={e.guest ? (opens[e.guest.id] ?? 0) : 0}
                     link={e.guest ? links[e.guest.id] : null}
                     remind={waitingOnly}
@@ -180,6 +189,8 @@ type RowProps = {
   day: DayKey;
   days: Props["days"];
   invitationId: string;
+  names: string | null;
+  canWrite: boolean;
   opens: number;
   link: string | null;
   remind: boolean;
@@ -189,7 +200,7 @@ type RowProps = {
   onEdit: () => void;
 };
 
-function Row({ entry: e, day, days, invitationId, opens, link, remind, matches, expanded, onToggle, onEdit }: RowProps) {
+function Row({ entry: e, day, days, invitationId, names, canWrite, opens, link, remind, matches, expanded, onToggle, onEdit }: RowProps) {
   const t = useTranslations("guests");
   const toast = useToast();
   const [pending, start] = useTransition();
@@ -220,7 +231,7 @@ function Row({ entry: e, day, days, invitationId, opens, link, remind, matches, 
       setConfirm(false);
       toast.show(res?.ok ? done : t("failed"), res?.ok ? undefined : { tone: "error" });
     });
-  const text = link ? t(r ? "shareText" : "remindText", { url: link }) : "";
+  const text = !link ? "" : names ? t("studioText", { names, url: link }) : t(r ? "shareText" : "remindText", { url: link });
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(link!);
@@ -270,12 +281,12 @@ function Row({ entry: e, day, days, invitationId, opens, link, remind, matches, 
                 <Icon name="link" size={16} /> {t("row.copy")}
               </button>
             )}
-            {e.guest && (
+            {canWrite && e.guest && (
               <button type="button" className={styles.action} onClick={onEdit}>
                 {t("row.edit")}
               </button>
             )}
-            <button
+            {canWrite && <button
               type="button"
               className={cn(styles.action, styles.danger)}
               disabled={pending}
@@ -286,9 +297,9 @@ function Row({ entry: e, day, days, invitationId, opens, link, remind, matches, 
               }}
             >
               {t(confirm ? "row.confirm" : e.guest ? "row.remove" : "row.deleteReply")}
-            </button>
+            </button>}
           </div>
-          {!e.guest && matches.length > 0 && (
+          {canWrite && !e.guest && matches.length > 0 && (
             <label className={styles.match}>
               {t("row.match")}
               <select value="" disabled={pending} onChange={(ev) => run(() => matchReply(invitationId, r!.id, ev.target.value), t("row.matched"))}>

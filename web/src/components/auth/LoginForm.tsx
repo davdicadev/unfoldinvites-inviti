@@ -17,10 +17,12 @@ type Props = {
   next: string;
   /** false nel backoffice: niente account nuovi da qui. */
   createUser?: boolean;
+  /** Titolo del primo passo, se non è quello degli sposi. */
+  title?: string;
 };
 
 /** Accesso senza password: email → codice OTP a 6 cifre (D4-Accesso). */
-export function LoginForm({ next, createUser = true }: Props) {
+export function LoginForm({ next, createUser = true, title }: Props) {
   const t = useTranslations("login");
   const router = useRouter();
   const [step, setStep] = useState<"email" | "code">("email");
@@ -117,7 +119,7 @@ export function LoginForm({ next, createUser = true }: Props) {
   if (step === "email") {
     return (
       <form className={styles.form} onSubmit={onSubmitEmail} noValidate>
-        <h2 className={`title ${styles.title}`}>{t("emailTitle")}</h2>
+        <h2 className={`title ${styles.title}`}>{title ?? t("emailTitle")}</h2>
         <Field
           label={t("emailLabel")}
           type="email"

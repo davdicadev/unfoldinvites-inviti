@@ -8,8 +8,8 @@ import { publishInvite, serveInvites, STORE } from "./inviti.mjs";
 
 let browser, invites;
 before(async () => {
-  browser = await chromium.launch();
   invites = await serveInvites(54395);
+  browser = await chromium.launch();
 });
 after(async () => {
   await browser?.close();
@@ -20,7 +20,7 @@ test("dopo la pubblicazione: cambio busta, link regalo e parere", async () => {
   const { page, problems, context } = await newPage(browser);
   const { id, slug } = await publishInvite(page, "Madreperla", /^(1|Un)/);
   const notice = async () => JSON.parse(await readFile(path.join(STORE, `n/${id}.json`), "utf8"));
-  assert.match((await notice()).email, /@unfold\.test$/);
+  assert.match((await notice()).to[0].email, /@unfold\.test$/);
 
   // Link regalo: da computer il messaggio si copia
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);

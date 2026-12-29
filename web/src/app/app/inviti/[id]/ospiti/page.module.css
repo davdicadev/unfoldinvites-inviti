@@ -511,3 +511,22 @@
     padding: 0 24px 16px;
   }
 }
+
+.importText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.importText:empty {
+  display: none;
+}
+.importText a {
+  font-weight: 600;
+  color: var(--sage-800);
+}
+.importList {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}

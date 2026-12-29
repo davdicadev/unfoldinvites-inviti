@@ -24,6 +24,7 @@ export function render(s, ctx) {
       <p class="closing__signoff" data-reveal>${s.signoff}</p>
       <div data-reveal>${names(couple, 'names closing__names')}</div>
       <p class="lbl closing__date" data-reveal>${ctx.fmt.dateNumeric(event.start)} · ${event.city}</p>
+      ${raw(ctx.brandMarkup ?? '')}
       <a class="signature closing__signature" href="https://unfoldinvites.com" target="_blank" rel="noopener" aria-label="${ctx.t('signatureLabel')}">${icon('mail', [18, 14], { strokeWidth: 1.1 })}${ctx.t('signature')}</a>
     </div>`;
 }

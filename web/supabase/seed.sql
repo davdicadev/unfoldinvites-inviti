@@ -33,6 +33,7 @@ insert into public.studios (id, name, contact_email, zone, weddings_per_year, si
 values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Atelier del Lago', 'atelier@unfold.test', 'Lago di Como', '11-30', 'Curato da Atelier del Lago', '22222222-2222-2222-2222-222222222222');
 update public.studios set status = 'partner', partner_credits = 10, partner_code = 'ATELIERLAGO'
 where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+insert into public.studio_credits (studio_id, delta, reason) values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 10, 'admin');
 insert into public.studio_members (studio_id, user_id, role)
 values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '33333333-3333-3333-3333-333333333333', 'viewer');
 

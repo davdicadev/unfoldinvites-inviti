@@ -60,7 +60,10 @@ export function getTemplate(id: string): TemplateDefinition | null;
 export function renderDocument(p: {
   template: TemplateDefinition; content: InvitationContent; lang?: string; assetBase: string; mediaBase?: string | ((path: string) => string) | null;
   open?: boolean; watermark?: string | null; languageHref?: ((lang: string) => string) | null; offline?: boolean;
+  brand?: Brand | null;
 }): string;
+/** Marchio dello studio: logo sulla busta e firma in chiusura. */
+export type Brand = { name: string; line?: string | null; logo?: string | null; href?: string | null };
 export function safeJson(data: unknown): string;
 
 export function createValidator(schema: JsonSchema): (content: unknown) => { errors: Issue[]; missing: Issue[] };

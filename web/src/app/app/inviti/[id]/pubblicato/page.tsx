@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui";
 import { UUID } from "@/lib/editor/steps";
 import type { Locale } from "@/i18n/config";
 import { myGiftLink } from "@/lib/launch/gift-link";
+import { homeOf, invitationContext } from "@/lib/invitations/context";
 import { invitationPin } from "@/lib/invitations/pin";
 import { inviteLabel, inviteUrl } from "@/lib/publish/url";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
@@ -30,6 +31,8 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
   const supabase = await createClient();
   const { data } = await supabase.from("invitations").select("id, product, published_slug, tier, pin_version, parent_invitation_id").eq("id", id).maybeSingle();
   if (!data) notFound();
+  const ctx = await invitationContext(id);
+  if (ctx?.studio) redirect(homeOf(ctx, id));
   if (!data.published_slug) redirect(`/app/inviti/${id}/pubblica`);
   const t = await getTranslations("published");
   const invitation = data.product === "invitation";

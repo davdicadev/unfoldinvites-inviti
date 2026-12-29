@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { loadInvitation } from "@/lib/editor/server";
 import { isStep } from "@/lib/editor/steps";
+import { canEdit, homeOf, invitationContext } from "@/lib/invitations/context";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { PreviewScreen } from "./PreviewScreen";
 
@@ -17,8 +18,19 @@ export default async function PreviewPage({ params, searchParams }: PageProps<"/
   const user = await getCurrentUser();
   if (!user) redirect(`/app/accesso?next=/app/inviti/${id}/anteprima`);
   const inv = await loadInvitation(id);
-  if (!inv) notFound();
+  const ctx = inv && (await invitationContext(id));
+  if (!inv || !ctx) notFound();
+  const editing = canEdit(ctx.role);
+  const home = homeOf(ctx, id);
   const from = (await searchParams).da;
   const step = typeof from === "string" && isStep(from) ? from : "giorni";
-  return <PreviewScreen id={inv.id} languages={inv.content.languages} backHref={`/app/inviti/${inv.id}/modifica/${step}`} />;
+  return (
+    <PreviewScreen
+      id={inv.id}
+      languages={inv.content.languages}
+      editing={editing}
+      backHref={editing ? `/app/inviti/${inv.id}/modifica/${step}` : home}
+      next={ctx.role === "owner" ? { href: `/app/inviti/${inv.id}/pubblica`, studio: false } : ctx.role === "studio" ? { href: home, studio: true } : null}
+    />
+  );
 }

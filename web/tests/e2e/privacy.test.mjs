@@ -11,8 +11,8 @@ import { publishInvite, serveInvites, STORE } from "./inviti.mjs";
 
 let browser, invites;
 before(async () => {
-  browser = await chromium.launch();
   invites = await serveInvites(54396);
+  browser = await chromium.launch();
 });
 after(async () => {
   await browser?.close();

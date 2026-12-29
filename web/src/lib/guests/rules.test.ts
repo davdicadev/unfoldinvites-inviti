@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { cateringCsv, cleanGuest, csvCell, entries, statusOn, totals, type Guest, type Reply } from "./rules";
+import { cateringCsv, cateringStudioCsv, cleanGuest, csvCell, entries, forStudio, statusOn, totals, type Guest, type Reply } from "./rules";
 
 const guest = (id: string, people: number, days: Guest["days"] = ["main"]): Guest => ({ id, name: `Nucleo ${id}`, people, days, table: null });
-const reply = (id: string, over: Partial<Reply> = {}): Reply => ({ id, guestId: null, name: `Ospite ${id}`, days: { main: true }, companions: 0, children: 0, vegetarians: 0, allergies: null, notes: null, lang: "it", late: false, updatedAt: "2027-01-01", ...over });
+const reply = (id: string, over: Partial<Reply> = {}): Reply => ({ id, guestId: null, name: `Ospite ${id}`, days: { main: true }, companions: 0, children: 0, vegetarians: 0, allergies: null, notes: null, lang: "it", late: false, updatedAt: "2027-01-01", ...over, kitchen: !!over.allergies });
 
 describe("conti delle risposte", () => {
   const list = entries(
@@ -35,5 +35,18 @@ describe("dati di un nucleo", () => {
   it("ripulisce e rifiuta", () => {
     expect(cleanGuest({ name: "  Famiglia   Ferri ", people: 4, days: ["after", "main"], table: " 3 " })).toEqual({ name: "Famiglia Ferri", people: 4, days: ["main", "after"], table: "3" });
     for (const bad of [{ name: "a" }, { people: 0 }, { people: 31 }, { people: 1.5 }, { days: [] }]) expect(cleanGuest({ name: "Ferri", people: 1, days: ["main"], table: "", ...bad })).toBeNull();
+  });
+});
+
+describe("cosa vede lo studio", () => {
+  const list = entries([{ ...guest("a", 2), table: "Tavolo 2" }, { ...guest("b", 1), table: "Tavolo 1" }], [reply("1", { guestId: "a", companions: 1, vegetarians: 1, allergies: "noci" }), reply("2", { guestId: "b", allergies: "celiaca" })]);
+  it("nel file le esigenze sono in fondo, senza nomi", () => {
+    const lines = cateringStudioCsv(list, "main", { name: "Nome", adults: "Adulti", children: "Bambini", vegetarians: "Vegetariani", table: "Tavolo", total: "Totale", needs: "Esigenze" }).split("\r\n");
+    expect(lines.slice(1, 4)).toEqual(["Tavolo 1;Nucleo b;1;0", "Tavolo 2;Nucleo a;2;0", ";Totale;3;0"]);
+    expect(lines.slice(5, 9)).toEqual(["Vegetariani;1", "Esigenze;2", ";celiaca", ";noci"]);
+  });
+  it("nelle righe non c'è niente di sanitario", () => {
+    expect(forStudio(reply("1", { vegetarians: 2, allergies: "noci", notes: "ciao" }), true)).toMatchObject({ vegetarians: 0, allergies: null, kitchen: false, notes: null });
+    expect(forStudio(reply("1", { notes: "ciao" }), false).notes).toBe("ciao");
   });
 });

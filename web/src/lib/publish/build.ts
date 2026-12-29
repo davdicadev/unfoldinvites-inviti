@@ -1,4 +1,4 @@
-import { renderClosingDocument, renderDocument, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
+import { renderClosingDocument, renderDocument, type Brand, type InvitationContent, type TemplateDefinition } from "@unfold/templates";
 import { uploadRefs } from "@/lib/editor/media-check";
 import { rsvpConfig, rsvpEndpoint, type RsvpConfig } from "./rsvp";
 
@@ -60,7 +60,10 @@ export function planPublication(p: {
   expiresAt: string | null;
   /** Chiave pubblica di Turnstile per il modulo RSVP (senza, nessun controllo anti-robot). */
   turnstileSiteKey?: string | null;
+  /** Marchio dello studio; il logo è copiato in b/<percorso>. */
+  brand?: Brand | null;
 }): PublishPlan {
+  const brand = p.brand ? { ...p.brand, logo: p.brand.logo && `${PUBLIC_PREFIX}b/${p.brand.logo}` } : null;
   const languages = (p.content.languages?.length ? p.content.languages : ["it"]) as string[];
   const main = languages[0];
   const tracks: string[] = [];
@@ -98,6 +101,7 @@ export function planPublication(p: {
       assetBase,
       mediaBase: (path: string) => `${PUBLIC_PREFIX}p/${path}`,
       watermark: null,
+      brand,
       languageHref: (l: string) => pageHref(p.slug, l, main),
     }),
   })));

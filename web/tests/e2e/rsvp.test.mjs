@@ -8,8 +8,8 @@ import { publishInvite, rand, serveInvites, STORE } from "./inviti.mjs";
 
 let browser, invites, db, GUEST;
 before(async () => {
-  browser = await chromium.launch();
   invites = await serveInvites(54397);
+  browser = await chromium.launch();
   db = invites.db;
   GUEST = invites.origin;
 });

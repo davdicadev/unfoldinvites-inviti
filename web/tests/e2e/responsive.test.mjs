@@ -8,8 +8,8 @@ import { publishInvite, serveInvites } from "./inviti.mjs";
 let browser, invites, state, id, std;
 
 before(async () => {
-  browser = await chromium.launch();
   invites = await serveInvites(54391);
+  browser = await chromium.launch();
   const { page, context } = await newPage(browser);
   ({ id } = await publishInvite(page, "Madreperla", /^(3|Tre)/));
   sql(`insert into guests (invitation_id, household_name, people_count, invited_days, table_label) values ('${id}', 'Famiglia Montecuccoli degli Erri di Sant''Agata', 4, '{0,1,2}', 'Tavolo 1'), ('${id}', 'Zia Carla', 1, '{1}', null)`);

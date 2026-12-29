@@ -1,3 +1,4 @@
+import { notifyCouples } from "./notify.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker, { handle } from "./index.js";
@@ -231,6 +232,36 @@ test("avvisi agli sposi: un'email con il solo numero, poi non prima del giorno d
   files[`n/${INV}.json`] = { off: true };
   await run(30);
   assert.equal(sent.length, 2);
+});
+
+test("avvisi: con un planner scrive allo studio e agli sposi, una volta sola", async () => {
+  const sent = [];
+  let refuse = [];
+  const env = {
+    RSVP: fakeD1(),
+    BREVO_API_KEY: "k",
+    fetch: async (_, { body }) => {
+      const mail = JSON.parse(body);
+      sent.push(mail);
+      return { ok: !refuse.includes(mail.to[0].email), status: 500 };
+    },
+  };
+  const now = new Date("2027-05-01T10:00:00Z");
+  env.RSVP.rows("INSERT INTO rsvp_responses (id, invitation_id, name, days, attending, edit_token_hash, delete_after, created_at, updated_at) VALUES ('r', ?, 'Zia', '{}', 1, 'x', '2028-01-01', ?, ?) RETURNING id", INV, "2027-05-01T09:00:00Z", "2027-05-01T09:00:00Z");
+  const target = { to: [{ email: "studio@unfold.test", lang: "it", url: "https://unfoldinvites.com/pro", names: "Sofia & Matteo" }, { email: "sposi@unfold.test", lang: "en", url: "https://unfoldinvites.com/app" }, { email: "rotta", url: "https://unfoldinvites.com/" }] };
+  const run = (h) => notifyCouples(env, async () => target, new Date(now.getTime() + h * 3_600_000));
+  // Nessuna email partita: si riprova
+  refuse = ["studio@unfold.test", "sposi@unfold.test"];
+  await run(0);
+  assert.equal(sent.length, 2);
+  // Una sola partita: conta come inviata, così nessuno la riceve due volte
+  refuse = ["studio@unfold.test"];
+  await run(1);
+  await run(2);
+  assert.deepEqual(sent.slice(2).map((m) => [m.to[0].email, m.subject]), [
+    ["studio@unfold.test", "Sofia & Matteo: una nuova risposta"],
+    ["sposi@unfold.test", "You have a new reply"],
+  ]);
 });
 
 test("PIN: tentativi in parallelo e da tanti indirizzi non aggirano i limiti", async () => {
