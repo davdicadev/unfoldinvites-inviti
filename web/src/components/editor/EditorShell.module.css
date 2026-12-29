@@ -218,7 +218,7 @@
   display: none;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 960px) {
   .editor {
     --desk-bar: 72px;
     padding-bottom: 0;
@@ -305,7 +305,7 @@
 
   .layout {
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr) minmax(400px, 37%);
+    grid-template-columns: clamp(180px, 18vw, 260px) minmax(0, 1fr) minmax(300px, 37%);
     min-height: calc(100dvh - var(--desk-bar));
   }
 
@@ -422,4 +422,21 @@
   background: transparent;
   color: var(--ink-3);
   cursor: pointer;
+}
+
+/* Portatili piccoli e tablet in orizzontale: stessa struttura, più raccolta. */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .deskBar {
+    gap: 14px;
+    padding: 0 20px;
+  }
+  .deskLogo {
+    padding-right: 14px;
+  }
+  .side {
+    padding: 24px 10px;
+  }
+  .layout {
+    grid-template-columns: 180px minmax(0, 1fr) 320px;
+  }
 }

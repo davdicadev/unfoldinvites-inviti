@@ -1,0 +1,32 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Icon } from "@/components/ui";
+import { AreaFrame } from "../../AreaFrame";
+import styles from "./privacy/page.module.css";
+
+type Props = {
+  invitation: { id: string; tier: string };
+  title: string;
+  back: string;
+  /** Spiegazione sotto il titolo: da computer resta a sinistra. */
+  intro?: ReactNode;
+  children: ReactNode;
+};
+
+/** Pagina di un solo compito sull'invito: una colonna da telefono, due da computer. */
+export function TaskPage({ invitation, title, back, intro, children }: Props) {
+  return (
+    <AreaFrame task guestsOf={invitation.tier === "complete" ? invitation.id : null}>
+      <main className={styles.page}>
+        <div className={styles.lead}>
+          <Link href="/app" className={styles.back} aria-label={back}>
+            <Icon name="arrowLeft" size={18} />
+          </Link>
+          <h1 className={`title ${styles.title}`}>{title}</h1>
+          {intro}
+        </div>
+        <div className={styles.content}>{children}</div>
+      </main>
+    </AreaFrame>
+  );
+}

@@ -35,9 +35,9 @@ export default async function ReferralPage() {
                       {r.referrer ?? "Sconosciuto"}
                       <small>{r.code}</small>
                     </td>
-                    <td>{r.friends}</td>
-                    <td>{r.with_code}</td>
-                    <td>
+                    <td data-label="Amici confermati">{r.friends}</td>
+                    <td data-label="Con un codice">{r.with_code}</td>
+                    <td data-label="Chi è arrivato">
                       {r.friend_names.slice(0, 8).join(", ")}
                       {r.friend_names.length > 8 && ` e altri ${r.friend_names.length - 8}`}
                     </td>

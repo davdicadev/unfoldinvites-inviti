@@ -1,0 +1,26 @@
+/* Cornice del telefono con le proporzioni del disegno (268 × 540). */
+.phone {
+  aspect-ratio: 268 / 540;
+  padding: 9px;
+  border-radius: 40px;
+  background: var(--frame);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--sand);
+}
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: var(--frame-height, 100%);
+  border: 0;
+  transform: scale(var(--scale, 1));
+  transform-origin: top left;
+}

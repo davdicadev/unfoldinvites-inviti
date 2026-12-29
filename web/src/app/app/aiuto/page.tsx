@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { Button, Card } from "@/components/ui";
 import { signOut } from "@/lib/auth/actions";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
-import { AreaNav } from "../AreaNav";
+import { cn } from "@/lib/cn";
+import { AreaFrame } from "../AreaFrame";
 import styles from "../InvitationList.module.css";
 
 const EMAIL = "ciao@unfoldinvites.com";
@@ -23,8 +24,9 @@ export default async function HelpPage() {
   const { data } = await supabase.from("invitations").select("id, published_slug").eq("owner_id", user.id).eq("product", "invitation").eq("tier", "complete").order("created_at", { ascending: false });
   const guestsOf = (data?.find((i) => i.published_slug) ?? data?.[0])?.id ?? null;
   return (
+    <AreaFrame guestsOf={guestsOf}>
     <div className={styles.page}>
-      <main className={styles.body}>
+      <main className={cn(styles.body, styles.help)}>
         <h1 className="title">{t("title")}</h1>
         <Card>
           {(["change", "guests", "pin", "envelope", "duration"] as const).map((k) => (
@@ -34,6 +36,7 @@ export default async function HelpPage() {
             </details>
           ))}
         </Card>
+        <div className={styles.account}>
         <Card>
           <h2 className={styles.helpTitle}>{t("writeTitle")}</h2>
           <p className="text">{t("writeText")}</p>
@@ -47,8 +50,9 @@ export default async function HelpPage() {
             {t("signOut")}
           </Button>
         </form>
+        </div>
       </main>
-      <AreaNav guestsOf={guestsOf} />
     </div>
+    </AreaFrame>
   );
 }

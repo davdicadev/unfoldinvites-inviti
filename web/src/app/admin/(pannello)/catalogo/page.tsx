@@ -48,13 +48,13 @@ export default async function CatalogPage() {
                     {t.name}
                     <small>{PRODUCT[t.product]}</small>
                   </td>
-                  <td>
+                  <td data-label="Pubblicato">
                     <ActionSwitch checked={t.is_published} label={`Pubblica ${t.name}`} action={setCatalogFlag.bind(null, "templates", t.id, "is_published")} />
                   </td>
-                  <td>
+                  <td data-label="In evidenza">
                     <ActionSwitch checked={t.is_featured} label={`Metti in evidenza ${t.name}`} action={setCatalogFlag.bind(null, "templates", t.id, "is_featured")} />
                   </td>
-                  <td>{move("templates", t.id)}</td>
+                  <td data-label="Ordine">{move("templates", t.id)}</td>
                 </tr>
               ))}
             </tbody>
@@ -89,13 +89,13 @@ export default async function CatalogPage() {
                   <td>
                     <audio controls preload="none" src={libraryUrl(t.file_path)} aria-label={`Ascolta ${t.title}`} />
                   </td>
-                  <td>
+                  <td data-label="Pubblicato">
                     <ActionSwitch checked={t.is_published} label={`Pubblica ${t.title}`} action={setCatalogFlag.bind(null, "music_tracks", t.id, "is_published")} />
                   </td>
-                  <td>
+                  <td data-label="Anche Essential">
                     <ActionSwitch checked={t.is_basic} label={`${t.title} anche con Essential`} action={setCatalogFlag.bind(null, "music_tracks", t.id, "is_basic")} />
                   </td>
-                  <td>{move("music_tracks", t.id)}</td>
+                  <td data-label="Ordine">{move("music_tracks", t.id)}</td>
                 </tr>
               ))}
             </tbody>

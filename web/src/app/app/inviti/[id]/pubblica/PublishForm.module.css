@@ -218,3 +218,31 @@
 .consent a {
   color: var(--sage-800);
 }
+
+/* Da computer: il modulo a sinistra, l'invito nel telefono a destra. */
+@media (min-width: 960px) {
+  .page {
+    min-height: calc(100dvh - var(--bar, 0px));
+    padding-bottom: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 42%);
+  }
+  .column {
+    max-width: 600px;
+    align-self: center;
+    gap: 20px;
+    padding: 40px 32px;
+  }
+  .topbar {
+    padding: 0;
+  }
+  .title {
+    font-size: 44px;
+  }
+  .intro {
+    font-size: 16px;
+  }
+  .card {
+    padding: 28px;
+  }
+}

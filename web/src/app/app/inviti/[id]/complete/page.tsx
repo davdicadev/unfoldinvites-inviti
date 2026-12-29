@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { UUID } from "@/lib/editor/steps";
 import { formatPrice, UPGRADE_PRICE } from "@/lib/pricing";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { AreaFrame } from "../../../AreaFrame";
 import { UpgradeForm } from "./UpgradeForm";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,5 +28,9 @@ export default async function ToCompletePage({ params }: PageProps<"/app/inviti/
   // Non ancora sbloccato: la versione si cambia nell'editor, gratis. Già Complete: niente da fare.
   if (!inv.unlocked_at || inv.tier === "complete") redirect(`/app/inviti/${id}/modifica/giorni`);
   const price = formatPrice(UPGRADE_PRICE, await getLocale());
-  return <UpgradeForm id={inv.id} price={price} published={!!inv.published_slug} />;
+  return (
+    <AreaFrame task guestsOf={null}>
+      <UpgradeForm id={inv.id} price={price} published={!!inv.published_slug} />
+    </AreaFrame>
+  );
 }

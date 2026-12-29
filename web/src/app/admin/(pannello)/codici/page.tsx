@@ -92,14 +92,14 @@ export default async function CodesPage({ searchParams }: PageProps<"/admin/codi
                         {c.code}
                         {c.note && <small>{c.note}</small>}
                       </td>
-                      <td>{TIER[c.tier]}</td>
-                      <td>{SOURCE[c.source]}</td>
-                      <td>
+                      <td data-label="Versione">{TIER[c.tier]}</td>
+                      <td data-label="Origine">{SOURCE[c.source]}</td>
+                      <td data-label="Stato">
                         <span className={`${styles.tag} ${state === "usati" ? styles.good : ""}`}>{STATE[state]}</span>
                         {c.used_at && <small>{day(c.used_at)}</small>}
                       </td>
-                      <td>{c.invitations?.published_slug ?? c.invitations?.slug ?? "–"}</td>
-                      <td>{day(new Date(Date.parse(c.expires_at) - 1000).toISOString())}</td>
+                      <td data-label="Invito">{c.invitations?.published_slug ?? c.invitations?.slug ?? "–"}</td>
+                      <td data-label="Scadenza">{day(new Date(Date.parse(c.expires_at) - 1000).toISOString())}</td>
                       <td>
                         {state === "liberi" && (
                           <ActionButton action={revokeCode.bind(null, c.id)} confirm="Conferma la revoca">

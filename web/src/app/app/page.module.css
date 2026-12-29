@@ -39,6 +39,11 @@
   background: var(--sage);
   color: var(--white);
 }
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 .heroTop {
   display: flex;
   align-items: center;
@@ -204,4 +209,87 @@
   font-size: 14px;
   line-height: 1.55;
   color: var(--ink-2);
+}
+
+/* Da telefono bastano le ultime tre risposte. */
+@media (max-width: 959px) {
+  .reply:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* Da computer: fascia a tutta larghezza con l'invito accanto, poi risposte e azioni su due colonne. */
+@media (min-width: 960px) {
+  .page {
+    max-width: none;
+    min-height: calc(100dvh - var(--bar, 0px));
+    padding: 0 0 64px;
+  }
+  .head {
+    display: none;
+  }
+  .main {
+    --side: max(32px, calc((100vw - 1200px) / 2));
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 28px 40px;
+    padding: 0 var(--side);
+  }
+  .hero {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    margin: 0 calc(var(--side) * -1);
+    padding: 40px calc(var(--side) + 24px) 40px var(--side);
+    border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+  }
+  .heroText {
+    flex: 1;
+    max-width: 640px;
+    gap: 20px;
+  }
+  .heroTop {
+    justify-content: flex-start;
+  }
+  .names {
+    font-size: 56px;
+    line-height: 1.05;
+  }
+  .when {
+    margin: -6px 0 0;
+    font-size: 16px;
+  }
+  .numbers li {
+    padding: 16px 20px;
+    font-size: 14px;
+  }
+  .numbers strong {
+    font-size: 36px;
+  }
+  .hero .heroActions {
+    display: flex;
+    gap: 12px;
+  }
+  .hero .heroActions > * {
+    padding-inline: 32px;
+  }
+  .latest {
+    grid-row: 2 / span 2;
+  }
+  .noGuests .yours {
+    grid-row: 2 / span 2;
+  }
+  .opinion {
+    align-self: start;
+  }
+  .sectionHead h2 {
+    font-size: 18px;
+  }
+  .reply {
+    min-height: 68px;
+    padding-inline: 20px;
+  }
 }

@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Icon, Logo } from "@/components/ui";
 import { clearDeviceCache } from "@/lib/client/device-cache";
+import { useIsDesktop } from "@/lib/client/use-desktop";
 import { cn } from "@/lib/cn";
 import { isStep, STEPS, type Step } from "@/lib/editor/steps";
 import { useEditor } from "./EditorContext";
@@ -13,18 +14,6 @@ import styles from "./EditorShell.module.css";
 import { LivePreview } from "./LivePreview";
 import { UpgradeScreen } from "./UpgradeScreen";
 import { UpsellNote } from "./UpsellNote";
-
-/** Da questa larghezza l'editor diventa quello da computer (D4-Desktop-Editor). Uguale al CSS. */
-const DESKTOP = "(min-width: 1100px)";
-const subscribe = (cb: () => void) => {
-  const mq = window.matchMedia(DESKTOP);
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
-};
-/** Sul telefono l'anteprima dal vivo non si carica proprio. */
-function useDesktop() {
-  return useSyncExternalStore(subscribe, () => window.matchMedia(DESKTOP).matches, () => false);
-}
 
 /**
  * Struttura dell'editor. Telefono (D4-Editor): fascia verde con i passi, contenuto, Indietro/Avanti.
@@ -37,7 +26,7 @@ export function EditorShell({ children }: { children: ReactNode }) {
   const n = STEPS.indexOf(step);
   const { id, content, product, templateName, status, savedAt, pendingUpgrade, resolveUpgrade, unlocked } = useEditor();
   const format = useFormatter();
-  const desktop = useDesktop();
+  const desktop = useIsDesktop();
   const base = `/app/inviti/${id}/modifica`;
   // Save the Date e Pop-Up: un giorno solo, quindi il primo passo è "Quando e dove".
   const label = (s: Step, k: "nav" | "title" | "intro") => t(product !== "invitation" && t.has(`stepsExtra.${s}.${k}`) ? `stepsExtra.${s}.${k}` : `steps.${s}.${k}`);

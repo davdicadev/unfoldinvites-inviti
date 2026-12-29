@@ -556,7 +556,8 @@
       "button": "Open the preview",
       "login": "To open it, sign in with this email: we'll send you a code. If you didn't ask for it, ignore this message.",
       "signoff": "See you soon, Unfold"
-    }
+    },
+    "stage": "Your invitation"
   },
   "publish": {
     "metaTitle": "Publish",
@@ -665,7 +666,8 @@
     },
     "extraIntro": "Your {product} is online. Now the best part: watching it being opened.",
     "extraShareText": "Save the date! {url}",
-    "extraShareTextPin": "Save the date! {url}\nThe PIN to open it is {pin}"
+    "extraShareTextPin": "Save the date! {url}\nThe PIN to open it is {pin}",
+    "afterLabel": "Where to go next"
   },
   "unlock": {
     "metaTitle": "Gift code",
@@ -958,5 +960,16 @@
       "closed": "Changing envelope was free for 7 days after publishing. If you still need it, write to ciao@unfoldinvites.com.",
       "failed": "We couldn't change the envelope. Please try again shortly."
     }
+  },
+  "notFound": {
+    "title": "This page isn't here",
+    "text": "The link may be incomplete, or the page has moved. Your invitations are right where you left them.",
+    "cta": "Go to your area"
+  },
+  "crash": {
+    "title": "Something didn't work",
+    "text": "The page didn't load. Your saved draft is safe: try again in a moment.",
+    "retry": "Try again",
+    "home": "Go to your area"
   }
 }

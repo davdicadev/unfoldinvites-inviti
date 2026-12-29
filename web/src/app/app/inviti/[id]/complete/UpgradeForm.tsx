@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { InviteStage } from "@/components/invite/InviteStage";
 import { Button, ButtonLink, Field, Icon } from "@/components/ui";
 import { checkUpgradeCode, upgradeInvitation, type GiftCodeCheck } from "@/lib/publish/actions";
 import styles from "../pubblica/PublishForm.module.css";
@@ -76,6 +77,7 @@ export function UpgradeForm({ id, price, published }: { id: string; price: strin
             </ButtonLink>
           </div>
         </div>
+        <InviteStage id={id} />
       </div>
     );
   }
@@ -155,6 +157,7 @@ export function UpgradeForm({ id, price, published }: { id: string; price: strin
           <p className={styles.foot}>{t("foot")}</p>
         </div>
       </form>
+      <InviteStage id={id} />
     </div>
   );
 }

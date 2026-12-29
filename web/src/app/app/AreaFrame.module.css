@@ -1,0 +1,6 @@
+@media (min-width: 960px) {
+  .frame {
+    /* Altezza della barra: le pagine la tolgono dalla loro. */
+    --bar: 72px;
+  }
+}

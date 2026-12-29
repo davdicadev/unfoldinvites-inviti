@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ButtonLink, Icon } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 import { ownInvitation } from "@/lib/guests/server";
 import { getCurrentUser } from "@/lib/supabase/server";
 import styles from "../privacy/page.module.css";
+import { TaskPage } from "../TaskPage";
 import { DownloadZip } from "./DownloadZip";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,12 +21,7 @@ export default async function OfflinePage({ params }: PageProps<"/app/inviti/[id
   if (!inv) notFound();
   const t = await getTranslations("offline");
   return (
-    <main className={styles.page}>
-      <Link href="/app" className={styles.back} aria-label={t("back")}>
-        <Icon name="arrowLeft" size={18} />
-      </Link>
-      <h1 className={`title ${styles.title}`}>{t("title")}</h1>
-      <p className={styles.text}>{t("intro")}</p>
+    <TaskPage invitation={{ id, tier: inv.tier }} title={t("title")} back={t("back")} intro={<p className={styles.text}>{t("intro")}</p>}>
       <ul className={styles.points}>
         <li>{t("point1")}</li>
         <li>{t("point2")}</li>
@@ -42,6 +37,6 @@ export default async function OfflinePage({ params }: PageProps<"/app/inviti/[id
           </ButtonLink>
         </>
       )}
-    </main>
+    </TaskPage>
   );
 }

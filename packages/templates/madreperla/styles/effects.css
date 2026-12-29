@@ -281,3 +281,42 @@ html.is-sealed .music { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .music__bars span { animation: none; }
 }
+
+/* ───────── Schermi larghi: la busta a tutto schermo, poi le tende a sinistra e l'invito a destra ───────── */
+@media (min-width: 900px) {
+  body { background: var(--color-pearl); }
+  body::before {
+    content: '';
+    position: fixed; inset: 0 50% 0 0; z-index: 0;
+    background:
+      url('../assets/art/tenda-mantovana.webp') center top / auto 13vh repeat-x,
+      url('../assets/art/tenda-drappo.webp') left -7vh top 3vh / auto 100vh no-repeat,
+      url('../assets/art/tenda-drappo-destra.webp') right -7vh top 3vh / auto 100vh no-repeat,
+      url('../assets/art/rosa-rilievo.webp') center 54% / 30vh auto no-repeat,
+      linear-gradient(90deg, rgba(110, 85, 55, 0.14), rgba(110, 85, 55, 0) 30% 70%, rgba(110, 85, 55, 0.14)),
+      url('../assets/textures/carta-goffrata.webp') center / 720px 720px #F3ECE1;
+  }
+  #app { position: relative; z-index: 1; margin-inline-start: 50%; }
+  [dir="rtl"] body::before { inset: 0 0 0 50%; }
+  .invite { max-width: none; box-shadow: -1px 0 0 rgba(200, 185, 160, 0.35), -30px 0 60px -40px rgba(90, 70, 40, 0.45); }
+  .sec, .day-marker { padding-inline: max(var(--gutter), calc((100% - 480px) / 2)); }
+  .sec--closing { padding-inline: 0; }
+  .music { inset-inline-end: 24px; }
+
+  /* Copertina: la cornice ad arco cresce, le rose restano ai suoi angoli */
+  .sec--cover { --edge: max(0px, calc((100% - 600px) / 2)); padding-inline: calc(var(--edge) + 44px); }
+  .cover__rose--tl { left: calc(var(--edge) + 40px - 64px * 1.15); }
+  .cover__rose--tr { right: calc(var(--edge) + 40px - 64px * 1.15); }
+  .cover__rose--bl { left: calc(var(--edge) + 30px - 64px); }
+  .cover__rose--br { right: calc(var(--edge) + 30px - 64px); }
+  .names__one, .names__two { font-size: 78px; }
+  .names--long .names__one, .names--long .names__two { font-size: 60px; }
+  .title-script { font-size: 58px; }
+
+  /* Busta orizzontale: i nomi grandi sul lembo, largo quanto lo schermo */
+  .env { width: 100%; }
+  .env__names { inset-block-start: 9%; }
+  .env__name { font-size: clamp(54px, 9.5vh, 92px); }
+  .env--long .env__name { font-size: clamp(44px, 7.5vh, 72px); }
+  .env__card { left: calc(50% - 210px); width: 420px; padding-top: 90px; }
+}

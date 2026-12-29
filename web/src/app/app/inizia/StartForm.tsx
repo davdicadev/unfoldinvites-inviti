@@ -127,6 +127,7 @@ export function StartForm({ catalog, userId }: { catalog: CatalogItem[]; userId:
             <p className={styles.autosave}>{t("autosave")}</p>
           </header>
 
+          <div className={styles.choose}>
           <div className={styles.hero}>
             <p className="eyebrow">{t("eyebrow")}</p>
             <h1 className={`title ${styles.title}`}>
@@ -157,6 +158,9 @@ export function StartForm({ catalog, userId }: { catalog: CatalogItem[]; userId:
               </a>
             )}
           </section>
+          </div>
+
+          <div className={styles.details}>
 
           <section className={styles.card} aria-labelledby="start-couple">
             <h2 id="start-couple" className={styles.cardTitle}>
@@ -279,6 +283,7 @@ export function StartForm({ catalog, userId }: { catalog: CatalogItem[]; userId:
               </p>
             )}
           </section>
+          </div>
         </div>
 
         <footer className={styles.footer}>

@@ -39,3 +39,54 @@
   fill: var(--sage);
   stroke: var(--sage);
 }
+
+.brand {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .phoneHidden {
+    display: none;
+  }
+}
+
+/* Da computer: barra in alto, come quella dell'editor (D4-Desktop-Editor). */
+@media (min-width: 960px) {
+  .wide {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    align-items: center;
+    gap: 8px;
+    height: 72px;
+    padding: 0 max(32px, calc((100% - 1200px) / 2));
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .wide .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
+    margin-right: auto;
+    color: var(--sage-800);
+    text-decoration: none;
+  }
+  .wide .item {
+    flex: none;
+    flex-direction: row;
+    gap: 8px;
+    padding: 0 18px;
+    border-radius: var(--pill);
+    font-size: 14px;
+  }
+  .wide .item svg {
+    width: 18px;
+    height: 18px;
+  }
+  .wide .item:hover {
+    background: var(--sand);
+  }
+  .wide .item[aria-current="page"] {
+    background: var(--sage-100);
+  }
+}

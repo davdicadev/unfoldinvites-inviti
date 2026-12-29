@@ -53,7 +53,7 @@
   color: var(--sage-800);
 }
 
-.stage {
+.main {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -62,32 +62,20 @@
   padding: 8px 20px 0;
   min-height: 0;
 }
+/* Da telefono il titolo resta solo per chi usa un lettore di schermo. */
+@media (max-width: 959px) {
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .phone {
-  /* Alta quanto lo schermo lo permette, con le proporzioni di un telefono (268 × 540 nel disegno). */
-  height: min(720px, max(420px, calc(100dvh - 250px)));
-  aspect-ratio: 268 / 540;
-  padding: 9px;
-  border-radius: 40px;
-  background: var(--frame);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
-}
-.screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 32px;
-  overflow: hidden;
-  background: var(--sand);
-}
-.frame {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 390px;
-  height: 100%;
-  border: 0;
-  transform: scale(var(--scale, 1));
-  transform-origin: top left;
+  /* Alta quanto lo schermo lo permette. */
+  height: min(720px, max(420px, calc(100dvh - 250px)), calc((100vw - 40px) * 540 / 268));
 }
 .caption {
   max-width: 340px;
@@ -176,5 +164,58 @@
 @media (prefers-reduced-motion: reduce) {
   .spinner {
     animation-duration: 2.4s;
+  }
+}
+
+/* Da computer: cosa fare a sinistra, l'invito grande a destra. */
+@media (min-width: 960px) {
+  .page {
+    --side: max(48px, calc((100vw - 1200px) / 2));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto 1fr auto auto 1fr;
+    column-gap: 48px;
+    padding: 0 var(--side);
+  }
+  .main {
+    display: contents;
+  }
+  .top {
+    grid-area: 1 / 1;
+    padding: 24px 0;
+  }
+  .title {
+    grid-area: 3 / 1;
+    font-size: 56px;
+    color: var(--white);
+  }
+  .caption {
+    grid-area: 4 / 1;
+    max-width: 400px;
+    padding-top: 16px;
+    text-align: left;
+    font-size: 16px;
+  }
+  .stage {
+    grid-area: 1 / 2 / -1 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 0;
+  }
+  .phone {
+    height: min(820px, calc(100dvh - 64px));
+  }
+  .bottom {
+    grid-area: 5 / 1;
+    position: static;
+    max-width: 440px;
+    margin: 0;
+    padding: 28px 0;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .note {
+    text-align: left;
   }
 }

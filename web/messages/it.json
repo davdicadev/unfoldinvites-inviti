@@ -556,7 +556,8 @@
       "button": "Apri l'anteprima",
       "login": "Per aprirla entrate con questa email: vi mandiamo un codice. Se non l'avete chiesta voi, ignorate questo messaggio.",
       "signoff": "A presto, Unfold"
-    }
+    },
+    "stage": "Il vostro invito"
   },
   "publish": {
     "metaTitle": "Pubblica",
@@ -665,7 +666,8 @@
     },
     "extraIntro": "Il vostro {product} è online. Adesso il bello: vederlo aprire.",
     "extraShareText": "Segnatevi la data! {url}",
-    "extraShareTextPin": "Segnatevi la data! {url}\nIl PIN per aprirlo è {pin}"
+    "extraShareTextPin": "Segnatevi la data! {url}\nIl PIN per aprirlo è {pin}",
+    "afterLabel": "Dove andare ora"
   },
   "unlock": {
     "metaTitle": "Codice regalo",
@@ -958,5 +960,16 @@
       "closed": "Il cambio busta era gratis per 7 giorni dalla pubblicazione. Se vi serve ancora, scriveteci a ciao@unfoldinvites.com.",
       "failed": "Non siamo riusciti a cambiare la busta. Riprovate tra poco."
     }
+  },
+  "notFound": {
+    "title": "Questa pagina non c'è",
+    "text": "Il link potrebbe essere incompleto, oppure la pagina è stata spostata. I vostri inviti sono al loro posto.",
+    "cta": "Vai all'area sposi"
+  },
+  "crash": {
+    "title": "Qualcosa non ha funzionato",
+    "text": "La pagina non si è caricata. La bozza salvata non si perde: riprovate tra un momento.",
+    "retry": "Riprova",
+    "home": "Vai all'area sposi"
   }
 }

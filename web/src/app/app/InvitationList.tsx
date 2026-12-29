@@ -5,7 +5,7 @@ import { includedTemplate, INCLUDED_PRODUCTS, templates } from "@unfold/template
 import { ButtonLink, Card, Icon, Logo } from "@/components/ui";
 import { createIncluded } from "@/lib/invitations/included";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
-import { AreaNav } from "./AreaNav";
+import { AreaFrame } from "./AreaFrame";
 import styles from "./InvitationList.module.css";
 
 type Row = {
@@ -47,10 +47,15 @@ export async function InvitationList() {
   }
   const invitations = rows.filter((r) => r.product === "invitation");
 
+  const guestsOf = invitations.find((i) => i.tier === "complete" && i.published_slug)?.id ?? invitations.find((i) => i.tier === "complete")?.id ?? null;
+
   return (
+    <AreaFrame guestsOf={guestsOf}>
     <div className={styles.page}>
       <header className={styles.band}>
-        <Logo onDark />
+        <span className={styles.logo}>
+          <Logo onDark />
+        </span>
         <p className="eyebrow eyebrow-light">{t("eyebrow")}</p>
         <h1 className={`title ${styles.heroTitle}`}>{t("title")}</h1>
       </header>
@@ -77,6 +82,7 @@ export async function InvitationList() {
                         {inv.tier === "complete" ? "Complete" : "Essential"} · {t(`state.${state}`)}
                       </p>
                     </div>
+                    <div className={styles.links}>
                     {state === "draft" && (
                       <Link className={styles.codeLink} href={`/app/inviti/${inv.id}/codice`}>
                         {t("haveCode")}
@@ -94,6 +100,7 @@ export async function InvitationList() {
                         {t("guests")}
                       </Link>
                     )}
+                    </div>
 
                     <div className={styles.included}>
                       <h3 className={styles.includedTitle}>{inv.tier === "complete" ? t("includedTitle") : t("extraTitle")}</h3>
@@ -128,11 +135,11 @@ export async function InvitationList() {
             })}
           </section>
         )}
-        <ButtonLink href="/app/inizia" block>
+        <ButtonLink href="/app/inizia" block className={styles.create}>
           {t("create")}
         </ButtonLink>
       </main>
-      <AreaNav guestsOf={invitations.find((i) => i.tier === "complete" && i.published_slug)?.id ?? invitations.find((i) => i.tier === "complete")?.id ?? null} />
     </div>
+    </AreaFrame>
   );
 }

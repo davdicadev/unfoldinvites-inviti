@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Icon } from "@/components/ui";
 import { ownInvitation } from "@/lib/guests/server";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import styles from "../privacy/page.module.css";
+import { TaskPage } from "../TaskPage";
 import { ReviewForm } from "./ReviewForm";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,13 +23,8 @@ export default async function ReviewPage({ params }: PageProps<"/app/inviti/[id]
   const { data } = await supabase.from("reviews").select("id").eq("invitation_id", id).eq("kind", "text").limit(1);
   const t = await getTranslations("review");
   return (
-    <main className={styles.page}>
-      <Link href="/app" className={styles.back} aria-label={t("back")}>
-        <Icon name="arrowLeft" size={18} />
-      </Link>
-      <h1 className={`title ${styles.title}`}>{t("title")}</h1>
-      <p className={styles.text}>{t("intro")}</p>
+    <TaskPage invitation={{ id, tier: inv.tier }} title={t("title")} back={t("back")} intro={<p className={styles.text}>{t("intro")}</p>}>
       <ReviewForm id={id} sent={!!data?.length} />
-    </main>
+    </TaskPage>
   );
 }

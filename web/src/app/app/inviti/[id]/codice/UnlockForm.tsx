@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { InviteStage } from "@/components/invite/InviteStage";
 import { Button, Field, Icon } from "@/components/ui";
 import { checkGiftCode, unlockInvitation, type GiftCodeCheck } from "@/lib/publish/actions";
 import styles from "../pubblica/PublishForm.module.css";
@@ -138,6 +139,7 @@ export function UnlockForm({ id, tier }: { id: string; tier: "essential" | "comp
           </Button>
         </div>
       </form>
+      <InviteStage id={id} />
     </div>
   );
 }

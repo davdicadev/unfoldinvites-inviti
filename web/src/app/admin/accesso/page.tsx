@@ -25,7 +25,9 @@ export default async function AdminLoginPage() {
       <Logo onDark admin />
       <Card variant="raised" padded={false} className={styles.card}>
         {!user ? (
-          <LoginForm next="/admin/accesso" createUser={false} />
+          <div className={styles.form}>
+            <LoginForm next="/admin/accesso" createUser={false} />
+          </div>
         ) : admin ? (
           <SecondFactor />
         ) : (

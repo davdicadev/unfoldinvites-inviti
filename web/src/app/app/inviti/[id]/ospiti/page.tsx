@@ -7,7 +7,7 @@ import { dayKeys, type Guest } from "@/lib/guests/rules";
 import { loadGuests, loadOpens, loadReplies, ownInvitation, rsvpDb } from "@/lib/guests/server";
 import { inviteUrl } from "@/lib/publish/url";
 import { getCurrentUser } from "@/lib/supabase/server";
-import { AreaNav } from "../../../AreaNav";
+import { AreaFrame } from "../../../AreaFrame";
 import { GuestsScreen } from "./GuestsScreen";
 import { NoticeSwitch } from "./NoticeSwitch";
 import styles from "./page.module.css";
@@ -30,7 +30,8 @@ export default async function GuestsPage({ params }: PageProps<"/app/inviti/[id]
   // Le risposte fanno parte del Complete: con Essential si spiega e si propone il passaggio.
   if (inv.tier !== "complete") {
     return (
-      <main className={styles.page}>
+      <AreaFrame guestsOf={null}>
+      <main className={`${styles.page} ${styles.locked}`}>
         <h1 className={`title ${styles.title}`}>{t("title")}</h1>
         <p className="text">{t("essential")}</p>
         <ButtonLink href={`/app/inviti/${id}/complete`}>{t("essentialCta")}</ButtonLink>
@@ -38,6 +39,7 @@ export default async function GuestsPage({ params }: PageProps<"/app/inviti/[id]
           {t("back")}
         </ButtonLink>
       </main>
+      </AreaFrame>
     );
   }
 
@@ -56,6 +58,7 @@ export default async function GuestsPage({ params }: PageProps<"/app/inviti/[id]
   const link = (g: Guest) => (inv.published_slug ? `${inviteUrl(inv.published_slug)}?i=${code(g.id)}` : null);
 
   return (
+    <AreaFrame guestsOf={id}>
     <ToastProvider>
       <GuestsScreen
       invitationId={id}
@@ -66,9 +69,9 @@ export default async function GuestsPage({ params }: PageProps<"/app/inviti/[id]
       links={Object.fromEntries(guests.map((g) => [g.id, link(g)]))}
       published={!!inv.published_slug}
       rsvpOn={!!content.sections?.some((s) => s.type === "rsvp" && s.enabled !== false)}
+      notice={<NoticeSwitch id={id} initial={inv.notify_replies} />}
       />
-      <NoticeSwitch id={id} initial={inv.notify_replies} />
-      <AreaNav guestsOf={id} />
     </ToastProvider>
+    </AreaFrame>
   );
 }

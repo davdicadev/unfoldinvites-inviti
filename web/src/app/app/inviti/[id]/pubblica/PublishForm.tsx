@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { InviteStage } from "@/components/invite/InviteStage";
 import { Button, Field, Icon, Segmented } from "@/components/ui";
 import { checkGiftCode, publishInvitation, type GiftCodeCheck, type PublishResult } from "@/lib/publish/actions";
 import { WaitlistForm } from "./WaitlistForm";
@@ -195,6 +196,7 @@ export function PublishForm({ id, product, tier, url, state, termsUrl, waitlist 
           </div>
         )}
       </form>
+      <InviteStage id={id} />
     </div>
   );
 }

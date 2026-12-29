@@ -170,6 +170,7 @@
   fill: var(--sand);
 }
 .wrap {
+  position: relative;
   overflow-x: auto;
 }
 .table {
@@ -316,19 +317,38 @@
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 1000px) {
+/* Tablet e telefono: menu in alto, una riga sola che scorre. */
+@media (max-width: 1180px) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
   }
   .side {
     position: static;
     height: auto;
-    gap: 16px;
-    padding: 20px 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 14px 16px;
+    overflow: visible;
   }
-  .nav {
+  .brand {
+    padding: 0;
+  }
+  .side > .nav {
+    grid-area: 2 / 1 / auto / -1;
     flex-direction: row;
+    margin: 0 -16px;
+    padding: 0 16px;
     overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .session {
+    margin: 0;
+    padding: 0;
+    background: none;
+    font-size: 0;
   }
   .main {
     padding: 28px 16px 48px;
@@ -338,8 +358,80 @@
   }
   .kpis {
     grid-template-columns: 1fr 1fr;
+    gap: 12px;
   }
   .two {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Telefono: ogni riga della tabella diventa una scheda, con il nome della colonna accanto al valore. */
+@media (max-width: 760px) {
+  .card {
+    padding: 18px 16px;
+  }
+  .kpi strong {
+    font-size: 32px;
+  }
+  .weeks {
+    gap: 6px;
+    font-size: 11px;
+  }
+  .weeks svg {
+    height: 110px;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+  .table thead {
+    display: none;
+  }
+  .table tr {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .table tr:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .table td {
+    padding: 5px 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .table td:first-child {
+    padding-bottom: 8px;
+    font-size: 16px;
+  }
+  .table td[data-label] {
+    display: grid;
+    grid-template-columns: 9.5em minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+  }
+  .table td[data-label]::before {
+    content: attr(data-label);
+    grid-row: 1 / span 2;
+    align-self: start;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .table td[data-label] > * {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .table td:empty {
+    display: none;
+  }
+  .table audio {
+    width: 100%;
+  }
+  .form > *,
+  .form input:not([type="checkbox"]),
+  .form select {
+    width: 100%;
   }
 }

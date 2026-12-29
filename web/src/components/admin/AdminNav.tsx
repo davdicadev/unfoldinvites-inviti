@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import styles from "./Panel.module.css";
 
 const ITEMS = [
@@ -17,8 +18,14 @@ const ITEMS = [
 
 export function AdminNav() {
   const path = usePathname();
+  const list = useRef<HTMLUListElement>(null);
+  // Da telefono il menu scorre: la voce aperta si porta in vista.
+  useEffect(() => {
+    const el = list.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (list.current && el) list.current.scrollLeft = el.offsetLeft - 16;
+  }, [path]);
   return (
-    <ul className={styles.nav}>
+    <ul ref={list} className={styles.nav}>
       {ITEMS.map(([href, label]) => (
         <li key={href}>
           <Link href={href} aria-current={path === href ? "page" : undefined}>

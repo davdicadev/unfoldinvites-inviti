@@ -7,6 +7,7 @@ import { loadInvitation } from "@/lib/editor/server";
 import { inviteLabel } from "@/lib/publish/url";
 import { legalUrls } from "@/lib/site/urls";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { AreaFrame } from "../../../AreaFrame";
 import { PublishForm } from "./PublishForm";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,6 +31,7 @@ export default async function PublishPage({ params }: PageProps<"/app/inviti/[id
   const legal = legalUrls(locale);
   const { data: gift } = row?.unlocked_at ? { data: null } : await supabase.rpc("my_gift_link");
   return (
+    <AreaFrame task guestsOf={product === "invitation" && inv.tier === "complete" ? inv.id : null}>
     <PublishForm
       id={inv.id}
       product={product}
@@ -39,5 +41,6 @@ export default async function PublishPage({ params }: PageProps<"/app/inviti/[id
       termsUrl={legal.terms}
       waitlist={{ email: user.email ?? "", joined: gift?.[0]?.waitlisted ?? false, privacyUrl: legal.privacy }}
     />
+    </AreaFrame>
   );
 }

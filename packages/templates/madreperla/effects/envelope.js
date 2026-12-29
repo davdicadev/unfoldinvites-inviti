@@ -184,7 +184,11 @@ export function mountEnvelope(host, ctx, { onOpen, onMusicStart } = {}) {
     }
 
     const H = env.clientHeight;
-    const W = env.clientWidth;
+    // Da computer la busta è larga quanto lo schermo e la copertina sta nella metà destra:
+    // il biglietto, uscendo, si sposta dove poi c'è la copertina. Da telefono coincidono (dx = 0).
+    const place = cover?.getBoundingClientRect();
+    const W = place?.width || env.clientWidth;
+    const dx = place ? env.clientWidth / 2 - (place.left + place.width / 2) : 0;
 
     // 0–180 ms · tocco
     add(animate($('.env__seal'), [{ transform: 'scale(1)' }, { transform: 'scale(.94)', offset: 0.5 }, { transform: 'scale(1)' }], { duration: 180, easing: EASE.press }));
@@ -226,13 +230,13 @@ export function mountEnvelope(host, ctx, { onOpen, onMusicStart } = {}) {
     const s = Math.min(card.offsetWidth / W, 0.9);
     if (cover) {
       add(animate(cover, [
-        { opacity: 0, transform: `translateY(${dy}px) scale(${s})` },
-        { opacity: 1, transform: 'translateY(0) scale(1)' },
+        { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(${s})` },
+        { opacity: 1, transform: 'translate(0, 0) scale(1)' },
       ], { duration: 700, delay: 2100, easing: EASE.cover }));
     }
     add(animate(card, [
-      { opacity: 1, scale: '1' },
-      { opacity: 0, scale: `${1 / s}` },
+      { opacity: 1, scale: '1', translate: '0 0' },
+      { opacity: 0, scale: `${1 / s}`, translate: `${-dx}px 0` },
     ], { duration: 700, delay: 2100, easing: EASE.cover, fill: 'forwards' }));
 
     const end = add(animate(env, [{ visibility: 'visible' }, { visibility: 'visible' }], { duration: 2800 }));

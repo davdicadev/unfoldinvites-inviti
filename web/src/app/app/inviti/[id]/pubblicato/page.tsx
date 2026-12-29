@@ -9,6 +9,8 @@ import { myGiftLink } from "@/lib/launch/gift-link";
 import { invitationPin } from "@/lib/invitations/pin";
 import { inviteLabel, inviteUrl } from "@/lib/publish/url";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { cn } from "@/lib/cn";
+import { AreaFrame } from "../../../AreaFrame";
 import { GiftBlock } from "./GiftBlock";
 import { ShareCard } from "./ShareCard";
 import styles from "./page.module.css";
@@ -26,7 +28,7 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
   if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/pubblicato`);
   if (!UUID.test(id)) notFound();
   const supabase = await createClient();
-  const { data } = await supabase.from("invitations").select("id, product, published_slug, tier, pin_version").eq("id", id).maybeSingle();
+  const { data } = await supabase.from("invitations").select("id, product, published_slug, tier, pin_version, parent_invitation_id").eq("id", id).maybeSingle();
   if (!data) notFound();
   if (!data.published_slug) redirect(`/app/inviti/${id}/pubblica`);
   const t = await getTranslations("published");
@@ -34,6 +36,7 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
   const product = t(`products.${data.product}`);
   const gift = invitation ? await myGiftLink(supabase, (await getLocale()) as Locale) : null;
   return (
+    <AreaFrame task guestsOf={data.tier === "complete" ? (data.parent_invitation_id ?? id) : null}>
     <div className={styles.page}>
       <header className={styles.band}>
         <span className={styles.seal}>
@@ -44,7 +47,7 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
         </h1>
         <p className={styles.intro}>{invitation ? t("intro") : t("extraIntro", { product })}</p>
       </header>
-      <main className={styles.column}>
+      <main className={cn(styles.column, !invitation && styles.single)}>
         <ShareCard id={id} product={invitation ? null : product} pin={await invitationPin(id, data.pin_version)} url={inviteUrl(data.published_slug)} label={inviteLabel(data.published_slug)} />
         {gift && <GiftBlock url={gift.url} friends={gift.friends} />}
         {/* Proposta Save the Date e Pop-Up (D4-Pubblicato): inclusi nel Complete, a parte con Essential. */}
@@ -59,6 +62,7 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
             </Link>
           )}
         </section>}
+        <nav className={styles.after} aria-label={t("afterLabel")}>
         {invitation && data.tier === "complete" && (
           <Link href={`/app/inviti/${id}/ospiti`} className={styles.home}>
             {t("guests")} <Icon name="arrowRight" size={16} />
@@ -67,7 +71,9 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
         <Link href="/app" className={styles.home}>
           {t("home")} <Icon name="arrowRight" size={16} />
         </Link>
+        </nav>
       </main>
     </div>
+    </AreaFrame>
   );
 }

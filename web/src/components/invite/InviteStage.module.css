@@ -1,0 +1,26 @@
+.stage {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .stage {
+    position: sticky;
+    top: var(--bar, 0px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: start;
+    height: calc(100dvh - var(--bar, 0px));
+    padding: 32px;
+    background: var(--sage);
+  }
+  .phone {
+    height: min(640px, 100%);
+  }
+  .bare {
+    position: static;
+    height: 460px;
+    padding: 0;
+    background: none;
+  }
+}

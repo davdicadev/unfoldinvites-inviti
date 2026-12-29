@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { envelopeCatalog } from "@/lib/templates/catalog";
+import { AreaFrame } from "../AreaFrame";
 import { StartForm } from "./StartForm";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,5 +19,9 @@ export default async function StartPage() {
 
   const catalog = await envelopeCatalog(supabase);
 
-  return <StartForm catalog={catalog} userId={claims.claims.sub} />;
+  return (
+    <AreaFrame task guestsOf={null}>
+      <StartForm catalog={catalog} userId={claims.claims.sub} />
+    </AreaFrame>
+  );
 }

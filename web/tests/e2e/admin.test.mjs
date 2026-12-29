@@ -166,3 +166,17 @@ test("catalogo: brano caricato e pubblicato", async () => {
   sql(`delete from music_tracks where title = '${title}'`);
   assert.deepEqual(problems, []);
 });
+
+test("backoffice: nessuna pagina sborda, dal telefono al computer", async () => {
+  const wide = [];
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const name of ["", "lista", "codici", "referral", "inviti", "pareri", "catalogo", "funnel"]) {
+      await page.goto(`${BASE}/admin/${name}`);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (over > 0) wide.push(`/admin/${name} a ${width}px: ${over}px di troppo`);
+      if (process.env.SHOT && (width === 390 || width === 1024)) await shot(`${name || "home"}-${width}`);
+    }
+  }
+  assert.deepEqual(wide, []);
+});

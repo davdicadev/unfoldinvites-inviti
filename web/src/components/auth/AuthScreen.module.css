@@ -69,6 +69,7 @@
 }
 
 .heroTitle em {
+  white-space: nowrap;
   color: var(--cream);
 }
 
@@ -122,4 +123,61 @@
   text-align: center;
   font-size: 11px;
   color: var(--ink-3);
+}
+
+/* Da computer: benvenuto a sinistra a tutta altezza, accesso a destra. */
+@media (min-width: 960px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+  .band {
+    grid-row: 1 / -1;
+    display: flex;
+    padding: 0;
+  }
+  .band .column {
+    max-width: none;
+    margin: 0;
+    padding: 24px 56px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header,
+  .hero {
+    padding-inline: 0;
+  }
+  .ornament {
+    right: -180px;
+    top: 50%;
+    width: 640px;
+    height: 640px;
+    transform: translateY(-50%);
+  }
+  .heroTitle {
+    max-width: 8em;
+    font-size: clamp(48px, 5vw, 72px);
+  }
+  .heroText {
+    max-width: 420px;
+    font-size: 17px;
+  }
+  main.column {
+    align-self: center;
+    padding: 40px 24px;
+  }
+  .card {
+    margin: 0;
+    padding: 36px;
+  }
+  .benefits {
+    margin: 28px 12px 0;
+    font-size: 14px;
+  }
+  .legal {
+    margin: 0 auto;
+    font-size: 12px;
+  }
 }

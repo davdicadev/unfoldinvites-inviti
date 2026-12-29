@@ -49,3 +49,12 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+@media (min-width: 960px) {
+  .page {
+    justify-content: center;
+  }
+  .form {
+    padding: 32px;
+  }
+}

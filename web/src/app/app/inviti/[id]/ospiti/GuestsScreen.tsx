@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useTransition, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Icon, useToast } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -19,9 +19,11 @@ type Props = {
   links: Record<string, string | null>;
   published: boolean;
   rsvpOn: boolean;
+  /** Interruttore degli avvisi via email. */
+  notice: ReactNode;
 };
 
-export function GuestsScreen({ invitationId, days, guests, replies, opens, links, published, rsvpOn }: Props) {
+export function GuestsScreen({ invitationId, days, guests, replies, opens, links, published, rsvpOn, notice }: Props) {
   const t = useTranslations("guests");
   const [day, setDay] = useState<DayKey>("main");
   const [query, setQuery] = useState("");
@@ -71,6 +73,7 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
           </div>
         )}
 
+        <div className={styles.overview}>
         <section className={styles.card} aria-label={t("summary")}>
           <div className={styles.big}>
             <p>
@@ -114,6 +117,9 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
         )}
         {waitingOnly && <p className={styles.tip}>{t("remind.tip")}</p>}
 
+        </div>
+
+        <div className={styles.people}>
         {editing ? (
           <GuestForm
             key={editing === "new" ? "new" : editing.id}
@@ -123,7 +129,7 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
             onDone={() => setEditing(null)}
           />
         ) : (
-          <Button variant="secondary" block onClick={() => setEditing("new")}>
+          <Button variant="secondary" block className={styles.add} onClick={() => setEditing("new")}>
             <Icon name="plus" size={18} /> {t("add")}
           </Button>
         )}
@@ -162,6 +168,8 @@ export function GuestsScreen({ invitationId, days, guests, replies, opens, links
             )}
           </>
         )}
+        </div>
+        {notice}
       </main>
     </div>
   );

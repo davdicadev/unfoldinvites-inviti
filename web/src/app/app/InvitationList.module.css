@@ -66,9 +66,15 @@
   gap: 2px;
 }
 .meta {
+  overflow-wrap: anywhere;
   margin: 0;
   font-size: 13px;
   color: var(--ink-3);
+}
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 .codeLink {
   align-self: flex-start;
@@ -106,8 +112,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: var(--touch);
-  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  border-top: 1px solid var(--line-2);
 }
 .includedItem:first-child {
   border-top: 0;
@@ -162,4 +168,79 @@
   font-size: 15px;
   line-height: 1.55;
   color: var(--ink-2);
+}
+.account .codeLink {
+  margin-top: 14px;
+}
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 960px) {
+  .page {
+    max-width: none;
+    min-height: calc(100dvh - var(--bar, 0px));
+    padding-bottom: 64px;
+  }
+  .logo {
+    display: none;
+  }
+  .band {
+    gap: 10px;
+    padding: 40px max(32px, calc((100% - 1200px) / 2)) 44px;
+  }
+  .heroTitle {
+    font-size: 44px;
+  }
+  .body {
+    max-width: 1264px;
+    margin: 0 auto;
+    padding: 36px 32px;
+    gap: 24px;
+  }
+  .list {
+    gap: 20px;
+  }
+  /* L'invito a sinistra, quello che si porta dietro a destra. */
+  .invitation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 20px 40px;
+    padding: 8px;
+  }
+  .invitationHead .draftLink {
+    justify-content: flex-start;
+    gap: 12px;
+    font: 400 28px var(--serif);
+  }
+  .links {
+    grid-column: 1;
+    flex-flow: row wrap;
+    align-content: flex-start;
+    gap: 10px;
+  }
+  .included {
+    grid-area: 1 / 2 / span 2 / span 1;
+    padding: 20px 24px;
+  }
+  .create {
+    width: auto;
+    align-self: flex-start;
+    padding-inline: 36px;
+  }
+  /* Aiuto: domande a sinistra, contatti a destra. */
+  .help {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px 40px;
+    padding-top: 48px;
+  }
+  .help h1 {
+    grid-column: 1 / -1;
+    font-size: 44px;
+  }
 }

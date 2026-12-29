@@ -51,11 +51,11 @@ export default async function InvitationsPage({ searchParams }: PageProps<"/admi
                 {rows.map((r) => (
                   <tr key={r.id}>
                     <td>{r.couple || "Senza nomi"}</td>
-                    <td>
+                    <td data-label="Busta">
                       {r.template}
                       <small>{TIER[r.tier]}</small>
                     </td>
-                    <td>
+                    <td data-label="Link">
                       {r.slug && r.state === "online" ? (
                         <a href={inviteUrl(r.slug)} target="_blank" rel="noopener">
                           {r.slug}
@@ -64,14 +64,14 @@ export default async function InvitationsPage({ searchParams }: PageProps<"/admi
                         (r.slug ?? "–")
                       )}
                     </td>
-                    <td>
+                    <td data-label="Stato">
                       <span className={`${styles.tag} ${r.state === "online" ? styles.good : ""}`}>{STATE[r.state]}</span>
                     </td>
-                    <td>
+                    <td data-label="Festa">
                       {day(r.event_date)}
                       <small>{r.days === 1 ? "1 giorno" : `${r.days} giorni`}</small>
                     </td>
-                    <td>{day(r.expires_at)}</td>
+                    <td data-label="Online fino al">{day(r.expires_at)}</td>
                     <td>
                       <span className={styles.action}>
                         <a href={`/app/inviti/${r.id}/anteprima`} target="_blank" rel="noopener">

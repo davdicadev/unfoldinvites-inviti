@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getTemplate } from "@unfold/templates";
+import { InviteStage } from "@/components/invite/InviteStage";
 import { ButtonLink, Icon, Logo, type IconName } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { dayKeys, entries, statusOn, totals, type DayKey, type Entry } from "@/lib/guests/rules";
@@ -11,7 +12,7 @@ import { canChangeEnvelope, envelopeUntil } from "@/lib/invitations/envelope";
 import { invitationPin } from "@/lib/invitations/pin";
 import { todayInRome } from "@/lib/invitations/start-rules";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
-import { AreaNav } from "./AreaNav";
+import { AreaFrame } from "./AreaFrame";
 import { InvitationList } from "./InvitationList";
 import styles from "./page.module.css";
 
@@ -53,7 +54,7 @@ export default async function CoupleHome() {
   const keys = dayKeys(dates.length);
   const list = entries(guests, replies);
   const sum = totals(list, "main");
-  const latest = list.filter((e) => e.reply).slice(0, 3);
+  const latest = list.filter((e) => e.reply).slice(0, 6);
   const days = inv.event_date ? Math.round((Date.parse(inv.event_date) - Date.parse(todayInRome())) / 86_400_000) : null;
   const utc = (d: string) => new Date(`${d}T12:00:00Z`);
   const when = dates.length ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).formatRange(utc(dates[0]), utc(dates[dates.length - 1])) : "";
@@ -76,6 +77,7 @@ export default async function CoupleHome() {
   ];
 
   return (
+    <AreaFrame guestsOf={complete ? inv.id : null}>
     <div className={styles.page}>
       <header className={styles.head}>
         <Logo />
@@ -83,8 +85,9 @@ export default async function CoupleHome() {
           {(content.couple?.partner1 ?? user.email ?? "U").charAt(0).toUpperCase()}
         </Link>
       </header>
-      <main className={styles.main}>
+      <main className={cn(styles.main, !complete && styles.noGuests)}>
         <section className={styles.hero} aria-labelledby="sposi">
+          <div className={styles.heroText}>
           <div className={styles.heroTop}>
             <span className={styles.online}>{t("online")}</span>
             <span>{[getTemplate(inv.template_id)?.name, content.languages?.map((l) => l.toUpperCase()).join(" + ")].filter(Boolean).join(" · ")}</span>
@@ -106,10 +109,12 @@ export default async function CoupleHome() {
               {t("modify")}
             </ButtonLink>
           </div>
+          </div>
+          <InviteStage id={inv.id} bare />
         </section>
 
         {complete && (
-          <section aria-labelledby="ultime">
+          <section className={styles.latest} aria-labelledby="ultime">
             <div className={styles.sectionHead}>
               <h2 id="ultime">{t("latest")}</h2>
               <Link href={`/app/inviti/${inv.id}/ospiti`}>{t("all")}</Link>
@@ -142,7 +147,7 @@ export default async function CoupleHome() {
           </section>
         )}
 
-        <section aria-labelledby="invito">
+        <section className={styles.yours} aria-labelledby="invito">
           <div className={styles.sectionHead}>
             <h2 id="invito">{t("yours")}</h2>
           </div>
@@ -174,8 +179,8 @@ export default async function CoupleHome() {
           </div>
         </section>
       </main>
-      <AreaNav guestsOf={complete ? inv.id : null} />
     </div>
+    </AreaFrame>
   );
 }
 

@@ -402,3 +402,83 @@
   color: var(--sage-800);
   white-space: nowrap;
 }
+
+/* Da computer: la busta a sinistra resta in vista mentre a destra si compila. */
+@media (min-width: 960px) {
+  .page {
+    min-height: calc(100dvh - var(--bar, 0px));
+    padding-bottom: 130px;
+  }
+  .column {
+    max-width: 1264px;
+    padding: 40px 32px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 0 56px;
+  }
+  .topbar {
+    grid-column: 1 / -1;
+    padding: 0 0 20px;
+  }
+  .autosave {
+    margin: 0;
+    text-align: right;
+  }
+  .choose {
+    position: sticky;
+    top: calc(var(--bar, 0px) + 24px);
+  }
+  .hero {
+    padding: 0;
+  }
+  .title {
+    font-size: 44px;
+  }
+  .envelopes > .sectionTitle,
+  .envelopes > .demo,
+  .envelopes > .error {
+    margin: 0;
+  }
+  .scroller {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 4px 2px 8px;
+  }
+  .envelope {
+    width: auto;
+  }
+  .swatch {
+    height: auto;
+    aspect-ratio: 3 / 4.6;
+  }
+  .envTag {
+    font-size: 12px;
+  }
+  .details > .card {
+    margin: 0 0 20px;
+    padding: 28px;
+  }
+  .footer {
+    padding-inline: 32px;
+  }
+  .footerInner {
+    max-width: 1200px;
+    flex-flow: row-reverse wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footerInner > button {
+    width: auto;
+    padding-inline: 48px;
+  }
+  .footer .error {
+    flex-basis: 100%;
+    order: -1;
+    text-align: right;
+  }
+  .payNote {
+    font-size: 13px;
+  }
+}

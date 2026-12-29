@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { UUID } from "@/lib/editor/steps";
+import { AreaFrame } from "../../../AreaFrame";
 import { UnlockForm } from "./UnlockForm";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,5 +25,9 @@ export default async function UnlockPage({ params }: PageProps<"/app/inviti/[id]
     .maybeSingle();
   if (!inv || inv.product !== "invitation" || inv.owner_id !== user.id || inv.studio_id) notFound();
   if (inv.unlocked_at) redirect("/app");
-  return <UnlockForm id={inv.id} tier={inv.tier} />;
+  return (
+    <AreaFrame task guestsOf={inv.tier === "complete" ? inv.id : null}>
+      <UnlockForm id={inv.id} tier={inv.tier} />
+    </AreaFrame>
+  );
 }

@@ -7,6 +7,13 @@
   flex-direction: column;
   gap: 16px;
 }
+.lead,
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
 .back {
   display: inline-flex;
   align-items: center;
@@ -100,4 +107,44 @@
   margin: 0;
   font-size: 14px;
   color: var(--danger);
+}
+
+/* Da computer: di cosa si tratta a sinistra, cosa fare a destra. */
+@media (min-width: 960px) {
+  .page {
+    max-width: 1264px;
+    min-height: calc(100dvh - var(--bar, 0px));
+    padding: 48px 32px 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    align-items: start;
+    gap: 64px;
+  }
+  .lead {
+    position: sticky;
+    top: calc(var(--bar, 0px) + 48px);
+  }
+  .title {
+    font-size: 44px;
+  }
+  .lead .text {
+    font-size: 16px;
+  }
+  .content {
+    gap: 20px;
+    padding: 36px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sheet);
+    background: var(--white);
+  }
+  /* Le card della pagina PIN stanno già dentro il riquadro. */
+  .content > .card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .content > .card + .card {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
 }

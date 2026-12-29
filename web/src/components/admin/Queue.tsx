@@ -32,11 +32,11 @@ export function Queue({ rows, full }: { rows: QueueRow[]; full?: boolean }) {
                 {r.name ?? "Senza nome"}
                 <small>{r.email}</small>
               </td>
-              <td>{wedding(r.wedding_month, r.wedding_year)}</td>
-              <td>{r.referred_by ? "Referral" : (SOURCE[r.source ?? "altro"] ?? r.source)}</td>
-              <td>{r.friends}</td>
-              <td>{DRAFT[r.draft]}</td>
-              {full && <td>{day(r.subscribed_at)}</td>}
+              <td data-label="Matrimonio">{wedding(r.wedding_month, r.wedding_year)}</td>
+              <td data-label="Arrivo">{r.referred_by ? "Referral" : (SOURCE[r.source ?? "altro"] ?? r.source)}</td>
+              <td data-label="Amici portati">{r.friends}</td>
+              <td data-label="Bozza">{DRAFT[r.draft]}</td>
+              {full && <td data-label="Iscritti il">{day(r.subscribed_at)}</td>}
               <td>
                 {r.code_state && (
                   <>
