@@ -99,6 +99,9 @@ export function csvCell(v: string | number): string {
   return /[";\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+/** Tabella CSV: BOM e punto e virgola, così Excel in italiano apre le colonne giuste. */
+export const csv = (rows: Array<Array<string | number>>) => `\uFEFF${rows.map((r) => r.map(csvCell).join(";")).join("\r\n")}\r\n`;
+
 /** File per il catering: chi viene quel giorno, con i totali. Senza i messaggi agli sposi. */
 export function cateringCsv(list: Entry[], day: DayKey, head: { name: string; adults: string; children: string; vegetarians: string; allergies: string; table: string; total: string }): string {
   const coming = list.filter((e) => statusOn(e, day) === "yes").sort((a, b) => a.name.localeCompare(b.name, "it"));
@@ -108,6 +111,5 @@ export function cateringCsv(list: Entry[], day: DayKey, head: { name: string; ad
     ...coming.map((e) => [e.name, 1 + e.reply!.companions, e.reply!.children, e.reply!.vegetarians, e.reply!.allergies ?? "", e.guest?.table ?? ""]),
     [head.total, t.yes - t.children, t.children, t.vegetarians, t.kitchenNotes, ""],
   ];
-  // BOM e punto e virgola: Excel in italiano apre il file con le colonne giuste.
-  return `\uFEFF${rows.map((r) => r.map(csvCell).join(";")).join("\r\n")}\r\n`;
+  return csv(rows);
 }

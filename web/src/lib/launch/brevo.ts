@@ -26,3 +26,41 @@ export async function addToBrevoList(s: Signup): Promise<void> {
   });
   if (!res.ok) throw new Error(`brevo_add_${res.status}`);
 }
+
+type Contact = { email?: string; createdAt?: string; attributes?: Record<string, unknown> };
+
+/** Tutti gli iscritti confermati della lista (Brevo ce li mette solo dopo la conferma). null se non è collegata. */
+export async function brevoContacts() {
+  const key = process.env.BREVO_API_KEY;
+  const listId = Number(process.env.BREVO_LIST_ID);
+  if (!key || !listId) return null;
+  const out = [];
+  for (let offset = 0; offset < 20_000; offset += 500) {
+    const res = await fetch(`https://api.brevo.com/v3/contacts/lists/${listId}/contacts?limit=500&offset=${offset}`, {
+      headers: { "api-key": key, accept: "application/json" },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) throw new Error(`brevo_list_${res.status}`);
+    const { contacts = [] } = (await res.json()) as { contacts?: Contact[] };
+    for (const c of contacts) {
+      if (!c.email) continue;
+      const a = c.attributes ?? {};
+      const text = (k: string) => (a[k] == null || a[k] === "" ? null : String(a[k]).trim());
+      const int = (k: string) => (Number.isInteger(Number(a[k])) && Number(a[k]) > 0 ? Number(a[k]) : null);
+      const joined = Date.parse(text("DATA_ISCRIZIONE") ?? c.createdAt ?? "");
+      out.push({
+        email: c.email,
+        name: text("NOME"),
+        month: int("MESE_MATRIMONIO"),
+        year: int("ANNO_MATRIMONIO"),
+        locale: text("LINGUA")?.toLowerCase() === "en" ? "en" : "it",
+        ref_code: text("REF_CODE")?.toLowerCase() ?? null,
+        referred_by: text("REFERRED_BY")?.toLowerCase() ?? null,
+        source: text("SORGENTE"),
+        subscribed_at: Number.isNaN(joined) ? null : new Date(joined).toISOString(),
+      });
+    }
+    if (contacts.length < 500) break;
+  }
+  return out;
+}

@@ -1,25 +1,17 @@
 "use client";
 
-import qrcode from "qrcode-generator";
 import { useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Icon } from "@/components/ui";
 import { saveBlob } from "@/lib/client/download";
+import { qrCells } from "@/lib/client/qr";
 import styles from "./page.module.css";
 
 /** QR del link, da mostrare o da scaricare in PNG per un biglietto stampato. */
 export function QrCode({ url, name }: { url: string; name: string }) {
   const t = useTranslations("published");
   const dialog = useRef<HTMLDialogElement>(null);
-  const { size, path, dark } = useMemo(() => {
-    const qr = qrcode(0, "M");
-    qr.addData(url);
-    qr.make();
-    const n = qr.getModuleCount();
-    const cells: Array<[number, number]> = [];
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) cells.push([x + 4, y + 4]);
-    return { size: n + 8, dark: cells, path: cells.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join("") };
-  }, [url]);
+  const { size, path, dark } = useMemo(() => qrCells(url), [url]);
 
   const download = () => {
     const px = Math.ceil(1600 / size);

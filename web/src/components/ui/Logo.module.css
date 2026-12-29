@@ -36,3 +36,9 @@
   font: 600 10px var(--sans);
   letter-spacing: 0.12em;
 }
+
+.admin {
+  font: 600 10px var(--sans);
+  letter-spacing: 0.18em;
+  opacity: 0.75;
+}

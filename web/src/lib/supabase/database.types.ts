@@ -225,14 +225,14 @@ isOneToOne: true
                   ]
                 },"invitations": {
                   Row: {
-                    "content": NonNullable<Json>,"created_at": string,"days": NonNullable<Json>,"event_date": string | null,"expires_at": string | null,"id": string,"languages": (string)[],"notify_replies": boolean,"owner_id": string | null,"parent_invitation_id": string | null,"pin_last": number,"pin_version": number | null,"product": Database["public"]['Enums']["product"],"publish_count": number,"published_at": string | null,"published_slug": string | null,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"studio_id": string | null,"template_id": string,"tier": Database["public"]['Enums']["tier"],"unlocked_at": string | null,"updated_at": string
+                    "content": NonNullable<Json>,"created_at": string,"days": NonNullable<Json>,"event_date": string | null,"expires_at": string | null,"id": string,"languages": (string)[],"notify_replies": boolean,"owner_id": string | null,"parent_invitation_id": string | null,"pin_last": number,"pin_version": number | null,"product": Database["public"]['Enums']["product"],"publish_count": number,"published_at": string | null,"published_content": Json | null,"published_slug": string | null,"published_template": string | null,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"studio_id": string | null,"template_id": string,"tier": Database["public"]['Enums']["tier"],"unlocked_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"notify_replies"?: boolean,"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_slug"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id": string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
+                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"notify_replies"?: boolean,"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_content"?: Json | null,"published_slug"?: string | null,"published_template"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id": string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"notify_replies"?: boolean,"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_slug"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id"?: string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
+                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"notify_replies"?: boolean,"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_content"?: Json | null,"published_slug"?: string | null,"published_template"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id"?: string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -240,6 +240,12 @@ isOneToOne: true
       columns: ["parent_invitation_id"]
 isOneToOne: false
       referencedRelation: "invitations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invitations_published_template_fkey"
+      columns: ["published_template"]
+isOneToOne: false
+      referencedRelation: "templates"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "invitations_studio_id_fkey"
@@ -254,6 +260,20 @@ isOneToOne: false
       referencedRelation: "templates"
       referencedColumns: ["id"]
     }
+                  ]
+                },"launch_settings": {
+                  Row: {
+                    "code_days": number,"id": boolean,"referral_goal": number,"seats": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code_days"?: number,"id"?: boolean,"referral_goal"?: number,"seats"?: number
+                  }
+                  Update: {
+                    "code_days"?: number,"id"?: boolean,"referral_goal"?: number,"seats"?: number
+                  }
+                  Relationships: [
+                    
                   ]
                 },"music_tracks": {
                   Row: {
@@ -445,7 +465,44 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "change_envelope":
+            "admin_assign_code":
+{ Args: { "p_entry": string }; Returns: {
+              "code": string,"email": string,"expires_at": string,"locale": string,"name": string
+            }[]
+                           },
+"admin_create_codes":
+{ Args: { "p_count": number,"p_expires": string,"p_note": string,"p_source": Database["public"]['Enums']["gift_code_source"],"p_tier": Database["public"]['Enums']["tier"] }; Returns: string[]
+                           },
+"admin_funnel":
+{ Args: { "p_days": number }; Returns: {
+              "event": string,"median_hours": number,"n": number
+            }[]
+                           },
+"admin_invitations":
+{ Args: { "p_filter": string,"p_limit": number,"p_offset": number,"p_search": string }; Returns: {
+              "can_republish": boolean,"couple": string,"created_at": string,"days": number,"event_date": string,"expires_at": string,"id": string,"publish_count": number,"slug": string,"state": string,"template": string,"tier": Database["public"]['Enums']["tier"],"total": number
+            }[]
+                           },
+"admin_overview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_referrals":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "code": string,"friend_names": (string)[],"friends": number,"referrer": string,"with_code": number
+            }[]
+                           },
+"admin_revoke_code":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"admin_sync_waitlist":
+{ Args: { "p_rows": Json }; Returns: number
+                           },
+"admin_waitlist":
+{ Args: { "p_limit": number,"p_offset": number,"p_search": string,"p_waiting": boolean }; Returns: {
+              "code": string,"code_state": string,"draft": string,"email": string,"friends": number,"id": string,"name": string,"referred_by": string,"source": string,"subscribed_at": string,"total": number,"wedding_month": number,"wedding_year": number
+            }[]
+                           },
+"change_envelope":
 { Args: { "p_content": Json,"p_invitation": string,"p_template": string }; Returns: undefined
                            },
 "check_gift_code":

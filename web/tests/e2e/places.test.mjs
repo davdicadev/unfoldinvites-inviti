@@ -36,6 +36,7 @@ before(async () => {
 });
 after(async () => {
   await browser?.close();
+  fake.closeAllConnections(); // l'app tiene aperte le connessioni: senza, close() aspetta
   await new Promise((r) => fake.close(r));
 });
 

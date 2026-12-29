@@ -77,6 +77,8 @@ export async function writePublication(p: {
   slug: string;
   previousSlug: string | null;
   expiresAt: string | null;
+  /** Il backoffice ripubblica senza vedere gli ospiti: la lista già online resta com'è. */
+  keepGuests?: boolean;
 }): Promise<void> {
   const store = await publishStore();
   const dir = assetDir(p.template);
@@ -90,7 +92,7 @@ export async function writePublication(p: {
 
   await store.put(`r/${p.invitationId}.json`, JSON.stringify(plan.rsvp), "application/json");
   // I link personali della lista invitati, prima che la pagina nuova vada online.
-  await syncGuests(p.invitationId, p.content);
+  if (!p.keepGuests) await syncGuests(p.invitationId, p.content);
   await store.put(pointerKey(p.slug), JSON.stringify(plan.pointer), "application/json");
   if (p.previousSlug && p.previousSlug !== p.slug) {
     const redirect: PublishedPointer = { redirect: p.slug };

@@ -15,10 +15,12 @@ const CODE_LENGTH = 6;
 type Props = {
   /** Dove andare dopo l'accesso (già validato dal server). */
   next: string;
+  /** false nel backoffice: niente account nuovi da qui. */
+  createUser?: boolean;
 };
 
 /** Accesso senza password: email → codice OTP a 6 cifre (D4-Accesso). */
-export function LoginForm({ next }: Props) {
+export function LoginForm({ next, createUser = true }: Props) {
   const t = useTranslations("login");
   const router = useRouter();
   const [step, setStep] = useState<"email" | "code">("email");
@@ -43,9 +45,10 @@ export function LoginForm({ next }: Props) {
     try {
       const { error: err } = await createClient().auth.signInWithOtp({
         email: target,
-        options: { shouldCreateUser: true },
+        options: { shouldCreateUser: createUser },
       });
-      if (err) {
+      // Senza creazione, un indirizzo sconosciuto dà "otp_disabled": non lo riveliamo.
+      if (err && !(err.code === "otp_disabled" && !createUser)) {
         setError(loginErrorKey(err));
         return false;
       }

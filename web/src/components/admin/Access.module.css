@@ -1,0 +1,51 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 48px 16px;
+  background: var(--sage-900);
+}
+.card {
+  width: 100%;
+  max-width: 440px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+.form h1 {
+  font-size: 26px;
+}
+.qr {
+  width: 200px;
+  margin: 0 auto;
+  color: var(--sage-900);
+}
+.secret {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.secret code {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--danger);
+}
+.link {
+  min-height: var(--touch);
+  border: 0;
+  background: none;
+  font: 600 14px var(--sans);
+  color: var(--sage-800);
+  text-decoration: underline;
+  cursor: pointer;
+}

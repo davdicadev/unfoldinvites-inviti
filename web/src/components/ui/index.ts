@@ -1,5 +1,5 @@
 export { BottomNav, type BottomNavItem } from "./BottomNav";
-export { Button, ButtonLink } from "./Button";
+export { Button, ButtonLink, type ButtonVariant } from "./Button";
 export { Card } from "./Card";
 export { Field } from "./Field";
 export { Icon, type IconName } from "./Icon";

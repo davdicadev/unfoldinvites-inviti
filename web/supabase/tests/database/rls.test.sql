@@ -9,7 +9,7 @@ select plan(105);
 create function pg_temp.as_user(p_id uuid, p_aal text default 'aal1') returns void language plpgsql as $$
 begin
   perform set_config('role', 'authenticated', true);
-  perform set_config('request.jwt.claims', json_build_object('sub', p_id, 'role', 'authenticated', 'aal', p_aal)::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', p_id, 'role', 'authenticated', 'aal', p_aal, 'amr', json_build_array(json_build_object('method', case p_aal when 'aal2' then 'totp' else 'otp' end, 'timestamp', extract(epoch from now())::bigint)))::text, true);
 end;
 $$;
 

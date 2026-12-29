@@ -39,7 +39,7 @@ export async function serveInvites(port) {
     res.writeHead(r.status, headers).end(Buffer.from(await r.arrayBuffer()));
   });
   await new Promise((r) => server.listen(port, r));
-  return { origin, db, close: () => server.close() };
+  return { origin, db, close: () => (server.close(), server.closeAllConnections()) };
 }
 
 /** Un invito Complete pubblicato, con la festa di `days` giorni. */

@@ -8,12 +8,14 @@ import { StepSections } from "@/components/editor/StepSections";
 import styles from "@/components/editor/Steps.module.css";
 import { musicLibrary } from "@/lib/editor/music";
 import { isStep } from "@/lib/editor/steps";
+import { trackStep } from "@/lib/launch/funnel";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function EditorStep({ params }: PageProps<"/app/inviti/[id]/modifica/[passo]">) {
   const { id, passo } = await params;
   if (passo === "foto") redirect(`/app/inviti/${id}/modifica/sezioni`);
   if (!isStep(passo)) notFound();
+  await trackStep(id, `step.${passo}`);
   if (passo === "giorni") return <StepDays />;
   if (passo === "sezioni") {
     const supabase = await createClient();

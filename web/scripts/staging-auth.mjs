@@ -32,6 +32,9 @@ const config = {
   mailer_templates_magic_link_content: template,
   mailer_subjects_confirmation: subject,
   mailer_templates_confirmation_content: template,
+  // Seconda verifica del backoffice (app TOTP)
+  mfa_totp_enroll_enabled: true,
+  mfa_totp_verify_enabled: true,
   rate_limit_email_sent: 30,
   rate_limit_otp: 30,
   rate_limit_verify: 30,
@@ -55,5 +58,5 @@ if (!res.ok) {
   process.exit(1);
 }
 const saved = await res.json();
-const check = ["site_url", "uri_allow_list", "mailer_otp_length", "mailer_otp_exp", "smtp_host", "smtp_admin_email", "rate_limit_email_sent"];
+const check = ["site_url", "uri_allow_list", "mailer_otp_length", "mailer_otp_exp", "smtp_host", "smtp_admin_email", "rate_limit_email_sent", "mfa_totp_verify_enabled"];
 for (const k of check) console.log(`${k}: ${saved[k]}`);

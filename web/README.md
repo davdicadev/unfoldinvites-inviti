@@ -60,6 +60,9 @@ Regole dei permessi (RLS):
 - Gli sposi vedono solo i loro inviti; un planner solo quelli del suo studio (owner ed editor modificano, viewer legge);
   gli sposi collegati a un invito del planner lo leggono e commentano (in modalità "edit" lo modificano).
 - Dal client si creano solo bozze e si modificano solo i contenuti: stato, livello, pubblicazione e PIN passano dal server.
+- Per dare il ruolo admin (SQL Editor di Supabase, dopo un primo accesso da `/app`):
+  `update public.profiles set role = 'admin' where id = (select id from auth.users where email = '<email>');`
+  Poi si entra da `/admin/accesso` e si collega l'app di verifica.
 - L'admin vede i dati solo con sessione a due fattori (aal2) e non vede mai gli ospiti. Le risposte RSVP non sono in Supabase (D1).
 - Stato, crediti e codice partner degli studi li cambia solo l'admin. `audit_log` è solo in aggiunta.
 
@@ -68,7 +71,7 @@ http://127.0.0.1:54324. Le chiamate di invio e verifica del codice partono dal b
 Supabase valgono per l'IP di chi prova.
 
 Da fare prima dello staging: Turnstile sull'invio del codice (captcha di Supabase), SMTP di Brevo per le email (deciso),
-uscita dell'admin dopo 8 ore (con il backoffice).
+uscita dell'admin dopo 8 ore: fatta con il backoffice.
 
 Note:
 - Nuovi servizi esterni (script, chiamate, immagini) vanno aggiunti alla CSP in `src/lib/security/csp.ts`.

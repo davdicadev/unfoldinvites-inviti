@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
+import { trackStep } from "@/lib/launch/funnel";
 import { loadInvitation } from "@/lib/editor/server";
 import { inviteLabel } from "@/lib/publish/url";
 import { legalUrls } from "@/lib/site/urls";
@@ -21,6 +22,7 @@ export default async function PublishPage({ params }: PageProps<"/app/inviti/[id
   const inv = await loadInvitation(id);
   if (!inv) notFound();
   if (inv.template.product !== "invitation") redirect(`/app/inviti/${id}/anteprima`);
+  await trackStep(id, "publish.open");
   const supabase = await createClient();
   const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug").eq("id", id).maybeSingle();
   const locale = (await getLocale()) as Locale;
