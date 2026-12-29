@@ -16,3 +16,4 @@ export { createDraft, moveDay, setDayCount, setLanguages, syncDerived, mainDay, 
 export { LOCALES, isLocalizedValue, pickText, resolveLanguage } from './core/l10n.js';
 export { TRAVEL_ICONS } from './core/icons.js';
 export { INCLUDED_PRODUCTS, includedTemplate, includedDraft } from './core/included.js';
+export { switchTemplate } from './core/switch.js';

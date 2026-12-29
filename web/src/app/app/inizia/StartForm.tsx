@@ -10,10 +10,10 @@ import { cn } from "@/lib/cn";
 import { createDraftAction, type StartState } from "@/lib/invitations/actions";
 import { formatPrice, PRICES } from "@/lib/pricing";
 import { NAME_MAX, PLACE_MAX, todayInRome, type StartField } from "@/lib/invitations/start-rules";
+import type { CatalogItem } from "@/lib/templates/catalog";
 import styles from "./StartForm.module.css";
 
 /** preview: foto della busta chiusa del template (null: si disegna una busta semplice). */
-export type CatalogItem = { id: string; name: string; collection: string; preview: string | null };
 
 type Tier = "essential" | "complete";
 type DayCount = "1" | "2" | "3";
@@ -300,7 +300,7 @@ export function StartForm({ catalog, userId }: { catalog: CatalogItem[]; userId:
 }
 
 /** Scelta della busta: card orizzontali scorrevoli, radiogroup con le frecce. */
-function EnvelopePicker({
+export function EnvelopePicker({
   label,
   items,
   value,

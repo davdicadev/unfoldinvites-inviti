@@ -9,6 +9,7 @@ import { inviteUrl } from "@/lib/publish/url";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { AreaNav } from "../../../AreaNav";
 import { GuestsScreen } from "./GuestsScreen";
+import { NoticeSwitch } from "./NoticeSwitch";
 import styles from "./page.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -66,6 +67,7 @@ export default async function GuestsPage({ params }: PageProps<"/app/inviti/[id]
       published={!!inv.published_slug}
       rsvpOn={!!content.sections?.some((s) => s.type === "rsvp" && s.enabled !== false)}
       />
+      <NoticeSwitch id={id} initial={inv.notify_replies} />
       <AreaNav guestsOf={id} />
     </ToastProvider>
   );

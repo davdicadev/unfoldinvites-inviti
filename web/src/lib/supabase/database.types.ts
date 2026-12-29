@@ -225,14 +225,14 @@ isOneToOne: true
                   ]
                 },"invitations": {
                   Row: {
-                    "content": NonNullable<Json>,"created_at": string,"days": NonNullable<Json>,"event_date": string | null,"expires_at": string | null,"id": string,"languages": (string)[],"owner_id": string | null,"parent_invitation_id": string | null,"pin_last": number,"pin_version": number | null,"product": Database["public"]['Enums']["product"],"publish_count": number,"published_at": string | null,"published_slug": string | null,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"studio_id": string | null,"template_id": string,"tier": Database["public"]['Enums']["tier"],"unlocked_at": string | null,"updated_at": string
+                    "content": NonNullable<Json>,"created_at": string,"days": NonNullable<Json>,"event_date": string | null,"expires_at": string | null,"id": string,"languages": (string)[],"notify_replies": boolean,"owner_id": string | null,"parent_invitation_id": string | null,"pin_last": number,"pin_version": number | null,"product": Database["public"]['Enums']["product"],"publish_count": number,"published_at": string | null,"published_slug": string | null,"slug": string | null,"status": Database["public"]['Enums']["invitation_status"],"studio_id": string | null,"template_id": string,"tier": Database["public"]['Enums']["tier"],"unlocked_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_slug"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id": string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
+                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"notify_replies"?: boolean,"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_slug"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id": string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_slug"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id"?: string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
+                    "content"?: NonNullable<Json>,"created_at"?: string,"days"?: NonNullable<Json>,"event_date"?: string | null,"expires_at"?: string | null,"id"?: string,"languages"?: (string)[],"notify_replies"?: boolean,"owner_id"?: string | null,"parent_invitation_id"?: string | null,"pin_last"?: number,"pin_version"?: number | null,"product"?: Database["public"]['Enums']["product"],"publish_count"?: number,"published_at"?: string | null,"published_slug"?: string | null,"slug"?: string | null,"status"?: Database["public"]['Enums']["invitation_status"],"studio_id"?: string | null,"template_id"?: string,"tier"?: Database["public"]['Enums']["tier"],"unlocked_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -279,6 +279,20 @@ isOneToOne: false
                   }
                   Update: {
                     "created_at"?: string,"display_name"?: string | null,"id"?: string,"locale"?: string,"role"?: Database["public"]['Enums']["profile_role"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"referral_codes": {
+                  Row: {
+                    "code": string,"created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -431,7 +445,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "check_gift_code":
+            "change_envelope":
+{ Args: { "p_content": Json,"p_invitation": string,"p_template": string }; Returns: undefined
+                           },
+"check_gift_code":
 { Args: { "p_code": string,"p_invitation": string }; Returns: {
               "source": Database["public"]['Enums']["gift_code_source"],"status": string,"tier": Database["public"]['Enums']["tier"]
             }[]
@@ -461,11 +478,19 @@ isOneToOne: false
 "create_included_product":
 { Args: { "p_content": Json,"p_parent": string,"p_template": string }; Returns: string
                            },
+"join_waitlist":
+{ Args: { "p_consent": boolean,"p_locale": string,"p_month": number,"p_name": string,"p_year": number }; Returns: string
+                           },
 "log_admin_action":
 { Args: { "p_action": string,"p_details"?: Json,"p_target_id": string,"p_target_table": string }; Returns: undefined
                            },
 "mark_published":
 { Args: { "p_invitation": string,"p_slug": string }; Returns: string
+                           },
+"my_gift_link":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "code": string,"friends": number,"waitlisted": boolean
+            }[]
                            },
 "redeem_gift_code":
 { Args: { "p_code": string,"p_invitation": string }; Returns: string

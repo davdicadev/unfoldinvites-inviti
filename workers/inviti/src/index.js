@@ -12,6 +12,7 @@
 // I file in R2 li scrive l'app alla pubblicazione (web/src/lib/publish).
 
 import { countOpen, findGuest, guestDays } from "./guests.js";
+import { notifyCouples } from "./notify.js";
 import { checkPin, pinCookie, pinOpen, pinPage } from "./pin.js";
 import { handleRsvp, purge } from "./rsvp.js";
 
@@ -203,6 +204,10 @@ function forwarded(request, url) {
 
 export default {
   fetch: handle,
-  /** Ogni notte: cancella le risposte scadute (wrangler.jsonc, triggers). */
-  scheduled: (event, env) => purge(env, (id) => readJson(env.INVITI, `r/${id}.json`), new Date(event.scheduledTime)),
+  /** Ogni notte cancella le risposte scadute; di giorno, ogni ora, avvisa gli sposi (wrangler.jsonc, triggers). */
+  scheduled: (event, env) => {
+    const now = new Date(event.scheduledTime);
+    if (event.cron === "7 7-19 * * *") return notifyCouples(env, (id) => readJson(env.INVITI, `n/${id}.json`), now);
+    return purge(env, (id) => readJson(env.INVITI, `r/${id}.json`), now);
+  },
 };

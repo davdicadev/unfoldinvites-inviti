@@ -68,7 +68,8 @@
       "guests": "Ospiti",
       "invitations": "Inviti",
       "help": "Aiuto"
-    }
+    },
+    "changeEnvelope": "Cambia busta"
   },
   "start": {
     "metaTitle": "Si comincia",
@@ -591,7 +592,6 @@
     },
     "noCodeTitle": "La vostra bozza resta qui",
     "noCodeText": "I posti gratuiti si assegnano dalla lista d'attesa. Iscrivetevi: quando c'è un posto vi mandiamo un codice regalo, e la bozza vi aspetta così com'è.",
-    "noCodeLink": "Iscrivetevi alla lista d'attesa",
     "privacy": "Invito fuori da Google, con un PIN se lo volete. Potete modificarlo e ripubblicarlo quando volete.",
     "submit": "Pubblica il nostro invito",
     "republish": "Ripubblica l'invito",
@@ -780,6 +780,11 @@
         "main": "matrimonio",
         "after": "giorno-dopo"
       }
+    },
+    "notice": {
+      "title": "Avvisi via email",
+      "text": "Vi scriviamo quando arrivano nuove risposte, al massimo una volta al giorno.",
+      "failed": "Non siamo riusciti a salvare. Riprovate."
     }
   },
   "privacy": {
@@ -836,7 +841,13 @@
     "no": "Non può venire",
     "allDays": "{n, plural, =2 {Ci sarà tutti e due i giorni} other {Ci sarà tutti e tre i giorni}}",
     "onlyDays": "Solo {days}",
-    "vegetarians": "{n, plural, one {vegetariano} other {# vegetariani}}"
+    "vegetarians": "{n, plural, one {vegetariano} other {# vegetariani}}",
+    "opinionTitle": "Vi piace Unfold? Diteci come va",
+    "opinionText": "Due righe ci aiutano a far conoscere gli inviti ad altre coppie.",
+    "opinionCta": "Lascia un parere",
+    "giftCta": "Regala un invito",
+    "envelope": "Cambia busta",
+    "freeUntil": "gratis fino al {date}"
   },
   "help": {
     "title": "Aiuto",
@@ -865,6 +876,57 @@
         "q": "Per quanto resta online?",
         "a": "Fino a 12 mesi dopo il matrimonio. Potete scaricare la versione offline e tenerla per sempre."
       }
+    }
+  },
+  "gift": {
+    "eyebrow": "Regalate un invito",
+    "title": "Conoscete un'altra coppia che si sposa?",
+    "text": "Col vostro link anche loro ricevono un invito gratuito, finché ci sono posti.",
+    "friends": "{n, plural, one {Una coppia si è iscritta col vostro link} other {# coppie si sono iscritte col vostro link}}",
+    "cta": "Condividi il link regalo",
+    "copied": "Messaggio copiato: incollatelo dove volete.",
+    "manual": "Copiate il link",
+    "message": "Vi sposate? Noi abbiamo fatto l'invito con Unfold, si apre come una busta vera. Iscrivetevi da qui: c'è un invito gratuito finché ci sono posti. {url}"
+  },
+  "waitlist": {
+    "consent": "Vogliamo ricevere la newsletter di Unfold. Abbiamo letto la <privacy>privacy policy</privacy> e i <terms>termini della lista d'attesa</terms>.",
+    "cta": "Entrate in lista d'attesa",
+    "joined": "Siete in lista. Quando c'è un posto scriviamo a {email}.",
+    "errors": {
+      "consent": "Per iscrivervi serve il consenso alla newsletter.",
+      "failed": "Non siamo riusciti a iscrivervi. Riprovate tra poco."
+    }
+  },
+  "review": {
+    "title": "Diteci come va",
+    "back": "Torna all'area sposi",
+    "intro": "Due righe ci aiutano a far conoscere gli inviti ad altre coppie.",
+    "label": "Il vostro parere",
+    "consent": "Unfold può pubblicare questo parere con i nostri nomi di battesimo, indicando che l'invito era in regalo.",
+    "cta": "Invia il parere",
+    "note": "Lo leggiamo prima di pubblicarlo. Se cambiate idea, scriveteci a ciao@unfoldinvites.com e lo togliamo.",
+    "thanks": "Grazie! Abbiamo ricevuto il vostro parere.",
+    "errors": {
+      "short": "Scrivete almeno due parole in più.",
+      "consent": "Per inviarlo serve il vostro consenso.",
+      "failed": "Non siamo riusciti a inviarlo. Riprovate tra poco."
+    }
+  },
+  "envelope": {
+    "title": "Cambia busta",
+    "back": "Torna all'area sposi",
+    "intro": "I vostri testi, le foto e gli ospiti restano: cambiano la busta e lo stile dell'invito.",
+    "until": "Il cambio è gratis fino al {date}.",
+    "cta": "Cambia busta",
+    "done": "Fatto: ora il vostro invito è {name}.",
+    "doneOnline": "Fatto: ora il vostro invito è {name}. Gli ospiti lo vedranno quando ripubblicate, con lo stesso link.",
+    "adjusted": "In queste sezioni il nuovo stile ha meno spazio, ricontrollatele: {list}.",
+    "preview": "Guardate l'anteprima",
+    "republish": "Ripubblica",
+    "edit": "Modifica le sezioni",
+    "errors": {
+      "closed": "Il cambio busta era gratis per 7 giorni dalla pubblicazione. Se vi serve ancora, scriveteci a ciao@unfoldinvites.com.",
+      "failed": "Non siamo riusciti a cambiare la busta. Riprovate tra poco."
     }
   }
 }

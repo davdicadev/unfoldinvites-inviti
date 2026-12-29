@@ -200,3 +200,21 @@
 .foot a {
   color: var(--sage-800);
 }
+.consent {
+  display: flex;
+  gap: 12px;
+  min-height: var(--touch);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.consent input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--sage);
+}
+.consent a {
+  color: var(--sage-800);
+}

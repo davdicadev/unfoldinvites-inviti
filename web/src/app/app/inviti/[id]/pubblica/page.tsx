@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { loadInvitation } from "@/lib/editor/server";
 import { inviteLabel } from "@/lib/publish/url";
-import { legalUrls, SITE_URL } from "@/lib/site/urls";
+import { legalUrls } from "@/lib/site/urls";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { PublishForm } from "./PublishForm";
 
@@ -16,21 +16,24 @@ export async function generateMetadata(): Promise<Metadata> {
 /** D4-Pubblica: codice regalo (o lista d'attesa) e pubblicazione. Anche "Ripubblica". */
 export default async function PublishPage({ params }: PageProps<"/app/inviti/[id]/pubblica">) {
   const { id } = await params;
-  if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/pubblica`);
+  const user = await getCurrentUser();
+  if (!user) redirect(`/app/accesso?next=/app/inviti/${id}/pubblica`);
   const inv = await loadInvitation(id);
   if (!inv) notFound();
   if (inv.template.product !== "invitation") redirect(`/app/inviti/${id}/anteprima`);
   const supabase = await createClient();
   const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug").eq("id", id).maybeSingle();
   const locale = (await getLocale()) as Locale;
+  const legal = legalUrls(locale);
+  const { data: gift } = row?.unlocked_at ? { data: null } : await supabase.rpc("my_gift_link");
   return (
     <PublishForm
       id={inv.id}
       tier={inv.tier}
       url={inv.slug ? inviteLabel(inv.slug) : null}
       state={row?.published_slug ? "published" : row?.unlocked_at ? "unlocked" : "locked"}
-      termsUrl={legalUrls(locale).terms}
-      waitlistUrl={locale === "en" ? `${SITE_URL}/en/` : `${SITE_URL}/`}
+      termsUrl={legal.terms}
+      waitlist={{ email: user.email ?? "", joined: gift?.[0]?.waitlisted ?? false, privacyUrl: legal.privacy }}
     />
   );
 }

@@ -81,6 +81,12 @@ export async function InvitationList() {
                       </Link>
                     )}
 
+                    {state !== "online" && (
+                      <Link className={styles.codeLink} href={`/app/inviti/${inv.id}/busta`}>
+                        {t("changeEnvelope")}
+                      </Link>
+                    )}
+
                     {inv.tier === "complete" && (
                       <Link className={styles.codeLink} href={`/app/inviti/${inv.id}/ospiti`}>
                         {t("guests")}

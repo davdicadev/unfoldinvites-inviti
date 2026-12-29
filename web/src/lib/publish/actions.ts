@@ -1,9 +1,12 @@
 "use server";
 
+import { getLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 import { loadInvitation, validatorFor } from "@/lib/editor/server";
 import { UUID } from "@/lib/editor/steps";
 import { createIncluded } from "@/lib/invitations/included";
+import { writeNotice } from "@/lib/invitations/notice";
 import { writePublication } from "./publish";
 
 export type GiftCodeStatus = "valid" | "unknown" | "used" | "expired" | "wrong_product" | "tier_too_low";
@@ -63,7 +66,7 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
   if (!inv.slug) return { ok: false, reason: "noSlug" };
   if (validatorFor(inv.template)(inv.content).errors.length) return { ok: false, reason: "invalid" };
 
-  const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug, event_date").eq("id", id).maybeSingle();
+  const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug, event_date, owner_id, notify_replies").eq("id", id).maybeSingle();
   if (!row) return { ok: false, reason: "notFound" };
   if (!row.unlocked_at) {
     const code = rawCode ? normalize(rawCode) : "";
@@ -87,6 +90,10 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
   } catch (e) {
     console.error("Pubblicazione non riuscita", id, e instanceof Error ? e.message : e);
     return { ok: false, reason: "upload" };
+  }
+  // Gli avvisi vanno a chi possiede l'invito, non a chi eventualmente lo ripubblica al suo posto.
+  if (row.owner_id === claims.claims.sub && claims.claims.email) {
+    await writeNotice(id, row.notify_replies ? { email: claims.claims.email, lang: (await getLocale()) as Locale } : null).catch(() => console.error("Avvisi non scritti", id));
   }
   const { error } = await supabase.rpc("mark_published", { p_invitation: id, p_slug: inv.slug });
   if (error) return { ok: false, reason: error.message.includes("publish_slug_changed") ? "slugChanged" : "failed" };

@@ -7,6 +7,7 @@ import { ButtonLink, Icon, Logo, type IconName } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { dayKeys, entries, statusOn, totals, type DayKey, type Entry } from "@/lib/guests/rules";
 import { loadGuests, loadOpens, loadReplies, rsvpDb } from "@/lib/guests/server";
+import { canChangeEnvelope, envelopeUntil } from "@/lib/invitations/envelope";
 import { invitationPin } from "@/lib/invitations/pin";
 import { todayInRome } from "@/lib/invitations/start-rules";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
@@ -28,7 +29,7 @@ export default async function CoupleHome() {
   const supabase = await createClient();
   const { data: inv } = await supabase
     .from("invitations")
-    .select("id, tier, template_id, event_date, pin_version, content")
+    .select("id, tier, template_id, event_date, pin_version, published_at, content")
     .eq("owner_id", user.id)
     .eq("product", "invitation")
     .not("published_slug", "is", null)
@@ -66,8 +67,10 @@ export default async function CoupleHome() {
     return [attendance, yes.length > 0 && e.reply!.vegetarians > 0 && t("vegetarians", { n: e.reply!.vegetarians }), e.reply!.lang !== "it" && e.reply!.lang.toUpperCase()].filter(Boolean).join(" · ");
   };
 
+  const shortDate = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "Europe/Rome" });
   const rows: Array<{ href: string; icon: IconName; label: string; side?: string | null }> = [
     { href: `/app/inviti/${inv.id}/modifica/giorni`, icon: "pencil", label: t("edit") },
+    ...(canChangeEnvelope(inv.published_at) ? [{ href: `/app/inviti/${inv.id}/busta`, icon: "envelope" as const, label: t("envelope"), side: t("freeUntil", { date: shortDate.format(envelopeUntil(inv.published_at)!) }) }] : []),
     { href: `/app/inviti/${inv.id}/privacy`, icon: "lock", label: t("pin"), side: pin },
     { href: `/app/inviti/${inv.id}/scarica`, icon: "download", label: t("offline") },
   ];
@@ -154,6 +157,21 @@ export default async function CoupleHome() {
               </Link>
             ))}
           </nav>
+        </section>
+
+        <section className={styles.opinion} aria-labelledby="parere">
+          <h2 id="parere" className="title">
+            {t("opinionTitle")}
+          </h2>
+          <p>{t("opinionText")}</p>
+          <div className={styles.heroActions}>
+            <ButtonLink href={`/app/inviti/${inv.id}/parere`} size="sm">
+              {t("opinionCta")}
+            </ButtonLink>
+            <ButtonLink href={`/app/inviti/${inv.id}/pubblicato#regalo`} size="sm" variant="secondary">
+              {t("giftCta")}
+            </ButtonLink>
+          </div>
         </section>
       </main>
       <AreaNav guestsOf={complete ? inv.id : null} />

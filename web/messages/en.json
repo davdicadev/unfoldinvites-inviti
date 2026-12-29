@@ -68,7 +68,8 @@
       "guests": "Guests",
       "invitations": "Invitations",
       "help": "Help"
-    }
+    },
+    "changeEnvelope": "Change envelope"
   },
   "start": {
     "metaTitle": "Let's begin",
@@ -591,7 +592,6 @@
     },
     "noCodeTitle": "Your draft stays here",
     "noCodeText": "Free places are given from the waiting list. Sign up: when a place is available we'll send you a gift code, and your draft will be waiting just as it is.",
-    "noCodeLink": "Join the waiting list",
     "privacy": "Hidden from Google, with a PIN if you want one. You can edit it and publish it again whenever you like.",
     "submit": "Publish our invitation",
     "republish": "Publish again",
@@ -780,6 +780,11 @@
         "main": "wedding",
         "after": "day-after"
       }
+    },
+    "notice": {
+      "title": "Email notices",
+      "text": "We write to you when new replies arrive, at most once a day.",
+      "failed": "We couldn't save. Please try again."
     }
   },
   "privacy": {
@@ -836,7 +841,13 @@
     "no": "Can't come",
     "allDays": "{n, plural, =2 {Coming both days} other {Coming all three days}}",
     "onlyDays": "Only {days}",
-    "vegetarians": "{n, plural, one {vegetarian} other {# vegetarians}}"
+    "vegetarians": "{n, plural, one {vegetarian} other {# vegetarians}}",
+    "opinionTitle": "Do you like Unfold? Tell us",
+    "opinionText": "A few words help other couples discover our invitations.",
+    "opinionCta": "Leave an opinion",
+    "giftCta": "Gift an invitation",
+    "envelope": "Change envelope",
+    "freeUntil": "free until {date}"
   },
   "help": {
     "title": "Help",
@@ -865,6 +876,57 @@
         "q": "How long does it stay online?",
         "a": "Up to 12 months after the wedding. You can download the offline version and keep it forever."
       }
+    }
+  },
+  "gift": {
+    "eyebrow": "Gift an invitation",
+    "title": "Do you know another couple getting married?",
+    "text": "With your link they get a free invitation too, while places last.",
+    "friends": "{n, plural, one {One couple signed up with your link} other {# couples signed up with your link}}",
+    "cta": "Share the gift link",
+    "copied": "Message copied: paste it wherever you like.",
+    "manual": "Copy the link",
+    "message": "Getting married? We made our invitation with Unfold, it opens like a real envelope. Sign up here: there's a free invitation while places last. {url}"
+  },
+  "waitlist": {
+    "consent": "We want to receive the Unfold newsletter. We have read the <privacy>privacy policy</privacy> and the <terms>waitlist terms</terms>.",
+    "cta": "Join the waitlist",
+    "joined": "You're on the list. When there's a place we'll write to {email}.",
+    "errors": {
+      "consent": "To join, please agree to the newsletter.",
+      "failed": "We couldn't sign you up. Please try again shortly."
+    }
+  },
+  "review": {
+    "title": "Tell us how it's going",
+    "back": "Back to your area",
+    "intro": "A few words help other couples discover our invitations.",
+    "label": "Your opinion",
+    "consent": "Unfold may publish this opinion with our first names, stating that the invitation was a gift.",
+    "cta": "Send your opinion",
+    "note": "We read it before publishing. If you change your mind, write to ciao@unfoldinvites.com and we'll remove it.",
+    "thanks": "Thank you! We've received your opinion.",
+    "errors": {
+      "short": "Please write a few more words.",
+      "consent": "We need your consent to send it.",
+      "failed": "We couldn't send it. Please try again shortly."
+    }
+  },
+  "envelope": {
+    "title": "Change envelope",
+    "back": "Back to your area",
+    "intro": "Your words, photos and guests stay: the envelope and the style of the invitation change.",
+    "until": "You can change it for free until {date}.",
+    "cta": "Change envelope",
+    "done": "Done: your invitation is now {name}.",
+    "doneOnline": "Done: your invitation is now {name}. Guests will see it when you republish, with the same link.",
+    "adjusted": "The new style has less room in these sections, please check them: {list}.",
+    "preview": "See the preview",
+    "republish": "Republish",
+    "edit": "Edit the sections",
+    "errors": {
+      "closed": "Changing envelope was free for 7 days after publishing. If you still need it, write to ciao@unfoldinvites.com.",
+      "failed": "We couldn't change the envelope. Please try again shortly."
     }
   }
 }

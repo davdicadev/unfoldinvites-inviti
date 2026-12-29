@@ -100,9 +100,10 @@ jobs:
         working-directory: workers/inviti
         env:
           TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
         # RATE_SECRET protegge le impronte degli indirizzi (durano un'ora): può cambiare a ogni pubblicazione.
         run: |
-          node -e 'const s={RATE_SECRET:require("crypto").randomBytes(32).toString("hex")}; if (process.env.TURNSTILE_SECRET) s.TURNSTILE_SECRET=process.env.TURNSTILE_SECRET; require("fs").writeFileSync("/tmp/inviti-secrets.json", JSON.stringify(s))'
+          node -e 'const s={RATE_SECRET:require("crypto").randomBytes(32).toString("hex")}; for (const k of ["TURNSTILE_SECRET","BREVO_API_KEY"]) if (process.env[k]) s[k]=process.env[k]; require("fs").writeFileSync("/tmp/inviti-secrets.json", JSON.stringify(s))'
           npx wrangler secret bulk /tmp/inviti-secrets.json
           rm -f /tmp/inviti-secrets.json
       - name: Segreti dell'app

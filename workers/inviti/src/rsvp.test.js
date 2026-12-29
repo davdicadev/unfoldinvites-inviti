@@ -203,3 +203,31 @@ test("PIN dell'invito: pagina, tentativi limitati, cookie che non si può indovi
   files[`k/${INV}.json`] = { pin: null };
   assert.match((await go("/giulia-e-marco")).text, /INVITO/);
 });
+
+test("avvisi agli sposi: un'email con il solo numero, poi non prima del giorno dopo", async () => {
+  const { send, env, files } = setup();
+  const sent = [];
+  env.BREVO_API_KEY = "prova";
+  env.fetch = async (url, init) => {
+    sent.push({ url, ...JSON.parse(init.body) });
+    return new Response("{}", { status: sent.length === 1 ? 500 : 201 });
+  };
+  files[`n/${INV}.json`] = { email: "sposi@unfold.test", lang: "it", url: `https://unfoldinvites.com/app/inviti/${INV}/ospiti` };
+  const run = (hours) => worker.scheduled({ cron: "7 7-19 * * *", scheduledTime: Date.now() + hours * 3_600_000 }, env);
+  await run(0);
+  assert.equal(sent.length, 0);
+  await send(OK);
+  await run(0.1); // Brevo non risponde: si riprova
+  await run(1);
+  assert.equal(sent.length, 2);
+  assert.deepEqual(sent[1].to, [{ email: "sposi@unfold.test" }]);
+  assert.equal(sent[1].subject, "Avete una nuova risposta");
+  assert.ok(!JSON.stringify(sent[1]).includes(OK.name));
+  await run(2);
+  assert.equal(sent.length, 2);
+  // Avvisi spenti: niente email.
+  env.RSVP.rows("UPDATE rsvp_responses SET updated_at = ? RETURNING id", new Date(Date.now() + 5 * 3_600_000).toISOString());
+  files[`n/${INV}.json`] = { off: true };
+  await run(30);
+  assert.equal(sent.length, 2);
+});

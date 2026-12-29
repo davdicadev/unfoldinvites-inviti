@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Icon } from "@/components/ui";
 import { UUID } from "@/lib/editor/steps";
+import type { Locale } from "@/i18n/config";
+import { myGiftLink } from "@/lib/launch/gift-link";
 import { invitationPin } from "@/lib/invitations/pin";
 import { inviteLabel, inviteUrl } from "@/lib/publish/url";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
+import { GiftBlock } from "./GiftBlock";
 import { ShareCard } from "./ShareCard";
 import styles from "./page.module.css";
 
@@ -16,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * D4-Pubblicato: link, WhatsApp, email, QR e PIN. "Regalate un invito" arriva con il referral (Fase 3).
+ * D4-Pubblicato: link, WhatsApp, email, QR, PIN e "Regalate un invito".
  */
 export default async function PublishedPage({ params }: PageProps<"/app/inviti/[id]/pubblicato">) {
   const { id } = await params;
@@ -27,6 +30,7 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
   if (!data) notFound();
   if (!data.published_slug) redirect(`/app/inviti/${id}/pubblica`);
   const t = await getTranslations("published");
+  const gift = await myGiftLink(supabase, (await getLocale()) as Locale);
   return (
     <div className={styles.page}>
       <header className={styles.band}>
@@ -40,6 +44,7 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
       </header>
       <main className={styles.column}>
         <ShareCard id={id} pin={await invitationPin(id, data.pin_version)} url={inviteUrl(data.published_slug)} label={inviteLabel(data.published_slug)} />
+        {gift && <GiftBlock url={gift.url} friends={gift.friends} />}
         {/* Proposta Save the Date e Pop-Up (D4-Pubblicato): inclusi nel Complete, a parte con Essential. */}
         <section className={styles.extra} aria-labelledby="pubblicato-extra">
           <h2 id="pubblicato-extra" className={styles.extraTitle}>
@@ -47,7 +52,7 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
           </h2>
           <p className={styles.extraText}>{data.tier === "complete" ? t("includedText") : t("extraText")}</p>
           {data.tier === "complete" && (
-            <Link href="/app" className={styles.extraLink}>
+            <Link href="/app/inviti" className={styles.extraLink}>
               {t("includedLink")} <Icon name="arrowRight" size={16} />
             </Link>
           )}

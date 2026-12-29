@@ -190,3 +190,18 @@
 .action + .action {
   border-top: 1px solid var(--sand);
 }
+
+.opinion {
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--sand);
+}
+.opinion h2 {
+  font-size: 22px;
+}
+.opinion p {
+  margin: 8px 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}

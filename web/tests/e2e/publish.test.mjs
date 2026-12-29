@@ -60,7 +60,11 @@ test("codice regalo: verifica immediata, pubblicazione, pagina Pubblicato e Ripu
 
   // "Non ce l'ho": lista d'attesa, niente pulsante Pubblica
   await page.getByRole("tab", { name: "Non ce l'ho" }).click();
-  await page.getByRole("link", { name: /Iscrivetevi alla lista d'attesa/ }).waitFor();
+  await page.getByRole("button", { name: "Entrate in lista d'attesa" }).click();
+  await page.getByText("serve il consenso alla newsletter").waitFor();
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Entrate in lista d'attesa" }).click();
+  await page.getByText(/Siete in lista/).waitFor();
   assert.equal(await page.getByRole("button", { name: "Pubblica il nostro invito" }).count(), 0);
   await page.getByRole("tab", { name: "Ho un codice regalo" }).click();
 

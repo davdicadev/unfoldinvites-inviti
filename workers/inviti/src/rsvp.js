@@ -190,6 +190,8 @@ export async function purge(env, readConfig, now = new Date()) {
       await env.RSVP.prepare("UPDATE rsvp_responses SET delete_after = ? WHERE invitation_id = ?").bind(cfg.deleteAfter, invitation).run();
     } else {
       await env.RSVP.prepare("DELETE FROM rsvp_responses WHERE invitation_id = ? AND delete_after < ?").bind(invitation, day).run();
+      await env.RSVP.prepare("DELETE FROM rsvp_notices WHERE invitation_id = ?").bind(invitation).run();
+      await env.INVITI?.delete?.(`n/${invitation}.json`);
     }
   }
   await env.RSVP.prepare("DELETE FROM invite_opens WHERE delete_after < ?").bind(day).run();

@@ -66,3 +66,38 @@
   line-height: 1.5;
   color: var(--ink-2);
 }
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+  resize: vertical;
+}
+.check {
+  display: flex;
+  gap: 12px;
+  min-height: var(--touch);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--sage);
+}
+.alert {
+  margin: 0;
+  font-size: 14px;
+  color: var(--danger);
+}

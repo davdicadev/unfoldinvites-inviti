@@ -2,7 +2,7 @@
   max-width: 640px;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 12px 20px calc(96px + env(safe-area-inset-bottom));
+  padding: 12px 20px 28px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -375,4 +375,25 @@
   margin: 0;
   font-size: 14px;
   color: var(--danger);
+}
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto calc(96px + env(safe-area-inset-bottom));
+  padding: 0 20px;
+}
+.notice h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.notice p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
 }

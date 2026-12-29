@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, useTransition, type FormEvent } from "reac
 import { useTranslations } from "next-intl";
 import { Button, Field, Icon, Segmented } from "@/components/ui";
 import { checkGiftCode, publishInvitation, type GiftCodeCheck, type PublishResult } from "@/lib/publish/actions";
+import { WaitlistForm } from "./WaitlistForm";
 import styles from "./PublishForm.module.css";
 
 type Props = {
@@ -15,13 +16,13 @@ type Props = {
   /** locked: serve un codice. unlocked: sbloccato ma mai pubblicato. published: già online (Ripubblica). */
   state: "locked" | "unlocked" | "published";
   termsUrl: string;
-  waitlistUrl: string;
+  waitlist: { email: string; joined: boolean; privacyUrl: string };
 };
 
 const CODE = /^UNFOLD-[A-Z0-9]{4,12}$/;
 type ErrorReason = Exclude<PublishResult, { ok: true }>["reason"];
 
-export function PublishForm({ id, tier, url, state, termsUrl, waitlistUrl }: Props) {
+export function PublishForm({ id, tier, url, state, termsUrl, waitlist }: Props) {
   const t = useTranslations("publish");
   const router = useRouter();
   const [tab, setTab] = useState<"code" | "none">("code");
@@ -159,9 +160,7 @@ export function PublishForm({ id, tier, url, state, termsUrl, waitlistUrl }: Pro
               <section id="pubblica-none" role="tabpanel" aria-labelledby="pubblica-tab-none" className={styles.card}>
                 <h2 className={styles.cardTitle}>{t("noCodeTitle")}</h2>
                 <p className={styles.cardText}>{t("noCodeText")}</p>
-                <a href={waitlistUrl} className={styles.waitlist}>
-                  {t("noCodeLink")} <Icon name="arrowRight" size={16} />
-                </a>
+                <WaitlistForm id={id} email={waitlist.email} joined={waitlist.joined} privacyUrl={waitlist.privacyUrl} termsUrl={termsUrl} />
               </section>
             )}
           </>

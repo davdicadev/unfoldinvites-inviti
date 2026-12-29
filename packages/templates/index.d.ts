@@ -94,6 +94,8 @@ export function initials(p1: string, p2: string): string;
 
 export function renderClosingDocument(p: { template: TemplateDefinition; content: InvitationContent; assetBase: string }): string;
 export function sampleContent(content: InvitationContent, demo: InvitationContent): { index: number; type: string; photos: boolean; texts: number }[];
+/** Cambio busta: gli stessi contenuti in un'altra collezione. "adjusted": sezioni da ricontrollare. */
+export function switchTemplate(content: InvitationContent, from: TemplateDefinition, to: TemplateDefinition, validate: (content: unknown) => { errors: Issue[] }): { content: InvitationContent; adjusted: string[] };
 
 /** Save the Date e 3D Pop-Up inclusi nel Complete. */
 export const INCLUDED_PRODUCTS: readonly ["save_the_date", "save_the_date_popup"];
