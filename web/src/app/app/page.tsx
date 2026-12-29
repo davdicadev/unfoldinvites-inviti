@@ -127,7 +127,7 @@ export default async function CoupleHome() {
                   return (
                     <li key={e.key} className={styles.reply}>
                       <span className={cn(styles.initials, !coming && styles.off)} aria-hidden="true">
-                        {e.name.split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join("")}
+                        {e.name.split(/\s+/).filter((w) => !/^(e|and|&)$/i.test(w)).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join("")}
                       </span>
                       <span className={styles.replyText}>
                         <strong>

@@ -9,6 +9,7 @@ export { zagaraStd } from './zagara/std.js';
 export { zagaraPopup } from './zagara/popup.template.js';
 export { renderClosingDocument, renderDocument, safeJson } from './core/document.js';
 export { sampleContent } from './core/samples.js';
+export { localizeSchema, untranslatedLabels } from './core/labels.js';
 export { validatorFromCompiled, validatorSchemas, sectionCatalog, sectionTiers, tierAllows, TIER_LIMITS, missingTranslations } from './core/schema.js';
 export { createValidator } from './core/compile.js';
 export { templates, getTemplate } from './registry.js';

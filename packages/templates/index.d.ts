@@ -67,6 +67,8 @@ export function createValidator(schema: JsonSchema): (content: unknown) => { err
 /** Validatore con il codice generato in anticipo (generated/validators): da usare nell'app. */
 export function validatorFor(template: TemplateDefinition): (content: unknown) => { errors: Issue[]; missing: Issue[] };
 export function sectionCatalog(schema: JsonSchema): SectionInfo[];
+export function localizeSchema(schema: JsonSchema, locale: string): JsonSchema;
+export function untranslatedLabels(schema: JsonSchema): string[];
 export function sectionTiers(schema: JsonSchema): Record<string, Tier>;
 export function tierAllows(tier: Tier, required: Tier): boolean;
 export const TIER_LIMITS: Record<Tier, { languages: number }>;
