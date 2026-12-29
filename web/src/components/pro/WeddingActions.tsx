@@ -52,6 +52,7 @@ export function WeddingActions({ id, canEdit, state, online, url, hasCouple, sen
       );
     });
   const publish = () => {
+    if (!paid && credits < 1) return setError("noCredits");
     // La prima volta usa un invito partner: si chiede conferma.
     if (!paid && !asking) return setAsking(true);
     setAsking(false);

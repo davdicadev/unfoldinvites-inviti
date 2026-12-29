@@ -169,6 +169,13 @@ test("pubblica con un invito partner; la firma è nell'invito", async () => {
   const slug = `sofia-matteo-${rand()}`;
   sql(`update invitations set slug = '${slug}' where id = '${id}'`);
   await page.goto(`${BASE}/pro/matrimoni/${id}`);
+  // Senza inviti partner non si pubblica: si dice subito a chi scrivere
+  sql(`update studios set partner_credits = 0 where id = '${studio}'`);
+  await page.reload();
+  await page.getByRole("button", { name: "Pubblica" }).click();
+  await page.getByText(/Non avete inviti partner disponibili/).waitFor();
+  sql(`update studios set partner_credits = 1 where id = '${studio}'`);
+  await page.reload();
   await page.getByRole("button", { name: "Pubblica" }).click();
   await page.getByText(/Usa il vostro ultimo invito partner/).waitFor();
   await page.getByRole("button", { name: "Pubblica" }).click();

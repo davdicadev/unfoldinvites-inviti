@@ -1056,7 +1056,7 @@
     "pending": {
       "eyebrow": "Request received",
       "title": "Almost there, <em>we'll write soon</em>",
-      "text": "We look at every studio in person. As soon as your request is approved we'll write to {email}, with your partner invitations and the code for couples.",
+      "text": "We look at every studio in person. As soon as your request is approved we'll write to {email}, with the code for couples.",
       "brand": "Meanwhile, set up your brand",
       "edit": "Correct your studio details"
     },
@@ -1148,7 +1148,7 @@
       "how": "How you work with them",
       "envelope": "Envelope",
       "brand": "Your brand",
-      "credit": "{n, plural, =0 {You have no partner invitations left: you can prepare the invitation and publish it when one arrives.} one {Uses your last partner invitation. It's only counted when the invitation goes online.} other {Uses 1 of your # partner invitations. It's only counted when the invitation goes online.}}",
+      "credit": "{n, plural, =0 {You have no partner invitations left: you can prepare the invitation and have it approved. To publish it, write to us at ciao@unfoldinvites.com.} one {Uses your last partner invitation. It's only counted when the invitation goes online.} other {Uses 1 of your # partner invitations. It's only counted when the invitation goes online.}}",
       "submit": "Create and open the editor",
       "notPartner": "You can create invitations as soon as your studio is approved."
     },
@@ -1361,7 +1361,7 @@
       "alreadyMember": "They're already in the studio.",
       "teamLimit": "You've reached today's limit of team invitations.",
       "emailFailed": "Saved, but the email didn't go out. Try again shortly.",
-      "noCredits": "You have no partner invitations left. You get one for every couple who signs up with your code.",
+      "noCredits": "You have no partner invitations available. Write to us at ciao@unfoldinvites.com and we'll activate them.",
       "notPartner": "You can do this as soon as your studio is approved.",
       "notApproved": "The couple need to approve it first.",
       "noCouple": "Add the couple's email under Access.",

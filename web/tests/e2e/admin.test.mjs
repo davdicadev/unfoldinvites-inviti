@@ -101,6 +101,7 @@ test("wedding planner: approvazione con codice e inviti partner, aggiunta, sospe
   await page.goto(`${BASE}/admin/planner`);
   const request = page.getByRole("article").filter({ hasText: name });
   await request.getByLabel("Codice partner").fill(code);
+  assert.equal(await request.getByLabel("Inviti partner").inputValue(), "0", "nessun invito gratuito di partenza");
   await request.getByLabel("Inviti partner").fill("4");
   await request.getByRole("button", { name: "Approva come partner" }).click();
   const row = page.getByRole("row", { name: new RegExp(name) });

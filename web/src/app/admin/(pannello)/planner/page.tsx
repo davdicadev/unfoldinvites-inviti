@@ -56,8 +56,8 @@ export default async function PlannersPage() {
                 <input name="code" defaultValue={suggest(s.name)} minLength={4} maxLength={20} pattern="[A-Za-z0-9]+" required />
               </label>
               <label>
-                Inviti partner
-                <input name="credits" type="number" min={0} max={100} defaultValue={10} required />
+                Inviti partner compresi nell&apos;accordo
+                <input name="credits" type="number" min={0} max={100} defaultValue={0} required />
               </label>
             </ActionForm>
           </article>
@@ -107,7 +107,7 @@ export default async function PlannersPage() {
                       <ActionForm action={addStudioCredits.bind(null, s.id)} submit="Aggiungi" className={styles.inline}>
                         <label className={styles.count}>
                           <span className="sr-only">Inviti da aggiungere a {s.name}</span>
-                          <input name="credits" type="number" min={-100} max={100} defaultValue={5} required />
+                          <input name="credits" type="number" min={-100} max={100} defaultValue={1} required />
                         </label>
                       </ActionForm>
                     </td>

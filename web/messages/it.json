@@ -1056,7 +1056,7 @@
     "pending": {
       "eyebrow": "Richiesta ricevuta",
       "title": "Ci siamo quasi, <em>vi scriviamo presto</em>",
-      "text": "Guardiamo ogni studio di persona. Appena la richiesta è approvata vi scriviamo a {email}, con i vostri inviti partner e il codice per le coppie.",
+      "text": "Guardiamo ogni studio di persona. Appena la richiesta è approvata vi scriviamo a {email}, con il codice per le coppie.",
       "brand": "Intanto preparate il marchio",
       "edit": "Correggete i dati dello studio"
     },
@@ -1148,7 +1148,7 @@
       "how": "Come lavorate con loro",
       "envelope": "Busta",
       "brand": "Il vostro marchio",
-      "credit": "{n, plural, =0 {Non avete inviti partner disponibili: potete preparare l'invito e pubblicarlo quando ne arriva uno.} one {Usa il vostro ultimo invito partner. Si scala solo quando l'invito va online.} other {Usa 1 dei vostri # inviti partner. Si scala solo quando l'invito va online.}}",
+      "credit": "{n, plural, =0 {Non avete inviti partner disponibili: potete preparare l'invito e farlo approvare. Per pubblicarlo scriveteci a ciao@unfoldinvites.com.} one {Usa il vostro ultimo invito partner. Si scala solo quando l'invito va online.} other {Usa 1 dei vostri # inviti partner. Si scala solo quando l'invito va online.}}",
       "submit": "Crea e apri l'editor",
       "notPartner": "Potrete creare inviti appena il vostro studio è approvato."
     },
@@ -1361,7 +1361,7 @@
       "alreadyMember": "Fa già parte dello studio.",
       "teamLimit": "Avete raggiunto il numero massimo di inviti ai collaboratori per oggi.",
       "emailFailed": "Salvato, ma l'email non è partita. Riprovate tra poco.",
-      "noCredits": "Non avete inviti partner disponibili. Ne arriva uno per ogni coppia iscritta con il vostro codice.",
+      "noCredits": "Non avete inviti partner disponibili. Scriveteci a ciao@unfoldinvites.com e li attiviamo.",
       "notPartner": "Potete farlo appena il vostro studio è approvato.",
       "notApproved": "Serve prima l'approvazione degli sposi.",
       "noCouple": "Aggiungete l'email degli sposi negli accessi.",
