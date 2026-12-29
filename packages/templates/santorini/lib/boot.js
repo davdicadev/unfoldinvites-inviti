@@ -50,6 +50,12 @@ function start(mountOpening) {
   music?.mountButton(document.body);
 
   if (!options.open) mountOpening(document.body, ctx, { onOpen: () => music?.onEnvelopeTap() });
+  // Save the Date: "Rivedi l'apertura" richiude la porta e torna in cima; la musica resta com'è.
+  app.querySelector('[data-replay]')?.addEventListener('click', () => {
+    if (document.querySelector('.door')) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    mountOpening(document.body, ctx, {}).querySelector('.door__open')?.focus({ preventScroll: true });
+  });
   mountFit(document);
   document.documentElement.classList.add('is-ready');
 }

@@ -28,6 +28,11 @@ export function createFormat(locale, timeZone) {
       const s = new Intl.DateTimeFormat(locale, { timeZone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
       return capitalize(s, locale);
     },
+    /** "Sabato" */
+    dayName(iso) {
+      const d = toDate(iso);
+      return d ? capitalize(new Intl.DateTimeFormat(locale, { timeZone, weekday: 'long' }).format(d), locale) : '';
+    },
     /** "Sabato 12 giugno" */
     dayMonth(iso) {
       const d = toDate(iso);

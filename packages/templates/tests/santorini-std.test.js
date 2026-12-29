@@ -14,6 +14,16 @@ describe('Save the Date Santorini', () => {
     expect(santoriniStd.demo.rsvp).toBeUndefined();
   });
 
+  it('copertina con la data grande, calendario e nuova apertura; l\'invito non cambia', () => {
+    const std = renderDocument({ template: santoriniStd, content: santoriniStd.demo, lang: 'it', assetBase: '/t/x/' });
+    expect(std).toContain('<span>18</span><span>09</span><span>2027</span>');
+    expect(std).toContain('data-replay');
+    expect(std).toContain('save-the-date.ics');
+    expect(std).toContain('Sabato 18 settembre 2027');
+    const inv = renderDocument({ template: santorini, content: santorini.demo, lang: 'it', assetBase: '/t/x/' });
+    expect(inv).not.toMatch(/data-replay|cover__big|save-the-date\.ics/);
+  });
+
   it('nasce dai dati dell\'invito Complete e si apre con la porta', () => {
     const inv = createDraft(santorini, { partner1: 'Ada', partner2: 'Leo', mainDate: '2027-09-18', dayCount: 2, languages: ['it', 'en'], tier: 'complete' });
     expect(includedTemplate(templates, santorini, 'save_the_date')).toBe(santoriniStd);

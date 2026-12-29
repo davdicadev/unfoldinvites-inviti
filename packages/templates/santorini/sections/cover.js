@@ -1,6 +1,7 @@
 // Copertina: la porta sbiadita dietro i nomi; con la foto della coppia, una cornice ad arco come la porta.
 import { html } from '../../madreperla/lib/html.js';
 import { icon, ulivo } from '../lib/ornaments.js';
+import { isStd, renderStdCover } from './std.js';
 import { photo } from './story.js';
 
 export const meta = { surface: 'lime', fullscreen: true };
@@ -26,6 +27,8 @@ export function render(s, ctx) {
       <p class="cover__place">${event.place}</p>
     </div>${scroll}`;
   }
+
+  if (isStd(ctx)) return html`${renderStdCover(s, ctx, long)}${scroll}`;
 
   return html`<div class="cover__bg" aria-hidden="true"></div>
     <div class="cover">

@@ -55,8 +55,8 @@
         "en": "Save the Date"
       },
       "outro": {
-        "it": "ci sposiamo!",
-        "en": "are getting married!"
+        "it": "L'invito ufficiale arriverà presto",
+        "en": "The formal invitation will follow soon"
       },
       "photo": null
     },
@@ -101,7 +101,8 @@
             "en": "A white terrace with bougainvillea overlooking the sea"
           }
         }
-      ]
+      ],
+      "enabled": false
     },
     {
       "type": "closing",
@@ -112,7 +113,8 @@
       "signoff": {
         "it": "Con tutto il nostro amore",
         "en": "With all our love"
-      }
+      },
+      "enabled": false
     }
   ]
 }

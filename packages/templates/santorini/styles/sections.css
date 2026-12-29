@@ -51,6 +51,24 @@
 .cover__scroll .icon { animation: scroll-nudge 2.4s ease-in-out infinite; }
 @keyframes scroll-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 
+/* Save the Date: il mare in fondo, la data grande */
+.cover__sea {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(251, 250, 247, 0.97) 0%, rgba(251, 250, 247, 0.95) 62%, rgba(251, 250, 247, 0.25) 86%, rgba(251, 250, 247, 0) 100%), var(--art-sea) center / cover no-repeat;
+}
+.cover--std { padding-block-end: 56px; }
+.cover--std .names { font-size: 60px; }
+.cover--std .names--long { font-size: 44px; }
+.cover__weekday { margin-block-start: 18px; }
+.cover__big { display: flex; align-items: center; justify-content: center; margin-block-start: 8px; font-family: var(--font-title); font-size: clamp(42px, 15.4vw, 62px); line-height: 1; direction: ltr; }
+.cover__big span + span { margin-inline-start: 14px; padding-inline-start: 14px; border-inline-start: 1px solid #8193b0; }
+.cover__where { margin-block-start: 14px; font-size: 15px; letter-spacing: 0.24em; text-wrap: balance; }
+.cover__soon { max-width: 290px; margin-block-start: 16px; font-size: 21px; line-height: 1.35; text-wrap: balance; }
+.cover__replay { margin-block-start: 22px; padding-inline: 18px; border: 1px solid var(--egeo); border-radius: 999px; background: rgba(251, 250, 247, 0.9); font-size: 13px; letter-spacing: 0.12em; }
+.cover__sea ~ .cover__scroll { padding: 2px 16px; border-radius: 999px; background: rgba(251, 250, 247, 0.88); color: var(--egeo); }
+.cd__calendar { max-width: 340px; margin: 32px auto 0; }
+.cd__note { margin-block-start: 12px; font-size: 15px; color: var(--ardesia); }
+
 /* ───────── Giorno (più giorni) ───────── */
 .day-marker {
   min-height: 330px;
@@ -364,6 +382,10 @@
   .names { font-size: 96px; }
   .names--long { font-size: 68px; }
   .names--inline { font-size: 72px; }
+  .cover--std .names { font-size: 84px; }
+  .cover--std .names--long { font-size: 60px; }
+  .cover__big { font-size: 76px; }
+  .cover__sea { background: var(--calce); }
   .music { inset-inline-end: 24px; }
   .farewell { background-position: center; }
 }

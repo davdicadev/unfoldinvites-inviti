@@ -1,7 +1,9 @@
 // Conto alla rovescia: quattro riquadri, il villaggio con le cupole, la data.
 import { html } from '../../madreperla/lib/html.js';
 import { digits, initialParts, startCountdown, valueFor } from '../../madreperla/lib/countdown.js';
+import { bindCalendarButtons } from '../../madreperla/lib/links.js';
 import { ornament } from '../lib/ornaments.js';
+import { isStd, stdCalendar } from './std.js';
 
 export const meta = {};
 
@@ -22,10 +24,12 @@ export function render(s, ctx) {
     </div>
     <p class="phrase cd__after">${s.after}</p>`}
     ${ornament('villaggio', 230, 190, 'cd__village')}
-    <p class="lbl cd__when">${ctx.t('countdown.timeLine', { date: ctx.fmt.dateLong(event.start), time: ctx.fmt.time(event.start) })}</p>`;
+    <p class="lbl cd__when">${ctx.t('countdown.timeLine', { date: ctx.fmt.dateLong(event.start), time: ctx.fmt.time(event.start) })}</p>
+    ${isStd(ctx) && !p.done ? stdCalendar(ctx) : ''}`;
 }
 
 export function enhance(el, s, ctx) {
+  bindCalendarButtons(el);
   const grid = el.querySelector('.cd__grid');
   if (!grid) return;
   startCountdown(grid, ctx.content.event.start, {
