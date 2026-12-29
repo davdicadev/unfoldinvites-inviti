@@ -100,6 +100,8 @@ const EN = {
   'La data del matrimonio': 'The wedding date',
   'Una foto e due parole': 'A photo and a few words',
   'Biglietto chiuso': 'Closed card',
+  'Cartolina chiusa': 'Closed card',
+  'Invito a toccare la cartolina': 'Prompt to tap the card',
   'Invito a toccare il biglietto': 'Prompt to tap the card',
   // Note sotto i campi
   "Scrivete il nome del posto o la via e sceglietelo dai suggerimenti. Nell'invito, la parte prima della virgola diventa il titolo.": 'Type the name of the place or the street and choose it from the suggestions. In the invitation, the part before the comma becomes the title.',

@@ -51,6 +51,7 @@ export const madreperlaStd: TemplateDefinition;
 export const madreperlaPopup: TemplateDefinition;
 export const santorini: TemplateDefinition;
 export const santoriniStd: TemplateDefinition;
+export const santoriniPopup: TemplateDefinition;
 export const zagara: TemplateDefinition;
 export const zagaraStd: TemplateDefinition;
 export const zagaraPopup: TemplateDefinition;

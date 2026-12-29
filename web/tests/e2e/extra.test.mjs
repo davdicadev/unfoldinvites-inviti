@@ -32,14 +32,14 @@ test("Save the Date: data, ora e luogo, cambio busta, indirizzo suo, pubblicazio
   if (process.env.SHOT) await page.screenshot({ path: path.join(process.env.SHOT, "extra-quando.png"), fullPage: true });
   assert.equal(sql(`select content->'event'->>'start' || ' ' || event_date from invitations where id = '${std}'`), "2027-10-03T11:30:00+02:00 2027-10-03");
 
-  // Cambio busta: passa a Santorini con le modifiche; il Pop-Up, che lì non c'è, si toglie
+  // Cambio busta: anche Save the Date e Pop-Up passano a Santorini, con le loro modifiche
   await page.goto(`${BASE}/app/inviti/${id}/busta`);
   await page.getByRole("radio", { name: /Santorini/ }).click();
   await page.getByRole("button", { name: "Cambia busta" }).click();
   await page.getByText(/ora il vostro invito è Santorini/).waitFor();
   assert.equal(child(id, "save_the_date"), std);
   assert.equal(sql(`select template_id || ' ' || (content->'event'->>'place') from invitations where id = '${std}'`), "santorini-std Rocca di Spoleto");
-  assert.equal(child(id, "save_the_date_popup"), "");
+  assert.equal(sql(`select template_id from invitations where parent_invitation_id = '${id}' and product = 'save_the_date_popup'`), "santorini-popup");
 
   // L'indirizzo proposto non è quello dell'invito
   await page.goto(`${BASE}/app/inviti/${std}/modifica/link`);

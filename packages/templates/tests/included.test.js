@@ -7,10 +7,12 @@ function invitation(template) {
 }
 
 describe('Save the Date e Pop-Up inclusi nel Complete', () => {
-  it('stessa collezione; Santorini non ha ancora il Pop-Up', () => {
+  it('stessa collezione; dove il prodotto manca, niente', () => {
     expect(includedTemplate(templates, templates.madreperla, 'save_the_date')?.id).toBe('madreperla-std');
     expect(includedTemplate(templates, templates.zagara, 'save_the_date_popup')?.id).toBe('zagara-popup');
-    expect(includedTemplate(templates, templates.santorini, 'save_the_date_popup')).toBeNull();
+    expect(includedTemplate(templates, templates.santorini, 'save_the_date_popup')?.id).toBe('santorini-popup');
+    const { 'santorini-popup': _, ...others } = templates;
+    expect(includedTemplate(others, templates.santorini, 'save_the_date_popup')).toBeNull();
   });
 
   for (const id of ['madreperla', 'zagara']) {

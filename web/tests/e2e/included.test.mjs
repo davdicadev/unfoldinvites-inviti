@@ -72,7 +72,7 @@ test("Complete: codice usato prima di pubblicare, Save the Date e Pop-Up pronti 
   await context.close();
 });
 
-test("Santorini: Save the Date pronto, Pop-Up in arrivo; Essential sbloccato: riquadro discreto e passaggio a Complete con la differenza", async () => {
+test("Santorini: Save the Date e Pop-Up pronti; Essential sbloccato: riquadro discreto e passaggio a Complete con la differenza", async () => {
   const { page, problems, context } = await newPage(browser);
   const id = await draft(page, { envelope: "Santorini" });
   const code = `UNFOLD-${rand()}`;
@@ -83,8 +83,20 @@ test("Santorini: Save the Date pronto, Pop-Up in arrivo; Essential sbloccato: ri
   await page.getByRole("button", { name: "Usa il codice" }).click();
   await page.waitForURL(/\/app\?sbloccato=/);
   const card = page.getByRole("article", { name: "Elena & Tommaso" });
-  assert.equal(await card.getByText("In arrivo per questa collezione").count(), 1);
-  assert.equal(sql(`select template_id from invitations where parent_invitation_id = '${id}'`), "santorini-std");
+  assert.equal(await card.getByText("In arrivo per questa collezione").count(), 0);
+  assert.equal(sql(`select string_agg(template_id, ',' order by template_id) from invitations where parent_invitation_id = '${id}'`), "santorini-popup,santorini-std");
+  // Il Pop-Up: la cartolina si apre, si richiude al tocco e "Rivedi" la riapre
+  const popup = sql(`select id from invitations where parent_invitation_id = '${id}' and template_id = 'santorini-popup'`);
+  await page.goto(`${BASE}/frame/invito/${popup}`);
+  const pop = page.locator(".pop");
+  await page.getByRole("button", { name: /Elena & Tommaso/ }).click();
+  await page.locator('.pop[data-state="open"]').waitFor();
+  assert.match(await pop.locator(".pop__names").innerText(), /Elena & Tommaso/);
+  await page.getByRole("button", { name: "Rivedi" }).click();
+  await page.locator('.pop[data-state="closing"]').waitFor();
+  await page.locator('.pop[data-state="open"]').waitFor();
+  await page.getByRole("button", { name: "Richiudi la cartolina" }).click();
+  await page.locator('.pop[data-state="closed"]').waitFor();
   await context.close();
 
   const other = await newPage(browser);

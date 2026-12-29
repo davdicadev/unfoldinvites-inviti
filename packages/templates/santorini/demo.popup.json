@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "template": "santorini-popup",
+  "meta": {
+    "timeZone": "Europe/Athens",
+    "title": {
+      "it": "Sofia & Andrea — Save the Date 3D",
+      "en": "Sofia & Andrea — Save the Date 3D"
+    },
+    "description": {
+      "it": "Segnatevi la data: 18 settembre 2027, Santorini.",
+      "en": "Save the date: 18 September 2027, Santorini."
+    }
+  },
+  "couple": {
+    "partner1": "Sofia",
+    "partner2": "Andrea"
+  },
+  "event": {
+    "start": "2027-09-18T17:00:00+03:00",
+    "place": "Oia, Santorini",
+    "city": "Oia",
+    "calendarTitle": {
+      "it": "Matrimonio di Sofia e Andrea",
+      "en": "Sofia & Andrea's wedding"
+    }
+  },
+  "envelope": {
+    "hint": {
+      "it": "Tocca la cartolina per aprirla",
+      "en": "Tap the card to open it"
+    }
+  },
+  "music": {
+    "trackId": "placeholder-piano",
+    "src": "assets/audio/placeholder-piano.mp3",
+    "title": "Brano segnaposto"
+  },
+  "languages": [
+    "it",
+    "en"
+  ],
+  "days": [
+    {
+      "id": "d1",
+      "date": "2027-09-18",
+      "main": true
+    }
+  ],
+  "sections": [
+    {
+      "type": "cover",
+      "intro": {
+        "it": "Save the Date",
+        "en": "Save the Date"
+      },
+      "outro": {
+        "it": "ci sposiamo!",
+        "en": "are getting married!"
+      },
+      "photo": null
+    },
+    {
+      "type": "countdown",
+      "eyebrow": {
+        "it": "Manca poco",
+        "en": "Almost there"
+      },
+      "title": {
+        "it": "Conto alla rovescia",
+        "en": "Countdown"
+      },
+      "after": {
+        "it": "al grande giorno",
+        "en": "to the big day"
+      },
+      "doneMessage": {
+        "it": "Ci siamo sposati!",
+        "en": "We got married!"
+      }
+    },
+    {
+      "type": "story",
+      "eyebrow": {
+        "it": "Tenetevi liberi",
+        "en": "Keep the date free"
+      },
+      "title": {
+        "it": "Ci vediamo lì",
+        "en": "See you there"
+      },
+      "text": {
+        "it": "Segnatevi la data: l'invito ufficiale, con tutti i dettagli, arriverà nei prossimi mesi.",
+        "en": "Save the date: the formal invitation, with all the details, will follow in the coming months."
+      },
+      "photos": [
+        {
+          "src": "assets/photos/foto-01-v.webp",
+          "alt": {
+            "it": "Una terrazza bianca con le bouganville affacciata sul mare",
+            "en": "A white terrace with bougainvillea overlooking the sea"
+          }
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "message": {
+        "it": "Non vediamo l'ora di festeggiare con voi.",
+        "en": "We can't wait to celebrate with you."
+      },
+      "signoff": {
+        "it": "Con tutto il nostro amore",
+        "en": "With all our love"
+      }
+    }
+  ]
+}

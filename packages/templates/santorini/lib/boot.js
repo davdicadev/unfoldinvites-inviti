@@ -15,15 +15,16 @@ function readData() {
   return JSON.parse(document.getElementById('unfold-data').textContent);
 }
 
-export function boot() {
+/** @param {{ mountOpening?: (host: HTMLElement, ctx: object, hooks: object) => unknown }} [opts] la porta, se non si dice altro */
+export function boot({ mountOpening = mountDoor } = {}) {
   try {
-    start();
+    start(mountOpening);
   } catch (err) {
     console.error(err);
   }
 }
 
-function start() {
+function start(mountOpening) {
   const { content, strings, options } = readData();
   const ctx = createContext(content, strings);
   ctx.effects = { scratch: mountScratch };
@@ -48,7 +49,7 @@ function start() {
   });
   music?.mountButton(document.body);
 
-  if (!options.open) mountDoor(document.body, ctx, { onOpen: () => music?.onEnvelopeTap() });
+  if (!options.open) mountOpening(document.body, ctx, { onOpen: () => music?.onEnvelopeTap() });
   mountFit(document);
   document.documentElement.classList.add('is-ready');
 }

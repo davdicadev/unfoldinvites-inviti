@@ -4,6 +4,7 @@ export { madreperlaStd } from './madreperla/std.js';
 export { madreperlaPopup } from './madreperla/popup.template.js';
 export { santorini } from './santorini/index.js';
 export { santoriniStd } from './santorini/std.js';
+export { santoriniPopup } from './santorini/popup.template.js';
 export { zagara } from './zagara/index.js';
 export { zagaraStd } from './zagara/std.js';
 export { zagaraPopup } from './zagara/popup.template.js';
