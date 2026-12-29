@@ -3,6 +3,8 @@
 // r/<invito>.json su R2, scritto dall'app alla pubblicazione (web/src/lib/publish/rsvp.ts):
 //   { enabled, days: ["d1", …], deadline, maxCompanions, lastDay, deleteAfter, timeZone }
 
+import { findGuest, guestDays, positions, sha256 } from "./guests.js";
+
 const LANGS = new Set(["it", "en", "es", "fr", "de", "pt", "nl", "ar"]);
 const ID = /^[0-9a-f]{32}$/;
 const TOKEN = /^[0-9a-f]{64}$/;
@@ -12,9 +14,7 @@ export const RATE_LIMIT = 60; // invii all'ora per indirizzo e invito
 export const MAX_RESPONSES = 2000; // per invito
 const MAX_BODY = 8192;
 
-const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-const sha256 = async (s) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
 const randomHex = (bytes) => hex(crypto.getRandomValues(new Uint8Array(bytes)));
 
 function json(data, status = 200) {
@@ -48,7 +48,7 @@ export function today(timeZone, now = new Date()) {
 
 /** Controlla una risposta: i dati puliti oppure { error } con il primo problema. */
 export function validate(input, cfg) {
-  const name = cleanText(input.name, 80);
+  const name = cleanText(input.name, 160);
   if (!name || name.length < 2) return { error: "name" };
   const given = input.days;
   if (!given || typeof given !== "object" || Array.isArray(given)) return { error: "days" };
@@ -101,8 +101,12 @@ function validConfig(c) {
   return c?.enabled === true && Array.isArray(c.days) && c.days.length > 0 && DATE.test(c.lastDay) && DATE.test(c.deleteAfter) && Number.isInteger(c.maxCompanions);
 }
 
-/** Nuova risposta, oppure correzione con editId + editToken (stesso telefono). */
-export async function handleRsvp(request, env, invitation, readConfig) {
+/**
+ * Nuova risposta, oppure correzione con editId + editToken (stesso telefono).
+ * Con il codice del link personale (guest) la risposta è del nucleo: valgono i suoi giorni e le
+ * sue persone, e chi risponde di nuovo, da qualunque telefono, la aggiorna.
+ */
+export async function handleRsvp(request, env, invitation, readConfig, readGuests = async () => null) {
   if (request.method !== "POST") return json({ error: "method" }, 405);
   // Solo dalla pagina dell'invito, mai da altri siti.
   if (request.headers.get("Origin") !== new URL(request.url).origin) return json({ error: "origin" }, 403);
@@ -123,16 +127,25 @@ export async function handleRsvp(request, env, invitation, readConfig) {
   const day = today(cfg.timeZone);
   if (day > cfg.lastDay) return json({ error: "closed" }, 410);
 
-  const v = validate(input, cfg);
+  let guest = null;
+  if (input.guest != null) {
+    // Contato prima di cercare il codice: niente tentativi a raffica.
+    if (await rateLimited(env, request.headers.get("CF-Connecting-IP") ?? "local", invitation)) return json({ error: "rate" }, 429);
+    guest = await findGuest(input.guest, readGuests);
+    if (!guest) return json({ error: "closed" }, 403);
+  }
+  const v = validate(input, guest ? { ...cfg, days: guestDays(guest, cfg.days), maxCompanions: guest.people - 1 } : cfg);
   if (v.error) return json({ error: v.error }, 422);
 
   const ip = request.headers.get("CF-Connecting-IP") ?? "local";
-  if (await rateLimited(env, ip, invitation)) return json({ error: "rate" }, 429);
+  if (!guest && (await rateLimited(env, ip, invitation))) return json({ error: "rate" }, 429);
 
   // La correzione si controlla prima di Turnstile: se la risposta non c'è più, la pagina
   // può rimandarla come nuova con lo stesso gettone (vale una volta sola).
   let editId = null;
-  if (input.editId != null || input.editToken != null) {
+  if (guest) {
+    editId = (await env.RSVP.prepare("SELECT id FROM rsvp_responses WHERE invitation_id = ? AND guest_id = ?").bind(invitation, guest.id).first())?.id ?? null;
+  } else if (input.editId != null || input.editToken != null) {
     if (typeof input.editId !== "string" || typeof input.editToken !== "string" || !ID.test(input.editId) || !TOKEN.test(input.editToken)) return json({ error: "edit" }, 403);
     const row = await env.RSVP.prepare("SELECT id FROM rsvp_responses WHERE id = ? AND invitation_id = ? AND edit_token_hash = ?").bind(input.editId, invitation, await sha256(input.editToken)).first();
     if (!row) return json({ error: "edit" }, 403);
@@ -142,7 +155,10 @@ export async function handleRsvp(request, env, invitation, readConfig) {
 
   const now = new Date().toISOString();
   const late = DATE.test(cfg.deadline ?? "") && day > cfg.deadline ? 1 : 0;
-  const values = [v.name, JSON.stringify(v.days), v.attending ? 1 : 0, v.companions, v.children, v.vegetarians, v.allergies, v.notes, v.lang];
+  // Salvati per posizione: restano giusti anche se poi cambia il numero dei giorni.
+  const pos = positions(cfg.days.length);
+  const days = Object.fromEntries(cfg.days.flatMap((d, i) => (Object.hasOwn(v.days, d) ? [[pos[i], v.days[d]]] : [])));
+  const values = [v.name, JSON.stringify(days), v.attending ? 1 : 0, v.companions, v.children, v.vegetarians, v.allergies, v.notes, v.lang];
 
   if (editId) {
     await env.RSVP.prepare(
@@ -156,8 +172,8 @@ export async function handleRsvp(request, env, invitation, readConfig) {
   const id = randomHex(16);
   const token = randomHex(32);
   await env.RSVP.prepare(
-    "INSERT INTO rsvp_responses (name, days, attending, companions, children, vegetarians, allergies, notes, lang, late, delete_after, updated_at, id, invitation_id, edit_token_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-  ).bind(...values, late, cfg.deleteAfter, now, id, invitation, await sha256(token), now).run();
+    "INSERT INTO rsvp_responses (name, days, attending, companions, children, vegetarians, allergies, notes, lang, late, delete_after, updated_at, id, invitation_id, guest_id, edit_token_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  ).bind(...values, late, cfg.deleteAfter, now, id, invitation, guest?.id ?? null, await sha256(token), now).run();
   return json({ ok: true, id, token, late: !!late }, 201);
 }
 
@@ -176,5 +192,6 @@ export async function purge(env, readConfig, now = new Date()) {
       await env.RSVP.prepare("DELETE FROM rsvp_responses WHERE invitation_id = ? AND delete_after < ?").bind(invitation, day).run();
     }
   }
+  await env.RSVP.prepare("DELETE FROM invite_opens WHERE delete_after < ?").bind(day).run();
   await env.RSVP.prepare("DELETE FROM rsvp_rate WHERE hour < ?").bind(Math.floor(now.getTime() / 3_600_000) - 1).run();
 }

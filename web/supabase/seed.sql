@@ -62,7 +62,7 @@ values ('cccccccc-cccc-cccc-cccc-cccccccccccc', 'programma', 'Il ricevimento ini
 insert into public.guests (invitation_id, household_name, people_count, invited_days, table_label) values
   ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'Famiglia Rossi', 4, array[0, 1, 2]::smallint[], 'Tavolo 1'),
   ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'Zia Paola', 1, array[1]::smallint[], 'Tavolo 2'),
-  ('cccccccc-cccc-cccc-cccc-cccccccccccc', 'Famiglia Bianchi', 3, array[0]::smallint[], 'Tavolo 4');
+  ('cccccccc-cccc-cccc-cccc-cccccccccccc', 'Famiglia Bianchi', 3, array[1]::smallint[], 'Tavolo 4');
 
 -- Lancio
 insert into public.gift_codes (code, source, expires_at, created_by)

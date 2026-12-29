@@ -28,7 +28,7 @@ export function renderSections(ctx, opts = {}) {
 
     // Separatore del giorno: compare quando una sezione legata a un giorno
     // segue sezioni di un altro giorno. Le sezioni generali non lo interrompono.
-    if (s.day && days.length > 1 && s.day !== lastDay) {
+    if (s.day && (days.length > 1 || ctx.content.onlyDays) && s.day !== lastDay) {
       const index = days.findIndex((d) => d.id === s.day);
       const day = days[index];
       if (day) {
@@ -70,7 +70,7 @@ export function renderSections(ctx, opts = {}) {
 function dayMarker(day, index, total, ctx) {
   const date = ctx.fmt.dayMonth(`${day.date}T12:00:00`);
   return html`<div class="day-marker" id="giorno-${day.id}" data-day="${day.id}">
-    <p class="lbl" data-reveal>${ctx.t('day.label', { n: index + 1, total })}</p>
+    ${total > 1 ? html`<p class="lbl" data-reveal>${ctx.t('day.label', { n: index + 1, total })}</p>` : ''}
     <p class="day-marker__date" data-reveal>${date}</p>
     ${day.title ? html`<h2 class="title-script day-marker__title" data-reveal>${day.title}</h2>` : ''}
   </div>`;

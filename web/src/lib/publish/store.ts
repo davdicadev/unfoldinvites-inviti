@@ -8,6 +8,7 @@ import "server-only";
  *   s/<slug>.json                       → quale invito e quale versione mostrare (o un redirect)
  *   i/<invito>/<versione>/index.html    → pagina nella lingua principale; <lingua>.html per le altre
  *   r/<invito>.json                     → regole per le risposte degli ospiti (RSVP)
+ *   g/<invito>.json                     → lista invitati: impronte dei link personali e giorni
  *   p/<proprietario>/<invito>/<foto>.webp → foto caricate (immutabili: il nome è un uuid)
  *   m/<brano>.mp3                       → brani della libreria
  *   t/<template>/<impronta>/…           → file del template (immutabili per impronta)
@@ -21,8 +22,16 @@ type R2Like = {
   head(key: string): Promise<unknown>;
   put(key: string, body: ArrayBuffer | Uint8Array | string, options?: { httpMetadata?: { contentType?: string; cacheControl?: string } }): Promise<unknown>;
 };
+/** Il database D1 delle risposte (stesso del Worker degli inviti). */
+export type D1Like = { prepare(sql: string): D1Statement };
+export type D1Statement = {
+  bind(...args: unknown[]): D1Statement;
+  first<T>(): Promise<T | null>;
+  all<T>(): Promise<{ results: T[] }>;
+  run(): Promise<unknown>;
+};
 type AssetsLike = { fetch(input: string | URL): Promise<Response> };
-export type CloudflareBindings = { INVITI?: R2Like; ASSETS?: AssetsLike };
+export type CloudflareBindings = { INVITI?: R2Like; ASSETS?: AssetsLike; RSVP?: D1Like };
 
 /** Binding di Cloudflare, se l'app gira su Workers (null con next dev/start). */
 export async function cloudflareEnv(): Promise<CloudflareBindings | null> {

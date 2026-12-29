@@ -2,6 +2,7 @@
 //
 //   /<slug>            → pagina dell'invito nella lingua principale
 //   /<slug>/<lingua>   → le altre lingue (es. /giulia-e-marco/en)
+//   /<slug>?i=<codice> → link personale di un nucleo: solo i suoi giorni (guests.js)
 //   /_u/t|p|m/…        → file dei template, foto e brani copiati alla pubblicazione
 //   /_r/<invito>       → risposte degli ospiti, salvate su D1 (rsvp.js)
 //   tutto il resto     → l'app (service binding APP)
@@ -9,6 +10,7 @@
 // Gli inviti non dipendono dall'app né da Supabase: se l'app è ferma, si aprono lo stesso.
 // I file in R2 li scrive l'app alla pubblicazione (web/src/lib/publish).
 
+import { countOpen, findGuest, guestDays } from "./guests.js";
 import { handleRsvp, purge } from "./rsvp.js";
 
 /** Primi segmenti che appartengono all'app, mai a un invito. */
@@ -87,7 +89,27 @@ async function servePublicFile(request, env, key) {
   return new Response(request.method === "HEAD" ? null : obj.body, { headers });
 }
 
-async function serveInvitation(env, slug, lang, search) {
+/** JSON dentro <script>: niente "</script>" né separatori di riga che rompono il parser. */
+const scriptJson = (data) => JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+
+/**
+ * La pagina per un nucleo: la variante con i soli giorni a cui è invitato (preparata alla
+ * pubblicazione), con i suoi dati per il modulo e il codice nei link delle altre lingue.
+ */
+async function guestPage(env, base, file, slug, guest, code, pointer) {
+  const all = Array.isArray(pointer.days) ? pointer.days : [];
+  const mine = all.length ? guestDays(guest, all) : all;
+  const variant = mine.length < all.length ? await env.INVITI.get(`${base}${file}.${mine.join("-")}.html`) : null;
+  const page = variant ?? (await env.INVITI.get(`${base}${file}.html`));
+  if (!page) return null;
+  const html = await page.text();
+  const data = scriptJson({ code, name: guest.name, max: guest.people - 1 });
+  return html
+    .replace(new RegExp(`href="(/${slug}(?:/[a-z]{2})?)"`, "g"), `href="$1?i=${code}"`)
+    .replace(/<\/body>/, () => `<script type="application/json" id="unfold-guest">${data}</script>\n</body>`);
+}
+
+async function serveInvitation(request, env, ctx, slug, lang, search) {
   const pointer = await readJson(env.INVITI, `s/${slug}.json`);
   if (!pointer) return null;
   if (typeof pointer.redirect === "string" && SLUG.test(pointer.redirect)) {
@@ -104,11 +126,20 @@ async function serveInvitation(env, slug, lang, search) {
     const closing = await env.INVITI.get(`${base}closing.html`);
     return closing ? htmlResponse(closing.body, 410) : htmlResponse(NOT_FOUND_PAGE, 410);
   }
-  const page = await env.INVITI.get(`${base}${lang ? lang : "index"}.html`);
-  return page ? htmlResponse(page.body, 200, !!env.TURNSTILE_SECRET) : null;
+  const file = lang ? lang : "index";
+  const code = new URLSearchParams(search).get("i");
+  const guest = code ? await findGuest(code, () => readJson(env.INVITI, `g/${pointer.invitation}.json`)) : null;
+  const body = guest ? await guestPage(env, base, file, slug, guest, code, pointer) : (await env.INVITI.get(`${base}${file}.html`))?.body;
+  if (!body) return null;
+  if (request.method === "GET" && request.headers.get("Sec-Fetch-Dest") === "document") {
+    const counting = countOpen(env, pointer.invitation, guest?.id, guest ? guest.deleteAfter : pointer.expiresAt?.slice(0, 10));
+    if (ctx?.waitUntil) ctx.waitUntil(counting);
+    else await counting;
+  }
+  return htmlResponse(body, 200, !!env.TURNSTILE_SECRET);
 }
 
-export async function handle(request, env) {
+export async function handle(request, env, ctx) {
   const url = new URL(request.url);
   const parts = url.pathname.split("/").filter(Boolean);
   const first = parts[0] ?? "";
@@ -123,13 +154,13 @@ export async function handle(request, env) {
   if (first === "_r") {
     const id = parts.length === 2 && UUID.test(parts[1]) ? parts[1] : null;
     if (!id) return Response.json({ error: "closed" }, { status: 404, headers: { ...SECURITY, "Cache-Control": "no-store" } });
-    return handleRsvp(request, env, id, () => readJson(env.INVITI, `r/${id}.json`));
+    return handleRsvp(request, env, id, () => readJson(env.INVITI, `r/${id}.json`), () => readJson(env.INVITI, `g/${id}.json`));
   }
 
   const maybeInvite = readOnly && parts.length >= 1 && parts.length <= 2 && !APP_PREFIXES.has(first) && SLUG.test(first) && (parts.length === 1 || LANG.test(parts[1]));
   if (maybeInvite) {
     if (url.pathname.endsWith("/")) return redirect(`/${parts.join("/")}${url.search}`);
-    const res = await serveInvitation(env, first, parts[1] ?? null, url.search);
+    const res = await serveInvitation(request, env, ctx, first, parts[1] ?? null, url.search);
     if (res) return res;
     // Né invito né pagina dell'app con quel nome: la pagina "Invito non trovato".
     if (parts.length === 2) return htmlResponse(NOT_FOUND_PAGE, 404);

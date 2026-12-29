@@ -63,7 +63,8 @@
     "extraStatus": "Soon available separately",
     "preview": "Preview",
     "previewOf": "Preview of the {product}",
-    "editSoon": "Editing and publishing the Save the Date and Pop-Up are coming soon: for now you can preview them."
+    "editSoon": "Editing and publishing the Save the Date and Pop-Up are coming soon: for now you can preview them.",
+    "guests": "Guests and replies"
   },
   "start": {
     "metaTitle": "Let's begin",
@@ -625,7 +626,8 @@
     "includedText": "Your Complete also includes the Save the Date and the 3D Pop-Up Save the Date, in the same design and already filled in with your details.",
     "includedLink": "See them in your area",
     "extraTitle": "Save the Date and 3D Pop-Up",
-    "extraText": "In the same design as your invitation: soon you'll be able to add them separately."
+    "extraText": "In the same design as your invitation: soon you'll be able to add them separately.",
+    "guests": "Guests and replies"
   },
   "unlock": {
     "metaTitle": "Gift code",
@@ -671,5 +673,105 @@
     "doneTextPublished": "In the editor you'll find all the Complete sections: turn them on and republish, the link stays the same. In your area you'll find the Save the Date and 3D Pop-Up.",
     "doneEditor": "Add sections",
     "doneHome": "Go to your area"
+  },
+  "guests": {
+    "metaTitle": "Who's coming",
+    "title": "Who's coming",
+    "back": "Back to your area",
+    "essential": "Guest replies are part of Complete: who is coming, day by day, with menus and allergies for the caterer.",
+    "essentialCta": "Upgrade to Complete",
+    "notPublished": "Replies arrive once your invitation is online. You can prepare the list in the meantime.",
+    "notPublishedCta": "Publish",
+    "rsvpOff": "The RSVP section is off: guests can't reply.",
+    "rsvpOffCta": "Turn it on and republish",
+    "daysLabel": "Celebration days",
+    "summary": "Summary",
+    "ofInvited": "of {n} invited",
+    "coming": "{n, plural, one {person is coming} other {people are coming}}",
+    "legend": {
+      "yes": "Coming {n}",
+      "no": "No {n}",
+      "waiting": "Waiting {n}"
+    },
+    "tiles": {
+      "vegetarians": "{n, plural, one {vegetarian menu} other {vegetarian menus}}",
+      "children": "{n, plural, one {child} other {children}}",
+      "kitchenNotes": "{n, plural, one {kitchen note} other {kitchen notes}}"
+    },
+    "remind": {
+      "text": "{n, plural, one {# guest hasn't replied yet} other {# guests haven't replied yet}}",
+      "cta": "Remind",
+      "all": "Show all",
+      "tip": "Send each of them a reminder on WhatsApp: the message is ready, with their personal link."
+    },
+    "add": "Add guests",
+    "listTip": "The list is optional. Guests on the list get a personal link: they only see the days they are invited to and their reply is matched automatically. You also know who hasn't replied yet.",
+    "search": "Search for a guest",
+    "nothing": "No guests to show.",
+    "exportCta": "Export for the caterer",
+    "failed": "Something went wrong. Please try again shortly.",
+    "status": {
+      "yes": "Coming",
+      "no": "No",
+      "waiting": "Waiting"
+    },
+    "shareText": "Here is our invitation: {url}",
+    "remindText": "Hi! Here is our invitation, will you let us know if you're coming? {url}",
+    "row": {
+      "opened": "{n, plural, one {Opened once} other {Opened # times}}",
+      "notOpened": "Not opened yet",
+      "adults": "{n, plural, one {1 adult} other {# adults}}",
+      "children": "{n, plural, one {1 child} other {# children}}",
+      "vegetarians": "{n, plural, one {1 vegetarian} other {# vegetarians}}",
+      "language": "Replied in {lang}",
+      "late": "Late",
+      "answeredBy": "Replied by",
+      "notInvited": "Not invited",
+      "message": "Message",
+      "linkLater": "The personal link arrives when you publish the invitation.",
+      "whatsapp": "WhatsApp",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "edit": "Edit",
+      "remove": "Remove from list",
+      "deleteReply": "Delete reply",
+      "confirm": "Are you sure?",
+      "removed": "Removed from the list",
+      "replyDeleted": "Reply deleted",
+      "match": "Is this someone on your list?",
+      "matchChoose": "Choose who to match it with",
+      "matched": "Reply matched"
+    },
+    "form": {
+      "title": "New guest",
+      "editTitle": "Edit guest",
+      "name": "Name",
+      "nameHint": "One person or a household, like \"The Ferri family\"",
+      "people": "People",
+      "table": "Table",
+      "optional": "Optional",
+      "days": "Invited to",
+      "submit": "Add",
+      "save": "Save",
+      "close": "Close",
+      "added": "Added to the list",
+      "saved": "Changes saved",
+      "invalid": "Check the name, the number of people (1 to {max}) and at least one day.",
+      "limit": "You have reached the maximum number of guests on the list."
+    },
+    "export": {
+      "name": "Name",
+      "adults": "Adults",
+      "children": "Children",
+      "vegetarians": "Vegetarian menus",
+      "allergies": "Allergies or intolerances",
+      "table": "Table",
+      "total": "Total",
+      "file": {
+        "before": "day-before",
+        "main": "wedding",
+        "after": "day-after"
+      }
+    }
   }
 }

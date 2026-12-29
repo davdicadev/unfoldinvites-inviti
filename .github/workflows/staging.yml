@@ -114,3 +114,8 @@ jobs:
           node -e 'const e=process.env, s={}; for (const k of ["BREVO_API_KEY","ANTHROPIC_API_KEY","GOOGLE_MAPS_API_KEY"]) if (e[k]) s[k]=e[k]; require("fs").writeFileSync("/tmp/secrets.json", JSON.stringify(s))'
           npx wrangler secret bulk /tmp/secrets.json
           rm -f /tmp/secrets.json
+      - name: Segreto dei link personali degli invitati (creato una volta sola)
+        # Non deve cambiare: i link già mandati agli ospiti smetterebbero di funzionare.
+        run: |
+          npx wrangler secret list --format json > /tmp/names.json
+          grep -q '"GUEST_LINK_SECRET"' /tmp/names.json || openssl rand -hex 32 | npx wrangler secret put GUEST_LINK_SECRET

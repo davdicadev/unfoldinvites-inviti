@@ -25,7 +25,8 @@ export function render(s, ctx) {
   const { couple, event } = ctx.content;
   const r = ctx.content.rsvp || {};
   const days = rsvpDays(ctx);
-  const multi = days.length > 1;
+  // onlyDays: pagina di un nucleo invitato solo ad alcuni giorni; anche con uno solo si dice quale.
+  const multi = days.length > 1 || !!ctx.content.onlyDays;
   const deadline = r.deadline ? ctx.fmt.dayMonth(`${r.deadline}T12:00:00`) : null;
   const editUntil = editUntilDate(ctx);
   const ics = icsData({ title: event.calendarTitle || `${couple.partner1} & ${couple.partner2}`, start: event.start, durationMinutes: 480, location: event.place, filename: 'matrimonio.ics' });
@@ -42,15 +43,15 @@ export function render(s, ctx) {
       <form class="card rsvp__form" novalidate>
         <div class="field" data-field="name">
           <label class="field__label" for="rsvp-name">${ctx.t('rsvp.name')}</label>
-          <input class="field__input" id="rsvp-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="rsvp-name-err">
+          <input class="field__input" id="rsvp-name" name="name" type="text" autocomplete="name" maxlength="160" aria-describedby="rsvp-name-err">
           <p class="field__err" id="rsvp-name-err" hidden>${alert()}<span>${ctx.t('rsvp.errorName')}</span></p>
         </div>
 
         <div class="rsvp__days" data-field="attending">
-          ${multi ? html`<p class="field__label rsvp__days-legend">${ctx.t('rsvp.daysLegend')}</p>` : ''}
+          ${multi ? html`<p class="field__label rsvp__days-legend">${ctx.t(days.length > 1 ? 'rsvp.daysLegend' : 'rsvp.attending')}</p>` : ''}
           ${days.map((d) => yesNo(ctx, `day-${d.id}`,
             html`<legend class="field__label${multi ? ' rsvp__day-label' : ''}">${multi ? d.label : ctx.t('rsvp.attending')}</legend>`))}
-          <p class="field__err" id="rsvp-att-err" hidden>${alert()}<span>${ctx.t(multi ? 'rsvp.errorAttendingDays' : 'rsvp.errorAttending')}</span></p>
+          <p class="field__err" id="rsvp-att-err" hidden>${alert()}<span>${ctx.t(days.length > 1 ? 'rsvp.errorAttendingDays' : 'rsvp.errorAttending')}</span></p>
         </div>
 
         ${counters(ctx, { minus: icon('minus', 18), plus: icon('plus', 18) })}

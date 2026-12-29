@@ -2,6 +2,7 @@ import "server-only";
 import type { InvitationContent, TemplateDefinition } from "@unfold/templates";
 import { PHOTO_BUCKET } from "@/lib/editor/media-check";
 import { libraryUrl } from "@/lib/editor/music";
+import { syncGuests } from "@/lib/guests/sync";
 import { createClient } from "@/lib/supabase/server";
 import { assetDir } from "@/lib/templates/assets";
 import templateFiles from "../../../public/t/files.json";
@@ -85,9 +86,11 @@ export async function writePublication(p: {
   await copyTemplate(store, p.template, dir);
   await copyPhotos(store, plan.photos);
   await copyTracks(store, plan.tracks);
-  for (const page of plan.pages) await store.put(page.key, page.html, "text/html; charset=utf-8", true);
+  await Promise.all(plan.pages.map((page) => store.put(page.key, page.html, "text/html; charset=utf-8", true)));
 
   await store.put(`r/${p.invitationId}.json`, JSON.stringify(plan.rsvp), "application/json");
+  // I link personali della lista invitati, prima che la pagina nuova vada online.
+  await syncGuests(p.invitationId, p.content);
   await store.put(pointerKey(p.slug), JSON.stringify(plan.pointer), "application/json");
   if (p.previousSlug && p.previousSlug !== p.slug) {
     const redirect: PublishedPointer = { redirect: p.slug };

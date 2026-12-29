@@ -23,7 +23,7 @@ export function renderSections(ctx, opts = {}) {
     if (!s || s.enabled === false || !registry[s.type]) continue;
     if (tier === 'essential' && tiers[s.type] === 'complete') continue;
 
-    if (s.day && days.length > 1 && s.day !== lastDay) {
+    if (s.day && (days.length > 1 || ctx.content.onlyDays) && s.day !== lastDay) {
       const index = days.findIndex((d) => d.id === s.day);
       const day = days[index];
       if (day) {
@@ -59,7 +59,7 @@ function dayMarker(day, index, total, ctx) {
   const date = ctx.fmt.dayMonth(`${day.date}T12:00:00`);
   return html`<div class="day-marker tone-dark" id="giorno-${day.id}" data-day="${day.id}">
     ${ornament('sole', 90, 50, 'day-marker__sun')}
-    <p class="lbl day-marker__n">${ctx.t('day.label', { n: index + 1, total })}</p>
+    ${total > 1 ? html`<p class="lbl day-marker__n">${ctx.t('day.label', { n: index + 1, total })}</p>` : ''}
     <p class="day-marker__date">${date}</p>
     ${day.title ? html`<p class="day-marker__title">${day.title}</p>` : ''}
   </div>`;

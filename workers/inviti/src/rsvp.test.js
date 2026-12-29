@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker, { handle } from "./index.js";
+import { sha256 } from "./guests.js";
 import { RATE_LIMIT, today } from "./rsvp.js";
 import { fakeD1 } from "../test/d1.js";
 
@@ -32,7 +33,7 @@ test("salva la risposta, con il codice di modifica solo come hash", async () => 
   assert.equal(r.status, 201);
   assert.match(r.token, /^[0-9a-f]{64}$/);
   const [row] = rows();
-  assert.deepEqual([row.name, row.days, row.attending, row.companions, row.children, row.vegetarians, row.notes, row.late, row.guest_id], ["Zia Paola", '{"d1":true,"d2":false}', 1, 1, 2, 1, "Evviva", 0, null]);
+  assert.deepEqual([row.name, row.days, row.attending, row.companions, row.children, row.vegetarians, row.notes, row.late, row.guest_id], ["Zia Paola", '{"before":true,"main":false}', 1, 1, 2, 1, "Evviva", 0, null]);
   assert.equal(row.delete_after, CFG.deleteAfter);
   assert.ok(!JSON.stringify(row).includes(r.token));
   assert.ok(!JSON.stringify(env.RSVP.rows("SELECT * FROM rsvp_rate")).includes("1.2.3.4"), "mai l'IP");
@@ -122,4 +123,52 @@ test("pulizia notturna: 90 giorni dopo la festa, salvo festa rimandata", async (
   await run(plus(301));
   assert.equal(rows().length, 0);
   assert.equal(env.RSVP.rows("SELECT * FROM rsvp_rate").length, 0);
+});
+
+const CODE = "abcdefghijklmnop";
+const GUEST = { id: "11111111-1111-4111-8111-111111111111", name: "Famiglia Ferri", people: 6, days: ["main"] };
+const list = async () => ({ deleteAfter: CFG.deleteAfter, guests: { [await sha256(CODE)]: GUEST } });
+
+test("link personale: solo i giorni e le persone del nucleo, una sola risposta da qualunque telefono", async () => {
+  const { send, files, rows } = setup();
+  files[`g/${INV}.json`] = await list();
+  const mine = { ...OK, guest: CODE, days: { d2: true }, companions: 3, children: 2 };
+  assert.equal((await send({ ...mine, days: { d1: true, d2: true } })).error, "days");
+  assert.equal((await send({ ...mine, children: 3 })).error, "companions");
+  assert.equal((await send(mine)).status, 201);
+  assert.equal((await send({ ...mine, days: { d2: false } }, { ip: "9.9.9.9" })).status, 200);
+  assert.equal(rows().length, 1);
+  assert.deepEqual([rows()[0].guest_id, rows()[0].days], [GUEST.id, '{"main":false}']);
+  assert.deepEqual([(await send({ ...mine, guest: "zzzzzzzzzzzzzzzz" })).status, (await send({ ...mine, guest: 5 })).status], [403, 403]);
+  assert.equal(rows().length, 1);
+});
+
+test("i giorni restano giusti quando la festa passa da uno a più giorni", async () => {
+  const { send, files, rows } = setup({ ...CFG, days: ["d1"] });
+  await send({ ...OK, days: { d1: true } });
+  files[`r/${INV}.json`] = { ...CFG, days: ["d1", "d2", "d3"] };
+  await send({ ...OK, days: { d1: false, d2: true, d3: false } });
+  assert.deepEqual(rows().map((r) => JSON.parse(r.days)), [{ main: true }, { before: false, main: true, after: false }]);
+});
+
+test("pagina personale: variante dei suoi giorni, dati protetti, codice nei link e aperture contate", async () => {
+  const { env, files } = setup();
+  const html = (t) => ({ text: async () => t, body: t });
+  files["s/giulia-e-marco.json"] = { invitation: INV, version: "v1", languages: ["it", "en"], days: ["d1", "d2"], expiresAt: "2099-01-01T00:00:00Z" };
+  files[`g/${INV}.json`] = { deleteAfter: CFG.deleteAfter, guests: { [await sha256(CODE)]: { ...GUEST, name: "</script><b>" } } };
+  const pages = { [`i/${INV}/v1/index.html`]: '<body>tutti<a href="/giulia-e-marco/en">EN</a></body>', [`i/${INV}/v1/index.d2.html`]: '<body>solo d2<a href="/giulia-e-marco/en">EN</a></body>' };
+  const json = env.INVITI.get;
+  env.INVITI.get = async (k) => (pages[k] ? html(pages[k]) : json(k));
+  const open = async (q, headers = { "Sec-Fetch-Dest": "document" }) => (await handle(new Request(`https://unfoldinvites.com/giulia-e-marco${q}`, { headers }), env)).text();
+  const page = await open(`?i=${CODE}`);
+  assert.match(page, /solo d2/);
+  assert.match(page, new RegExp(`href="/giulia-e-marco/en\\?i=${CODE}"`));
+  assert.ok(!page.includes("</script><b>"));
+  const data = JSON.parse(page.match(/id="unfold-guest">(.*?)<\/script>/)[1]);
+  assert.deepEqual(data, { code: CODE, name: "</script><b>", max: 5 });
+  assert.match(await open("?i=zzzzzzzzzzzzzzzz"), /tutti/);
+  await open("", {});
+  assert.deepEqual(env.RSVP.rows("SELECT guest_id, count FROM invite_opens ORDER BY guest_id").map((r) => ({ ...r })), [{ guest_id: "", count: 1 }, { guest_id: GUEST.id, count: 1 }]);
+  await worker.scheduled({ scheduledTime: Date.parse(`${plus(151)}T03:00:00Z`) }, env);
+  assert.equal(env.RSVP.rows("SELECT * FROM invite_opens WHERE guest_id != ''").length, 0);
 });

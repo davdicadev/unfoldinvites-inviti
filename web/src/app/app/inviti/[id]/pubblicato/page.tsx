@@ -52,6 +52,11 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
             </Link>
           )}
         </section>
+        {data.tier === "complete" && (
+          <Link href={`/app/inviti/${id}/ospiti`} className={styles.home}>
+            {t("guests")} <Icon name="arrowRight" size={16} />
+          </Link>
+        )}
         <Link href="/app" className={styles.home}>
           {t("home")} <Icon name="arrowRight" size={16} />
         </Link>

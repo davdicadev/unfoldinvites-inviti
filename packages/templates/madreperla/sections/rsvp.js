@@ -2,7 +2,7 @@
 // Con un giorno solo: "Parteciperai? Sì / No". Con più giorni: Sì / No per ogni giorno.
 // Pubblicato, invia al Worker (content.rsvp.endpoint); in anteprima simula l'invio.
 // Dopo l'invio la risposta resta su questo telefono e si può modificare.
-import { html, toString } from '../lib/html.js';
+import { html, raw, toString } from '../lib/html.js';
 import { icon, seal } from '../lib/ornaments.js';
 import { loadSaved, RsvpError, saveLocal, submitRsvp, validateRsvp } from '../lib/rsvp-client.js';
 
@@ -32,7 +32,7 @@ function yesNo(ctx, name, legendHtml, describedBy) {
 }
 
 function counter(ctx, name, { minus, plus }, hint) {
-  return html`<div class="field rsvp__if-yes" data-field="${name}">
+  return html`<div class="field rsvp__if-yes" data-field="${name}"${name !== 'vegetarians' && ctx.content.rsvp?.maxCompanions === 0 ? raw(' hidden') : ''}>
           <span class="field__label" id="rsvp-${name}-label">${ctx.t(`rsvp.${name}`)}</span>
           <div class="stepper-row">
             <div class="stepper" role="group" aria-labelledby="rsvp-${name}-label" data-counter="${name}">
@@ -47,12 +47,13 @@ function counter(ctx, name, { minus, plus }, hint) {
 
 /**
  * Quante persone: altri adulti e bambini (insieme, al massimo maxCompanions) e quanti
- * menù vegetariani. Senza accompagnatori ammessi restano solo i menù.
+ * menù vegetariani. Senza accompagnatori ammessi si vedono solo i menù (ma il link personale
+ * di un nucleo può ammetterne: lo decide enhance).
  */
 export function counters(ctx, icons = { minus: '−', plus: '+' }) {
   const max = ctx.content.rsvp?.maxCompanions ?? 4;
-  return html`${max > 0 ? html`${counter(ctx, 'companions', icons, ctx.t('rsvp.companionsMax', { max }))}
-        ${counter(ctx, 'children', icons)}` : ''}
+  return html`${counter(ctx, 'companions', icons, ctx.t('rsvp.companionsMax', { max }))}
+        ${counter(ctx, 'children', icons)}
         ${counter(ctx, 'vegetarians', icons)}`;
 }
 
@@ -67,7 +68,8 @@ export function editUntilDate(ctx) {
 export function render(s, ctx) {
   const r = ctx.content.rsvp || {};
   const days = rsvpDays(ctx);
-  const multi = days.length > 1;
+  // onlyDays: pagina di un nucleo invitato solo ad alcuni giorni; anche con uno solo si dice quale.
+  const multi = days.length > 1 || !!ctx.content.onlyDays;
   return html`
     <div class="rsvp" data-view="form">
       <header class="sec-head">
@@ -81,15 +83,15 @@ export function render(s, ctx) {
       <form class="rsvp__form" novalidate data-reveal>
         <div class="field" data-field="name">
           <label class="field__label" for="rsvp-name">${ctx.t('rsvp.name')}</label>
-          <input class="field__input" id="rsvp-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="rsvp-name-err">
+          <input class="field__input" id="rsvp-name" name="name" type="text" autocomplete="name" maxlength="160" aria-describedby="rsvp-name-err">
           <p class="field__err" id="rsvp-name-err" hidden>${alert()}<span>${ctx.t('rsvp.errorName')}</span></p>
         </div>
 
         <div class="rsvp__days" data-field="attending">
-          ${multi ? html`<p class="field__label rsvp__days-legend">${ctx.t('rsvp.daysLegend')}</p>` : ''}
+          ${multi ? html`<p class="field__label rsvp__days-legend">${ctx.t(days.length > 1 ? 'rsvp.daysLegend' : 'rsvp.attending')}</p>` : ''}
           ${days.map((d) => yesNo(ctx, `day-${d.id}`,
             html`<legend class="field__label${multi ? ' rsvp__day-label' : ''}">${multi ? d.label : ctx.t('rsvp.attending')}</legend>`, 'rsvp-att-err'))}
-          <p class="field__err" id="rsvp-att-err" hidden>${alert()}<span>${ctx.t(multi ? 'rsvp.errorAttendingDays' : 'rsvp.errorAttending')}</span></p>
+          <p class="field__err" id="rsvp-att-err" hidden>${alert()}<span>${ctx.t(days.length > 1 ? 'rsvp.errorAttendingDays' : 'rsvp.errorAttending')}</span></p>
         </div>
 
         ${counters(ctx)}
@@ -136,16 +138,31 @@ function firstName(full) {
 
 const ERROR_TEXT = { rate: 'rsvp.errorRate', pin: 'rsvp.errorPin', captcha: 'rsvp.errorCaptcha', name: 'rsvp.errorName', days: 'rsvp.errorAttendingDays', consent: 'rsvp.errorConsent', closed: 'rsvp.errorClosed' };
 
+/** Il nucleo del link personale: lo aggiunge alla pagina il Worker (workers/inviti). */
+function personalGuest() {
+  try {
+    return JSON.parse(document.getElementById('unfold-guest').textContent);
+  } catch {
+    return null;
+  }
+}
+
 export function enhance(el, s, ctx) {
   const root = el.querySelector('.rsvp');
   const form = root.querySelector('.rsvp__form');
   const summary = root.querySelector('.rsvp__summary');
   const done = root.querySelector('.rsvp__done');
   const consent = form.querySelector('.rsvp__consent');
-  const max = ctx.content.rsvp?.maxCompanions ?? 4;
+  const guest = personalGuest();
+  const max = guest?.max ?? ctx.content.rsvp?.maxCompanions ?? 4;
   const endpoint = ctx.content.rsvp?.endpoint ?? null;
   const days = rsvpDays(ctx);
   const dayIds = days.map((d) => d.id);
+  const storeKey = endpoint && guest ? `${endpoint}#${guest.code}` : endpoint;
+  if (guest) {
+    form.elements.name.value = guest.name;
+    form.querySelector('.stepper__max').textContent = ctx.t('rsvp.companionsMax', { max });
+  }
   const state = { companions: 0, children: 0, vegetarians: 0, edit: null };
 
   const limit = (name) => (name === 'companions' ? max - state.children : name === 'children' ? max - state.companions : 1 + state.companions + state.children);
@@ -162,6 +179,7 @@ export function enhance(el, s, ctx) {
     }
   };
   setCount('companions', 0);
+  if (guest) form.querySelectorAll('[data-field="companions"], [data-field="children"]').forEach((f) => { f.hidden = max === 0; });
   form.querySelectorAll('[data-step]').forEach((b) =>
     b.addEventListener('click', () => {
       const name = b.closest('[data-counter]').dataset.counter;
@@ -178,7 +196,7 @@ export function enhance(el, s, ctx) {
 
   const syncAttending = () => {
     root.dataset.attending = anyYes() ? 'yes' : allNo() ? 'no' : '';
-    form.querySelectorAll('.rsvp__if-yes').forEach((f) => { f.hidden = allNo(); });
+    form.querySelectorAll('.rsvp__if-yes').forEach((f) => { f.hidden = allNo() || (max === 0 && ['companions', 'children'].includes(f.dataset.field)); });
   };
   const syncConsent = () => { consent.hidden = !form.elements.allergies.value.trim(); };
   form.addEventListener('change', (e) => {
@@ -267,9 +285,9 @@ export function enhance(el, s, ctx) {
     try {
       // Verifica anti-bot (solo inviti pubblicati con la chiave Turnstile).
       const token = form.querySelector('[name="cf-turnstile-response"]')?.value || null;
-      const res = await submitRsvp(token ? { ...data, turnstile: token } : data, { endpoint, edit: state.edit });
+      const res = await submitRsvp({ ...data, ...(token ? { turnstile: token } : {}), ...(guest ? { guest: guest.code } : {}) }, { endpoint, edit: state.edit });
       state.edit = res.id && res.token ? { id: res.id, token: res.token } : null;
-      saveLocal(endpoint, { edit: state.edit, data });
+      saveLocal(storeKey, { edit: state.edit, data });
       showDone(data, true);
     } catch (err) {
       const code = err instanceof RsvpError ? err.code : 'network';
@@ -328,9 +346,10 @@ export function enhance(el, s, ctx) {
 
   root.dataset.ready = '1';
   // Risposta già data da questo telefono: si mostra il riepilogo, con "Modifica".
-  const saved = loadSaved(endpoint);
+  const saved = loadSaved(storeKey);
   if (saved?.data?.days) {
     state.edit = saved.edit ?? null;
+    if (Object.keys(saved.data.days).length !== dayIds.length) saved.data.days = {};
     fill(saved.data);
     // Se gli sposi hanno cambiato i giorni, resta il modulo già compilato, da completare.
     if (dayIds.every((id) => typeof saved.data.days[id] === 'boolean')) showDone(saved.data, false);

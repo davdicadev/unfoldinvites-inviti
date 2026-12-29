@@ -89,6 +89,12 @@ export default async function CoupleHome() {
                       </Link>
                     )}
 
+                    {inv.tier === "complete" && (
+                      <Link className={styles.codeLink} href={`/app/inviti/${inv.id}/ospiti`}>
+                        {t("guests")}
+                      </Link>
+                    )}
+
                     <div className={styles.included}>
                       <h3 className={styles.includedTitle}>{inv.tier === "complete" ? t("includedTitle") : t("extraTitle")}</h3>
                       <ul className={styles.includedList}>

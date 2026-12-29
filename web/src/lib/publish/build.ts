@@ -7,7 +7,7 @@ export const PUBLIC_PREFIX = "/_u/";
 const LIBRARY = "library://";
 const TRACK = /^[a-z0-9][a-z0-9-]{0,80}\.mp3$/;
 
-export type PublishedPointer = { invitation: string; version: string; languages: string[]; expiresAt: string | null } | { redirect: string };
+export type PublishedPointer = { invitation: string; version: string; languages: string[]; days?: string[]; expiresAt: string | null } | { redirect: string };
 
 export type PublishPlan = {
   /** Pagine HTML da scrivere: una per lingua, più la pagina di chiusura dopo la scadenza. */
@@ -21,6 +21,24 @@ export type PublishPlan = {
   /** Puntatore da scrivere per ultimo in s/<slug>.json. */
   pointer: PublishedPointer;
 };
+
+type WithDays = InvitationContent & { days?: Array<{ id: string; main?: boolean }>; sections?: Array<{ day?: string }>; tier?: string };
+
+/** I contenuti per chi è invitato solo ad alcuni giorni: spariscono gli altri giorni e le loro sezioni. */
+export function onlyDays(content: InvitationContent, ids: string[]): InvitationContent {
+  const c = content as WithDays;
+  return {
+    ...c,
+    onlyDays: true,
+    days: c.days?.filter((d) => ids.includes(d.id)),
+    sections: c.sections?.filter((s) => !s.day || ids.includes(s.day)),
+  } as InvitationContent;
+}
+
+/** Tutte le combinazioni di giorni tranne quella completa (d1, d2, d1-d2, …). */
+function dayChoices(ids: string[]): string[][] {
+  return Array.from({ length: 2 ** ids.length - 2 }, (_, n) => ids.filter((_, i) => ((n + 1) >> i) & 1));
+}
 
 /** URL della pagina di un invito pubblicato, per lingua (la principale senza suffisso). */
 export function pageHref(slug: string, lang: string, main: string): string {
@@ -67,18 +85,22 @@ export function planPublication(p: {
   }
   const photos = [...uploadRefs(content, p.invitationId)];
   const assetBase = `${PUBLIC_PREFIX}t/${p.template.id}/${p.assetDir}/`;
-  const pages = languages.map((lang) => ({
-    key: `i/${p.invitationId}/${p.version}/${lang === main ? "index" : lang}.html`,
+  // Con Complete e più giorni: una pagina per ogni combinazione di giorni, per i link personali.
+  const dayIds = ((content as WithDays).days ?? []).map((d) => d.id);
+  const personal = (content as WithDays).tier === "complete" && dayIds.length > 1 ? dayChoices(dayIds) : [];
+  const variants = [{ suffix: "", content }, ...personal.map((ids) => ({ suffix: `.${ids.join("-")}`, content: onlyDays(content, ids) }))];
+  const pages = languages.flatMap((lang) => variants.map((v) => ({
+    key: `i/${p.invitationId}/${p.version}/${lang === main ? "index" : lang}${v.suffix}.html`,
     html: renderDocument({
       template: p.template,
-      content,
+      content: v.content,
       lang,
       assetBase,
       mediaBase: (path: string) => `${PUBLIC_PREFIX}p/${path}`,
       watermark: null,
       languageHref: (l: string) => pageHref(p.slug, l, main),
     }),
-  }));
+  })));
   pages.push({ key: `i/${p.invitationId}/${p.version}/closing.html`, html: renderClosingDocument({ template: p.template, content, assetBase }) });
-  return { pages, photos, tracks, rsvp, pointer: { invitation: p.invitationId, version: p.version, languages, expiresAt: p.expiresAt } };
+  return { pages, photos, tracks, rsvp, pointer: { invitation: p.invitationId, version: p.version, languages, days: dayIds, expiresAt: p.expiresAt } };
 }

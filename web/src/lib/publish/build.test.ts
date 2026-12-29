@@ -17,9 +17,18 @@ function content(): InvitationContent {
 
 describe("planPublication", () => {
   const plan = planPublication({ template: madreperla, content: content(), invitationId: INV, slug: "giulia-e-marco", version: "v1", assetDir: "v1-abc", expiresAt: "2028-06-12T00:00:00.000Z" });
+  const page = (file: string) => plan.pages.find((p) => p.key.endsWith(`/${file}`))!.html;
 
-  it("una pagina per lingua, la principale come index, più la chiusura", () => {
-    expect(plan.pages.map((p) => p.key)).toEqual([`i/${INV}/v1/index.html`, `i/${INV}/v1/en.html`, `i/${INV}/v1/closing.html`]);
+  it("una pagina per lingua, le varianti per i link personali e la chiusura", () => {
+    expect(plan.pages.map((p) => p.key.replace(`i/${INV}/v1/`, ""))).toEqual(["index.html", "index.d1.html", "index.d2.html", "en.html", "en.d1.html", "en.d2.html", "closing.html"]);
+  });
+
+  it("nella variante di un nucleo non c'è traccia degli altri giorni", () => {
+    const day1 = page("index.d1.html");
+    expect(day1).toContain('data-day="d1"');
+    expect(day1).toContain('name="day-d1"');
+    expect(day1).not.toMatch(/data-day="d2"|name="day-d2"|data-section="ceremony"|"type":"ceremony"/);
+    expect(page("index.html")).toContain('data-section="ceremony"');
   });
 
   it("niente filigrana, noindex, file del template e foto sotto /_u/", () => {
@@ -40,15 +49,15 @@ describe("planPublication", () => {
 
   it("foto da copiare e puntatore", () => {
     expect(plan.photos).toEqual([`${ME}/${INV}/${PHOTO}.webp`]);
-    expect(plan.pointer).toEqual({ invitation: INV, version: "v1", languages: ["it", "en"], expiresAt: "2028-06-12T00:00:00.000Z" });
-    const closing = plan.pages[2].html;
+    expect(plan.pointer).toEqual({ invitation: INV, version: "v1", languages: ["it", "en"], days: ["d1", "d2"], expiresAt: "2028-06-12T00:00:00.000Z" });
+    const closing = page("closing.html");
     expect(closing).toContain("farewell");
     expect(closing).not.toMatch(/IBAN|upload:\/\//);
   });
 
   it("selettore della lingua con gli indirizzi pubblici", () => {
     expect(plan.pages[0].html).toContain('href="/giulia-e-marco/en"');
-    expect(plan.pages[1].html).toContain('href="/giulia-e-marco"');
+    expect(page("en.html")).toContain('href="/giulia-e-marco"');
     expect(pageHref("a-b", "it", "it")).toBe("/a-b");
   });
 

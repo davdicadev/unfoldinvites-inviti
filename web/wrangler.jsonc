@@ -13,6 +13,8 @@
   "workers_dev": false,
   // Inviti pubblicati (HTML statico, foto, brani, file dei template). Il bucket lo crea il workflow Staging.
   "r2_buckets": [{ "binding": "INVITI", "bucket_name": "unfold-inviti-staging" }],
+  // Risposte degli ospiti: le scrive il Worker degli inviti, qui le leggono gli sposi. Migrazioni in workers/inviti.
+  "d1_databases": [{ "binding": "RSVP", "database_name": "unfold-rsvp-staging", "database_id": "5dee5639-faa1-4b1e-a63f-9c49f52e3e5b" }],
   "vars": {
     "APP_ENV": "staging",
     "INVITE_ORIGIN": "https://staging.unfoldinvites.com",

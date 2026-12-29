@@ -63,7 +63,8 @@
     "extraStatus": "Presto disponibile a parte",
     "preview": "Anteprima",
     "previewOf": "Anteprima del {product}",
-    "editSoon": "Modifica e pubblicazione del Save the Date e del Pop-Up arrivano a breve: intanto potete vederli in anteprima."
+    "editSoon": "Modifica e pubblicazione del Save the Date e del Pop-Up arrivano a breve: intanto potete vederli in anteprima.",
+    "guests": "Ospiti e risposte"
   },
   "start": {
     "metaTitle": "Si comincia",
@@ -625,7 +626,8 @@
     "includedText": "Con il vostro Complete avete anche il Save the Date e il Save the Date 3D Pop-Up, con lo stesso design e già compilati con i vostri dati.",
     "includedLink": "Vedeteli nell'area sposi",
     "extraTitle": "Save the Date e 3D Pop-Up",
-    "extraText": "Con lo stesso design del vostro invito: presto potrete aggiungerli a parte."
+    "extraText": "Con lo stesso design del vostro invito: presto potrete aggiungerli a parte.",
+    "guests": "Ospiti e risposte"
   },
   "unlock": {
     "metaTitle": "Codice regalo",
@@ -671,5 +673,105 @@
     "doneTextPublished": "Nell'editor trovate tutte le sezioni Complete: attivatele e ripubblicate, il link resta lo stesso. Nell'area sposi trovate il Save the Date e il 3D Pop-Up.",
     "doneEditor": "Aggiungete le sezioni",
     "doneHome": "Vai all'area sposi"
+  },
+  "guests": {
+    "metaTitle": "Chi ci sarà",
+    "title": "Chi ci sarà",
+    "back": "Torna all'area sposi",
+    "essential": "Le risposte degli ospiti fanno parte del Complete: chi viene, giorno per giorno, menù e allergie per il catering.",
+    "essentialCta": "Passate a Complete",
+    "notPublished": "Le risposte arrivano quando l'invito è online. Intanto potete preparare la lista.",
+    "notPublishedCta": "Pubblica",
+    "rsvpOff": "La sezione \"Conferma la presenza\" è spenta: gli ospiti non possono rispondere.",
+    "rsvpOffCta": "Attivatela e ripubblicate",
+    "daysLabel": "Giorni di festa",
+    "summary": "Riepilogo",
+    "ofInvited": "su {n} {n, plural, one {invitato} other {invitati}}",
+    "coming": "{n, plural, one {persona ci sarà} other {persone ci saranno}}",
+    "legend": {
+      "yes": "Ci saranno {n}",
+      "no": "No {n}",
+      "waiting": "In attesa {n}"
+    },
+    "tiles": {
+      "vegetarians": "{n, plural, one {menù vegetariano} other {menù vegetariani}}",
+      "children": "{n, plural, one {bambino} other {bambini}}",
+      "kitchenNotes": "{n, plural, one {nota cucina} other {note cucina}}"
+    },
+    "remind": {
+      "text": "{n, plural, one {# ospite non ha ancora risposto} other {# ospiti non hanno ancora risposto}}",
+      "cta": "Ricorda",
+      "all": "Mostra tutti",
+      "tip": "Mandate a ognuno il suo promemoria su WhatsApp: il messaggio è già scritto, con il link personale."
+    },
+    "add": "Aggiungi invitati",
+    "listTip": "La lista è facoltativa. Chi è in lista riceve un link personale: vede solo i giorni a cui è invitato e la sua risposta si abbina da sola. Così sapete anche chi non ha ancora risposto.",
+    "search": "Cerca un ospite",
+    "nothing": "Nessun ospite da mostrare.",
+    "exportCta": "Esporta per il catering",
+    "failed": "Qualcosa non ha funzionato. Riprovate tra poco.",
+    "status": {
+      "yes": "Ci sarà",
+      "no": "No",
+      "waiting": "In attesa"
+    },
+    "shareText": "Ecco il nostro invito: {url}",
+    "remindText": "Ciao! Ecco il nostro invito, ci fate sapere se ci sarete? {url}",
+    "row": {
+      "opened": "{n, plural, one {Aperto una volta} other {Aperto # volte}}",
+      "notOpened": "Non ancora aperto",
+      "adults": "{n, plural, one {1 adulto} other {# adulti}}",
+      "children": "{n, plural, one {1 bambino} other {# bambini}}",
+      "vegetarians": "{n, plural, one {1 vegetariano} other {# vegetariani}}",
+      "language": "Risposta in {lang}",
+      "late": "In ritardo",
+      "answeredBy": "Ha risposto",
+      "notInvited": "Non invitato",
+      "message": "Messaggio",
+      "linkLater": "Il link personale arriva quando pubblicate l'invito.",
+      "whatsapp": "WhatsApp",
+      "copy": "Copia il link",
+      "copied": "Link copiato",
+      "edit": "Modifica",
+      "remove": "Togli dalla lista",
+      "deleteReply": "Elimina la risposta",
+      "confirm": "Confermate?",
+      "removed": "Tolto dalla lista",
+      "replyDeleted": "Risposta eliminata",
+      "match": "È qualcuno della lista?",
+      "matchChoose": "Scegliete a chi abbinarla",
+      "matched": "Risposta abbinata"
+    },
+    "form": {
+      "title": "Nuovo invitato",
+      "editTitle": "Modifica invitato",
+      "name": "Nome",
+      "nameHint": "Una persona o un nucleo, come \"Famiglia Ferri\"",
+      "people": "Persone",
+      "table": "Tavolo",
+      "optional": "Facoltativo",
+      "days": "Invitati a",
+      "submit": "Aggiungi",
+      "save": "Salva",
+      "close": "Chiudi",
+      "added": "Aggiunto alla lista",
+      "saved": "Modifiche salvate",
+      "invalid": "Controllate il nome, le persone (da 1 a {max}) e almeno un giorno.",
+      "limit": "Avete raggiunto il numero massimo di invitati in lista."
+    },
+    "export": {
+      "name": "Nome",
+      "adults": "Adulti",
+      "children": "Bambini",
+      "vegetarians": "Menù vegetariani",
+      "allergies": "Allergie o intolleranze",
+      "table": "Tavolo",
+      "total": "Totale",
+      "file": {
+        "before": "giorno-prima",
+        "main": "matrimonio",
+        "after": "giorno-dopo"
+      }
+    }
   }
 }

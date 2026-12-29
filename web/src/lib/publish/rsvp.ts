@@ -13,6 +13,13 @@ const KEEP_DAYS = 90;
 
 export const rsvpEndpoint = (invitationId: string) => `/_r/${invitationId}`;
 
+/** Ultimo giorno di festa e data in cui si cancellano risposte e link personali. */
+export function keepUntil(content: InvitationContent): { lastDay: string; deleteAfter: string } | null {
+  const lastDay = ((content as { days?: Array<{ date?: string }> }).days ?? []).map((d) => d.date ?? "").sort().pop();
+  if (!lastDay) return null;
+  return { lastDay, deleteAfter: new Date(Date.parse(`${lastDay}T00:00:00Z`) + KEEP_DAYS * 86_400_000).toISOString().slice(0, 10) };
+}
+
 export function rsvpConfig(content: InvitationContent): RsvpConfig {
   const c = content as InvitationContent & {
     tier?: string;
@@ -21,18 +28,15 @@ export function rsvpConfig(content: InvitationContent): RsvpConfig {
     meta?: { timeZone?: string };
     sections?: Array<{ type: string; enabled?: boolean }>;
   };
-  const dates = (c.days ?? []).map((d) => d.date).filter((d): d is string => !!d).sort();
+  const keep = keepUntil(content);
   const on = c.tier === "complete" && c.sections?.some((s) => s.type === "rsvp" && s.enabled !== false);
-  if (!on || !dates.length) return { enabled: false };
-  const lastDay = dates[dates.length - 1];
-  const deleteAfter = new Date(Date.parse(`${lastDay}T00:00:00Z`) + KEEP_DAYS * 86_400_000).toISOString().slice(0, 10);
+  if (!on || !keep) return { enabled: false };
   return {
     enabled: true,
     days: c.days!.map((d) => d.id),
     deadline: c.rsvp?.deadline ?? null,
     maxCompanions: c.rsvp?.maxCompanions ?? 4,
-    lastDay,
-    deleteAfter,
+    ...keep,
     timeZone: c.meta?.timeZone ?? "Europe/Rome",
   };
 }

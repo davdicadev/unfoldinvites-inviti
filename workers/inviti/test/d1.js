@@ -4,9 +4,10 @@ import { readdirSync, readFileSync } from "node:fs";
 
 const DIR = new URL("../migrations/", import.meta.url);
 
-export function fakeD1() {
-  const db = new DatabaseSync(":memory:");
-  for (const f of readdirSync(DIR).sort()) db.exec(readFileSync(new URL(f, DIR), "utf8"));
+export function fakeD1(file = ":memory:") {
+  const db = new DatabaseSync(file);
+  db.exec("PRAGMA busy_timeout = 3000");
+  if (!db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'invite_opens'").get()) for (const f of readdirSync(DIR).sort()) db.exec(readFileSync(new URL(f, DIR), "utf8"));
   const statement = (sql, args = []) => ({
     bind: (...a) => statement(sql, a),
     first: async () => db.prepare(sql).get(...args) ?? null,

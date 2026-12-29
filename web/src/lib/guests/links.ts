@@ -1,0 +1,25 @@
+import "server-only";
+import { createHash, createHmac } from "node:crypto";
+import { cloudflareEnv } from "@/lib/publish/store";
+
+/**
+ * Codice del link personale di un nucleo: /<slug>?i=<codice>. Si ricava da un segreto
+ * dell'ambiente e dall'id del nucleo, quindi non si salva: su R2 ne va solo l'impronta.
+ */
+export async function guestCoder(invitationId: string): Promise<(guestId: string) => string> {
+  let secret = process.env.GUEST_LINK_SECRET;
+  if (!secret) {
+    if (await cloudflareEnv()) throw new Error("GUEST_LINK_SECRET mancante");
+    secret = "solo-in-locale";
+  }
+  return (guestId) => base32(createHmac("sha256", secret).update(`ospite:${invitationId}:${guestId}`).digest().subarray(0, 10));
+}
+
+export const codeHash = (code: string) => createHash("sha256").update(code).digest("hex");
+
+/** 80 bit in 16 caratteri minuscoli, senza segni ambigui per un link. */
+function base32(bytes: Uint8Array): string {
+  const abc = "abcdefghijklmnopqrstuvwxyz234567";
+  const bits = [...bytes].map((b) => b.toString(2).padStart(8, "0")).join("");
+  return bits.match(/.{5}/g)!.map((b) => abc[parseInt(b, 2)]).join("");
+}
