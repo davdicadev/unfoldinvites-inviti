@@ -126,6 +126,15 @@
 }
 
 /* Da computer: benvenuto a sinistra a tutta altezza, accesso a destra. */
+.goodbye {
+  margin: 20px 20px 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--sage-100);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sage-800);
+}
 @media (min-width: 960px) {
   .page {
     display: grid;

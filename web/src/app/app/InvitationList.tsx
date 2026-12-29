@@ -26,7 +26,8 @@ type Row = {
  * Tutti gli inviti con il loro stato e, sotto, Save the Date e 3D Pop-Up (inclusi nel Complete, a
  * parte con Essential). È la voce "Inviti" e, finché niente è online, anche la Home.
  */
-export async function InvitationList() {
+export async function InvitationList({ deleted = false }: { deleted?: boolean }) {
+  const tDelete = await getTranslations("delete");
   const user = await getCurrentUser();
   if (!user) redirect("/app/accesso");
   const t = await getTranslations("home");
@@ -74,6 +75,11 @@ export async function InvitationList() {
         <h1 className={`title ${styles.heroTitle}`}>{t("title")}</h1>
       </header>
       <main className={styles.body}>
+        {deleted && (
+          <p role="status" className={styles.meta}>
+            {tDelete("done")}
+          </p>
+        )}
         {byStudio.length > 0 && (
           <section aria-label={t("invitations")} className={styles.list}>
             {byStudio.map((s) => (
@@ -145,6 +151,9 @@ export async function InvitationList() {
                         {t("guests")}
                       </Link>
                     )}
+                      <Link className={styles.codeLink} href={`/app/inviti/${inv.id}/elimina`} aria-label={`${t("delete")}: ${name}`}>
+                        {t("delete")}
+                      </Link>
                     </div>
 
                     <div className={styles.included}>

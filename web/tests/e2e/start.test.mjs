@@ -119,8 +119,8 @@ test("crea la bozza Complete di tre giorni e la mostra in anteprima con filigran
 
   // In area sposi compare la bozza
   await page.goto(`${BASE}/app`);
-  await page.getByRole("link", { name: /Sara & Davide/ }).waitFor();
-  assert.match(await page.getByRole("link", { name: /Sara & Davide/ }).getAttribute("href"), /\/modifica\/giorni$/);
+  await page.getByRole("link", { name: "Sara & Davide", exact: true }).waitFor();
+  assert.match(await page.getByRole("link", { name: "Sara & Davide", exact: true }).getAttribute("href"), /\/modifica\/giorni$/);
   assert.deepEqual(problems, []);
   await context.close();
 });

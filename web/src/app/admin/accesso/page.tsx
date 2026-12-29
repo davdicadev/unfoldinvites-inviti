@@ -26,7 +26,7 @@ export default async function AdminLoginPage() {
       <Card variant="raised" padded={false} className={styles.card}>
         {!user ? (
           <div className={styles.form}>
-            <LoginForm next="/admin/accesso" createUser={false} />
+            <LoginForm next="/admin/accesso" createUser={false} sitekey={process.env.OTP_TURNSTILE_SITEKEY} />
           </div>
         ) : admin ? (
           <SecondFactor />

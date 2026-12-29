@@ -7,6 +7,7 @@ import { logoUrl } from "@/lib/invitations/context";
 import { createClient } from "@/lib/supabase/server";
 import { assetDir } from "@/lib/templates/assets";
 import templateFiles from "../../../public/t/files.json";
+import { writeCleanup } from "./expiry";
 import { planPublication, type PublishedPointer } from "./build";
 import { publishStore, readPublicFile, type PublishStore } from "./store";
 
@@ -107,6 +108,7 @@ export async function writePublication(p: {
   await store.put(`r/${p.invitationId}.json`, JSON.stringify(plan.rsvp), "application/json");
   // I link personali della lista invitati, prima che la pagina nuova vada online.
   if (!p.keepGuests) await syncGuests(p.invitationId, p.content);
+  await writeCleanup(store, p.invitationId, plan.photos, p.expiresAt);
   await store.put(pointerKey(p.slug), JSON.stringify(plan.pointer), "application/json");
   if (p.previousSlug && p.previousSlug !== p.slug) {
     const redirect: PublishedPointer = { redirect: p.slug };

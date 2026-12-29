@@ -10,8 +10,10 @@ import { checkedMusic } from "@/lib/editor/music-check";
 import { UUID } from "@/lib/editor/steps";
 import { createIncluded } from "@/lib/invitations/included";
 import { brandOf, invitationContext } from "@/lib/invitations/context";
-import { coupleNames, noticeTargets, writeNotice } from "@/lib/invitations/notice";
+import { coupleNames, expiryTargets, noticeTargets, writeNotice } from "@/lib/invitations/notice";
+import { writeReminder } from "./expiry";
 import { writePublication } from "./publish";
+import { publishStore } from "./store";
 
 export type GiftCodeStatus = "valid" | "unknown" | "used" | "expired" | "wrong_product" | "tier_too_low";
 export type GiftCodeCheck =
@@ -116,6 +118,7 @@ export async function publishInvitation(id: string, rawCode: string | null): Pro
   if (inv.template.product === "invitation") {
     const targets = noticeTargets(id, ctx, { email: claims.claims.email ?? null }, (await getLocale()) as Locale, coupleNames(content));
     await writeNotice(id, targets).catch(() => console.error("Avvisi non scritti", id));
+    await writeReminder(await publishStore(), id, expiryTargets(id, ctx, claims.claims.email ?? null, (await getLocale()) as Locale, coupleNames(content)), expiryOf(row.event_date)).catch(() => console.error("Promemoria non scritto", id));
   }
   const { error } = await supabase.rpc("mark_published", { p_invitation: id, p_slug: inv.slug });
   if (error) return { ok: false, reason: error.message.includes("publish_slug_changed") ? "slugChanged" : "failed" };

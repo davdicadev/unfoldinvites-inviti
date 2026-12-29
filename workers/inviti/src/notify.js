@@ -4,6 +4,8 @@
 //   { to: [{ email, lang, url, names? }] } oppure { off: true }
 // Con un wedding planner i destinatari sono due: lo studio (names: di quali sposi si tratta) e gli sposi.
 
+import { due, idOf } from "./rsvp.js";
+
 const PER_RUN = 10; // limite di richieste per esecuzione su Workers: gli altri all'ora dopo
 const PAUSE = 20 * 3_600_000;
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
@@ -29,9 +31,8 @@ const TEXT = {
 
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-export function noticeEmail(n, lang, url, names) {
-  const t = TEXT[lang] ?? TEXT.it;
-  const subject = names ? `${names}: ${n === 1 ? t.one : t.many(n)}` : t.subject(n);
+/** Una email con titolo, testo e pulsante. */
+function layout(lang, subject, t, url) {
   const href = new URL(url).href.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   return {
     subject,
@@ -40,24 +41,53 @@ export function noticeEmail(n, lang, url, names) {
   };
 }
 
+export function noticeEmail(n, lang, url, names) {
+  const t = TEXT[lang] ?? TEXT.it;
+  return layout(lang, names ? `${names}: ${n === 1 ? t.one : t.many(n)}` : t.subject(n), t, url);
+}
+
+const EXPIRY = {
+  it: { subject: (names, d) => `L'invito di ${names} resta online fino al ${d}`, body: "Poi agli ospiti resta una pagina di saluto. Scaricate la copia offline: è vostra per sempre e si apre senza internet.", cta: "Scaricate la copia", foot: "Vi scriviamo una volta sola, un mese prima." },
+  en: { subject: (names, d) => `${names}'s invitation stays online until ${d}`, body: "After that, guests will only see a farewell page. Download the offline copy: it's yours forever and opens without the internet.", cta: "Download your copy", foot: "We only write once, a month before." },
+};
+
+export function expiryEmail({ lang, url, names }, expiresAt) {
+  const t = EXPIRY[lang] ?? EXPIRY.it;
+  const date = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "it-IT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(expiresAt));
+  return layout(lang, t.subject(names, date), t, url);
+}
+
+async function send(env, email, mail) {
+  const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(env.MAIL_FROM ?? "Unfold <ciao@unfoldinvites.com>");
+  const res = await (env.fetch ?? fetch)("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({ sender: { name: m[1], email: m[2] }, to: [{ email }], subject: mail.subject, htmlContent: mail.html, textContent: mail.text }),
+  }).catch(() => null);
+  return res?.ok ? null : (res?.status ?? "rete");
+}
+
+/** Un mese prima della scadenza (e/): "scaricate la copia offline". Spedito, il file si cancella. */
+export async function remindExpiry(env, readJson, now = new Date()) {
+  if (!env.BREVO_API_KEY) return;
+  for (const key of await due(env, "e/", now.toISOString().slice(0, 10), PER_RUN)) {
+    const target = await readJson(key);
+    const to = (target?.to ?? []).filter((x) => EMAIL.test(x?.email ?? ""));
+    const sent = await Promise.all(to.map((x) => send(env, x.email, expiryEmail(x, target.expiresAt))));
+    if (to.length && sent.every((x) => x !== null)) console.error("Promemoria non inviato", idOf(key), sent[0]);
+    else await env.INVITI.delete(key);
+  }
+}
+
 export async function notifyCouples(env, readTarget, now = new Date()) {
   if (!env.BREVO_API_KEY) return;
   const { results } = await env.RSVP.prepare(
     "SELECT r.invitation_id AS id, count(*) AS n FROM rsvp_responses r LEFT JOIN rsvp_notices s ON s.invitation_id = r.invitation_id WHERE r.updated_at > coalesce(s.sent_at, '') AND coalesce(s.sent_at, '') < ? GROUP BY r.invitation_id ORDER BY min(r.updated_at) LIMIT ?",
   ).bind(new Date(now.getTime() - PAUSE).toISOString(), PER_RUN).all();
-  const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(env.MAIL_FROM ?? "Unfold <ciao@unfoldinvites.com>");
   for (const { id, n } of results) {
     const target = await readTarget(id);
     const to = target && !target.off ? (target.to ?? [target]).filter((x) => EMAIL.test(x?.email ?? "")) : [];
-    const sent = await Promise.all(to.map(async (x) => {
-      const mail = noticeEmail(n, x.lang, x.url, x.names);
-      const res = await (env.fetch ?? fetch)("https://api.brevo.com/v3/smtp/email", {
-        method: "POST",
-        headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify({ sender: { name: m[1], email: m[2] }, to: [{ email: x.email }], subject: mail.subject, htmlContent: mail.html, textContent: mail.text }),
-      }).catch(() => null);
-      return res?.ok ? null : (res?.status ?? "rete");
-    }));
+    const sent = await Promise.all(to.map((x) => send(env, x.email, noticeEmail(n, x.lang, x.url, x.names))));
     // Si riprova all'ora dopo solo se non è partito nessun avviso: così nessuno lo riceve due volte.
     if (to.length && sent.every((x) => x !== null)) {
       console.error("Avviso non inviato", id, sent[0]);

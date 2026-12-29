@@ -33,7 +33,8 @@
       "tooMany": "Troppi tentativi. Aspettate qualche minuto e riprovate.",
       "wait": "Vi abbiamo appena scritto: aspettate qualche secondo prima di chiedere un altro codice.",
       "network": "Connessione assente. Controllate la rete e riprovate.",
-      "generic": "Qualcosa non ha funzionato. Riprovate tra poco."
+      "generic": "Qualcosa non ha funzionato. Riprovate tra poco.",
+      "captcha": "Il controllo anti-robot non è riuscito. Riprovate; se continua, disattivate i blocchi del browser per questa pagina."
     }
   },
   "home": {
@@ -72,7 +73,8 @@
     "byStudio": "Preparato da {studio}",
     "reviewInvite": "Rivedete e approvate",
     "approvedState": "Approvato da voi",
-    "draftState": "In preparazione"
+    "draftState": "In preparazione",
+    "delete": "Elimina"
   },
   "start": {
     "metaTitle": "Si comincia",
@@ -919,11 +921,24 @@
         "a": "Fino a 12 mesi dopo il matrimonio. Potete scaricare la versione offline e tenerla per sempre."
       },
       "delete": {
-        "q": "Come cancello l'account o un invito?",
-        "a": "Scriveteci a ciao@unfoldinvites.com dall'indirizzo con cui entrate. Cancelliamo foto, testi, lista invitati e risposte, e l'invito va offline."
+        "q": "Come cancello un invito o l'account?",
+        "a": "Un invito: in \"Inviti\", con \"Elimina\". L'account: dal link in fondo a questa pagina. Si cancellano subito foto, testi, lista invitati e risposte, e l'invito va offline."
       }
     },
-    "dataLink": "Dati e cookie"
+    "dataLink": "Dati e cookie",
+    "assistant": {
+      "title": "Chiedete all'assistente",
+      "intro": "Risponde subito, a qualsiasi ora, su come usare Unfold.",
+      "label": "La vostra domanda",
+      "ask": "Chiedi",
+      "waiting": "Sto cercando la risposta…",
+      "write": "Scriveteci un'email",
+      "failed": "L'assistente non risponde in questo momento. Riprovate tra poco, oppure scriveteci.",
+      "example1": "Come mandiamo l'invito su WhatsApp?",
+      "example2": "Possiamo invitare qualcuno solo alla festa?",
+      "example3": "Cosa succede dopo il matrimonio?",
+      "note": "È un'intelligenza artificiale: può sbagliare. Non scrivete dati dei vostri ospiti."
+    }
   },
   "gift": {
     "eyebrow": "Regalate un invito",
@@ -1397,5 +1412,34 @@
       "limit": "Avete già mandato molti commenti: riprovate tra un'ora.",
       "generic": "Qualcosa non ha funzionato. Riprovate."
     }
+  },
+  "delete": {
+    "title": "Elimina l'invito",
+    "back": "Torna indietro",
+    "backHelp": "Torna all'aiuto",
+    "intro": "L'invito di {names} sparisce per sempre: non possiamo recuperarlo.",
+    "whatTitle": "Cosa si cancella",
+    "whatOnline": "Il link: gli ospiti non lo aprono più, e nessun altro potrà usare lo stesso indirizzo.",
+    "whatContent": "Testi, foto, Save the Date e 3D Pop-Up.",
+    "whatGuests": "Lista invitati, risposte e aperture.",
+    "whatCode": "Il codice regalo resta usato: non vale per un altro invito.",
+    "whatCredit": "L'invito partner resta usato: non torna disponibile.",
+    "download": "Prima scaricate la copia offline",
+    "confirm": "Ho capito: voglio eliminare questo invito.",
+    "submit": "Elimina l'invito",
+    "done": "Invito eliminato.",
+    "link": "Elimina",
+    "accountTitle": "Elimina l'account",
+    "accountIntro": "Si elimina l'account di {email}, subito e per sempre.",
+    "account1": "Tutti i vostri inviti, anche quelli online, con foto, lista invitati e risposte.",
+    "account2": "L'email di accesso e il vostro parere, se ce lo avete mandato.",
+    "account3": "L'iscrizione alla lista d'attesa è a parte: per toglierla usate il link in fondo alle nostre email.",
+    "accountConfirm": "Ho capito: voglio eliminare l'account e tutti gli inviti.",
+    "accountSubmit": "Elimina l'account",
+    "errors": {
+      "failed": "Non siamo riusciti a cancellare tutto. Riprovate tra poco: si riparte da dove ci siamo fermati.",
+      "studio": "Il vostro account gestisce uno studio: scriveteci a ciao@unfoldinvites.com e lo chiudiamo insieme."
+    },
+    "goodbye": "Account e inviti eliminati. Grazie per aver provato Unfold."
   }
 }

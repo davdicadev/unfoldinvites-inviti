@@ -28,7 +28,8 @@ const SHOWN = 6;
 /** WP-Matrimonio: a che punto siamo, accessi, commenti degli sposi, elenco ospiti. */
 export default async function WeddingPage({ params }: PageProps<"/pro/matrimoni/[id]">) {
   const { id } = await params;
-  const { supabase, studio, editor, name } = await requirePartner();
+  const { supabase, studio, editor, owner, name } = await requirePartner();
+  const tDelete = await getTranslations("delete");
   if (!UUID.test(id)) notFound();
   const { data: inv } = await supabase
     .from("invitations")
@@ -155,6 +156,11 @@ export default async function WeddingPage({ params }: PageProps<"/pro/matrimoni/
                     {online && (
                       <Link href={`/app/inviti/${id}/scarica`}>
                         {t("wedding.offline")} <Icon name="arrowRight" size={16} />
+                      </Link>
+                    )}
+                    {owner && (
+                      <Link href={`/app/inviti/${id}/elimina`}>
+                        {tDelete("title")} <Icon name="arrowRight" size={16} />
                       </Link>
                     )}
                   </nav>

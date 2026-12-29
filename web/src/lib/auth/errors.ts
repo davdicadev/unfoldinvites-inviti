@@ -1,5 +1,5 @@
 /** Chiavi dei messaggi di errore dell'accesso (messages/*.json → login.errors). */
-export type LoginErrorKey = "emailInvalid" | "codeIncomplete" | "codeInvalid" | "tooMany" | "wait" | "network" | "generic";
+export type LoginErrorKey = "emailInvalid" | "codeIncomplete" | "codeInvalid" | "tooMany" | "wait" | "network" | "generic" | "captcha";
 
 type AuthLikeError = { code?: string; status?: number; message?: string; name?: string } | null | undefined;
 
@@ -9,6 +9,7 @@ export function loginErrorKey(error: AuthLikeError): LoginErrorKey {
   const code = error.code ?? "";
   if (code === "otp_expired" || code === "otp_disabled" || code === "invalid_credentials") return "codeInvalid";
   if (code === "email_address_invalid" || code === "validation_failed") return "emailInvalid";
+  if (code === "captcha_failed") return "captcha";
   if (code === "over_email_send_rate_limit") return "wait";
   if (code === "over_request_rate_limit" || error.status === 429) return "tooMany";
   // Rete assente: nessuna risposta dal server (status 0 o mancante). Un 5xx è un errore generico.

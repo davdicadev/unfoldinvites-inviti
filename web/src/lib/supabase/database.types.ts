@@ -607,11 +607,22 @@ isOneToOne: false
 "create_included_product":
 { Args: { "p_content": Json,"p_parent": string,"p_template": string }; Returns: string
                            },
+"delete_account":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"delete_invitation":
+{ Args: { "p_invitation": string }; Returns: undefined
+                           },
 "guest_access":
 { Args: { "p_invitation": string }; Returns: string
                            },
 "invitation_context":
 { Args: { "p_invitation": string }; Returns: Json
+                           },
+"invitation_files":
+{ Args: { "p_invitation": string }; Returns: {
+              "id": string,"photos": (string)[],"slugs": (string)[]
+            }[]
                            },
 "join_waitlist":
 { Args: { "p_consent": boolean,"p_locale": string,"p_month": number,"p_name": string,"p_year": number }; Returns: string

@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button, Field, Icon, OtpInput } from "@/components/ui";
 import { isPlausibleEmail, loginErrorKey, type LoginErrorKey } from "@/lib/auth/errors";
 import { clearDeviceCache } from "@/lib/client/device-cache";
+import { turnstileToken } from "@/lib/client/turnstile";
 import { createClient } from "@/lib/supabase/client";
 import styles from "./LoginForm.module.css";
 
@@ -19,10 +20,14 @@ type Props = {
   createUser?: boolean;
   /** Titolo del primo passo, se non è quello degli sposi. */
   title?: string;
+  /** Chiave pubblica di Turnstile: senza, nessun controllo anti-robot. */
+  sitekey?: string;
 };
 
 /** Accesso senza password: email → codice OTP a 6 cifre (D4-Accesso). */
-export function LoginForm({ next, createUser = true, title }: Props) {
+export function LoginForm({ next, createUser = true, title, sitekey }: Props) {
+  const locale = useLocale();
+  const captcha = useRef<HTMLDivElement>(null);
   const t = useTranslations("login");
   const router = useRouter();
   const [step, setStep] = useState<"email" | "code">("email");
@@ -45,9 +50,18 @@ export function LoginForm({ next, createUser = true, title }: Props) {
     setNotice(null);
     setLoading(true);
     try {
+      let captchaToken: string | undefined;
+      if (sitekey && captcha.current) {
+        try {
+          captchaToken = await turnstileToken(captcha.current, sitekey, locale);
+        } catch {
+          setError("captcha");
+          return false;
+        }
+      }
       const { error: err } = await createClient().auth.signInWithOtp({
         email: target,
-        options: { shouldCreateUser: createUser },
+        options: { shouldCreateUser: createUser, captchaToken },
       });
       // Senza creazione, un indirizzo sconosciuto dà "otp_disabled": non lo riveliamo.
       if (err && !(err.code === "otp_disabled" && !createUser)) {
@@ -134,6 +148,7 @@ export function LoginForm({ next, createUser = true, title }: Props) {
           error={error ? t(`errors.${error}`) : undefined}
           required
         />
+        <div ref={captcha} className={styles.captcha} />
         <Button type="submit" block loading={loading}>
           {t("sendCode")} <Icon name="arrowRight" size={16} />
         </Button>
@@ -175,6 +190,7 @@ export function LoginForm({ next, createUser = true, title }: Props) {
           {notice}
         </p>
       )}
+      <div ref={captcha} className={styles.captcha} />
       <Button type="submit" block loading={loading}>
         {t("enter")}
       </Button>

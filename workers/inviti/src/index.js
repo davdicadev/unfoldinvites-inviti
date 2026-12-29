@@ -12,9 +12,9 @@
 // I file in R2 li scrive l'app alla pubblicazione (web/src/lib/publish).
 
 import { countOpen, findGuest, guestDays } from "./guests.js";
-import { notifyCouples } from "./notify.js";
+import { notifyCouples, remindExpiry } from "./notify.js";
 import { checkPin, pinCookie, pinOpen, pinPage } from "./pin.js";
-import { handleRsvp, purge } from "./rsvp.js";
+import { handleRsvp, purge, purgeExpired } from "./rsvp.js";
 
 /** Primi segmenti che appartengono all'app, mai a un invito. */
 const APP_PREFIXES = new Set(["app", "pro", "admin", "api", "frame", "_next", "t", "dev", "cdn-cgi", "monitoring"]);
@@ -204,10 +204,15 @@ function forwarded(request, url) {
 
 export default {
   fetch: handle,
-  /** Ogni notte cancella le risposte scadute; di giorno, ogni ora, avvisa gli sposi (wrangler.jsonc, triggers). */
+  /** Ogni notte cancella risposte e inviti scaduti e ricorda le scadenze vicine; di giorno, ogni ora, avvisa gli sposi (wrangler.jsonc, triggers). */
   scheduled: (event, env) => {
     const now = new Date(event.scheduledTime);
     if (event.cron === "7 7-19 * * *") return notifyCouples(env, (id) => readJson(env.INVITI, `n/${id}.json`), now);
-    return purge(env, (id) => readJson(env.INVITI, `r/${id}.json`), now);
+    const read = (key) => readJson(env.INVITI, key);
+    // Tre lavori separati: se uno si ferma, gli altri vanno avanti.
+    return Promise.allSettled([purge(env, (id) => read(`r/${id}.json`), now), purgeExpired(env, read, now), remindExpiry(env, read, now)]).then((all) => {
+      const bad = all.find((r) => r.status === "rejected");
+      if (bad) throw bad.reason;
+    });
   },
 };

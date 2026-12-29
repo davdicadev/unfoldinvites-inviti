@@ -47,7 +47,7 @@ export default async function ProLoginPage({ searchParams }: PageProps<"/pro/acc
       </div>
       <main className={styles.column}>
         <Card variant="raised" padded={false} className={styles.card}>
-          <LoginForm next={next} title={t("title")} />
+          <LoginForm next={next} title={t("title")} sitekey={process.env.OTP_TURNSTILE_SITEKEY} />
         </Card>
         <p className={styles.other}>
           <Link href="/app/accesso">{t("couples")}</Link>

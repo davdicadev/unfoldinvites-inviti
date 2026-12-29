@@ -1,10 +1,10 @@
-import { notifyCouples } from "./notify.js";
+import { notifyCouples, remindExpiry } from "./notify.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker, { handle } from "./index.js";
 import { sha256 } from "./guests.js";
 import { checkPin } from "./pin.js";
-import { purge, RATE_LIMIT, today } from "./rsvp.js";
+import { purge, purgeExpired, RATE_LIMIT, today } from "./rsvp.js";
 import { fakeD1 } from "../test/d1.js";
 
 const INV = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb";
@@ -262,6 +262,39 @@ test("avvisi: con un planner scrive allo studio e agli sposi, una volta sola", a
     ["studio@unfold.test", "Sofia & Matteo: una nuova risposta"],
     ["sposi@unfold.test", "You have a new reply"],
   ]);
+});
+
+test("inviti scaduti: via pagine e foto, resta il saluto; il promemoria parte una volta", async () => {
+  const id = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb";
+  const files = new Map([
+    [`x/${id}.json`, ["2028-07-12", { photos: [`p/io/${id}/f.webp`] }]],
+    ["x/altro.json", ["2029-01-01", { photos: ["p/altro.webp"] }]],
+    [`i/${id}/v2/index.html`], [`i/${id}/v2/closing.html`], [`p/io/${id}/f.webp`], ["p/altro.webp"], [`r/${id}.json`], [`n/${id}.json`], [`k/${id}.json`], ["s/nora-e-elia.json"],
+    [`e/${id}.json`, ["2028-07-01", { expiresAt: "2028-08-01T00:00:00Z", to: [{ email: "sposi@unfold.test", lang: "it", url: "https://unfoldinvites.com/app/x/scarica", names: "Nora & <Elia>" }] }]],
+  ]);
+  const sent = [];
+  let up = false;
+  const env = {
+    BREVO_API_KEY: "k",
+    fetch: async (_, { body }) => (sent.push(JSON.parse(body)), { ok: up, status: 500 }),
+    INVITI: {
+      list: async ({ prefix }) => ({ truncated: false, objects: [...files].filter(([k]) => k.startsWith(prefix)).map(([key, v]) => ({ key, customMetadata: { deleteAfter: v?.[0] } })) }),
+      delete: async (k) => [k].flat().forEach((x) => files.delete(x)),
+    },
+  };
+  const read = async (key) => files.get(key)?.[1] ?? null;
+  await purgeExpired(env, read, new Date("2028-07-12T03:00:00Z"));
+  assert.ok(files.has(`i/${id}/v2/index.html`), "il giorno stesso c'è ancora");
+  await purgeExpired(env, read, new Date("2028-07-13T03:00:00Z"));
+  assert.deepEqual([...files.keys()].sort(), [`e/${id}.json`, `i/${id}/v2/closing.html`, `k/${id}.json`, "p/altro.webp", "s/nora-e-elia.json", "x/altro.json"].sort());
+  await remindExpiry(env, read, new Date("2028-07-02T03:00:00Z"));
+  assert.ok(files.has(`e/${id}.json`), "se l'email non parte si riprova");
+  up = true;
+  await remindExpiry(env, read, new Date("2028-07-03T03:00:00Z"));
+  await remindExpiry(env, read, new Date("2028-07-04T03:00:00Z"));
+  assert.equal(sent.length, 2);
+  assert.equal(sent[1].subject, "L'invito di Nora & <Elia> resta online fino al 1 agosto 2028");
+  assert.ok(!sent[1].htmlContent.includes("<Elia>"));
 });
 
 test("PIN: tentativi in parallelo e da tanti indirizzi non aggirano i limiti", async () => {

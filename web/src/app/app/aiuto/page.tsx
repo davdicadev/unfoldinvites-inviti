@@ -6,6 +6,7 @@ import { Button, Card } from "@/components/ui";
 import { signOut } from "@/lib/auth/actions";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { cn } from "@/lib/cn";
+import { Assistant } from "./Assistant";
 import { AreaFrame } from "../AreaFrame";
 import styles from "../InvitationList.module.css";
 
@@ -16,11 +17,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-/** Aiuto: domande frequenti, email e uscita. L'assistente AI si aggiunge qui. */
+/** Aiuto: domande frequenti, assistente AI, email e uscita. */
 export default async function HelpPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/app/accesso?next=/app/aiuto");
   const t = await getTranslations("help");
+  const tDelete = await getTranslations("delete");
   const supabase = await createClient();
   const { data } = await supabase.from("invitations").select("id, published_slug").eq("owner_id", user.id).eq("product", "invitation").eq("tier", "complete").order("created_at", { ascending: false });
   const guestsOf = (data?.find((i) => i.published_slug) ?? data?.[0])?.id ?? null;
@@ -29,6 +31,8 @@ export default async function HelpPage() {
     <div className={styles.page}>
       <main className={cn(styles.body, styles.help)}>
         <h1 className="title">{t("title")}</h1>
+        <div className={styles.account}>
+        {process.env.ANTHROPIC_API_KEY && <Assistant email={EMAIL} />}
         <Card>
           {(["change", "guests", "pin", "envelope", "duration", "delete"] as const).map((k) => (
             <details key={k} className={styles.faq}>
@@ -37,6 +41,7 @@ export default async function HelpPage() {
             </details>
           ))}
         </Card>
+        </div>
         <div className={styles.account}>
         <Card>
           <h2 className={styles.helpTitle}>{t("writeTitle")}</h2>
@@ -47,6 +52,9 @@ export default async function HelpPage() {
         </Card>
         <Link className={styles.codeLink} href="/app/informativa">
           {t("dataLink")}
+        </Link>
+        <Link className={styles.codeLink} href="/app/aiuto/account">
+          {tDelete("accountTitle")}
         </Link>
         <p className={styles.meta}>{t("signedInAs", { email: user.email ?? "" })}</p>
         <form action={signOut}>

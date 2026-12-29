@@ -24,6 +24,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/app/access
   if (await getCurrentUser()) redirect(next);
 
   const t = await getTranslations("login");
+  const tDelete = await getTranslations("delete");
   const legal = legalUrls((await getLocale()) as Locale);
 
   return (
@@ -54,7 +55,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/app/access
 
       <main className={styles.column}>
         <Card variant="raised" padded={false} className={styles.card}>
-          <LoginForm next={next} />
+          {params.addio && <p role="status" className={styles.goodbye}>{tDelete("goodbye")}</p>}
+          <LoginForm next={next} sitekey={process.env.OTP_TURNSTILE_SITEKEY} />
         </Card>
         <ul className={styles.benefits}>
           <li>

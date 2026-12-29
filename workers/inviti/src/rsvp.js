@@ -181,6 +181,41 @@ export async function handleRsvp(request, env, invitation, readConfig, readGuest
  * Pulizia di ogni notte: cancella le risposte 90 giorni dopo l'ultimo giorno di festa.
  * Se intanto gli sposi hanno rimandato la festa e ripubblicato, vale la data nuova.
  */
+/**
+ * File con una data nei metadati (web/src/lib/publish/store.ts): quelli del prefisso già passati.
+ * Pochi per volta: gli altri la notte dopo.
+ */
+export async function due(env, prefix, day, max) {
+  const keys = [];
+  let cursor;
+  do {
+    const page = await env.INVITI?.list?.({ prefix, include: ["customMetadata"], cursor });
+    keys.push(...(page?.objects ?? []).filter((o) => DATE.test(o.customMetadata?.deleteAfter ?? "") && o.customMetadata.deleteAfter < day).map((o) => o.key));
+    cursor = page?.truncated ? page.cursor : undefined;
+  } while (cursor && keys.length < max);
+  return keys.slice(0, max);
+}
+
+export const idOf = (key) => key.slice(2, -5);
+
+/** Inviti scaduti da un mese (x/): via pagine e foto. Restano l'indirizzo e la pagina di saluto. */
+export async function purgeExpired(env, readJson, now = new Date()) {
+  for (const key of await due(env, "x/", now.toISOString().slice(0, 10), 10)) {
+    const id = idOf(key);
+    const { photos = [] } = (await readJson(key)) ?? {};
+    const pages = [];
+    let cursor;
+    do {
+      const page = await env.INVITI.list({ prefix: `i/${id}/`, cursor });
+      pages.push(...page.objects.map((o) => o.key).filter((k) => !k.endsWith("/closing.html")));
+      cursor = page.truncated ? page.cursor : undefined;
+    } while (cursor);
+    const keys = [...photos, ...pages, `r/${id}.json`, `n/${id}.json`];
+    for (let i = 0; i < keys.length; i += 1000) await env.INVITI.delete(keys.slice(i, i + 1000));
+    await env.INVITI.delete(key); // per ultimo: se qualcosa si ferma, si riprova domani
+  }
+}
+
 export async function purge(env, readConfig, now = new Date()) {
   const day = now.toISOString().slice(0, 10);
   const { results } = await env.RSVP.prepare("SELECT DISTINCT invitation_id FROM rsvp_responses WHERE delete_after < ? LIMIT 40").bind(day).all();

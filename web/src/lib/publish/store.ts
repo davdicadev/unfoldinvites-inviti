@@ -11,6 +11,8 @@ import "server-only";
  *   g/<invito>.json                     → lista invitati: impronte dei link personali e giorni
  *   k/<invito>.json                     → PIN dell'invito, solo come impronta
  *   n/<invito>.json                     → a chi mandare l'avviso delle nuove risposte
+ *   x/<invito>.json                     → foto online da cancellare dopo la scadenza (deleteAfter)
+ *   e/<invito>.json                     → promemoria un mese prima della scadenza (deleteAfter: quando mandarlo)
  *   p/<proprietario>/<invito>/<foto>.webp → foto caricate (immutabili: il nome è un uuid)
  *   m/<brano>.mp3                       → brani della libreria
  *   t/<template>/<impronta>/…           → file del template (immutabili per impronta)

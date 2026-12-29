@@ -22,6 +22,12 @@ export function noticeTargets(id: string, ctx: InvitationContext, user: { email:
   ];
 }
 
+/** A chi ricordare che l'invito sta per andare offline: chi può scaricarne la copia. */
+export function expiryTargets(id: string, ctx: InvitationContext, email: string | null, lang: Locale, names: string): NoticeTarget[] {
+  const to = ctx.studio?.email ?? email;
+  return to ? [{ email: to, lang, url: `${process.env.APP_ORIGIN ?? "https://unfoldinvites.com"}/app/inviti/${id}/scarica`, names }] : [];
+}
+
 export function coupleNames(content: unknown): string {
   const c = (content as { couple?: { partner1?: string; partner2?: string } } | null)?.couple;
   return [c?.partner1, c?.partner2].filter(Boolean).join(" & ") || "Unfold";

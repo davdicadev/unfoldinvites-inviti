@@ -11,9 +11,11 @@ export type CspOptions = {
   imgSrc?: string[];
   /** Origini extra per audio e video (la libreria musicale). */
   mediaSrc?: string[];
+  /** Origini degli iframe (Turnstile nelle pagine di accesso). */
+  frameSrc?: string[];
 };
 
-export function buildCsp({ nonce, isDev, connectSrc = [], imgSrc = [], mediaSrc = [] }: CspOptions): string {
+export function buildCsp({ nonce, isDev, connectSrc = [], imgSrc = [], mediaSrc = [], frameSrc = [] }: CspOptions): string {
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
     "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", ...(isDev ? ["'unsafe-eval'"] : [])],
@@ -22,6 +24,7 @@ export function buildCsp({ nonce, isDev, connectSrc = [], imgSrc = [], mediaSrc 
     "font-src": ["'self'"],
     "media-src": ["'self'", ...mediaSrc],
     "connect-src": ["'self'", ...connectSrc],
+    "frame-src": ["'self'", ...frameSrc],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
     "form-action": ["'self'"],

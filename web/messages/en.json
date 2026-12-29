@@ -33,7 +33,8 @@
       "tooMany": "Too many attempts. Please wait a few minutes and try again.",
       "wait": "We've just written to you: please wait a few seconds before asking for another code.",
       "network": "You're offline. Check your connection and try again.",
-      "generic": "Something went wrong. Please try again shortly."
+      "generic": "Something went wrong. Please try again shortly.",
+      "captcha": "The anti-robot check didn't work. Try again; if it keeps happening, turn off your browser's blockers for this page."
     }
   },
   "home": {
@@ -72,7 +73,8 @@
     "byStudio": "Prepared by {studio}",
     "reviewInvite": "Review and approve",
     "approvedState": "Approved by you",
-    "draftState": "In progress"
+    "draftState": "In progress",
+    "delete": "Delete"
   },
   "start": {
     "metaTitle": "Let's begin",
@@ -919,11 +921,24 @@
         "a": "Up to 12 months after the wedding. You can download the offline version and keep it forever."
       },
       "delete": {
-        "q": "How do I delete my account or an invitation?",
-        "a": "Write to ciao@unfoldinvites.com from the address you sign in with. We delete photos, texts, guest list and replies, and the invitation goes offline."
+        "q": "How do I delete an invitation or my account?",
+        "a": "An invitation: in \"Invitations\", with \"Delete\". Your account: from the link at the bottom of this page. Photos, texts, guest list and replies are deleted right away, and the invitation goes offline."
       }
     },
-    "dataLink": "Data and cookies"
+    "dataLink": "Data and cookies",
+    "assistant": {
+      "title": "Ask the assistant",
+      "intro": "Instant answers on how to use Unfold, at any hour.",
+      "label": "Your question",
+      "ask": "Ask",
+      "waiting": "Looking for the answer…",
+      "write": "Email us",
+      "failed": "The assistant isn't answering right now. Try again shortly, or write to us.",
+      "example1": "How do we send the invitation on WhatsApp?",
+      "example2": "Can we invite someone to the party only?",
+      "example3": "What happens after the wedding?",
+      "note": "This is artificial intelligence and it can make mistakes. Please don't share your guests' details."
+    }
   },
   "gift": {
     "eyebrow": "Gift an invitation",
@@ -1397,5 +1412,34 @@
       "limit": "You've already sent many comments: try again in an hour.",
       "generic": "Something went wrong. Try again."
     }
+  },
+  "delete": {
+    "title": "Delete the invitation",
+    "back": "Go back",
+    "backHelp": "Back to help",
+    "intro": "{names}'s invitation will be gone for good: we can't recover it.",
+    "whatTitle": "What gets deleted",
+    "whatOnline": "The link: guests can no longer open it, and nobody else can use the same address.",
+    "whatContent": "Texts, photos, Save the Date and 3D Pop-Up.",
+    "whatGuests": "Guest list, replies and opens.",
+    "whatCode": "The gift code stays used: it can't unlock another invitation.",
+    "whatCredit": "The partner invitation stays used: it doesn't come back.",
+    "download": "Download the offline copy first",
+    "confirm": "I understand: I want to delete this invitation.",
+    "submit": "Delete the invitation",
+    "done": "Invitation deleted.",
+    "link": "Delete",
+    "accountTitle": "Delete your account",
+    "accountIntro": "This deletes the account for {email}, right away and for good.",
+    "account1": "All your invitations, including those online, with photos, guest list and replies.",
+    "account2": "Your sign-in email and your review, if you sent us one.",
+    "account3": "The waiting list is separate: to leave it, use the link at the bottom of our emails.",
+    "accountConfirm": "I understand: I want to delete my account and all my invitations.",
+    "accountSubmit": "Delete the account",
+    "errors": {
+      "failed": "We couldn't delete everything. Try again shortly: we'll pick up where we stopped.",
+      "studio": "Your account runs a studio: write to ciao@unfoldinvites.com and we'll close it together."
+    },
+    "goodbye": "Your account and invitations are deleted. Thank you for trying Unfold."
   }
 }

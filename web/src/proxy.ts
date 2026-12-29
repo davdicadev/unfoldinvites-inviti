@@ -25,6 +25,7 @@ export async function proxy(request: NextRequest) {
     connectSrc: supabaseUrl ? [supabaseUrl] : [],
     imgSrc: supabaseUrl ? [supabaseUrl] : [],
     mediaSrc: supabaseUrl ? [supabaseUrl] : [],
+    frameSrc: process.env.OTP_TURNSTILE_SITEKEY && pathname.endsWith("/accesso") ? ["https://challenges.cloudflare.com"] : [],
   });
 
   const requestHeaders = new Headers(request.headers);

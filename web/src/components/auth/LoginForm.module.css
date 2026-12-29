@@ -54,3 +54,6 @@
   color: var(--ink-3);
   cursor: default;
 }
+.captcha:empty {
+  display: none;
+}

@@ -1,0 +1,106 @@
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.intro,
+.note {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.talk,
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.turn:first-child {
+  margin-top: 16px;
+}
+.question,
+.answer,
+.waiting {
+  max-width: 88%;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.question {
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  background: var(--sage);
+  color: var(--white);
+}
+.answer,
+.waiting {
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+  background: var(--sage-100);
+  color: var(--ink);
+}
+.answer p {
+  margin: 0;
+  white-space: pre-line;
+}
+.answer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 600;
+  color: var(--sage-800);
+}
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.examples button {
+  min-height: var(--touch);
+  padding: 8px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  background: var(--white);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  color: var(--sage-800);
+  cursor: pointer;
+}
+.examples button:hover {
+  background: var(--sage-100);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+.form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.form textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  background: var(--white);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  resize: vertical;
+}
