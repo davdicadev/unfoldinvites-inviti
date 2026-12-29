@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { ownInvitation } from "@/lib/guests/server";
 import { invitationPin, writeLock } from "./pin";
 
-export type PinResult = { ok: true; pin: string | null } | { ok: false };
+export type PinResult = { ok: true; pin: string | null; updatedAt: string } | { ok: false };
 
 /** Accende il PIN, ne crea uno nuovo ("new") o lo spegne ("off"). */
 export async function setPin(invitationId: string, mode: "new" | "off"): Promise<PinResult> {
@@ -15,7 +15,7 @@ export async function setPin(invitationId: string, mode: "new" | "off"): Promise
     .from("invitations")
     .update({ pin_version: mode === "off" ? null : (inv.pin_version ?? 0) + 1 })
     .eq("id", inv.id)
-    .select("pin_version")
+    .select("pin_version, updated_at")
     .maybeSingle();
   if (error || !data) return { ok: false };
   try {
@@ -23,7 +23,7 @@ export async function setPin(invitationId: string, mode: "new" | "off"): Promise
     await writeLock(inv.id, pin);
     revalidatePath(`/app/inviti/${inv.id}/privacy`);
     revalidatePath(`/pro/matrimoni/${inv.id}`);
-    return { ok: true, pin };
+    return { ok: true, pin, updatedAt: data.updated_at };
   } catch (e) {
     console.error("PIN non aggiornato", inv.id, e instanceof Error ? e.message : e);
     return { ok: false };

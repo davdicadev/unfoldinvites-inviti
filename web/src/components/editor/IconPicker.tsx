@@ -76,7 +76,7 @@ export function IconPicker(p: { label: string; path: string; options: string[]; 
       >
         {current && preview(current)}
         <span id={`${id}-value`} className={styles.iconValue}>
-          {current ? name(current) : t("none")}
+          {current ? name(current) : t("choose")}
         </span>
         <Icon name="chevronDown" size={16} />
       </button>

@@ -611,6 +611,33 @@
           "type": "integer",
           "minimum": 1,
           "x-derived": "dalla foto caricata"
+        },
+        "crop": {
+          "type": "object",
+          "x-hidden": true,
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "zoom"
+          ],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "zoom": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3
+            }
+          }
         }
       }
     },
@@ -698,7 +725,14 @@
             }
           ],
           "x-label": "Foto della coppia",
-          "x-note": "Facoltativa: senza foto, nella cornice ad arco c'è la baia dipinta"
+          "x-note": "Facoltativa: senza foto, nella cornice ad arco c'è la baia dipinta",
+          "x-frames": [
+            {
+              "w": 224,
+              "h": 224,
+              "shape": "arch"
+            }
+          ]
         }
       }
     },
@@ -1091,7 +1125,14 @@
             "$ref": "#/$defs/photo"
           },
           "x-note": "Una foto ad arco; senza foto compare un ramo di limone",
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 188,
+              "h": 224,
+              "shape": "arch"
+            }
+          ]
         }
       }
     },
@@ -1187,7 +1228,14 @@
               "type": "null"
             }
           ],
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 330,
+              "h": 230,
+              "shape": "rect"
+            }
+          ]
         }
       }
     },
@@ -1247,7 +1295,19 @@
           "items": {
             "$ref": "#/$defs/photo"
           },
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 0,
+              "h": 0,
+              "shape": "arch"
+            },
+            {
+              "w": 0,
+              "h": 0,
+              "shape": "rect"
+            }
+          ]
         }
       }
     },
@@ -1427,7 +1487,8 @@
                   "umbrella",
                   "star",
                   "heart",
-                  "accessible"
+                  "accessible",
+                  "none"
                 ],
                 "x-label": "Icona",
                 "x-widget": "icon"
@@ -1826,7 +1887,7 @@
               }
             }
           ],
-          "x-label": "Testo del pulsante (calendario)"
+          "x-label": "Pulsante dopo la sorpresa: aggiunge la data al calendario"
         }
       }
     },

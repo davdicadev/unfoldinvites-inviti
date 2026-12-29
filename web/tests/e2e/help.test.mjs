@@ -57,7 +57,7 @@ test("l'assistente risponde, ricorda gli scambi e passa all'email", async () => 
   const before = calls.length;
   await page.getByLabel("La vostra domanda").fill("Ancora?");
   await page.getByRole("button", { name: "Chiedi" }).click();
-  await page.locator("text=L'assistente non risponde in questo momento.").nth(1).waitFor();
+  await page.getByText("Per oggi avete fatto tutte le domande possibili").waitFor();
   assert.equal(calls.length, before);
   if (process.env.SHOT) {
     await page.setViewportSize({ width: 1440, height: 900 });

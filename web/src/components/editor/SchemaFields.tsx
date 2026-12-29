@@ -4,7 +4,7 @@
 // (testo traducibile, data e ora, elenco, foto…) ha il suo widget: aggiungere un
 // template non richiede di toccare questo file.
 
-import { useId, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { JsonSchema, Locale } from "@unfold/templates";
 import { isLocalizedValue, zonedIso } from "@unfold/templates/client";
@@ -98,7 +98,7 @@ export function ObjectFields(props: {
   // quando nell'invito diventa due righe (luogo e indirizzo). La scelta salva anche l'id del
   // luogo per "Apri in Maps"; scrivere a mano lo toglie.
   const place = n["x-place"] as { fields: string[]; label?: string; note?: string } | undefined;
-  const { invalidPaths } = useEditor();
+  const { invalidPaths, examples } = useEditor();
   const placeFields = place?.fields.filter((f) => n.properties?.[f]) ?? [];
   const maxOf = (field: string) => resolveNode(schema, n.properties?.[field] ?? {}).maxLength as number | undefined;
   const fit = (field: string, text: string) => {
@@ -114,18 +114,19 @@ export function ObjectFields(props: {
     });
     return next;
   };
+  const placeShown = placeFields.map((f) => (typeof value[f] === "string" ? (value[f] as string) : "")).filter(Boolean);
   const renderPlace = () => {
     const [first, second] = placeFields;
     const raw = n.properties![first] as Node;
     const path = `${props.path}/${first}`;
-    const shown = placeFields.map((f) => (typeof value[f] === "string" ? (value[f] as string) : "")).filter(Boolean).join(", ");
     const max = placeFields.reduce((sum, f) => sum + (maxOf(f) ?? 120), 0) + (placeFields.length - 1) * 2;
     return (
       <PlaceSearch
         key={first}
         label={place!.label ?? raw["x-label"] ?? resolveNode(schema, raw)["x-label"] ?? first}
         path={path}
-        value={shown}
+        value={placeShown.join(", ")}
+        example={placeShown.length > 0 && placeShown.every((s) => examples.has(s.trim()))}
         maxLength={max}
         linked={typeof value.placeId === "string"}
         hint={place!.note}
@@ -214,9 +215,9 @@ export function SchemaField(props: { name: string; raw: Node; value: unknown; on
   if (n.format === "date") return <TextField {...common} type="date" data-path={props.path} value={(props.value as string) ?? ""} onChange={(e) => props.onChange(e.target.value)} />;
   if (n.pattern === TIME_PATTERN || props.name === "time") return <TextField {...common} type="time" data-path={props.path} value={(props.value as string) ?? ""} onChange={(e) => props.onChange(e.target.value)} />;
   if (n["x-widget"] === "color") return <ColorField label={label} path={props.path} value={props.value as string | undefined} onChange={props.onChange} error={common.error} />;
-  if (n.format === "uri") return <TextField {...common} type="url" inputMode="url" data-path={props.path} value={(props.value as string) ?? ""} onChange={(e) => props.onChange(e.target.value)} />;
+  if (n.format === "uri") return <ExampleText {...common} type="url" value={(props.value as string) ?? ""} onChange={props.onChange} />;
   const multiline = n["x-widget"] === "textarea" || (n.maxLength ?? 0) > 120;
-  return <TextInput {...common} multiline={multiline} maxLength={n.maxLength} value={(props.value as string) ?? ""} onChange={props.onChange} placeholder={n["x-placeholder"]} />;
+  return <ExampleText {...common} multiline={multiline} maxLength={n.maxLength} value={(props.value as string) ?? ""} onChange={props.onChange} placeholder={n["x-placeholder"]} />;
 }
 
 // ---------------------------------------------------------------------------
@@ -225,10 +226,33 @@ export function SchemaField(props: { name: string; raw: Node; value: unknown; on
 
 type Common = { label: string; path: string; error?: string; hint?: string };
 
-export function TextInput(p: Common & { value: string; onChange: (v: string) => void; multiline?: boolean; maxLength?: number; placeholder?: string; lang?: string }) {
+type TextInputProps = Common & { value: string; onChange: (v: string) => void; multiline?: boolean; maxLength?: number; placeholder?: string; lang?: string; type?: "url" };
+
+/**
+ * Un testo ancora uguale all'esempio del modello si vede in grigio, come suggerimento, e il campo
+ * risulta vuoto: si scrive senza doverlo cancellare. Dal primo tasto vale quello che si scrive.
+ */
+function ExampleText(p: TextInputProps) {
+  const { examples } = useEditor();
+  const [touched, setTouched] = useState(false);
+  const example = !touched && examples.has(p.value.trim());
+  return (
+    <TextInput
+      {...p}
+      value={example ? "" : p.value}
+      placeholder={example ? p.value : p.placeholder}
+      onChange={(v) => {
+        setTouched(true);
+        p.onChange(v);
+      }}
+    />
+  );
+}
+
+export function TextInput(p: TextInputProps) {
   const id = useId();
   if (!p.multiline) {
-    return <TextField label={p.label} hint={p.hint} error={p.error} data-path={p.path} value={p.value} maxLength={p.maxLength} placeholder={p.placeholder} lang={p.lang} onChange={(e) => p.onChange(e.target.value)} />;
+    return <TextField type={p.type} inputMode={p.type} label={p.label} hint={p.hint} error={p.error} data-path={p.path} value={p.value} maxLength={p.maxLength} placeholder={p.placeholder} lang={p.lang} onChange={(e) => p.onChange(e.target.value)} />;
   }
   const hintId = p.hint ? `${id}-hint` : undefined;
   const errorId = p.error ? `${id}-error` : undefined;
@@ -238,7 +262,7 @@ export function TextInput(p: Common & { value: string; onChange: (v: string) => 
       <textarea
         id={id}
         className={styles.textarea}
-        rows={4}
+        rows={Math.max(4, Math.ceil((p.value ? 0 : (p.placeholder?.length ?? 0)) / 38))}
         value={p.value}
         maxLength={p.maxLength}
         placeholder={p.placeholder}
@@ -270,7 +294,7 @@ function LocalizedField(p: Common & { node: Node; value: unknown; onChange: (v: 
     p.onChange(Object.keys(obj).length ? obj : undefined);
   };
   const multiline = p.node["x-widget"] === "textarea" || (base.maxLength ?? 0) > 120;
-  return <TextInput {...p} value={primaryText(p.value, primary)} onChange={write} multiline={multiline} maxLength={base.maxLength} placeholder={p.placeholder} lang={primary} />;
+  return <ExampleText {...p} value={primaryText(p.value, primary)} onChange={write} multiline={multiline} maxLength={base.maxLength} placeholder={p.placeholder} lang={primary} />;
 }
 
 function SelectField(p: Common & { options: string[]; value: string; onChange: (v: string) => void }) {

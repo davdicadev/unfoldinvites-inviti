@@ -29,6 +29,8 @@ export function PlaceSearch(p: {
   label: string;
   path: string;
   value: string;
+  /** Il valore è ancora quello d'esempio del modello: si mostra in grigio. */
+  example?: boolean;
   maxLength?: number;
   linked: boolean;
   error?: string;
@@ -47,6 +49,8 @@ export function PlaceSearch(p: {
   // Il testo come lo scrivono gli sposi, finché sono nel campo (virgole e spazi compresi):
   // i dati salvati possono essere divisi in due righe.
   const [draft, setDraft] = useState<string | null>(null);
+  const [touched, setTouched] = useState(false);
+  const example = !!p.example && !touched;
   const token = useRef(newToken());
   const seq = useRef(0);
 
@@ -77,6 +81,7 @@ export function PlaceSearch(p: {
     setSuggestions([]);
     setQuery(null);
     setDraft(null);
+    setTouched(true);
     // Nome, indirizzo e id arrivano dal suggerimento: i campi si compilano subito.
     p.onPick(s);
     // Poi si chiude la sessione di Google (così i suggerimenti non si pagano uno per uno).
@@ -111,9 +116,11 @@ export function PlaceSearch(p: {
         aria-describedby={describedBy}
         autoComplete="off"
         data-path={p.path}
-        value={draft ?? p.value}
+        value={draft ?? (example ? "" : p.value)}
+        placeholder={example ? p.value : undefined}
         maxLength={p.maxLength}
         onChange={(e) => {
+          setTouched(true);
           p.onType(e.target.value);
           setDraft(e.target.value);
           setQuery(e.target.value);

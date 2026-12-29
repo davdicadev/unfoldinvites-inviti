@@ -1,19 +1,21 @@
 // Icone a scelta per le voci di "Viaggio e alloggi" (osservazioni del 27/12/2026: 20 icone,
-// con l'anteprima nell'editor). Le prime cinque ogni template le disegna a modo suo nel
-// proprio sprite; le altre sono condivise (24×24, solo tratto: colore e spessore li decide
+// con l'anteprima nell'editor). Letto, luogo, calendario e stella ogni template li disegna a
+// modo suo nel proprio sprite, come il decoro di chi non vuole un'icona ("none"); le altre sono condivise (24×24, solo tratto: colore e spessore li decide
 // la funzione icon() del template).
 
 /** L'ordine è quello del menu dell'editor. */
 export const TRAVEL_ICONS = [
   'bed', 'car', 'plane', 'train', 'bus', 'boat', 'parking', 'walk', 'pin', 'house',
   'calendar', 'clock', 'phone', 'food', 'glass', 'sun', 'umbrella', 'star', 'heart', 'accessible',
+  'none',
 ];
 
 const SHARED = {
   plane: '<path d="M12 2.5c1 0 1.5 1 1.5 2.5v4.5l7 4v2l-7-2v4l2 1.5V20l-3.5-1-3.5 1v-1.5l2-1.5v-4l-7 2v-2l7-4V5c0-1.5.5-2.5 1.5-2.5z"/>',
   train: '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M12 3v7M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="13.5" r=".6"/><circle cx="14.5" cy="13.5" r=".6"/>',
   bus: '<rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M3.5 11h17M9 4v7M15 4v7"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>',
-  boat: '<path d="M3 15h18l-2.5 4h-13z"/><path d="M12 3v12M12 4.5l5.5 8.5H12"/><path d="M3 21.5c1.5.8 3 .8 4.5 0s3-.8 4.5 0 3 .8 4.5 0 3-.8 4.5 0"/>',
+  boat: '<path d="M2.5 13.5h19l-2.2 4.7H5.2z"/><path d="M5 13.5V10h11.5l2 3.5M7.5 10V6.8h6.8V10M10 6.8V4h2.4v2.8M8 11.8h.01M11 11.8h.01M14 11.8h.01"/><path d="M3 20.8c1.5.8 3 .8 4.5 0s3-.8 4.5 0 3 .8 4.5 0 3-.8 4.5 0"/>',
+  car: '<path d="M4.8 16.7H3.5a1 1 0 0 1-1-1v-2.4a2 2 0 0 1 1.6-2l2.1-.4 2.4-3.4a2 2 0 0 1 1.6-.8h3.9a2 2 0 0 1 1.6.8l2.6 3.3 1.8.5a1.9 1.9 0 0 1 1.4 1.9v2.5a1 1 0 0 1-1 1h-1.3M9.2 16.7h5.6M6.2 10.9h12.1M12 6.7v4.2"/><circle cx="7" cy="16.9" r="2.1"/><circle cx="17" cy="16.9" r="2.1"/>',
   parking: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>',
   walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2.5-6.5L14 17v4M11.5 14.5l1.5-6-3.5 1.5L8 13M13 8.5l2 3 3 .5"/>',
   house: '<path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',

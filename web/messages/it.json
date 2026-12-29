@@ -258,7 +258,7 @@
         "intro": "L'inglese lo scrivete voi; dopo l'acquisto possiamo tradurlo noi, e voi lo rivedete."
       },
       "link": {
-        "nav": "Link",
+        "nav": "Link e PIN",
         "title": "Il vostro indirizzo",
         "intro": "L'indirizzo che manderete agli ospiti."
       }
@@ -298,9 +298,10 @@
       "daysLeft": "Mancano {n} giorni",
       "deadline": "Risposte entro il {date}",
       "askHelp": "Chiedi aiuto per i testi",
-      "clearTexts": "Cancella testi segnaposto",
-      "cleared": "Testi segnaposto cancellati: scrivete i vostri.",
-      "undoClear": "Annulla"
+      "clearTexts": "Togli i testi d'esempio",
+      "cleared": "Testi d'esempio tolti: scrivete i vostri.",
+      "undoClear": "Annulla",
+      "examplesNote": "In grigio ci sono testi d'esempio: scrivete i vostri al loro posto."
     },
     "photos": {
       "title": "Foto",
@@ -327,6 +328,17 @@
         "limit": "Avete caricato troppe foto per questo invito.",
         "auth": "La sessione è scaduta: rientrate per continuare.",
         "generic": "La foto non si è caricata. Riprovate tra poco."
+      },
+      "cropCta": "Ritaglia",
+      "cropLabel": "Ritaglia la foto {n}",
+      "crop": {
+        "title": "Posizionate la foto",
+        "hint": "Trascinate la foto nella cornice e ingranditela quanto serve. A schermo intero gli ospiti la vedono sempre tutta.",
+        "area": "Foto nella cornice: frecce per spostarla, più e meno per ingrandirla",
+        "zoom": "Ingrandimento",
+        "reset": "Ricentra",
+        "cancel": "Annulla",
+        "save": "Usa così"
       }
     },
     "music": {
@@ -473,13 +485,12 @@
       "frameTitle": "Anteprima dal vivo dell'invito"
     },
     "icons": {
-      "none": "Scegliete un'icona",
       "bed": "Letto",
       "car": "Auto",
       "plane": "Aereo",
       "train": "Treno",
       "bus": "Autobus",
-      "boat": "Barca",
+      "boat": "Traghetto",
       "parking": "Parcheggio",
       "walk": "A piedi",
       "pin": "Luogo",
@@ -493,7 +504,9 @@
       "umbrella": "Ombrello",
       "star": "Stella",
       "heart": "Cuore",
-      "accessible": "Accessibilità"
+      "accessible": "Accessibilità",
+      "choose": "Scegliete un'icona",
+      "none": "Senza icona"
     },
     "color": {
       "picker": "Scegli il colore",
@@ -639,7 +652,10 @@
       "introUnlocked": "Il {product} è compreso nel vostro Complete: pubblicandolo va online su {url}.",
       "introRepublish": "Il {product} è già online su {url}. Ripubblicando, gli ospiti vedono le ultime modifiche con lo stesso link.",
       "submit": "Pubblica il {product}"
-    }
+    },
+    "examplesTitle": "Ci sono ancora contenuti d'esempio.",
+    "examplesText": "Li abbiamo trovati in: {list}. Se pubblicate adesso, gli ospiti li vedono.",
+    "examplesCta": "Sistemate le sezioni"
   },
   "published": {
     "metaTitle": "Pubblicato",
@@ -910,7 +926,7 @@
       },
       "pin": {
         "q": "Chi può vedere l'invito?",
-        "a": "Solo chi ha il link: non compare su Google. Se volete più riservatezza, accendete il PIN in \"PIN e privacy\"."
+        "a": "Solo chi ha il link: non compare su Google. Se volete più riservatezza, accendete il PIN nell'editor, al passo \"Link e PIN\"."
       },
       "envelope": {
         "q": "Gli ospiti devono installare qualcosa?",
@@ -922,7 +938,7 @@
       },
       "delete": {
         "q": "Come cancello un invito o l'account?",
-        "a": "Un invito: in \"Inviti\", con \"Elimina\". L'account: dal link in fondo a questa pagina. Si cancellano subito foto, testi, lista invitati e risposte, e l'invito va offline."
+        "a": "Un invito: in \"Inviti\", con \"Elimina\". L'account: in \"Aiuto\", con \"Elimina l'account\". Si cancellano subito foto, testi, lista invitati e risposte, e l'invito va offline."
       }
     },
     "dataLink": "Dati e cookie",
@@ -937,7 +953,8 @@
       "example1": "Come mandiamo l'invito su WhatsApp?",
       "example2": "Possiamo invitare qualcuno solo alla festa?",
       "example3": "Cosa succede dopo il matrimonio?",
-      "note": "È un'intelligenza artificiale: può sbagliare. Non scrivete dati dei vostri ospiti."
+      "note": "È un'intelligenza artificiale: può sbagliare. Non scrivete dati dei vostri ospiti.",
+      "limit": "Per oggi avete fatto tutte le domande possibili all'assistente. Riprovate domani, oppure scriveteci."
     }
   },
   "gift": {
@@ -1440,6 +1457,8 @@
       "failed": "Non siamo riusciti a cancellare tutto. Riprovate tra poco: si riparte da dove ci siamo fermati.",
       "studio": "Il vostro account gestisce uno studio: scriveteci a ciao@unfoldinvites.com e lo chiudiamo insieme."
     },
-    "goodbye": "Account e inviti eliminati. Grazie per aver provato Unfold."
+    "goodbye": "Account e inviti eliminati. Grazie per aver provato Unfold.",
+    "dangerTitle": "Zona delicata: eliminare l'account",
+    "dangerText": "Usate questo pulsante solo se volete eliminare l'account e tutti i vostri inviti. L'azione è definitiva: non si può annullare."
   }
 }

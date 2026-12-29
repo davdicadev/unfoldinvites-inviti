@@ -25,6 +25,7 @@ export function DeleteForm({ action, confirm, submit }: { action: () => Promise<
       )}
       <Button
         block
+        variant="danger"
         disabled={!sure}
         loading={pending}
         onClick={() =>

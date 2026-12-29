@@ -1,4 +1,5 @@
 // La nostra storia: foto ad arco (facoltativa) e testo; senza foto, la barca a vela.
+import { cropStyle } from '../../core/photo.js';
 import { html } from '../../madreperla/lib/html.js';
 import { ornament, tratto } from '../lib/ornaments.js';
 
@@ -6,7 +7,8 @@ export const meta = {};
 
 export function photo(p, cls = 'photo', { eager = false } = {}) {
   if (!p?.src) return '';
-  return html`<img class="${cls}" src="${p.src}" alt="${p.alt || ''}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${p.width ? html` width="${p.width}" height="${p.height}"` : ''}>`;
+  const crop = cropStyle(p.crop);
+  return html`<img class="${cls}" src="${p.src}" alt="${p.alt || ''}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${p.width ? html` width="${p.width}" height="${p.height}"` : ''}${crop ? html` style="${crop}"` : ''}>`;
 }
 
 export function render(s, ctx) {

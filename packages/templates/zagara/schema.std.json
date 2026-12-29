@@ -544,6 +544,33 @@
           "type": "integer",
           "minimum": 1,
           "x-derived": "dalla foto caricata"
+        },
+        "crop": {
+          "type": "object",
+          "x-hidden": true,
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "zoom"
+          ],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "zoom": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3
+            }
+          }
         }
       }
     },
@@ -691,7 +718,14 @@
             "$ref": "#/$defs/photo"
           },
           "x-note": "1 ovale + 2 ad arco",
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 188,
+              "h": 224,
+              "shape": "arch"
+            }
+          ]
         }
       }
     },
@@ -787,7 +821,14 @@
               "type": "null"
             }
           ],
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 330,
+              "h": 230,
+              "shape": "rect"
+            }
+          ]
         }
       }
     },

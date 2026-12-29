@@ -3,10 +3,12 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { mainDay } from "@unfold/templates";
+import { PinCard } from "@/app/app/inviti/[id]/privacy/PinCard";
 import { Icon } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { checkSlugs, saveSlug } from "@/lib/editor/link-actions";
 import { isValidSlug, PUBLIC_HOST, SLUG_MIN, slugify, suggestExtraSlugs, suggestSlugs, typingSlug, type SlugStatus } from "@/lib/editor/slug";
+import { setPin, type PinResult } from "@/lib/invitations/pin-actions";
 import { useEditor } from "./EditorContext";
 import styles from "./Steps.module.css";
 
@@ -15,8 +17,8 @@ type Save = { kind: "idle" } | { kind: "saving" } | { kind: "saved" } | { kind: 
 
 const CHECK_DELAY_MS = 400;
 
-/** Passo 6 (D4-Editor, "Il vostro indirizzo"): unfoldinvites.com/<slug>, unico e non riservato. */
-export function StepLink() {
+/** Ultimo passo (D4-Editor, "Il vostro indirizzo"): unfoldinvites.com/<slug>, unico e non riservato, e il PIN. */
+export function StepLink({ pin }: { pin: string | null }) {
   const t = useTranslations("editor.link");
   const { id, product, content, slug, setSlug, withVersion } = useEditor();
   const couple = content.couple ?? { partner1: "", partner2: "" };
@@ -106,6 +108,16 @@ export function StepLink() {
       if (reason === "taken" || reason === "reserved") setResults((r) => ({ ...r, [chosen]: reason as SlugStatus }));
       setSave({ kind: "error", reason });
     }
+  };
+
+  // Il PIN sta fuori dai contenuti ma cambia la versione della bozza: passa dalla stessa coda.
+  const applyPin = async (mode: "new" | "off") => {
+    let result: PinResult | null = null;
+    await withVersion(async () => {
+      result = await setPin(id, mode);
+      return result.ok ? result.updatedAt : null;
+    });
+    return result;
   };
 
   const statusText = (() => {
@@ -216,6 +228,8 @@ export function StepLink() {
           </p>
         )}
       </form>
+
+      {product === "invitation" && <PinCard id={id} initial={pin} apply={applyPin} />}
 
       <p className={styles.privacy}>{t("privacy")}</p>
     </div>

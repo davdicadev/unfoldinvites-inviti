@@ -580,6 +580,33 @@
           "type": "integer",
           "minimum": 1,
           "x-derived": "dalla foto caricata"
+        },
+        "crop": {
+          "type": "object",
+          "x-hidden": true,
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "zoom"
+          ],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "zoom": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3
+            }
+          }
         }
       }
     },
@@ -667,7 +694,14 @@
             }
           ],
           "x-label": "Foto della coppia",
-          "x-note": "Facoltativa: con la foto la copertina mostra una cornice ad arco come la porta"
+          "x-note": "Facoltativa: con la foto la copertina mostra una cornice ad arco come la porta",
+          "x-frames": [
+            {
+              "w": 236,
+              "h": 312,
+              "shape": "arch"
+            }
+          ]
         }
       }
     },
@@ -1060,7 +1094,14 @@
             "$ref": "#/$defs/photo"
           },
           "x-note": "Una foto ad arco; senza foto compare l'illustrazione della barca a vela",
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 196,
+              "h": 252,
+              "shape": "arch"
+            }
+          ]
         }
       }
     },
@@ -1156,7 +1197,14 @@
               "type": "null"
             }
           ],
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 330,
+              "h": 220,
+              "shape": "rect"
+            }
+          ]
         }
       }
     },
@@ -1216,7 +1264,24 @@
           "items": {
             "$ref": "#/$defs/photo"
           },
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 162,
+              "h": 230,
+              "shape": "arch"
+            },
+            {
+              "w": 162,
+              "h": 230,
+              "shape": "arch"
+            },
+            {
+              "w": 162,
+              "h": 160,
+              "shape": "rect"
+            }
+          ]
         }
       }
     },
@@ -1396,7 +1461,8 @@
                   "umbrella",
                   "star",
                   "heart",
-                  "accessible"
+                  "accessible",
+                  "none"
                 ],
                 "x-label": "Icona",
                 "x-widget": "icon"
@@ -1795,7 +1861,7 @@
               }
             }
           ],
-          "x-label": "Testo del pulsante (calendario)"
+          "x-label": "Pulsante dopo la sorpresa: aggiunge la data al calendario"
         }
       }
     },

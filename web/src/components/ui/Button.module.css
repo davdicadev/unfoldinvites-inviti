@@ -59,6 +59,16 @@
   color: var(--sage-800);
 }
 
+/* Azioni che non si annullano (eliminare invito o account) */
+.danger {
+  background: var(--danger);
+  color: var(--white);
+}
+.danger:hover:not(:disabled) {
+  background: #87301f;
+  color: var(--white);
+}
+
 /* Bianco su fascia verde (es. "Mi piace, pubblica") */
 .light {
   background: var(--white);

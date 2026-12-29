@@ -5,12 +5,14 @@ import { useTranslations } from "next-intl";
 import type { InvitationContent, JsonSchema } from "@unfold/templates";
 import { Icon } from "@/components/ui";
 import { ACCEPT, uploadPhoto } from "@/lib/media/prepare";
+import type { Crop } from "@/lib/editor/crop";
 import { useEditor } from "./EditorContext";
+import { CroppedPhoto, PhotoCrop, type Frame } from "./PhotoCrop";
 import { IconButton, isPhotoNode, resolveNode, SchemaField } from "./SchemaFields";
 import styles from "./Steps.module.css";
 
 type Node = JsonSchema;
-type Photo = { src: string; alt?: unknown; width?: number; height?: number };
+type Photo = { src: string; alt?: unknown; width?: number; height?: number; crop?: Crop };
 type Section = { type: string; enabled?: boolean; day?: string; [k: string]: unknown };
 
 /** Un posto per le foto in una sezione, letto dallo schema del template. */
@@ -25,6 +27,8 @@ type Slot = {
   photoNode: Node;
   label?: string;
   note?: string;
+  /** Le cornici del design, in ordine; l'ultima vale anche per le foto dopo. */
+  frames: Frame[];
 };
 
 /** I posti per le foto di una sezione: elenchi di foto o una foto singola (anche facoltativa). */
@@ -35,7 +39,7 @@ export function photoSlots(schema: JsonSchema, section: Section, index: number):
   const slots: Slot[] = [];
   for (const [prop, raw] of Object.entries(props) as [string, Node][]) {
     const n = resolveNode(schema, raw);
-    const base = { key: `${index}:${prop}`, section: index, prop, label: raw["x-label"] ?? n["x-label"], note: raw["x-note"] ?? n["x-note"] };
+    const base = { key: `${index}:${prop}`, section: index, prop, label: raw["x-label"] ?? n["x-label"], note: raw["x-note"] ?? n["x-note"], frames: (raw["x-frames"] ?? n["x-frames"] ?? []) as Frame[] };
     if (n.type === "array" && n.items && isPhotoNode(schema, n.items)) {
       slots.push({ ...base, kind: "list", min: n.minItems ?? 0, max: n.maxItems ?? 12, nullable: false, photoNode: n.items });
       continue;
@@ -47,6 +51,13 @@ export function photoSlots(schema: JsonSchema, section: Section, index: number):
   }
   return slots;
 }
+
+const withCrop = (p: Photo, crop: Crop | null): Photo => {
+  const next = { ...p };
+  if (crop) next.crop = crop;
+  else delete next.crop;
+  return next;
+};
 
 const isExample = (p: Photo | null | undefined) => !!p && p.src.startsWith("assets/");
 
@@ -63,6 +74,7 @@ export function SectionPhotos({ index }: { index: number }) {
   const primary = languages[0];
   const [busy, setBusy] = useState<Record<string, number>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [cropping, setCropping] = useState<{ slot: Slot; index: number } | null>(null);
   const inputs = useRef(new Map<string, HTMLInputElement>());
   const target = useRef<{ slot: Slot; index: number | null } | null>(null);
 
@@ -144,6 +156,7 @@ export function SectionPhotos({ index }: { index: number }) {
   if (!section) return null;
   const slots = photoSlots(schema, section, index);
   if (!slots.length) return null;
+  const cropped = cropping ? read(section, cropping.slot)[cropping.index] : undefined;
 
   return (
     <div className={styles.sectionPhotos}>
@@ -170,8 +183,9 @@ export function SectionPhotos({ index }: { index: number }) {
                   return (
                     <li key={`${p.src}-${j}`} className={styles.photoItem}>
                       <div className={styles.photoRow}>
-                        {/* eslint-disable-next-line @next/next/no-img-element -- foto privata servita dal nostro dominio */}
-                        <img className={styles.thumb} src={url(p.src)} alt="" loading="lazy" decoding="async" />
+                        <span className={styles.thumb}>
+                          <CroppedPhoto src={url(p.src)} crop={p.crop} />
+                        </span>
                         <div className={styles.photoSide}>
                           <span className={styles.photoNumber}>
                             {t("number", { n })}
@@ -181,6 +195,11 @@ export function SectionPhotos({ index }: { index: number }) {
                             <button type="button" className={styles.smallButton} onClick={() => pick(slot, j)} aria-label={t("replaceLabel", { n })}>
                               {t("replace")}
                             </button>
+                            {slot.frames.length > 0 && (
+                              <button type="button" className={styles.smallButton} onClick={() => setCropping({ slot, index: j })} aria-label={t("cropLabel", { n })}>
+                                {t("cropCta")}
+                              </button>
+                            )}
                             <IconButton
                               label={t("removeLabel", { n })}
                               icon="close"
@@ -244,6 +263,15 @@ export function SectionPhotos({ index }: { index: number }) {
           </div>
         );
       })}
+      {cropping && cropped && (
+        <PhotoCrop
+          src={url(cropped.src)}
+          frame={cropping.slot.frames[Math.min(cropping.index, cropping.slot.frames.length - 1)]}
+          initial={cropped.crop}
+          onClose={() => setCropping(null)}
+          onDone={(crop) => write(cropping.slot, (photos) => photos.map((p, j) => (j === cropping.index ? withCrop(p, crop) : p)))}
+        />
+      )}
       <p className={styles.privacy}>
         <Icon name="photo" size={16} /> {t("privacy")}
       </p>

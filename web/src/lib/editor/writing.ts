@@ -45,11 +45,11 @@ export function setPrimaryText(content: InvitationContent, path: string, text: s
 }
 
 /**
- * "Cancella testi segnaposto": i testi della sezione `index` che si possono svuotare (non le
- * descrizioni delle foto, non i nomi né i dati dell'evento della copertina).
+ * "Cancella testi segnaposto": i testi della sezione `index` ancora uguali all'esempio del modello (non
+ * le descrizioni delle foto, non i nomi né i dati dell'evento della copertina, mai i testi degli sposi).
  */
-export function clearableFields(content: InvitationContent, schema: JsonSchema, index: number): LocalizedField[] {
-  return writableFields(content, schema, index).filter((f) => f.section === index && f.source.trim() !== "");
+export function clearableFields(content: InvitationContent, schema: JsonSchema, index: number, examples: Set<string>): LocalizedField[] {
+  return writableFields(content, schema, index).filter((f) => f.section === index && examples.has(f.source.trim()));
 }
 
 /**

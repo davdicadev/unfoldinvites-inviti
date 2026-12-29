@@ -8,6 +8,7 @@ import { StepSections } from "@/components/editor/StepSections";
 import styles from "@/components/editor/Steps.module.css";
 import { musicLibrary } from "@/lib/editor/music";
 import { isStep } from "@/lib/editor/steps";
+import { invitationPin } from "@/lib/invitations/pin";
 import { trackStep } from "@/lib/launch/funnel";
 import { createClient } from "@/lib/supabase/server";
 
@@ -38,7 +39,11 @@ export default async function EditorStep({ params }: PageProps<"/app/inviti/[id]
     ]);
     return <StepLanguages unlocked={!!inv?.unlocked_at} used={usage?.used ?? 0} wanted={usage?.wanted ?? false} />;
   }
-  if (passo === "link") return <StepLink />;
+  if (passo === "link") {
+    const supabase = await createClient();
+    const { data: inv } = await supabase.from("invitations").select("pin_version").eq("id", id).maybeSingle();
+    return <StepLink pin={await invitationPin(id, inv?.pin_version ?? null)} />;
+  }
   const t = await getTranslations("editor");
   return <p className={styles.soon}>{t("soon")}</p>;
 }

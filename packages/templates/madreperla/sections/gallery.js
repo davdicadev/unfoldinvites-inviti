@@ -1,6 +1,6 @@
 // Galleria: da 3 a 12 foto. Una grande, poi griglia a 2 colonne.
 // Oltre 6 foto: si vedono le prime 4 e una tessera "+N" sopra la quinta.
-// Toccando una foto si apre il visore a tutto schermo.
+// Toccando una foto si apre il visore a tutto schermo; "Vedi tutte" parte dalla prima.
 import { html } from '../lib/html.js';
 import { icon } from '../lib/ornaments.js';
 import { photo } from './story.js';
@@ -30,7 +30,7 @@ export function render(s, ctx) {
   if (more) {
     const p = photos[shown];
     tiles.push(html`<li class="gal__tile">
-      <button type="button" class="gal__btn gal__btn--more" data-index="${shown}" aria-label="${ctx.t('gallery.moreLabel', { total })}">
+      <button type="button" class="gal__btn gal__btn--more" data-index="0" aria-label="${ctx.t('gallery.moreLabel', { total })}">
         ${photo({ ...p, alt: '' })}
         <span class="gal__more" aria-hidden="true"><span class="gal__more-num">+${more}</span><span class="gal__more-txt">${ctx.t('gallery.more')}</span></span>
       </button>

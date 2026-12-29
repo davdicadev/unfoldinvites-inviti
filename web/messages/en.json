@@ -258,7 +258,7 @@
         "intro": "You write the English; after purchase we can translate it for you, and you review it."
       },
       "link": {
-        "nav": "Link",
+        "nav": "Link and PIN",
         "title": "Your address",
         "intro": "The address you will send to your guests."
       }
@@ -298,9 +298,10 @@
       "daysLeft": "{n} days to go",
       "deadline": "Replies by {date}",
       "askHelp": "Ask for help with the texts",
-      "clearTexts": "Clear placeholder texts",
-      "cleared": "Placeholder texts cleared: write your own.",
-      "undoClear": "Undo"
+      "clearTexts": "Remove the sample texts",
+      "cleared": "Sample texts removed: write your own.",
+      "undoClear": "Undo",
+      "examplesNote": "The grey texts are samples: write your own in their place."
     },
     "photos": {
       "title": "Photos",
@@ -327,6 +328,17 @@
         "limit": "You have uploaded too many photos for this invitation.",
         "auth": "Your session has expired: sign in again to continue.",
         "generic": "The photo didn't upload. Please try again shortly."
+      },
+      "cropCta": "Crop",
+      "cropLabel": "Crop photo {n}",
+      "crop": {
+        "title": "Position the photo",
+        "hint": "Drag the photo inside the frame and zoom in as needed. Full screen, guests always see the whole photo.",
+        "area": "Photo in the frame: arrow keys to move it, plus and minus to zoom",
+        "zoom": "Zoom",
+        "reset": "Centre",
+        "cancel": "Cancel",
+        "save": "Use this"
       }
     },
     "music": {
@@ -473,13 +485,12 @@
       "frameTitle": "Live preview of the invitation"
     },
     "icons": {
-      "none": "Choose an icon",
       "bed": "Bed",
       "car": "Car",
       "plane": "Plane",
       "train": "Train",
       "bus": "Bus",
-      "boat": "Boat",
+      "boat": "Ferry",
       "parking": "Parking",
       "walk": "On foot",
       "pin": "Place",
@@ -493,7 +504,9 @@
       "umbrella": "Umbrella",
       "star": "Star",
       "heart": "Heart",
-      "accessible": "Accessibility"
+      "accessible": "Accessibility",
+      "choose": "Choose an icon",
+      "none": "No icon"
     },
     "color": {
       "picker": "Choose the colour",
@@ -639,7 +652,10 @@
       "introUnlocked": "The {product} is included in your Complete: publish it and it goes online at {url}.",
       "introRepublish": "The {product} is already online at {url}. Publish again and guests see your latest changes at the same link.",
       "submit": "Publish the {product}"
-    }
+    },
+    "examplesTitle": "There is still sample content.",
+    "examplesText": "We found it in: {list}. If you publish now, guests will see it.",
+    "examplesCta": "Fix the sections"
   },
   "published": {
     "metaTitle": "Published",
@@ -910,7 +926,7 @@
       },
       "pin": {
         "q": "Who can see the invitation?",
-        "a": "Only people with the link: it doesn't appear on Google. For more privacy, turn on the PIN in \"PIN and privacy\"."
+        "a": "Only people with the link: it doesn't appear on Google. For more privacy, turn on the PIN in the editor, at the \"Link and PIN\" step."
       },
       "envelope": {
         "q": "Do guests need to install anything?",
@@ -922,7 +938,7 @@
       },
       "delete": {
         "q": "How do I delete an invitation or my account?",
-        "a": "An invitation: in \"Invitations\", with \"Delete\". Your account: from the link at the bottom of this page. Photos, texts, guest list and replies are deleted right away, and the invitation goes offline."
+        "a": "An invitation: in \"Invitations\", with \"Delete\". Your account: in \"Help\", with \"Delete your account\". Photos, texts, guest list and replies are deleted straight away, and the invitation goes offline."
       }
     },
     "dataLink": "Data and cookies",
@@ -937,7 +953,8 @@
       "example1": "How do we send the invitation on WhatsApp?",
       "example2": "Can we invite someone to the party only?",
       "example3": "What happens after the wedding?",
-      "note": "This is artificial intelligence and it can make mistakes. Please don't share your guests' details."
+      "note": "This is artificial intelligence and it can make mistakes. Please don't share your guests' details.",
+      "limit": "You've asked the assistant all the questions available for today. Try again tomorrow, or write to us."
     }
   },
   "gift": {
@@ -1440,6 +1457,8 @@
       "failed": "We couldn't delete everything. Try again shortly: we'll pick up where we stopped.",
       "studio": "Your account runs a studio: write to ciao@unfoldinvites.com and we'll close it together."
     },
-    "goodbye": "Your account and invitations are deleted. Thank you for trying Unfold."
+    "goodbye": "Your account and invitations are deleted. Thank you for trying Unfold.",
+    "dangerTitle": "Careful: deleting your account",
+    "dangerText": "Use this button only if you want to delete your account and all your invitations. It is permanent and can't be undone."
   }
 }

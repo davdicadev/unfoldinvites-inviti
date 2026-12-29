@@ -389,14 +389,14 @@
       },
       "items": [
         {
-          "icon": "car",
+          "icon": "plane",
           "title": "In volo o in traghetto",
           "text": "Voli diretti per Thira da Roma e Milano in estate, oppure traghetto dal Pireo (5–8 ore)."
         },
         {
-          "icon": "pin",
+          "icon": "bus",
           "title": "Navetta per gli ospiti",
-          "text": "Il 18 settembre una navetta parte da Fira alle 16:00 e riporta tutti a fine serata.",
+          "text": "Il giorno del matrimonio una navetta parte da Fira alle 16:00 e riporta tutti a fine serata.",
           "mapsQuery": "Fira, Santorini"
         },
         {
@@ -444,7 +444,7 @@
           "a": "Per i cittadini dell'Unione Europea basta la carta d'identità valida per l'espatrio."
         },
         {
-          "q": "Che tempo farà a settembre?",
+          "q": "Che tempo farà?",
           "a": "Di giorno 25–27 °C; la sera in terrazza c'è vento: portate uno scialle o una giacca leggera."
         },
         {
@@ -457,7 +457,7 @@
         },
         {
           "q": "Entro quando rispondere?",
-          "a": "Vi chiediamo di confermare entro il 30 giugno 2027, dal modulo qui sotto."
+          "a": "Entro la data indicata nel modulo qui sotto."
         }
       ]
     },
@@ -468,7 +468,7 @@
         "en": "Reply here"
       },
       "title": {
-        "it": "Conferma la tua presenza",
+        "it": "Confermate la presenza",
         "en": "Will you join us?"
       }
     },

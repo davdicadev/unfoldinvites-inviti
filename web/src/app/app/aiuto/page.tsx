@@ -53,15 +53,17 @@ export default async function HelpPage() {
         <Link className={styles.codeLink} href="/app/informativa">
           {t("dataLink")}
         </Link>
-        <Link className={styles.codeLink} href="/app/aiuto/account">
-          {tDelete("accountTitle")}
-        </Link>
         <p className={styles.meta}>{t("signedInAs", { email: user.email ?? "" })}</p>
         <form action={signOut}>
           <Button type="submit" variant="secondary" block>
             {t("signOut")}
           </Button>
         </form>
+        <section className={styles.dangerZone} aria-labelledby="elimina-account">
+          <h2 id="elimina-account">{tDelete("dangerTitle")}</h2>
+          <p>{tDelete("dangerText")}</p>
+          <Link href="/app/aiuto/account">{tDelete("accountTitle")}</Link>
+        </section>
         </div>
       </main>
     </div>

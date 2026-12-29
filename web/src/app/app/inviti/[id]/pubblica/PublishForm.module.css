@@ -246,3 +246,24 @@
     padding: 28px;
   }
 }
+
+/* Testi o foto ancora d'esempio: avvisa, non blocca. */
+.examples {
+  padding: 16px 18px;
+  border: 1px solid var(--champagne);
+  border-radius: var(--radius-row);
+  background: var(--sand);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.examples p {
+  margin: 0;
+}
+.examples a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 600;
+  color: var(--sage-800);
+}

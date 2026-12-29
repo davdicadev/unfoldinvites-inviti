@@ -23,7 +23,7 @@ export function Assistant({ email }: { email: string }) {
     setQuestion("");
     start(async () => {
       const res = await askHelp(q, turns.filter((x) => !x.failed).map(({ q, a }) => ({ q, a }))).catch(() => null);
-      setTurns((all) => [...all, res?.ok ? { q: q.trim(), a: res.answer, email: res.email } : { q: q.trim(), a: t("failed"), email: true, failed: true }]);
+      setTurns((all) => [...all, res?.ok ? { q: q.trim(), a: res.answer, email: res.email } : { q: q.trim(), a: t(res && !res.ok && res.limit ? "limit" : "failed"), email: true, failed: true }]);
       setAsking(null);
       field.current?.focus();
     });

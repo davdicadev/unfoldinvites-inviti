@@ -3,10 +3,11 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Switch } from "@/components/ui";
-import { setPin } from "@/lib/invitations/pin-actions";
+import { setPin, type PinResult } from "@/lib/invitations/pin-actions";
 import styles from "./page.module.css";
 
-export function PinCard({ id, initial }: { id: string; initial: string | null }) {
+/** apply: come si salva; nell'editor passa dalla coda dei salvataggi della bozza. */
+export function PinCard({ id, initial, apply }: { id: string; initial: string | null; apply?: (mode: "new" | "off") => Promise<PinResult | null> }) {
   const t = useTranslations("privacy");
   const [pin, setValue] = useState(initial);
   const [message, setMessage] = useState<"on" | "changed" | "off" | "failed" | null>(null);
@@ -14,7 +15,7 @@ export function PinCard({ id, initial }: { id: string; initial: string | null })
 
   const run = (mode: "new" | "off", done: "on" | "changed" | "off") =>
     start(async () => {
-      const res = await setPin(id, mode).catch(() => null);
+      const res = await (apply ? apply(mode) : setPin(id, mode)).catch(() => null);
       if (res?.ok) setValue(res.pin);
       setMessage(res?.ok ? done : "failed");
     });

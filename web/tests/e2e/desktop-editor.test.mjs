@@ -70,7 +70,7 @@ test("editor da computer: passi, barra in alto e anteprima dal vivo", async () =
   assert.equal(await page.locator("iframe").count(), 1, "resta un solo iframe");
 
   // Indirizzo nella didascalia, quando c'è
-  await page.getByRole("link", { name: "Link" }).click();
+  await page.getByRole("link", { name: "Link e PIN" }).click();
   await page.getByRole("button", { name: "Scegliamo questo indirizzo" }).click();
   await page.getByText(/^Anteprima dal vivo · unfoldinvites\.com\/[a-z0-9-]+$/).waitFor();
 

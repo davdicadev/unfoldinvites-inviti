@@ -289,9 +289,14 @@
           "mapsQuery": "Bellagio CO"
         },
         {
+          "icon": "boat",
+          "title": "In treno e traghetto",
+          "text": "In treno fino a Varenna, poi 15 minuti di traghetto fino a Bellagio."
+        },
+        {
           "icon": "car",
-          "title": "Come arrivare",
-          "text": "In treno fino a Varenna, poi 15 minuti di traghetto. In auto, parcheggio gratuito alla villa. Alle 23:30 e all'1:00 una navetta riporta tutti in centro."
+          "title": "In auto",
+          "text": "C'è un parcheggio gratuito alla villa. Alle 23:30 e all'1:00 una navetta riporta tutti in centro."
         },
         {
           "icon": "star",
@@ -318,7 +323,7 @@
       "items": [
         {
           "q": "Entro quando devo confermare?",
-          "a": "Entro il 15 aprile 2027, dalla sezione “Conferma la presenza” qui sotto. Bastano pochi secondi."
+          "a": "Entro la data indicata nella sezione “Conferma la presenza” qui sotto. Bastano pochi secondi."
         },
         {
           "q": "Qual è il dress code?",

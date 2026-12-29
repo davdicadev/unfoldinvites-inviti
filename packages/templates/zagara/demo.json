@@ -124,8 +124,8 @@
     {
       "type": "ceremony",
       "eyebrow": {
-        "it": "Sabato 12 giugno",
-        "en": "Saturday 12 June"
+        "it": "Il grande giorno",
+        "en": "The big day"
       },
       "title": {
         "it": "Dove e quando",
@@ -158,8 +158,8 @@
     {
       "type": "schedule",
       "subtitle": {
-        "it": "Sabato 12 giugno",
-        "en": "Saturday 12 June"
+        "it": "La giornata",
+        "en": "The day"
       },
       "title": {
         "it": "Il programma",
@@ -365,7 +365,7 @@
     {
       "type": "gifts",
       "eyebrow": {
-        "it": "Se vuoi farci un regalo",
+        "it": "Se volete farci un regalo",
         "en": "If you'd like to give us a gift"
       },
       "title": {
@@ -395,7 +395,7 @@
       },
       "items": [
         {
-          "icon": "car",
+          "icon": "boat",
           "title": {
             "it": "In traghetto",
             "en": "By ferry"
@@ -407,14 +407,14 @@
           "mapsQuery": "Porto di Positano"
         },
         {
-          "icon": "pin",
+          "icon": "bus",
           "title": {
             "it": "Navetta per gli ospiti",
             "en": "Guest shuttle"
           },
           "text": {
-            "it": "Il 12 giugno una navetta parte dal porto alle 15:45 e riporta tutti a fine serata.",
-            "en": "On 12 June a shuttle leaves the harbour at 3:45 pm and brings everyone back at the end of the night."
+            "it": "Il giorno del matrimonio una navetta parte dal porto alle 15:45 e riporta tutti a fine serata.",
+            "en": "On the wedding day a shuttle leaves the harbour at 3:45 pm and brings everyone back at the end of the night."
           }
         },
         {
@@ -454,8 +454,8 @@
         },
         {
           "q": {
-            "it": "Che tempo farà a giugno?",
-            "en": "What will the weather be like in June?"
+            "it": "Che tempo farà?",
+            "en": "What will the weather be like?"
           },
           "a": {
             "it": "Di giorno 26–28 °C; la sera in terrazza c'è un po' di brezza: portate uno scialle.",
@@ -478,8 +478,8 @@
             "en": "When should I reply by?"
           },
           "a": {
-            "it": "Entro il 30 aprile 2027, dal modulo qui sotto.",
-            "en": "By 30 April 2027, using the form below."
+            "it": "Entro la data indicata nel modulo qui sotto.",
+            "en": "By the date shown in the form below."
           }
         }
       ]
@@ -522,7 +522,7 @@
     {
       "type": "rsvp",
       "eyebrow": {
-        "it": "Rispondi qui",
+        "it": "Rispondete qui",
         "en": "Reply here"
       },
       "title": {

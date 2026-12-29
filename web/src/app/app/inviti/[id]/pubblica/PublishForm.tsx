@@ -18,13 +18,15 @@ type Props = {
   /** locked: serve un codice. unlocked: sbloccato ma mai pubblicato. published: già online (Ripubblica). */
   state: "locked" | "unlocked" | "published";
   termsUrl: string;
+  /** Sezioni con testi o foto ancora d'esempio. */
+  examples: string[];
   waitlist: { email: string; joined: boolean; privacyUrl: string };
 };
 
 const CODE = /^UNFOLD-[A-Z0-9]{4,12}$/;
 type ErrorReason = Exclude<PublishResult, { ok: true }>["reason"];
 
-export function PublishForm({ id, product, tier, url, state, termsUrl, waitlist }: Props) {
+export function PublishForm({ id, product, tier, url, state, termsUrl, examples, waitlist }: Props) {
   const t = useTranslations("publish");
   const router = useRouter();
   const [tab, setTab] = useState<"code" | "none">("code");
@@ -100,6 +102,15 @@ export function PublishForm({ id, product, tier, url, state, termsUrl, waitlist 
           </h1>
           {url && <p className={styles.intro}>{extra ? t(`extra.${intro}`, { ...extra, url }) : t(intro, { url })}</p>}
         </div>
+
+        {examples.length > 0 && (
+          <div className={styles.examples}>
+            <p>
+              <strong>{t("examplesTitle")}</strong> {t("examplesText", { list: examples.join(", ") })}
+            </p>
+            <Link href={`/app/inviti/${id}/modifica/sezioni`}>{t("examplesCta")}</Link>
+          </div>
+        )}
 
         {needsCode && (
           <>

@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { localizeSchema, sectionCatalog } from "@unfold/templates";
 import { EditorProvider } from "@/components/editor/EditorContext";
 import { EditorShell } from "@/components/editor/EditorShell";
+import { exampleTexts } from "@/lib/editor/examples";
 import { loadInvitation, sectionDefaults } from "@/lib/editor/server";
 import { canEdit, homeOf, invitationContext } from "@/lib/invitations/context";
 import { getCurrentUser } from "@/lib/supabase/server";
@@ -36,6 +37,7 @@ export default async function EditorLayout({ children, params }: LayoutProps<"/a
       catalog={sectionCatalog(schema)}
       sectionDefaults={sectionDefaults(inv.template, inv.content.languages)}
       icons={inv.template.icons}
+      examples={exampleTexts(inv.template)}
       initialContent={inv.content}
       initialUpdatedAt={inv.updatedAt}
       initialSlug={inv.slug}

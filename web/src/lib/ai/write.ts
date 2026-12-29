@@ -34,7 +34,7 @@ Ricevi la sezione, i nomi della coppia, i giorni della festa, gli altri dati del
 Come scrivere:
 - Gli sposi parlano ai loro ospiti: prima persona plurale per loro ("vi aspettiamo"), seconda persona plurale per gli ospiti.
 - Tono caldo ed elegante, frasi brevi e naturali. Niente emoji, niente frasi fatte da biglietto d'auguri, niente punti esclamativi in serie.
-- Ogni testo fa il lavoro indicato dalla sua etichetta: un titolo resta un titolo, un pulsante resta l'invito a un'azione.
+- Ogni testo fa il lavoro indicato dalla sua etichetta: un titolo resta un titolo, un pulsante dice che cosa succede toccandolo, secondo l'etichetta (se porta alla conferma della presenza invita a confermare, non a grattare o ad altro).
 - Rispetta sempre la lunghezza massima (maxLength, in caratteri). I titoli brevi devono restare brevi.
 - Usa solo fatti presenti nei dati: nomi, date, orari, luoghi, indirizzi. Non inventare luoghi, alberghi, orari, prezzi, IBAN, link o dettagli della storia della coppia. Se un'informazione manca, scrivi un testo che funzioni senza.
 - I valori in exampleValues e i campi con example: true vengono dall'esempio del modello, non da questa coppia: puoi seguirne il ruolo e la lunghezza, ma non riusarne i fatti (persone, luoghi, alberghi, città, aneddoti).

@@ -1,4 +1,4 @@
-// Viaggio e alloggi: l'icona si sceglie da un menu con le anteprime (20 icone).
+// Viaggio e alloggi: l'icona si sceglie da un menu con le anteprime (20 icone e "senza icona").
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { BASE, chromium, newPage, signIn } from "./helpers.mjs";
@@ -11,7 +11,7 @@ after(async () => {
   await browser?.close();
 });
 
-test("icone: menu con 20 anteprime, scelta con mouse e tastiera, arriva nell'anteprima", async () => {
+test("icone: menu con 21 anteprime, scelta con mouse e tastiera, arriva nell'anteprima", async () => {
   const { page, problems, context } = await newPage(browser);
   await signIn(page, `icone-${Date.now()}@unfold.test`, "/app/inizia");
   await page.evaluate(() => localStorage.clear());
@@ -29,8 +29,8 @@ test("icone: menu con 20 anteprime, scelta con mouse e tastiera, arriva nell'ant
   const trigger = page.getByRole("button", { name: /^Icona/ }).first();
   await trigger.click();
   const menu = page.getByRole("radiogroup", { name: "Icona" });
-  assert.equal(await menu.getByRole("radio").count(), 20);
-  assert.equal(await menu.locator("svg").count(), 20, "ogni voce ha la sua anteprima");
+  assert.equal(await menu.getByRole("radio").count(), 21);
+  assert.equal(await menu.locator("svg").count(), 21, "ogni voce ha la sua anteprima");
 
   // Con il mouse
   await menu.getByRole("radio", { name: "Aereo" }).click();

@@ -1,4 +1,5 @@
 // Pezzi comuni alle sezioni di Zagara: intestazione, foto, illustrazioni, bottoni dei luoghi.
+import { cropStyle } from '../../core/photo.js';
 import { html } from '../../madreperla/lib/html.js';
 import { mapsUrl } from '../../madreperla/lib/links.js';
 import { icon, limone } from '../lib/ornaments.js';
@@ -17,7 +18,8 @@ export function head(eyebrow, title, extra = '', { cls = '' } = {}) {
 /** Foto degli sposi (o d'esempio). */
 export function photo(p, cls = 'photo', { eager = false } = {}) {
   if (!p?.src) return '';
-  return html`<img class="${cls}" src="${p.src}" alt="${p.alt || ''}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${p.width ? html` width="${p.width}" height="${p.height}"` : ''}>`;
+  const crop = cropStyle(p.crop);
+  return html`<img class="${cls}" src="${p.src}" alt="${p.alt || ''}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${p.width ? html` width="${p.width}" height="${p.height}"` : ''}${crop ? html` style="${crop}"` : ''}>`;
 }
 
 /**

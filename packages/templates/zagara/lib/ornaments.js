@@ -15,7 +15,7 @@ export const SPRITE = `
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14.6a1.5 1.5 0 0 1 2.4-1.8L9 15"/></symbol>
   <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V7M3 13h18v6M21 19v-4a3 3 0 0 0-3-3h-7v1"/><circle cx="7" cy="10.5" r="1.8"/></symbol>
-  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 17h18M5 17l1.6-5.2A2 2 0 0 1 8.5 10.4h7a2 2 0 0 1 1.9 1.4L19 17"/><path d="M4 17c1.5 2.2 4 2.2 5.5 0c1.5 2.2 4 2.2 5.5 0c1.5 2.2 4 2.2 5.5 0" stroke-width="1.2"/><path d="M12 10.4V5l4 3"/></symbol>
+  <symbol id="i-none" viewBox="0 0 24 24"><path d="M5.2 16.6C3.6 12.3 6 7.6 10.4 6.4c1.6-.4 3-.2 4.3.4l2.3-.9-.4 2.5c2 3.6.9 8.2-2.7 10.4-1.6 1-3.5 1.3-5.3.9L6.4 20.9z"/><path d="M15.5 7c.3-2 1.8-3.5 4.5-3.7.1 2.5-1.3 4-3.7 4.4"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
   <symbol id="i-arrow-down" viewBox="0 0 16 26"><path d="M8 2v20"/><path d="M3 17l5 5 5-5"/></symbol>

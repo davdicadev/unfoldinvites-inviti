@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import styles from "./Button.module.css";
 
-export type ButtonVariant = "primary" | "secondary" | "light" | "ghostLight";
+export type ButtonVariant = "primary" | "secondary" | "light" | "ghostLight" | "danger";
 
 type Common = {
   variant?: ButtonVariant;

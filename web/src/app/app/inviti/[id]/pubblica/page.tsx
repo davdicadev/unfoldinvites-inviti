@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { localizeSchema, sectionCatalog } from "@unfold/templates";
 import type { Locale } from "@/i18n/config";
 import { homeOf, invitationContext } from "@/lib/invitations/context";
 import { trackStep } from "@/lib/launch/funnel";
+import { sectionsWithExamples } from "@/lib/editor/examples";
 import { loadInvitation } from "@/lib/editor/server";
 import { inviteLabel } from "@/lib/publish/url";
 import { legalUrls } from "@/lib/site/urls";
@@ -32,6 +34,8 @@ export default async function PublishPage({ params }: PageProps<"/app/inviti/[id
   const supabase = await createClient();
   const { data: row } = await supabase.from("invitations").select("unlocked_at, published_slug").eq("id", id).maybeSingle();
   const locale = (await getLocale()) as Locale;
+  const names = sectionCatalog(localizeSchema(inv.template.schema, locale));
+  const examples = sectionsWithExamples(inv.content, inv.template).map((type) => names.find((s) => s.type === type)?.label ?? type);
   const legal = legalUrls(locale);
   const { data: gift } = row?.unlocked_at ? { data: null } : await supabase.rpc("my_gift_link");
   return (
@@ -43,6 +47,7 @@ export default async function PublishPage({ params }: PageProps<"/app/inviti/[id
       url={inv.slug ? inviteLabel(inv.slug) : null}
       state={row?.published_slug ? "published" : row?.unlocked_at ? "unlocked" : "locked"}
       termsUrl={legal.terms}
+      examples={examples}
       waitlist={{ email: user.email ?? "", joined: gift?.[0]?.waitlisted ?? false, privacyUrl: legal.privacy }}
     />
     </AreaFrame>

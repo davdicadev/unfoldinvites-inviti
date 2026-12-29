@@ -3,4 +3,5 @@
 export { addDays, initials, mainDay, moveDay, setDayCount, setLanguages, syncDerived, zonedIso } from './core/draft.js';
 export { isLocalizedValue, LOCALES, pickText, RTL } from './core/l10n.js';
 export { missingTranslations } from './core/translations.js';
+export { cropRules } from './core/photo.js';
 export { TIER_LIMITS } from './core/tiers.js';

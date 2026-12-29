@@ -617,6 +617,33 @@
           "type": "integer",
           "minimum": 1,
           "x-derived": "dalla foto caricata"
+        },
+        "crop": {
+          "type": "object",
+          "x-hidden": true,
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "zoom"
+          ],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "zoom": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3
+            }
+          }
         }
       }
     },
@@ -1064,7 +1091,19 @@
             "$ref": "#/$defs/photo"
           },
           "x-note": "1 ovale + 2 ad arco",
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 212,
+              "h": 276,
+              "shape": "oval"
+            },
+            {
+              "w": 128,
+              "h": 140,
+              "shape": "arch"
+            }
+          ]
         }
       }
     },
@@ -1160,7 +1199,14 @@
               "type": "null"
             }
           ],
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 330,
+              "h": 190,
+              "shape": "rect"
+            }
+          ]
         }
       }
     },
@@ -1220,7 +1266,19 @@
           "items": {
             "$ref": "#/$defs/photo"
           },
-          "x-label": "Foto"
+          "x-label": "Foto",
+          "x-frames": [
+            {
+              "w": 334,
+              "h": 210,
+              "shape": "rect"
+            },
+            {
+              "w": 162,
+              "h": 160,
+              "shape": "rect"
+            }
+          ]
         }
       }
     },
@@ -1400,7 +1458,8 @@
                   "umbrella",
                   "star",
                   "heart",
-                  "accessible"
+                  "accessible",
+                  "none"
                 ],
                 "x-label": "Icona",
                 "x-widget": "icon"
@@ -1769,7 +1828,7 @@
               }
             }
           ],
-          "x-label": "Testo del pulsante"
+          "x-label": "Pulsante dopo la sorpresa: porta a \"Conferma la presenza\""
         }
       }
     },

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createDraft, getTemplate, resolveLanguage, templates, validatorFor, type InvitationContent } from "@unfold/templates";
+import { exampleTexts } from "./examples";
 import { clearableFields, clearTexts, setPrimaryText, writableFields } from "./writing";
 
 const t = getTemplate("madreperla")!;
@@ -52,18 +53,20 @@ describe("setPrimaryText", () => {
 });
 
 describe("Cancella testi segnaposto", () => {
+  const examples = new Set(exampleTexts(t));
+
   it("svuota i testi della sezione in tutte le lingue, non quelli della copertina", () => {
     const c = draft(["it", "en"]);
     const i = indexOf(c, "story");
-    const fields = clearableFields(c, t.schema, i);
+    const fields = clearableFields(c, t.schema, i, examples);
     expect(fields.length).toBeGreaterThan(0);
     const cleared = clearTexts(c, fields.map((f) => f.path));
-    expect(clearableFields(cleared, t.schema, i)).toEqual([]);
+    expect(clearableFields(cleared, t.schema, i, examples)).toEqual([]);
     expect(JSON.stringify((cleared.sections as unknown[])[i])).not.toContain('"en"');
     // Le foto restano
     expect(((cleared.sections as Record<string, unknown>[])[i].photos as unknown[]).length).toBe(((c.sections as Record<string, unknown>[])[i].photos as unknown[]).length);
     const cover = indexOf(c, "cover");
-    expect(clearableFields(c, t.schema, cover).every((f) => f.section === cover)).toBe(true);
+    expect(clearableFields(c, t.schema, cover, examples).every((f) => f.section === cover)).toBe(true);
   });
 
   it("il risultato si salva (mancano solo dati per la pubblicazione) e si mostra senza errori", () => {
@@ -71,7 +74,7 @@ describe("Cancella testi segnaposto", () => {
       const c = createDraft(tpl, { partner1: "Elena", partner2: "Tommaso", mainDate: "2027-07-10", dayCount: 1, languages: ["it"], tier: "complete" } as never);
       let all = c;
       (c.sections as unknown[]).forEach((_, i) => {
-        all = clearTexts(all, clearableFields(all, tpl.schema, i).map((f) => f.path));
+        all = clearTexts(all, clearableFields(all, tpl.schema, i, new Set(exampleTexts(tpl))).map((f) => f.path));
       });
       const { errors } = validatorFor(tpl)(all);
       expect(errors, tpl.id).toEqual([]);

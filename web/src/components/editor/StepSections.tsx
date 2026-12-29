@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import type { InvitationContent, SectionInfo } from "@unfold/templates";
 import { initials } from "@unfold/templates/client";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { previewAnchor } from "@/lib/editor/preview-anchor";
 import { useEditor } from "./EditorContext";
 import { IconButton, ObjectFields, primaryText } from "./SchemaFields";
-import { SectionPhotos } from "./SectionPhotos";
+import { photoSlots, SectionPhotos } from "./SectionPhotos";
 import styles from "./Steps.module.css";
 import { WritingHelp, type WritingUsage } from "./WritingHelp";
 import { clearableFields, clearTexts, writableFields } from "@/lib/editor/writing";
@@ -28,7 +28,7 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
   const tStart = useTranslations("start");
   const format = useFormatter();
   const now = useNow();
-  const { content, update, schema, catalog, sectionDefaults, requireComplete, setPreviewFocus } = useEditor();
+  const { content, update, schema, catalog, sectionDefaults, requireComplete, setPreviewFocus, examples } = useEditor();
   const primary = content.languages[0];
   const info: Record<string, SectionInfo> = Object.fromEntries(catalog.map((c) => [c.type, c]));
   const sections = content.sections as Section[];
@@ -187,11 +187,22 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
     // Il click che segue il rilascio non deve aprire la sezione; dopo si torna normali.
     window.setTimeout(() => (suppressClick.current = false), 0);
   };
-  const onRowClick = (i: number, isOpen: boolean) => {
+  // Aprendo una sezione, quella aperta sopra si chiude e la pagina si accorcia: senza correzione la riga
+  // toccata scapperebbe in alto e si finirebbe in fondo, su "Dubbi su cosa scrivere?".
+  const anchor = useRef<{ el: HTMLElement; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const a = anchor.current;
+    anchor.current = null;
+    if (!a?.el.isConnected) return;
+    const moved = a.el.getBoundingClientRect().top - a.top;
+    if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: "instant" });
+  }, [open]);
+  const onRowClick = (el: HTMLElement, i: number, isOpen: boolean) => {
     if (suppressClick.current) {
       suppressClick.current = false;
       return;
     }
+    anchor.current = { el, top: el.getBoundingClientRect().top };
     setOpen(isOpen ? null : i);
     setUndo(null);
   };
@@ -250,7 +261,9 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
     const visibleIndex = rows.indexOf(r);
     const prevMovable = visibleIndex > 0 && movable(rows[visibleIndex - 1]);
     const nextMovable = visibleIndex < rows.length - 1 && movable(rows[visibleIndex + 1]);
-    const clearable = clearableFields(content, schema, r.i);
+    const clearable = clearableFields(content, schema, r.i, examples);
+    // Con poche foto (la storia, la copertina) si parte da quelle; la galleria resta sotto i testi.
+    const photosFirst = photoSlots(schema, s, r.i).some((slot) => slot.max <= 3);
     return (
       <div id={`sezione-${r.i}`} className={styles.panel}>
         {(clearable.length > 0 || undo?.i === r.i) && (
@@ -270,6 +283,8 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
                 </button>
               </p>
             ) : (
+              <>
+              <p className={styles.exampleNote}>{t("examplesNote")}</p>
               <button
                 type="button"
                 className={styles.smallButton}
@@ -280,9 +295,11 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
               >
                 {t("clearTexts")}
               </button>
+              </>
             )}
           </div>
         )}
+        {photosFirst && <SectionPhotos index={r.i} />}
         {s.type === "cover" && (
           <>
             <ObjectFields
@@ -342,7 +359,7 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
           path={`/sections/${r.i}`}
           onChange={(v) => setSections((all) => all.map((x, j) => (j === r.i ? ({ ...x, ...v, type: x.type, enabled: x.enabled, day: x.day } as Section) : x)))}
         />
-        <SectionPhotos index={r.i} />
+        {!photosFirst && <SectionPhotos index={r.i} />}
         <div className={styles.panelTools}>
           {movable(r) && (
             <>
@@ -437,7 +454,7 @@ export function StepSections({ writing }: { writing: WritingUsage }) {
                     className={styles.rowMain}
                     aria-expanded={isOpen}
                     aria-controls={`sezione-${r.i}`}
-                    onClick={() => onRowClick(r.i, isOpen)}
+                    onClick={(e) => onRowClick(e.currentTarget, r.i, isOpen)}
                     onPointerDown={(e) => onRowDown(e, index)}
                     onPointerMove={onRowMove}
                     onPointerUp={onRowUp}

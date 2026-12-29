@@ -63,6 +63,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"deleted_accounts": {
+                  Row: {
+                    "deleted_at": string,"id": string,"invitations": number,"published": number,"registered_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "deleted_at"?: string,"id"?: string,"invitations"?: number,"published"?: number,"registered_at"?: string | null
+                  }
+                  Update: {
+                    "deleted_at"?: string,"id"?: string,"invitations"?: number,"published"?: number,"registered_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"email_log": {
                   Row: {
                     "created_at": string,"id": number,"invitation_id": string | null,"kind": string,"user_id": string

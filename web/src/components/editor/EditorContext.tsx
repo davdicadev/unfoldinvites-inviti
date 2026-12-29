@@ -23,6 +23,8 @@ type EditorValue = {
   sectionDefaults: Record<string, SectionDefault>;
   /** Icone a scelta (id → SVG) disegnate come nell'invito. */
   icons: Record<string, string>;
+  /** Testi d'esempio del modello: nei campi si vedono in grigio. */
+  examples: Set<string>;
   content: InvitationContent;
   update: (fn: (c: InvitationContent) => InvitationContent) => void;
   status: SaveStatus;
@@ -72,6 +74,7 @@ export function EditorProvider(props: {
   catalog: SectionInfo[];
   sectionDefaults: Record<string, SectionDefault>;
   icons?: Record<string, string>;
+  examples?: string[];
   initialContent: InvitationContent;
   initialUpdatedAt: string;
   initialSlug: string | null;
@@ -206,6 +209,7 @@ export function EditorProvider(props: {
     [pendingUpgrade, update],
   );
 
+  const examples = useMemo(() => new Set(props.examples), [props.examples]);
   const value = useMemo<EditorValue>(
     () => ({
       id: props.id,
@@ -217,6 +221,7 @@ export function EditorProvider(props: {
       catalog: props.catalog,
       sectionDefaults: props.sectionDefaults,
       icons: props.icons ?? {},
+      examples,
       content,
       update,
       status,
@@ -235,7 +240,7 @@ export function EditorProvider(props: {
       previewFocus,
       setPreviewFocus,
     }),
-    [props.id, props.assetBase, props.templateName, props.product, props.unlocked, props.schema, props.catalog, props.sectionDefaults, props.icons, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow, withVersion, slug, props.exitHref, props.publishHref, savedVersion, previewFocus],
+    [props.id, props.assetBase, props.templateName, props.product, props.unlocked, props.schema, props.catalog, props.sectionDefaults, props.icons, examples, content, update, status, savedAt, invalidPaths, requireComplete, pendingUpgrade, resolveUpgrade, saveNow, withVersion, slug, props.exitHref, props.publishHref, savedVersion, previewFocus],
   );
 
   return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;
