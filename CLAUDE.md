@@ -96,7 +96,7 @@ Se una decisione non è coperta da queste fonti, **chiedi**: non inventare.
 Regole del planner:
 - Un invito partner si scala solo quando l'invito va online.
 - I collaboratori dello studio hanno ruoli: `editor` o `viewer`.
-- Il codice partner (es. `ATELIERLAGO`) aggiunge inviti partner per ogni coppia iscritta.
+- Il codice partner (es. `ATELIERLAGO`) conta le coppie iscritte; gli inviti partner li attiva l'admin secondo l'accordo, senza premi automatici.
 
 ### Backoffice `/admin` — `docs/design/backoffice/`
 

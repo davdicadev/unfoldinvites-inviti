@@ -212,7 +212,7 @@ export async function approveStudio(id: string, form: FormData): Promise<AdminRe
         body: [
           "La vostra richiesta è approvata: da oggi potete preparare gli inviti per le vostre coppie.",
           ...(credits > 0 ? [`Avete ${credits} inviti partner. Se ne usa uno solo quando un invito va online.`] : ["Per pubblicare servono gli inviti partner: scriveteci a ciao@unfoldinvites.com e li attiviamo secondo il vostro accordo."]),
-          `Il vostro codice partner è ${code}: per ogni coppia che si iscrive con il vostro link ricevete un invito in più.`,
+          `Il vostro codice partner è ${code}: le coppie che si iscrivono con il vostro link risultano arrivate da voi.`,
         ],
         cta: "Entrate in Unfold Pro",
         url: `${process.env.APP_ORIGIN ?? "https://unfoldinvites.com"}/pro`,

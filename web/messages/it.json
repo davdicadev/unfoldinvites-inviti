@@ -1091,7 +1091,7 @@
       "coming": "Ci sarà",
       "notComing": "No",
       "codeTitle": "Il vostro codice partner",
-      "codeText": "Le coppie che si iscrivono con <strong>{code}</strong> vi danno un invito in più.",
+      "codeText": "Le coppie che si iscrivono con <strong>{code}</strong> risultano arrivate da voi.",
       "todos": {
         "comments": "{names}: {n, plural, one {un commento da leggere} other {# commenti da leggere}}",
         "commentsCta": "Vedete i commenti",
@@ -1282,7 +1282,7 @@
     },
     "code": {
       "title": "Codice partner",
-      "intro": "Ogni coppia che si iscrive a Unfold con il vostro link e conferma l'email vi dà un invito partner in più.",
+      "intro": "Ogni coppia che si iscrive a Unfold con il vostro link e conferma l'email risulta arrivata da voi.",
       "pending": "Il codice arriva con l'approvazione dello studio.",
       "yours": "Il vostro codice",
       "copy": "Copia il link",

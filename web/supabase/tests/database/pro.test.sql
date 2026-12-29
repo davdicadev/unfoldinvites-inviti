@@ -1,5 +1,5 @@
 begin;
-select plan(60);
+select plan(61);
 
 create function pg_temp.login(p_user uuid, p_email text) returns void language plpgsql as $$
 begin
@@ -108,7 +108,8 @@ insert into waitlist_entries (email, ref_code, referred_by) values ('nuova@coppi
 select is((select partner_credits from studios where id = :studio), 8, 'iscrizione non confermata: niente');
 update waitlist_entries set confirmed_at = now() where email = 'nuova@coppia.test';
 update waitlist_entries set confirmed_at = now() + interval '1 second' where email = 'nuova@coppia.test';
-select is((select partner_credits from studios where id = :studio), 9, 'iscrizione confermata: un invito in più, una volta');
+select is((select partner_credits from studios where id = :studio), 8, 'iscrizione confermata: nessun invito automatico');
+select is((select count(*)::int from referrals where referrer_studio_id = :studio and status = 'confirmed'), 1, 'iscrizione confermata: la coppia si conta, una volta');
 
 -- Backoffice -----------------------------------------------------------------
 select pg_temp.login(:atelier, 'atelier@unfold.test');

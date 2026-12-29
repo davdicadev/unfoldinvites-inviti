@@ -1091,7 +1091,7 @@
       "coming": "Coming",
       "notComing": "No",
       "codeTitle": "Your partner code",
-      "codeText": "Couples who sign up with <strong>{code}</strong> give you one more invitation.",
+      "codeText": "Couples who sign up with <strong>{code}</strong> are counted as yours.",
       "todos": {
         "comments": "{names}: {n, plural, one {a comment to read} other {# comments to read}}",
         "commentsCta": "See the comments",
@@ -1282,7 +1282,7 @@
     },
     "code": {
       "title": "Partner code",
-      "intro": "Every couple who signs up to Unfold with your link and confirms their email gives you one more partner invitation.",
+      "intro": "Every couple who signs up to Unfold with your link and confirms their email is counted as yours.",
       "pending": "Your code arrives when the studio is approved.",
       "yours": "Your code",
       "copy": "Copy the link",
