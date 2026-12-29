@@ -11,6 +11,7 @@
 // Gli inviti non dipendono dall'app né da Supabase: se l'app è ferma, si aprono lo stesso.
 // I file in R2 li scrive l'app alla pubblicazione (web/src/lib/publish).
 
+import { stagingGate } from "./gate.js";
 import { countOpen, findGuest, guestDays } from "./guests.js";
 import { notifyCouples, remindExpiry } from "./notify.js";
 import { checkPin, pinCookie, pinOpen, pinPage } from "./pin.js";
@@ -160,6 +161,11 @@ async function serveInvitation(request, env, ctx, slug, lang, search) {
 }
 
 export async function handle(request, env, ctx) {
+  // Solo staging: prima di tutto la password di chi prova.
+  if (env.STAGING_GATE) {
+    const closed = await stagingGate(request, env, { html: htmlResponse, redirect });
+    if (closed) return closed;
+  }
   const url = new URL(request.url);
   const parts = url.pathname.split("/").filter(Boolean);
   const first = parts[0] ?? "";

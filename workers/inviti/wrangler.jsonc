@@ -1,18 +1,20 @@
 {
   // Staging: Worker davanti a staging.unfoldinvites.com. Serve gli inviti da R2 e passa il resto
-  // all'app (unfold-app-staging) con un service binding. Protetto da Cloudflare Access come l'app.
+  // all'app (unfold-app-staging) con un service binding. Si entra con la password unica
+  // (src/gate.js, segreto STAGING_PASSWORD): STAGING_GATE non va mai messo in produzione.
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "unfold-inviti-staging",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
   "workers_dev": false,
+  "preview_urls": false,
   "routes": [{ "pattern": "staging.unfoldinvites.com", "custom_domain": true }],
   "r2_buckets": [{ "binding": "INVITI", "bucket_name": "unfold-inviti-staging" }],
   // Risposte degli ospiti. Database creato con --jurisdiction eu: i dati restano in UE.
   "d1_databases": [{ "binding": "RSVP", "database_name": "unfold-rsvp-staging", "database_id": "5dee5639-faa1-4b1e-a63f-9c49f52e3e5b", "migrations_dir": "migrations" }],
   // Di notte la pulizia delle risposte (90 giorni dopo la festa); di giorno, ogni ora, gli avvisi agli sposi.
   "triggers": { "crons": ["17 3 * * *", "7 7-19 * * *"] },
-  "vars": { "MAIL_FROM": "Unfold (staging) <ciao@unfoldinvites.com>" },
+  "vars": { "STAGING_GATE": "1", "MAIL_FROM": "Unfold (staging) <ciao@unfoldinvites.com>" },
   "services": [{ "binding": "APP", "service": "unfold-app-staging" }]
 }

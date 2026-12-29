@@ -11,6 +11,7 @@
   // Nessun indirizzo proprio: staging.unfoldinvites.com è del Worker degli inviti
   // (workers/inviti), che serve /<slug> e passa il resto a questa app con un service binding.
   "workers_dev": false,
+  "preview_urls": false,
   // Inviti pubblicati (HTML statico, foto, brani, file dei template). Il bucket lo crea il workflow Staging.
   "r2_buckets": [{ "binding": "INVITI", "bucket_name": "unfold-inviti-staging" }],
   // Risposte degli ospiti: le scrive il Worker degli inviti, qui le leggono gli sposi. Migrazioni in workers/inviti.
