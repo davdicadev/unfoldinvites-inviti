@@ -5,6 +5,7 @@ import Check from '../components/Check.astro';
 import Ornament from '../components/Ornament.astro';
 import Shot from '../components/Shot.astro';
 import TabShot from '../components/TabShot.astro';
+import PanelShot from '../components/PanelShot.astro';
 import { getDict, url, fmt, pageUrl, type Lang } from '../i18n';
 import { config } from '../config';
 import { demoPath, type Product } from '../data/collections';
@@ -300,6 +301,29 @@ const wordsEm = t.hero.titleEm.trim().split(/\s+/);
         <div class="phone phone--feature" data-tint="feature">
           <div class="slot">{t.features.items.map((f, i) => <TabShot id={f.id} active={i === 0} />)}</div>
         </div>
+      </div>
+    </section>
+
+    <section id="pannello" class="panel">
+      <div class="container panel__inner">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">{t.panel.eyebrow}</p>
+          <h2 class="h2">{t.panel.titleA}<em>{t.panel.titleEm}</em></h2>
+          <p class="lead">{t.panel.text}</p>
+        </div>
+        {t.panel.items.map((item) => (
+          <div class="panel__row">
+            <div class="panel__stage"><PanelShot id={item.id as 'editor' | 'ospiti'} lang={lang} alt={item.alt} /></div>
+            <div class="panel__copy">
+              <h3 class="panel__title">{item.title}</h3>
+              <p class="body">{item.text}</p>
+              <ul class="panel__points">
+                {item.points.map((p) => <li><Check color="#4F6B5A" />{p}</li>)}
+              </ul>
+            </div>
+          </div>
+        ))}
+        <p class="panel__note">{t.panel.note}</p>
       </div>
     </section>
 
