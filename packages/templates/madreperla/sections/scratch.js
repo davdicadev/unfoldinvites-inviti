@@ -54,7 +54,8 @@ export function revealScratch(el, s) {
   el.querySelector('.scratch__progress').hidden = true;
   el.querySelector('[data-scratch-reveal]').hidden = true;
   const cta = el.querySelector('.scratch__cta');
-  cta.hidden = false;
+  // Senza il modulo di risposta (sezione spenta, versione offline) il pulsante non porterebbe da nessuna parte.
+  cta.hidden = !document.querySelector('[data-section="rsvp"]');
   return cta;
 }
 

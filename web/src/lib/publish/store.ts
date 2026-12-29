@@ -9,6 +9,7 @@ import "server-only";
  *   i/<invito>/<versione>/index.html    → pagina nella lingua principale; <lingua>.html per le altre
  *   r/<invito>.json                     → regole per le risposte degli ospiti (RSVP)
  *   g/<invito>.json                     → lista invitati: impronte dei link personali e giorni
+ *   k/<invito>.json                     → PIN dell'invito, solo come impronta
  *   p/<proprietario>/<invito>/<foto>.webp → foto caricate (immutabili: il nome è un uuid)
  *   m/<brano>.mp3                       → brani della libreria
  *   t/<template>/<impronta>/…           → file del template (immutabili per impronta)

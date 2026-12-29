@@ -172,3 +172,34 @@ test("pagina personale: variante dei suoi giorni, dati protetti, codice nei link
   await worker.scheduled({ scheduledTime: Date.parse(`${plus(151)}T03:00:00Z`) }, env);
   assert.equal(env.RSVP.rows("SELECT * FROM invite_opens WHERE guest_id != ''").length, 0);
 });
+
+test("PIN dell'invito: pagina, tentativi limitati, cookie che non si può indovinare; i link personali passano", async () => {
+  const { env, files } = setup();
+  const html = (t) => ({ text: async () => t, body: t });
+  files["s/giulia-e-marco.json"] = { invitation: INV, version: "v1", languages: ["it", "en"], days: ["d1", "d2"], expiresAt: "2099-01-01T00:00:00Z" };
+  files[`k/${INV}.json`] = { pin: await sha256("casuale:4821"), key: "casuale" };
+  files[`g/${INV}.json`] = await list();
+  const json = env.INVITI.get;
+  env.INVITI.get = async (k) => (/^i\//.test(k) && !k.includes(".d") ? html("<body>INVITO</body>") : json(k));
+  const go = async (path, { pin, cookie = "", ip = "1.1.1.1", origin = "https://unfoldinvites.com" } = {}) => {
+    const init = pin === undefined ? {} : { method: "POST", body: new URLSearchParams({ pin }), headers: { Origin: origin } };
+    const res = await handle(new Request(`https://unfoldinvites.com${path}`, { ...init, headers: { ...init.headers, ...(cookie && { Cookie: cookie }), "CF-Connecting-IP": ip } }), env);
+    return { status: res.status, cookie: res.headers.get("Set-Cookie"), location: res.headers.get("Location"), text: await res.text() };
+  };
+  assert.match((await go("/giulia-e-marco")).text, /Un invito privato/);
+  assert.match((await go("/giulia-e-marco/en")).text, /A private invitation/);
+  assert.match((await go(`/giulia-e-marco?i=${CODE}`)).text, /INVITO/);
+  assert.equal((await go("/giulia-e-marco", { pin: "4821", origin: "https://altro.it" })).status, 403);
+  const ok = await go("/giulia-e-marco/en", { pin: "4821" });
+  assert.deepEqual([ok.status, ok.location], [303, "/giulia-e-marco/en"]);
+  assert.match(ok.cookie, /HttpOnly; Secure; SameSite=Lax/);
+  const cookie = ok.cookie.split(";")[0];
+  assert.match((await go("/giulia-e-marco", { cookie })).text, /INVITO/);
+  for (let i = 0; i < 10; i++) assert.match((await go("/giulia-e-marco", { pin: "0000" })).text, /non è giusto/);
+  assert.equal((await go("/giulia-e-marco", { pin: "4821" })).status, 429, "dopo 10 errori nemmeno il PIN giusto");
+  assert.equal((await go("/giulia-e-marco", { pin: "4821", ip: "2.2.2.2" })).status, 303);
+  files[`k/${INV}.json`] = { pin: await sha256("altra:1234"), key: "altra" };
+  assert.match((await go("/giulia-e-marco", { cookie })).text, /Un invito privato/, "con un PIN nuovo si richiude");
+  files[`k/${INV}.json`] = { pin: null };
+  assert.match((await go("/giulia-e-marco")).text, /INVITO/);
+});

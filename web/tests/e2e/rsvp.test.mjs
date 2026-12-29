@@ -1,54 +1,23 @@
 // Risposte degli ospiti: gli sposi pubblicano, un ospite risponde dal suo telefono e corregge.
-// L'invito pubblicato lo serve il codice vero del Worker (workers/inviti) con R2 letto dal disco
-// e D1 su SQLite; l'app è "spenta": se una richiesta le arrivasse, il test fallirebbe.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
-import { mkdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { handle } from "../../../workers/inviti/src/index.js";
-import { fakeD1 } from "../../../workers/inviti/test/d1.js";
-import { BASE, chromium, newPage, signIn, sql } from "./helpers.mjs";
+import { BASE, chromium, newPage, signIn } from "./helpers.mjs";
+import { publishInvite, rand, serveInvites, STORE } from "./inviti.mjs";
 
-const STORE = process.env.PUBLISH_DIR ?? path.resolve(import.meta.dirname, "../../.published");
-const PORT = 54397;
-const GUEST = `http://localhost:${PORT}`;
-const TYPES = { css: "text/css", js: "text/javascript", webp: "image/webp", svg: "image/svg+xml", woff2: "font/woff2", mp3: "audio/mpeg", json: "application/json" };
-
-let browser, server, db;
+let browser, invites, db, GUEST;
 before(async () => {
   browser = await chromium.launch();
-  // Lo stesso file che legge l'app in locale (web/src/lib/guests/server.ts).
-  await mkdir(STORE, { recursive: true });
-  db = fakeD1(path.join(STORE, "rsvp.sqlite"));
-  const env = {
-    RSVP: db,
-    RATE_SECRET: "e2e",
-    INVITI: {
-      async get(key) {
-        const body = await readFile(path.join(STORE, key)).catch(() => null);
-        return body && { body, text: async () => body.toString(), httpEtag: `"${key}"`, json: async () => JSON.parse(body.toString()), writeHttpMetadata: (h) => h.set("Content-Type", TYPES[key.split(".").pop()] ?? "application/octet-stream") };
-      },
-    },
-    APP: { fetch: async (r) => new Response(`app: ${new URL(r.url).pathname}`, { status: 503 }) },
-  };
-  server = createServer(async (req, res) => {
-    const chunks = [];
-    for await (const c of req) chunks.push(c);
-    const r = await handle(new Request(GUEST + req.url, { method: req.method, headers: req.headers, body: chunks.length ? Buffer.concat(chunks) : undefined }), env);
-    const headers = Object.fromEntries(r.headers);
-    // In locale niente https: la pagina non deve cercarlo.
-    if (headers["content-security-policy"]) headers["content-security-policy"] = headers["content-security-policy"].replace("; upgrade-insecure-requests", "");
-    res.writeHead(r.status, headers).end(Buffer.from(await r.arrayBuffer()));
-  });
-  await new Promise((r) => server.listen(PORT, r));
+  invites = await serveInvites(54397);
+  db = invites.db;
+  GUEST = invites.origin;
 });
 after(async () => {
   await browser?.close();
-  server?.close();
+  invites?.close();
 });
 
-const rand = () => Math.random().toString(36).slice(2, 8);
 const rows = (id) => db.rows("SELECT * FROM rsvp_responses WHERE invitation_id = ?", id);
 
 /** Solo per guardare il modulo: SHOT=<cartella> node --test tests/e2e/rsvp.test.mjs */
@@ -56,28 +25,6 @@ async function shot(p, file) {
   await p.addStyleTag({ content: "body > *:not(:has(.rsvp)) { display: none !important } html, body { overflow: visible !important; height: auto !important }" });
   await p.waitForTimeout(700);
   await p.locator(".rsvp").screenshot({ path: file, animations: "disabled" });
-}
-
-/** Un invito Complete pubblicato, con la festa di `days` giorni. */
-async function publishInvite(page, envelope, days) {
-  await signIn(page, `rsvp-${Date.now()}-${rand()}@unfold.test`, "/app/inizia");
-  await page.evaluate(() => localStorage.clear());
-  await page.getByRole("radio", { name: new RegExp(envelope) }).click();
-  await page.getByLabel("Primo nome").fill("Nora");
-  await page.getByLabel("Secondo nome").fill("Elia");
-  await page.getByLabel("Il giorno del sì").fill("2027-10-02");
-  await page.getByLabel("Dove").fill("Spoleto");
-  await page.getByRole("radio", { name: /^Complete/ }).click();
-  await page.getByRole("radio", { name: days }).first().click();
-  await page.getByRole("button", { name: /Crea la bozza, gratis/ }).click();
-  await page.waitForURL(/\/modifica\/giorni$/);
-  const id = page.url().match(/inviti\/([0-9a-f-]{36})/)[1];
-  const slug = `nora-elia-${rand()}`;
-  sql(`update invitations set slug = '${slug}', unlocked_at = now() where id = '${id}'`);
-  await page.goto(`${BASE}/app/inviti/${id}/pubblica`);
-  await page.getByRole("button", { name: "Pubblica il nostro invito" }).click();
-  await page.waitForURL(`${BASE}/app/inviti/${id}/pubblicato`);
-  return { id, slug };
 }
 
 for (const envelope of ["Madreperla", "Santorini", "Zagara"]) {

@@ -588,7 +588,7 @@
     "noCodeTitle": "La vostra bozza resta qui",
     "noCodeText": "I posti gratuiti si assegnano dalla lista d'attesa. Iscrivetevi: quando c'è un posto vi mandiamo un codice regalo, e la bozza vi aspetta così com'è.",
     "noCodeLink": "Iscrivetevi alla lista d'attesa",
-    "privacy": "Invito protetto da PIN, fuori da Google. Potete modificarlo e ripubblicarlo quando volete.",
+    "privacy": "Invito fuori da Google, con un PIN se lo volete. Potete modificarlo e ripubblicarlo quando volete.",
     "submit": "Pubblica il nostro invito",
     "republish": "Ripubblica l'invito",
     "publishing": "Mettiamo il sigillo…",
@@ -616,7 +616,6 @@
     "copied": "Link copiato",
     "whatsapp": "WhatsApp",
     "email": "Email",
-    "open": "Apri",
     "shareText": "Ecco il nostro invito: {url}",
     "emailSubject": "Il nostro invito",
     "tip": "Consiglio: mandatelo prima ai testimoni, così vedete la prima apertura insieme.",
@@ -627,7 +626,12 @@
     "includedLink": "Vedeteli nell'area sposi",
     "extraTitle": "Save the Date e 3D Pop-Up",
     "extraText": "Con lo stesso design del vostro invito: presto potrete aggiungerli a parte.",
-    "guests": "Ospiti e risposte"
+    "guests": "Ospiti e risposte",
+    "shareTextPin": "Ecco il nostro invito: {url}\nIl PIN per aprirlo è {pin}",
+    "qrTitle": "QR dell'invito",
+    "qrText": "Da inquadrare con la fotocamera, o da stampare su un biglietto.",
+    "qrDownload": "Scarica in PNG",
+    "qrClose": "Chiudi"
   },
   "unlock": {
     "metaTitle": "Codice regalo",
@@ -773,5 +777,38 @@
         "after": "giorno-dopo"
       }
     }
+  },
+  "privacy": {
+    "title": "PIN e privacy",
+    "back": "Torna all'area sposi",
+    "pinTitle": "PIN per aprire l'invito",
+    "pinText": "Chi apre il link scrive 4 cifre, una volta sola per telefono. Chi ha un link personale della lista invitati entra senza PIN.",
+    "change": "Cambia PIN",
+    "message": {
+      "on": "PIN acceso. Mandatelo insieme al link.",
+      "changed": "PIN cambiato: chi era già entrato dovrà scrivere quello nuovo.",
+      "off": "PIN spento: l'invito si apre con il solo link.",
+      "failed": "Non siamo riusciti a salvare. Riprovate tra poco."
+    },
+    "alwaysTitle": "Sempre attivo",
+    "always1": "Il vostro invito non compare su Google.",
+    "always2": "Nessun ospite vede le risposte degli altri.",
+    "always3": "Le risposte degli ospiti si cancellano 90 giorni dopo la festa."
+  },
+  "offline": {
+    "title": "Il vostro invito, per sempre",
+    "back": "Torna all'area sposi",
+    "intro": "Un file ZIP con tutto l'invito: busta, foto, musica e testi. Resta vostro anche quando la pagina online scade.",
+    "point1": "Aprite lo ZIP dal computer, poi fate doppio clic su index.html.",
+    "point2": "Funziona senza internet; solo i link esterni, come le mappe, ne hanno bisogno.",
+    "point3": "Il modulo di risposta non c'è: funziona solo online.",
+    "cta": "Scarica lo ZIP",
+    "progress": "Prepariamo il file… {n}%",
+    "done": "Fatto: trovate il file tra i download.",
+    "failed": "Non siamo riusciti a preparare il file. Riprovate tra poco.",
+    "locked": "Lo potete scaricare dopo aver sbloccato l'invito.",
+    "lockedCta": "Pubblica",
+    "readmeName": "LEGGIMI.txt",
+    "readme": "Il vostro invito Unfold\r\n\r\n1. Estraete tutto il contenuto dello ZIP in una cartella.\r\n2. Fate doppio clic su index.html: si apre nel browser.\r\n\r\nFunziona senza internet. Conservate insieme tutti i file della cartella.\r\n"
   }
 }

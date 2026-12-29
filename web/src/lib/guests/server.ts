@@ -17,7 +17,7 @@ export async function ownInvitation(id: string) {
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;
   if (!userId) return null;
-  const { data } = await supabase.from("invitations").select("id, tier, product, published_slug, content").eq("id", id).eq("owner_id", userId).eq("product", "invitation").maybeSingle();
+  const { data } = await supabase.from("invitations").select("id, tier, product, published_slug, unlocked_at, template_id, pin_version, content").eq("id", id).eq("owner_id", userId).eq("product", "invitation").maybeSingle();
   return data && { ...data, content: data.content as unknown as InvitationContent, supabase };
 }
 

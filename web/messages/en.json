@@ -588,7 +588,7 @@
     "noCodeTitle": "Your draft stays here",
     "noCodeText": "Free places are given from the waiting list. Sign up: when a place is available we'll send you a gift code, and your draft will be waiting just as it is.",
     "noCodeLink": "Join the waiting list",
-    "privacy": "PIN-protected invitation, hidden from Google. You can edit it and publish it again whenever you like.",
+    "privacy": "Hidden from Google, with a PIN if you want one. You can edit it and publish it again whenever you like.",
     "submit": "Publish our invitation",
     "republish": "Publish again",
     "publishing": "Adding the seal…",
@@ -616,7 +616,6 @@
     "copied": "Link copied",
     "whatsapp": "WhatsApp",
     "email": "Email",
-    "open": "Open",
     "shareText": "Here is our invitation: {url}",
     "emailSubject": "Our invitation",
     "tip": "Tip: send it to your witnesses first, so you can watch the first opening together.",
@@ -627,7 +626,12 @@
     "includedLink": "See them in your area",
     "extraTitle": "Save the Date and 3D Pop-Up",
     "extraText": "In the same design as your invitation: soon you'll be able to add them separately.",
-    "guests": "Guests and replies"
+    "guests": "Guests and replies",
+    "shareTextPin": "Here is our invitation: {url}\nThe PIN to open it is {pin}",
+    "qrTitle": "Invitation QR code",
+    "qrText": "Scan it with a camera, or print it on a card.",
+    "qrDownload": "Download as PNG",
+    "qrClose": "Close"
   },
   "unlock": {
     "metaTitle": "Gift code",
@@ -773,5 +777,38 @@
         "after": "day-after"
       }
     }
+  },
+  "privacy": {
+    "title": "PIN and privacy",
+    "back": "Back to your area",
+    "pinTitle": "PIN to open the invitation",
+    "pinText": "Whoever opens the link enters 4 digits, just once per phone. Guests with a personal link from your list don't need the PIN.",
+    "change": "Change PIN",
+    "message": {
+      "on": "PIN on. Send it together with the link.",
+      "changed": "PIN changed: guests who already had access must enter the new one.",
+      "off": "PIN off: the link alone opens the invitation.",
+      "failed": "We couldn't save. Please try again shortly."
+    },
+    "alwaysTitle": "Always on",
+    "always1": "Your invitation doesn't appear on Google.",
+    "always2": "No guest can see other guests' replies.",
+    "always3": "Guest replies are deleted 90 days after the celebration."
+  },
+  "offline": {
+    "title": "Your invitation, forever",
+    "back": "Back to your area",
+    "intro": "A ZIP file with the whole invitation: envelope, photos, music and words. It stays yours even after the online page expires.",
+    "point1": "Open the ZIP on a computer, then double-click index.html.",
+    "point2": "It works without internet; only external links, such as maps, need it.",
+    "point3": "The RSVP form is not included: it only works online.",
+    "cta": "Download the ZIP",
+    "progress": "Preparing your file… {n}%",
+    "done": "Done: you'll find the file in your downloads.",
+    "failed": "We couldn't prepare the file. Please try again shortly.",
+    "locked": "You can download it once your invitation is unlocked.",
+    "lockedCta": "Publish",
+    "readmeName": "README.txt",
+    "readme": "Your Unfold invitation\r\n\r\n1. Extract the whole ZIP into a folder.\r\n2. Double-click index.html: it opens in your browser.\r\n\r\nIt works without internet. Keep all the files in the folder together.\r\n"
   }
 }

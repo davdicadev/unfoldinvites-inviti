@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Icon } from "@/components/ui";
 import { UUID } from "@/lib/editor/steps";
+import { invitationPin } from "@/lib/invitations/pin";
 import { inviteLabel, inviteUrl } from "@/lib/publish/url";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { ShareCard } from "./ShareCard";
@@ -15,15 +16,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * D4-Pubblicato: link e condivisione. QR, PIN, "Regalate un invito" e il resto del set
- * arrivano con i passi successivi (PIN nella Fase 2, referral e area sposi nella Fase 3).
+ * D4-Pubblicato: link, WhatsApp, email, QR e PIN. "Regalate un invito" arriva con il referral (Fase 3).
  */
 export default async function PublishedPage({ params }: PageProps<"/app/inviti/[id]/pubblicato">) {
   const { id } = await params;
   if (!(await getCurrentUser())) redirect(`/app/accesso?next=/app/inviti/${id}/pubblicato`);
   if (!UUID.test(id)) notFound();
   const supabase = await createClient();
-  const { data } = await supabase.from("invitations").select("id, published_slug, tier").eq("id", id).maybeSingle();
+  const { data } = await supabase.from("invitations").select("id, published_slug, tier, pin_version").eq("id", id).maybeSingle();
   if (!data) notFound();
   if (!data.published_slug) redirect(`/app/inviti/${id}/pubblica`);
   const t = await getTranslations("published");
@@ -39,7 +39,7 @@ export default async function PublishedPage({ params }: PageProps<"/app/inviti/[
         <p className={styles.intro}>{t("intro")}</p>
       </header>
       <main className={styles.column}>
-        <ShareCard url={inviteUrl(data.published_slug)} label={inviteLabel(data.published_slug)} />
+        <ShareCard id={id} pin={await invitationPin(id, data.pin_version)} url={inviteUrl(data.published_slug)} label={inviteLabel(data.published_slug)} />
         {/* Proposta Save the Date e Pop-Up (D4-Pubblicato): inclusi nel Complete, a parte con Essential. */}
         <section className={styles.extra} aria-labelledby="pubblicato-extra">
           <h2 id="pubblicato-extra" className={styles.extraTitle}>

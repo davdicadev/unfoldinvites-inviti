@@ -3,6 +3,7 @@
 //   /<slug>            → pagina dell'invito nella lingua principale
 //   /<slug>/<lingua>   → le altre lingue (es. /giulia-e-marco/en)
 //   /<slug>?i=<codice> → link personale di un nucleo: solo i suoi giorni (guests.js)
+//   (con il PIN acceso, chi non ha un link personale scrive prima le 4 cifre: pin.js)
 //   /_u/t|p|m/…        → file dei template, foto e brani copiati alla pubblicazione
 //   /_r/<invito>       → risposte degli ospiti, salvate su D1 (rsvp.js)
 //   tutto il resto     → l'app (service binding APP)
@@ -11,6 +12,7 @@
 // I file in R2 li scrive l'app alla pubblicazione (web/src/lib/publish).
 
 import { countOpen, findGuest, guestDays } from "./guests.js";
+import { checkPin, pinCookie, pinOpen, pinPage } from "./pin.js";
 import { handleRsvp, purge } from "./rsvp.js";
 
 /** Primi segmenti che appartengono all'app, mai a un invito. */
@@ -116,6 +118,25 @@ async function serveInvitation(request, env, ctx, slug, lang, search) {
     return redirect(`/${pointer.redirect}${lang ? `/${lang}` : ""}${search}`);
   }
   const languages = Array.isArray(pointer.languages) ? pointer.languages : ["it"];
+  const code = new URLSearchParams(search).get("i");
+  const guest = code ? await findGuest(code, () => readJson(env.INVITI, `g/${pointer.invitation}.json`)) : null;
+
+  // PIN dell'invito, prima di tutto il resto (anche della pagina di chiusura).
+  const lock = await readJson(env.INVITI, `k/${pointer.invitation}.json`);
+  const here = `/${slug}${lang ? `/${lang}` : ""}${search}`;
+  if (lock?.pin && !guest && !(await pinOpen(request, pointer.invitation, lock))) {
+    const pinLang = lang ?? languages[0];
+    if (request.method !== "POST") return htmlResponse(pinPage(pinLang), 200);
+    if (request.headers.get("Origin") !== new URL(request.url).origin) return htmlResponse(pinPage(pinLang), 403);
+    const pin = (await request.formData().catch(() => null))?.get("pin");
+    const result = await checkPin(env, request, pointer.invitation, lock, String(pin ?? ""));
+    if (result !== "ok") return htmlResponse(pinPage(pinLang, result), result === "limit" ? 429 : 200);
+    const res = redirect(here, 303);
+    res.headers.set("Set-Cookie", await pinCookie(pointer.invitation, lock));
+    return res;
+  }
+  if (request.method === "POST") return redirect(here, 303);
+
   const main = languages[0];
   if (lang === main) return redirect(`/${slug}${search}`);
   if (lang && !languages.includes(lang)) return htmlResponse(NOT_FOUND_PAGE, 404);
@@ -127,8 +148,6 @@ async function serveInvitation(request, env, ctx, slug, lang, search) {
     return closing ? htmlResponse(closing.body, 410) : htmlResponse(NOT_FOUND_PAGE, 410);
   }
   const file = lang ? lang : "index";
-  const code = new URLSearchParams(search).get("i");
-  const guest = code ? await findGuest(code, () => readJson(env.INVITI, `g/${pointer.invitation}.json`)) : null;
   const body = guest ? await guestPage(env, base, file, slug, guest, code, pointer) : (await env.INVITI.get(`${base}${file}.html`))?.body;
   if (!body) return null;
   if (request.method === "GET" && request.headers.get("Sec-Fetch-Dest") === "document") {
@@ -157,7 +176,8 @@ export async function handle(request, env, ctx) {
     return handleRsvp(request, env, id, () => readJson(env.INVITI, `r/${id}.json`), () => readJson(env.INVITI, `g/${id}.json`));
   }
 
-  const maybeInvite = readOnly && parts.length >= 1 && parts.length <= 2 && !APP_PREFIXES.has(first) && SLUG.test(first) && (parts.length === 1 || LANG.test(parts[1]));
+  const pinForm = request.method === "POST" && (request.headers.get("Content-Type") ?? "").startsWith("application/x-www-form-urlencoded") && Number(request.headers.get("Content-Length") ?? 0) < 1024;
+  const maybeInvite = (readOnly || pinForm) && parts.length >= 1 && parts.length <= 2 && !APP_PREFIXES.has(first) && SLUG.test(first) && (parts.length === 1 || LANG.test(parts[1]));
   if (maybeInvite) {
     if (url.pathname.endsWith("/")) return redirect(`/${parts.join("/")}${url.search}`);
     const res = await serveInvitation(request, env, ctx, first, parts[1] ?? null, url.search);

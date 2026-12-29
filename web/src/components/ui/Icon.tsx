@@ -54,6 +54,14 @@ const paths = {
     </>
   ),
   chat: <path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.5z" />,
+  qr: (
+    <>
+      <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" />
+      <path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5z" />
+    </>
+  ),
+  download: <path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14" />,
+  pencil: <path d="M4 20l1-4L16 5l3 3L8 19l-4 1z" />,
   mail: (
     <>
       <rect x="3" y="5.5" width="18" height="13" rx="2" />

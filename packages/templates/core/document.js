@@ -60,7 +60,7 @@ export function renderDocument({ template, content, lang, assetBase, mediaBase =
 <title>${esc(title)}</title>
 ${resolved.meta?.description ? `<meta name="description" content="${esc(resolved.meta.description)}">` : ''}
 <meta name="theme-color" content="${esc(template.themeColor ?? '#ffffff')}">
-${template.fonts.map((f) => `<link rel="preload" href="${esc(base + f)}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+${offline ? '' : template.fonts.map((f) => `<link rel="preload" href="${esc(base + f)}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 ${template.stylesheets.map((s) => `<link rel="stylesheet" href="${esc(base + s)}">`).join('\n')}
 ${offline
     ? `<script src="${esc(`${base}offline/bundle.js`)}" defer></script>`

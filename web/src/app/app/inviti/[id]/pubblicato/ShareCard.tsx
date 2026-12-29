@@ -1,14 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui";
+import { QrCode } from "./QrCode";
 import styles from "./page.module.css";
 
-export function ShareCard({ url, label }: { url: string; label: string }) {
+export function ShareCard({ id, url, label, pin }: { id: string; url: string; label: string; pin: string | null }) {
   const t = useTranslations("published");
   const [copied, setCopied] = useState(false);
-  const text = t("shareText", { url });
+  const text = pin ? t("shareTextPin", { url, pin }) : t("shareText", { url });
 
   const copy = async () => {
     try {
@@ -51,12 +53,15 @@ export function ShareCard({ url, label }: { url: string; label: string }) {
           </a>
         </li>
         <li>
-          <a href={url} target="_blank" rel="noopener">
+          <QrCode url={url} name={label.split("/").pop() ?? "invito"} />
+        </li>
+        <li>
+          <Link href={`/app/inviti/${id}/privacy`}>
             <span className={styles.shareIcon}>
-              <Icon name="link" size={20} />
+              <Icon name="lock" size={20} />
             </span>
-            {t("open")}
-          </a>
+            {pin ? `PIN ${pin}` : "PIN"}
+          </Link>
         </li>
       </ul>
       <p className={styles.tip}>{t("tip")}</p>
