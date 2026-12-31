@@ -8,6 +8,8 @@ Due clienti, una sola piattaforma:
 Titolare: Alchemist Lab di Davide Di Cataldo · contatto ciao@unfoldinvites.com.
 La landing con lista d'attesa è già online su https://unfoldinvites.com/. Questo repository costruisce la **piattaforma** (MVP).
 
+> **Dal 31/12/2026 non ci sono più collezioni.** Ogni invito ha un look (luogo, stile, palette, carattere, apertura). Dove questo file parla di collezioni o di template Madreperla, Santorini e Zagara, prevale `docs/inviti/HANDOFF-INVITI.md`, che dice anche quali file spettano alla chat piattaforma e quali alla chat inviti.
+
 ## Fonti di verità (in ordine)
 
 1. `docs/PROGETTO.md`: documento di progetto (copia di https://claude.ai/artifact/8mpYTERevDFuQvaQFG1yWy)
