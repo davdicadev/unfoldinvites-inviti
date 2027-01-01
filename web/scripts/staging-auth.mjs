@@ -23,7 +23,8 @@ const config = {
   external_email_enabled: true,
   external_anonymous_users_enabled: false,
   security_manual_linking_enabled: false,
-  mailer_autoconfirm: true,
+  // Un account si apre solo dopo aver verificato l'indirizzo con il codice.
+  mailer_autoconfirm: false,
   mailer_secure_email_change_enabled: true,
   mailer_otp_length: 6,
   mailer_otp_exp: 600,
@@ -58,5 +59,5 @@ if (!res.ok) {
   process.exit(1);
 }
 const saved = await res.json();
-const check = ["site_url", "uri_allow_list", "mailer_otp_length", "mailer_otp_exp", "smtp_host", "smtp_admin_email", "rate_limit_email_sent", "mfa_totp_verify_enabled"];
+const check = ["site_url", "uri_allow_list", "mailer_otp_length", "mailer_otp_exp", "smtp_host", "smtp_admin_email", "rate_limit_email_sent", "mfa_totp_verify_enabled", "mailer_autoconfirm"];
 for (const k of check) console.log(`${k}: ${saved[k]}`);
