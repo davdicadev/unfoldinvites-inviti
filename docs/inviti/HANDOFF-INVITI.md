@@ -6,7 +6,7 @@ Per la chat che cura **l'aspetto degli inviti**: immagini, aperture, combinazion
 > - Partite da `claude/webapp-piattaforma`, **non da `main`**: su `main` ci sono solo landing e documenti, la piattaforma no.
 > - Le decisioni del 31/12/2026 (niente collezioni, look a cinque variabili) prevalgono su `CLAUDE.md`. Il resto di `CLAUDE.md` vale, soprattutto §5 (sicurezza).
 > - `SVILUPPO-WIZARD.md` **non è nel repository**, in nessun ramo. La tecnica delle maschere CSS non è mai stata iniziata: non c'è nulla da smontare.
-> - `catalogo-look.json` **non esiste ancora**: lo crea la chat inviti (§8).
+> - `docs/inviti/catalogo-look.json` è l'**unica fonte** di valori, colori, prompt e abbinamenti. Il catalogo che legge l'app si **genera** da lì (§8) e non si modifica a mano.
 
 ## 1. Stato del progetto
 
@@ -71,10 +71,10 @@ Per vedere un template **senza accesso né database**: `/frame/demo/<templateId>
 **Proposta per il look** (❌ da fare, chat piattaforma): dentro `content`, senza nuove colonne.
 
 ```json
-"look": { "luogo": "costa", "stile": "acquerello", "palette": "mare", "carattere": "romantico", "apertura": "sigillo" }
+"look": { "luogo": "giardino", "stile": "acquerello", "palette": "salvia", "carattere": "calligrafico", "apertura": "sigillo" }
 ```
 
-Il server accetta solo valori presenti e pronti nel catalogo. Il template diventa uno, `look`, più le varianti `look-std` e `look-popup` se confermate (§13).
+Questo è anche il look predefinito. Il server accetta solo valori presenti e pronti nel catalogo. Il template diventa uno, `look`, più le varianti `look-std` e `look-popup` se confermate (§13).
 
 ## 5. Sezioni
 
@@ -121,12 +121,12 @@ Il Worker `workers/inviti` serve `/<slug>` e i file su `/_u/…`. Un invito pubb
 
 | File | Formato | Limite proposto |
 |---|---|---|
-| Video di apertura (circa 4 s, senza audio) | MP4 H.264 e WebM VP9, 720×1080 | 800 KB per formato |
-| Fermo immagine dell'apertura | WebP | 80 KB |
-| Illustrazione | WebP, lato lungo 1200 px | 120 KB |
+| Video di apertura (circa 4,4 s, senza audio) | solo MP4 H.264, 1080×1920 (9:16) | 1,5 MB |
+| Fermo immagine dell'apertura (primo fotogramma del video) | WebP, 1080×1920 | 250 KB |
+| Illustrazione | WebP trasparente | scena 150 KB, dettaglio 60 KB |
 
-Riferimento: il video di Zagara pesa circa 730 KB. Novanta aperture nei due formati fanno circa 140 MB: **fuori da git**. Cache: un anno, immutabile; per cambiare un file si cambia nome.
-**Fuori da git:** originali, video ottimizzati, uscite di Replicate, prove. **In git:** codice, `catalogo-look.json`, font, poche miniature.
+Riferimento: il video di Zagara pesa circa 730 KB. Novanta aperture da 1,5 MB fanno al massimo 135 MB: **fuori da git**. Cache: un anno, immutabile; per cambiare un file si cambia nome.
+**Fuori da git:** originali, video ottimizzati, uscite di Replicate, prove. **In git:** codice, `docs/inviti/catalogo-look.json`, il catalogo generato per l'app, font, poche miniature.
 
 ## 8. Contratto tra le due chat
 
@@ -149,20 +149,20 @@ Riferimento: il video di Zagara pesa circa 730 KB. Novanta aperture nei due form
 2. `look/files.js` → `lookFiles(look): string[]`: i percorsi dei file che quel look usa davvero. Servono a pubblicazione e ZIP.
 3. `look/theme.js` → `lookTheme(look): { css, fonts, themeColor }`: variabili CSS e font. Funzione pura.
 4. `look/opening.js` → `mountOpening(host, ctx, { onOpen, onMusicStart })`: la stessa interfaccia delle aperture attuali. Alla fine lancia l'evento `unfold:opened`.
-5. `look/catalogo-look.json`.
+5. `look/catalogo-app.json`: **generato** da `docs/inviti/catalogo-look.json` e dai file approvati, con `node tools/look/catalogo-app.mjs`. Il wizard lo legge; nessuno lo modifica a mano.
 
 **Cosa fornisce la chat piattaforma:** l'indirizzo dei file del look (`lookBase`, che cambia tra anteprima, pagina pubblica e ZIP) passato da `renderDocument`, il prefisso `l/` sul Worker, il controllo e il salvataggio del look, il wizard.
 
-**Obblighi dell'apertura:** parte al tocco; "Salta"; con movimento ridotto niente video; se il video non parte entro 2,5 s si va avanti; iniziali e testi sono HTML sopra il video; nomi fino a 18 caratteri; posto per il logo dello studio (`core/brand.js`). Niente richieste a siti esterni: la CSP le blocca.
+**Obblighi dell'apertura:** parte al tocco; "Salta"; con movimento ridotto niente video; se il video non è pronto entro 1,5 s dal tocco, dissolvenza alla copertina; iniziali e testi sono HTML sopra il video; nomi fino a 18 caratteri; posto per il logo dello studio (`core/brand.js`). Niente richieste a siti esterni: la CSP le blocca. Su telefono riempie lo schermo; quando lo schermo è più largo di 9:16 si vede intera e centrata, su sfondo `ground` della palette. Le posizioni dei testi sono in percentuale dell'immagine.
 
-**Come il wizard sa cosa è disponibile.** Dal catalogo, mai da un elenco suo:
+**Come il wizard sa cosa è disponibile.** Dal catalogo generato (`look/catalogo-app.json`), mai da un elenco suo:
 
 ```json
 {
   "versione": 1,
-  "predefinito": { "luogo": "costa", "stile": "acquerello", "palette": "salvia", "carattere": "classico", "apertura": "sigillo" },
+  "predefinito": { "luogo": "giardino", "stile": "acquerello", "palette": "salvia", "carattere": "calligrafico", "apertura": "sigillo" },
   "opzioni": { "palette": { "salvia": { "nome": { "it": "Salvia", "en": "Sage" }, "pronto": true, "colori": {} } } },
-  "aperture": { "sigillo-acquerello-salvia": { "pronto": true, "mp4": "…", "webm": "…", "poster": "…", "iniziali": { "x": 50, "y": 62 } } }
+  "aperture": { "sigillo-acquerello-salvia": { "pronto": true, "mp4": "…", "poster": "…" } }
 }
 ```
 
@@ -208,10 +208,10 @@ Santorini e Zagara importano file da Madreperla: **non cancellate nulla** finch�
 ## 13. Domande aperte per il titolare
 
 1. **Save the Date e 3D Pop-Up:** che aspetto hanno senza collezioni? Il Pop-Up è una scena disegnata su misura per ognuna, ed entrambi sono inclusi nel Complete a 119 €.
-2. **Le 240 illustrazioni:** 6 luoghi × 3 stili × 10 palette fanno 180. Cosa sono le altre 60?
+2. ✅ **Illustrazioni:** sono 240, cioè 6 luoghi × 2 stili (acquerello, tratto) × 2 formati (scena, dettaglio) × 10 palette. Minimal non ha disegni suoi: usa i dettagli dello stile tratto.
 3. **Prima palette da accendere**, e quante al lancio?
 4. **Cambio del look dopo la pubblicazione:** sempre libero o gratis per 7 giorni come oggi?
-5. **Le stesse aperture su telefono e computer?** Un video verticale 2:3 su uno schermo largo va tagliato o incorniciato.
+5. ✅ **Le stesse aperture su telefono e computer:** sì. Sugli schermi più larghi di 9:16 l'apertura si vede intera e centrata, su sfondo `ground`.
 6. **Dove tenere originali e file ottimizzati?** Proposta: un bucket R2 dedicato, con una chiave limitata a quel bucket per la chat inviti. Senza, i file si perdono alla chiusura della sessione.
 7. **I quattro caratteri:** quali font, e con licenza per il web?
 8. **Testi d'esempio non modificati:** online, tolti o bloccano la pubblicazione?
